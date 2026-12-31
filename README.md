@@ -1,3 +1,4 @@
+<p align="center"><img src="docs/icon.png" width="144" alt="Anyfile icon: a white glass asterisk on graphite"></p>
 <h1 align="center">Anyfile</h1>
 <p align="center">Opens any file. <a href="FORMATS.md">4,273 types</a> so far.</p>
 
