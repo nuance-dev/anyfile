@@ -1,0 +1,1 @@
+[tide-pool.hjt](tide-pool.hjt) is an original synthetic plain-text notebook, written by hand under MIT for this repository. It follows the [TreePad Lite HJT format documentation](https://web.archive.org/web/20221205082729/http://download.nust.na/pub2/FreeStuff/Software/Home%20office%20helpers/TreePad%20Lite/fileformat.txt). No notes were taken from an existing database.

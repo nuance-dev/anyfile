@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="pl">
+  <translation id="station.title">Odjazdy i przyjazdy</translation>
+  <translation id="station.track">Peron <ph name="TRACK"/></translation>
+  <translation id="station.wait">{MINUTES, plural,
+    =0 {Odjazd teraz}
+    one {Została minuta}
+    few {Zostały <ph name="COUNT"/> minuty}
+    many {Zostało <ph name="COUNT"/> minut}
+    other {Zostało <ph name="COUNT"/> minuty}
+  }</translation>
+  <translation id="station.bikes">{BIKES, plural,
+    =0 {Brak miejsc na rowery}
+    one {Jedno miejsce na rower}
+    few {<ph name="COUNT"/> miejsca na rowery}
+    many {<ph name="COUNT"/> miejsc na rowery}
+    other {<ph name="COUNT"/> miejsca na rowery}
+  }</translation>
+</translationbundle>

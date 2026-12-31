@@ -1,0 +1,26 @@
+SkySafariObservingListVersion=3.0
+
+SkyObject=BeginObject
+    ObjectID=4,-1,-1
+    CatalogNumber=M 45
+    CatalogNumber=Mel 22
+    CommonName=Pleiades
+    CommonName=Seven Sisters
+    DateObserved=2460676.625000
+    Comment=Six stars visible by eye.\nMagnification = 12×. A chain of faint pairs extends to the east.
+EndObject=SkyObject
+
+SkyObject=BeginObject
+    ObjectID=2,-1,-1
+    CatalogNumber=Alpha UMi
+    CatalogNumber=HIP 11767
+    Comment=Try to split the companion after twilight.
+EndObject=SkyObject
+
+SkyObject=BeginObject
+    ObjectID=1,-1,-1
+    CatalogNumber=
+    CommonName=Mars
+    DateObserved=2460676.687500
+    Comment=Orange disk steady between gusts.
+EndObject=SkyObject

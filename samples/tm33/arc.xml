@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<IESTM33>
+  <Version>1.0</Version>
+  <Header>
+    <Description>Arc wall light</Description>
+    <Laboratory>Synthetic</Laboratory>
+    <ReportNumber>DEMO-ARC</ReportNumber>
+    <ReportDate>2024-01-01</ReportDate>
+  </Header>
+  <Equipment>
+    <Gonioradiometer><Type>IES_C</Type></Gonioradiometer>
+  </Equipment>
+  <Emitter>
+    <Quantity>1</Quantity>
+    <Description>LED module</Description>
+    <InputWattage>18</InputWattage>
+    <LuminousData>
+      <LuminousIntensity>
+        <AbsolutePhotometry>true</AbsolutePhotometry>
+        <NumberMeasured>52</NumberMeasured>
+        <NumberHorz>4</NumberHorz>
+        <NumberVert>13</NumberVert>
+        <IntData h="0" v="0">460</IntData>
+        <IntData h="0" v="15">612</IntData>
+        <IntData h="0" v="30">785</IntData>
+        <IntData h="0" v="45">730</IntData>
+        <IntData h="0" v="60">490</IntData>
+        <IntData h="0" v="75">180</IntData>
+        <IntData h="0" v="90">35</IntData>
+        <IntData h="0" v="105">78</IntData>
+        <IntData h="0" v="120">146</IntData>
+        <IntData h="0" v="135">197</IntData>
+        <IntData h="0" v="150">205</IntData>
+        <IntData h="0" v="165">182</IntData>
+        <IntData h="0" v="180">160</IntData>
+        <IntData h="90" v="0">460</IntData>
+        <IntData h="90" v="15">435</IntData>
+        <IntData h="90" v="30">372</IntData>
+        <IntData h="90" v="45">235</IntData>
+        <IntData h="90" v="60">121</IntData>
+        <IntData h="90" v="75">55</IntData>
+        <IntData h="90" v="90">22</IntData>
+        <IntData h="90" v="105">36</IntData>
+        <IntData h="90" v="120">70</IntData>
+        <IntData h="90" v="135">100</IntData>
+        <IntData h="90" v="150">129</IntData>
+        <IntData h="90" v="165">151</IntData>
+        <IntData h="90" v="180">160</IntData>
+        <IntData h="180" v="0">460</IntData>
+        <IntData h="180" v="15">340</IntData>
+        <IntData h="180" v="30">201</IntData>
+        <IntData h="180" v="45">125</IntData>
+        <IntData h="180" v="60">91</IntData>
+        <IntData h="180" v="75">68</IntData>
+        <IntData h="180" v="90">35</IntData>
+        <IntData h="180" v="105">42</IntData>
+        <IntData h="180" v="120">80</IntData>
+        <IntData h="180" v="135">131</IntData>
+        <IntData h="180" v="150">155</IntData>
+        <IntData h="180" v="165">159</IntData>
+        <IntData h="180" v="180">160</IntData>
+        <IntData h="270" v="0">460</IntData>
+        <IntData h="270" v="15">435</IntData>
+        <IntData h="270" v="30">372</IntData>
+        <IntData h="270" v="45">235</IntData>
+        <IntData h="270" v="60">121</IntData>
+        <IntData h="270" v="75">55</IntData>
+        <IntData h="270" v="90">22</IntData>
+        <IntData h="270" v="105">36</IntData>
+        <IntData h="270" v="120">70</IntData>
+        <IntData h="270" v="135">100</IntData>
+        <IntData h="270" v="150">129</IntData>
+        <IntData h="270" v="165">151</IntData>
+        <IntData h="270" v="180">160</IntData>
+      </LuminousIntensity>
+    </LuminousData>
+  </Emitter>
+</IESTM33>

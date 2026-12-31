@@ -1,0 +1,4 @@
+T2	Shop 10 14	Café
+T1	Sign 0 14	<North> & Café
+R1	Names Arg1:T1 Arg2:T2
+M1	Verified R1

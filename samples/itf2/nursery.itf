@@ -1,0 +1,35 @@
+startfile
+version "ITF2",
+numrec 2,
+datefile 20250312,
+institute "Example Nursery",
+content "Two fictional accessions for testing.",
+{
+  insid "DEMO",
+  accid "25-001",
+  gen "Iris",
+  sp "sibirica",
+  fam "Iridaceae",
+  accspe 3,
+  accsta "C",
+  acct "P",
+  prot "G",
+  loc "Teaching garden, pond bed",
+  cdat 202409,
+  misc "Blue flowers, narrow leaves.",
+}
+{
+  insid "DEMO",
+  accid "25-002",
+  fam "Fabaceae",
+  gen "Lathyrus",
+  sp "odoratus",
+  cul "Paper Kite",
+  accsta "S",
+  acct "S",
+  prot "G",
+  loc "Trial house, bay 3",
+  cdat 20250204,
+  misc "Seed envelope marked with a striped flag.",
+}
+endfile

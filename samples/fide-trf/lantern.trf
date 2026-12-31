@@ -1,0 +1,16 @@
+012 Lantern Open
+022 Glass Harbour
+032 FID
+042 2026/07/01
+052 2026/07/02
+062 5
+072 5
+092 Individual
+102 Sample Arbiter
+122 15 min + 10 sec
+132                                                                                        26/07/01  26/07/02
+001    1      Mint, Mist                        1850 FID           0             1.5    2  0000 - H  0000 - F
+001    2      Pine, Pearl                       1800 FID           0             2.0    1  0000 - U     3 w W
+001    3      Quartz, Quill                     1750 FID           0             0.0    5  0000 - Z     2 b L
+001    4      Reed, Rain                        1700 FID           0             1.5    2     5 b d     5 b +
+001    5      Vale, Violet                      1650 FID           0             0.5    4     4 w d     4 w -

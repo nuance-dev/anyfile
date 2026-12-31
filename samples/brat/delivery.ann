@@ -1,0 +1,12 @@
+E1	Delivery:T2 Sender:T1 Cargo:T3 Destination:T4
+T1	Courier 2 7	Aster
+T2	Delivery 8 13	sends
+T3	Cargo 14 32	red and blue flags
+T4	Place 36 40	Quay
+T5	Colour 14 17;22 26	red blue
+T6	Courier 42 47	Aster
+R1	ColourOf Shade:T5 Item:T3
+*	Equiv T1 T6
+A1	Mode E1 Cycle
+N1	Reference T4 Stops:Q7	Quay landing
+#1	AnnotatorNotes T5	Two colours, one parcel.

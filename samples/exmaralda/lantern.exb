@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<basic-transcription>
+  <head>
+    <meta-information>
+      <project-name>Paper workshop</project-name>
+      <transcription-name>Testing the lantern</transcription-name>
+      <referenced-file url=""/>
+      <ud-meta-information/><comment/><transcription-convention/>
+    </meta-information>
+    <speakertable>
+      <speaker id="SPK0">
+        <abbreviation>Maker</abbreviation><sex value="u"/>
+        <languages-used/><l1/><l2/><ud-speaker-information/><comment/>
+      </speaker>
+      <speaker id="SPK1">
+        <abbreviation>Helper</abbreviation><sex value="u"/>
+        <languages-used/><l1/><l2/><ud-speaker-information/><comment/>
+      </speaker>
+    </speakertable>
+  </head>
+  <basic-body>
+    <common-timeline>
+      <tli id="T0" time="0"/>
+      <tli id="T1" time="1.25"/>
+      <tli id="T2" time="1.9"/>
+      <tli id="T3" time="2.8"/>
+      <tli id="T4" time="4.15"/>
+      <tli id="T5" time="5.6"/>
+      <tli id="T6" time="7.05"/>
+    </common-timeline>
+    <tier id="TIE0" speaker="SPK0" category="v" type="t">
+      <event start="T0" end="T2">Tilt it toward the wall.</event>
+      <event start="T3" end="T4">A little more.</event>
+      <event start="T5" end="T6">Now the stars line up!</event>
+    </tier>
+    <tier id="TIE1" speaker="SPK1" category="v" type="t">
+      <event start="T1" end="T3">Like this?</event>
+      <event start="T4" end="T5">There.</event>
+    </tier>
+    <tier id="TIE2" speaker="SPK1" category="gesture" type="d">
+      <event start="T1" end="T4">Turns the paper shade</event>
+      <event start="T5" end="T6">Points at the wall</event>
+    </tier>
+  </basic-body>
+</basic-transcription>

@@ -1,0 +1,1 @@
+`gripper.htr` is an original synthetic HTR v1 capture of a five-segment mechanical gripper closing over seven frames. MIT, like Muestro. The hierarchy, dimensions and motion were authored by hand following the [HTR format description](https://research.cs.wisc.edu/graphics/Courses/cs-838-1999/Jeff/HTR.html).

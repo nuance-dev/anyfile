@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gdml>
+  <define>
+    <constant name="pitch" value="26"/>
+    <position name="east" unit="mm" x="pitch"/>
+    <position name="west" unit="mm" x="-26"/>
+    <position name="upper" unit="cm" z="1.8"/>
+    <rotation name="turn" unit="deg" z="90"/>
+  </define>
+  <materials>
+    <material name="Helium" Z="2"><D value="0.000166" unit="g/cm3"/><atom value="4.003"/></material>
+    <material name="Silicon" Z="14"><D value="2.33" unit="g/cm3"/><atom value="28.085"/></material>
+    <material name="Aluminium" Z="13"><D value="2.70" unit="g/cm3"/><atom value="26.982"/></material>
+    <material name="Copper" Z="29"><D value="8.96" unit="g/cm3"/><atom value="63.546"/></material>
+  </materials>
+  <solids>
+    <box name="envelope" x="16" y="16" z="10" lunit="cm"/>
+    <box name="tile" x="32" y="56" z="4" lunit="mm"/>
+    <tube name="rim" rmin="52" rmax="56" z="9" deltaphi="360" aunit="deg"/>
+    <tube name="bus" rmin="40" rmax="55" z="2" startphi="35" deltaphi="110" aunit="deg"/>
+  </solids>
+  <structure>
+    <volume name="Sensor"><materialref ref="Silicon"/><solidref ref="tile"/></volume>
+    <volume name="Support"><materialref ref="Aluminium"/><solidref ref="rim"/></volume>
+    <volume name="Contact"><materialref ref="Copper"/><solidref ref="bus"/></volume>
+    <assembly name="Station">
+      <physvol name="left"><volumeref ref="Sensor"/><positionref ref="west"/></physvol>
+      <physvol name="right"><volumeref ref="Sensor"/><positionref ref="east"/></physvol>
+      <physvol name="frame"><volumeref ref="Support"/></physvol>
+      <physvol name="strip"><volumeref ref="Contact"/><position name="above" z="6"/></physvol>
+    </assembly>
+    <volume name="World">
+      <materialref ref="Helium"/>
+      <solidref ref="envelope"/>
+      <physvol name="lowerStation" copynumber="1">
+        <volumeref ref="Station"/>
+        <position name="lower" z="-18"/>
+      </physvol>
+      <physvol name="upperStation" copynumber="2">
+        <volumeref ref="Station"/>
+        <positionref ref="upper"/>
+        <rotationref ref="turn"/>
+      </physvol>
+    </volume>
+  </structure>
+  <setup name="Default" version="1.0"><world ref="World"/></setup>
+</gdml>

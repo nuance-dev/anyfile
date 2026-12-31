@@ -1,0 +1,6 @@
+#UTX 1.11; en-US/ja-JP; 2024-01-01T00:00:00Z; copyright: CC0; license: CC0
+#src	tgt	src:pos	term status	Concept ID
+aperture	絞り	noun	approved	001
+focal length	焦点距離	noun	approved	002
+depth of field	被写界深度	noun	approved	003
+DOF	被写界深度	noun	provisional	003

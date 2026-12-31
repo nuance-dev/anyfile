@@ -1,0 +1,36 @@
+#FLAGGA 0
+#PROGRAM "Synthetic journal" 1
+#FORMAT PC8
+#GEN 20250303
+#SIETYP 4
+#FNAMN "Fictional Print Studio"
+#RAR 0 20250101 20251231
+#VALUTA SEK
+
+#KONTO 1930 "Studio bank"
+#KONTO 2081 "Share capital"
+#KONTO 3041 "Print sales"
+#KONTO 6110 "Office supplies"
+#DIM 1 "Cost centre"
+#DIM 6 "Project"
+#OBJEKT 1 10 "Press room"
+#OBJEKT 6 04 "Spring exhibition"
+
+#IB 0 1930 1000
+#IB 0 2081 -1000
+#UB 0 1930 1134.55
+#UB 0 2081 -1000
+#RES 0 3041 -180.75
+#RES 0 6110 46.20
+
+#VER A 1 20250204 "Edition \"Dawn\"" 20250205
+{
+    #TRANS 1930 {} 180.75 20250205 "Deposit"
+    #TRANS 3041 {1 10 6 "04"} -180.75 "" "Three prints" -3
+}
+#VER A 2 20250210 "Paper and ink"
+{
+    #TRANS 6110 {1 10} 32.1 "" "Paper"
+    #TRANS 6110 {1 10} 14.10 "" "Ink"
+    #TRANS 1930 {} -46.20 "" "Card payment"
+}

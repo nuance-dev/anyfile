@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mudLogs xmlns="http://www.witsml.org/schemas/1series" version="1.4.1.1">
+  <mudLog uidWell="D" uidWellbore="B" uid="1">
+    <nameWell>Delta</nameWell>
+    <nameWellbore>Vertical</nameWellbore>
+    <name>Cuttings &amp; contacts</name>
+    <geologyInterval uid="1">
+      <typeLithology>cuttings</typeLithology>
+      <mdTop uom="m">32</mdTop><mdBottom uom="m">33.5</mdBottom>
+      <lithology uid="a"><type>sandstone</type><lithPc uom="%">80</lithPc><description>Fine, rounded grains</description></lithology>
+      <lithology uid="b"><type>siltstone</type><lithPc uom="%">20</lithPc></lithology>
+    </geologyInterval>
+    <geologyInterval uid="2">
+      <typeLithology>cuttings</typeLithology>
+      <mdTop uom="m">33.5</mdTop><mdBottom uom="m">34</mdBottom>
+      <lithology uid="a"><type>mudstone</type><lithPc uom="%">100</lithPc></lithology>
+      <description>Dark grey, thin bedding</description>
+    </geologyInterval>
+    <geologyInterval uid="3">
+      <typeLithology>cuttings</typeLithology>
+      <mdTop uom="m">34</mdTop><mdBottom uom="m">37</mdBottom>
+      <lithology uid="a"><type>sandstone</type><lithPc uom="%">40</lithPc></lithology>
+      <lithology uid="b"><type>siltstone</type><lithPc uom="%">35</lithPc></lithology>
+      <lithology uid="c"><type>mudstone</type><lithPc uom="%">25</lithPc></lithology>
+      <description>Fining upwards</description>
+    </geologyInterval>
+    <geologyInterval uid="4">
+      <typeLithology>cuttings</typeLithology>
+      <mdTop uom="m">38</mdTop><mdBottom uom="m">40</mdBottom>
+      <lithology uid="a"><type>limestone</type><lithPc uom="%">90</lithPc></lithology>
+      <lithology uid="b"><type>dolomite</type><lithPc uom="%">10</lithPc></lithology>
+      <description>Pale chips with shell fragments</description>
+    </geologyInterval>
+    <geologyInterval uid="5">
+      <typeLithology>interpreted</typeLithology>
+      <mdTop uom="m">32</mdTop><mdBottom uom="m">37.25</mdBottom>
+      <lithostratigraphic kind="formation">Amber Beds</lithostratigraphic>
+    </geologyInterval>
+    <geologyInterval uid="6">
+      <typeLithology>interpreted</typeLithology>
+      <mdTop uom="m">37.25</mdTop><mdBottom uom="m">40</mdBottom>
+      <lithology uid="a"><type>limestone</type></lithology>
+      <lithostratigraphic kind="formation">Shell Bench</lithostratigraphic>
+    </geologyInterval>
+  </mudLog>
+</mudLogs>

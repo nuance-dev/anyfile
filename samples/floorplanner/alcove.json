@@ -1,0 +1,35 @@
+{
+  "name": "Bay options",
+  "settings": {"wallThickness":12,"wallHeight":270,"useMetric":true},
+  "floors": [{
+    "name":"Ground", "level":0, "height":270,
+    "designs":[
+      {
+        "name":"Reading nook",
+        "walls":[
+          {"a":{"x":-180,"y":0},"b":{"x":180,"y":0},"c":{"x":0,"y":-200},"openings":[{"refid":"bay","type":"window","t":0.5,"width":130,"z":70,"z_height":170}]},
+          {"a":{"x":180,"y":0},"b":{"x":180,"y":220},"openings":[]},
+          {"a":{"x":180,"y":220},"b":{"x":-180,"y":220},"openings":[{"type":"opening","t":0.5,"width":150}]},
+          {"a":{"x":-180,"y":220},"b":{"x":-180,"y":0},"openings":[]}
+        ],
+        "items":[
+          {"refid":"c1","name":"Chair","x":-90,"y":44,"width":74,"height":76,"rotation":-30},
+          {"refid":"c1","name":"Chair","x":90,"y":44,"width":74,"height":76,"rotation":30},
+          {"refid":"t3","name":"Lamp","x":0,"y":0,"width":40,"height":40,"rotation":0}
+        ],
+        "areas":[], "surfaces":[], "labels":[{"x":0,"y":157,"align":"center","text":"Reading nook","fontSize":13}], "lines":[], "dimensions":[]
+      },
+      {
+        "name":"Bench option",
+        "walls":[
+          {"a":{"x":-180,"y":0},"b":{"x":180,"y":0},"c":{"x":0,"y":-200},"openings":[{"refid":"bay","type":"window","t":0.5,"width":130,"z":70,"z_height":170}]},
+          {"a":{"x":180,"y":0},"b":{"x":180,"y":220},"openings":[]},
+          {"a":{"x":180,"y":220},"b":{"x":-180,"y":220},"openings":[{"type":"opening","t":0.5,"width":150}]},
+          {"a":{"x":-180,"y":220},"b":{"x":-180,"y":0},"openings":[]}
+        ],
+        "items":[{"refid":"bench","name":"Bench","x":0,"y":0,"width":190,"height":72,"rotation":0}],
+        "areas":[], "surfaces":[], "labels":[], "lines":[], "dimensions":[]
+      }
+    ]
+  }]
+}

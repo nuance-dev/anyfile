@@ -1,0 +1,5 @@
+`appropriations.csv` is an original synthetic US DATA Act File A (appropriations) example, released under MIT with this project. The three account combinations and amounts are invented. They illustrate annual, multiyear and no-year availability, an allocation transfer and a negative adjustment. They do not represent an agency submission or imply account validity in CARS.
+
+- [Treasury File A model](https://fiscal.treasury.gov/files/data-transparency/daims-rss-diagram-file-a-v2.0.pdf) for account components, resource categories and period contexts.
+- [DATA Act Broker field definitions](https://github.com/fedspendingtransparency/data-act-broker-backend/blob/3ddf122353f845cce106eaba3a824c1e533aedfa/dataactvalidator/config/appropFields.csv) for the 20 submission fields and the corresponding short headings.
+- [Broker rules A3 and A4](https://github.com/fedspendingtransparency/data-act-broker-backend/blob/3ddf122353f845cce106eaba3a824c1e533aedfa/dataactvalidator/config/sqlrules/sqlRules.csv) for comparing other resources and status totals to their components. The viewer does not perform external account or SF 133 validation.

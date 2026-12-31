@@ -1,0 +1,23 @@
+{
+  "type": "bookmarks",
+  "entries": [
+    {
+      "title": "Opening the east shutter",
+      "pos_type": "epubcfi",
+      "pos": "epubcfi(/4/4/2/1:0)",
+      "timestamp": "2025-06-01T12:15:00+00:00"
+    },
+    {
+      "title": "Logbook — the winter sky",
+      "pos_type": "epubcfi",
+      "pos": "epubcfi(/6/4/2/1:0)",
+      "timestamp": "2025-06-02T12:15:00+00:00"
+    },
+    {
+      "title": "Plate 7 · A second shadow",
+      "pos_type": "epubcfi",
+      "pos": "epubcfi(/12/4/2/1:0)",
+      "timestamp": "2025-06-05T12:15:00+00:00"
+    }
+  ]
+}

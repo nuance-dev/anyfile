@@ -1,0 +1,13 @@
+#FLAGGA 0
+#PROGRAM "Synthetic journal" 1
+#FORMAT PC8
+#GEN 20250303
+#SIETYP 4
+#FNAMN "Fictional Print Studio"
+#VER "" "" 20250303 "Shipping correction"
+{
+    #BTRANS 6110 {} 18.75 "" "Removed"
+    #TRANS 1930 {} -18.75 "" "Courier"
+    #RTRANS 6250 {} 18.75 "" "Shipping"
+    #TRANS 6250 {} 18.75 "" "Shipping"
+}

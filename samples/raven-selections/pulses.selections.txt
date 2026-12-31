@@ -1,0 +1,6 @@
+Selection	View	Channel	Begin Time (s)	End Time (s)	Low Freq (Hz)	High Freq (Hz)	Peak Freq (Hz)	Label
+1	Spectrogram 1	1	0.250	0.500	1000	2000	1500	Low pulse
+2	Spectrogram 1	2	0.375	0.750	3000	4000	3500	High pulse
+3	Spectrogram 1	1	1.000	1.500	2000	3000	2500	Long pulse
+4	Spectrogram 1	2	1.500	1.750	500	1500	1000	Low pulse
+5	Spectrogram 1	1	1.875	2.250	3000	4000	3500	High pulse
