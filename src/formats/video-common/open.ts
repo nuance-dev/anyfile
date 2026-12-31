@@ -1,6 +1,7 @@
-import type { Bytes, Input, Open, Opened } from '../../core/types.ts';
+import { near } from '../../core/far.ts';
+import type { Bytes, Far, Input, Open, Opened, Reel } from '../../core/types.ts';
 import { Film, type About, type Job, type Track } from './film.ts';
-import { av1, h264, h265, mp4, plays, vp9, webm, type Look } from './native.ts';
+import { av1, h264, h265, index, mp4, plays, vp9, webm, type Look } from './native.ts';
 import { playlist } from './hls.ts';
 import { cd, guess } from './raw.ts';
 
@@ -16,17 +17,29 @@ const rate = (f?: number) => f && f > 1 && f < 400 ? Math.round(f * 100) / 100 :
 const codec = (t: Track): string => { switch (t.codec) {
   case 'h264': return t.bits <= 8 && t.chroma === 11 ? h264(t.profile, 0, t.level || 40) : ''; case 'hevc': return t.chroma === 11 ? h265(t.profile, t.level) : ''; case 'vp8': return 'vp8'; case 'vp9': return vp9(Math.max(0, t.profile), t.bits); case 'av1': return av1(Math.max(0, t.profile), t.bits);
   case 'aac': return t.profile > 4 && t.profile !== 28 ? '' : 'mp4a.40.2'; case 'mp3': return 'mp3'; case 'opus': return 'opus'; case 'vorbis': return 'vorbis'; case 'flac': return 'flac'; } return ''; };
-const film = (b: Bytes, type: string, f: Opened['facts']): Opened => ({ view: { kind: 'video', blob: { type, data: b } }, facts: f });
+const film = (b: Bytes | Far, type: string, f: Opened['facts']): Opened => ({ view: 'get' in b ? { kind: 'video', self: type } : { kind: 'video', blob: { type, data: b } }, facts: f });
 
 /** The browser can take the file as it is, or not at all. */
-async function ready(b: Bytes, l: Look | null, type: string, ext: string): Promise<Opened | null> {
+async function ready(b: Bytes | Far, l: Look | null, type: string, ext: string): Promise<Opened | null> {
   if (!l) return null; const v = l.parts.filter(p => p.type === 'v'), a = l.parts.filter(p => p.type === 'a'); if (!l.same || !v.length) return null; if (!await plays(v[0]) || (a.length && !await plays(a[0]))) return null;
   if (ext === 'm4a') return null; return film(b, type, facts({ title: l.title, w: v[0].w, h: v[0].h, seconds: l.seconds, fps: v[0].fps, video: v[0].name, sound: a[0] && a[0].name + ears(a[0].channels) }));
 }
 
 const PATIENCE = 9000, SOUND = /^(mka|weba|m4a|m4b|m4r|aac|wma|ra|ram|oga|ogg|opus|asf)$/;
+/** A film too big to hold plays while it is copied, from wherever it is wanted. Null when its pictures have to be made anew. */
+async function stream(far: Far, f: Film, again: () => Promise<Film | null>): Promise<Opened | null> {
+  const n = f.about, best = (l: Track[]) => l.find(t => t.main && t.can) ?? l.find(t => t.can) ?? l[0], v = best(n.tracks.filter(t => t.type === 'v' && t.w > 1 && t.h > 1)) as Track | undefined, as = n.tracks.filter(t => t.type === 'a' && t.channels > 0); if (!v) return null;
+  let a = (best(as) as Track | undefined) ?? null; if (a && !a.can) a = null; const vc = { type: 'v', codec: codec(v), w: v.w, h: v.h }; if (!/^(avc1|hvc1|vp09|av01)/.test(vc.codec) || !await plays(vc)) return null;
+  const keepA = !!a && codec(a) === 'mp4a.40.2' && a.channels <= 2, job: Job = { v, a, keepV: true, keepA, kind: 'mp4', w: v.w, h: v.h }, seconds = n.seconds || v.seconds, side = v.turn & 1, dw = Math.round(v.w * v.sar); let next = f.live(job, 0), first: Reel | null = next(); if (!first.data.length && first.end) throw new Error('there are no pictures inside');
+  return {
+    view: { kind: 'video', stream: `video/mp4; codecs="${[vc.codec, ...(a ? ['mp4a.40.2'] : [])].join(', ')}"`, seconds },
+    facts: { ...facts({ title: n.title, w: side ? v.h : dw, h: side ? dw : v.h, seconds, fps: v.fps, video: named(v.codec), sound: as.length ? named((a ?? as[0]).codec) + ears((a ?? as[0]).channels) : '' }), ...(as.length && !a ? { Sound: 'cannot be read here' } : {}) },
+    async film(from) { if (from !== null && !(first && !from)) { first = null; const f = await again(); if (!f) throw new Error('the film is gone'); next = f.live(job, from); } if (first) { const r = first; first = null; return r; } return next(); },
+  };
+}
+
 /** Copies what the browser knows and makes the rest anew, small enough to be done in a few seconds. */
-async function remake(b: Bytes, f: Film, again: () => Promise<Film | null>, ext: string): Promise<Opened> {
+async function remake(f: Film, again: () => Promise<Film | null>, ext: string): Promise<Opened> {
   const n: About = f.about, vs = n.tracks.filter(t => t.type === 'v' && t.w > 1 && t.h > 1), as = n.tracks.filter(t => t.type === 'a' && t.channels > 0), best = (l: Track[]) => l.find(t => t.main && t.can) ?? l.find(t => t.can) ?? l[0], v = best(vs) as Track | undefined; let a: Track | null = (best(as) as Track | undefined) ?? null;
   if (!v) { if (!a || SOUND.test(ext)) throw new Error('there are no pictures inside'); if (!a.can) throw new Error(`nobody here can read ${named(a.codec)} sound`); const m = await f.make({ v: null as Track | null, a, keepV: false, keepA: false, kind: 'webm', w: 0, h: 0 }, PATIENCE); if (!m.sounds) throw new Error('the sound is damaged'); return { view: { kind: 'audio', blob: { type: 'audio/webm', data: m.bytes }, title: tidy(n.title) }, facts: { ...facts({ title: n.title, seconds: n.seconds || m.seconds, sound: named(a.codec) + ears(a.channels), video: n.tracks.some(t => t.type === 'v') ? 'cannot be read here' : '' }), Shown: m.whole ? undefined : `the first ${clock(m.seconds)}` } }; }
   if (a && !a.can) a = null; const side = v.turn & 1, dw = Math.round(v.w * v.sar), W = side ? v.h : dw, H = side ? dw : v.h, seconds = n.seconds || v.seconds;
@@ -48,13 +61,14 @@ async function remake(b: Bytes, f: Film, again: () => Promise<Film | null>, ext:
 
 const FORCE: Record<string, string> = { h264: 'h264', h265: 'hevc', h263: 'h263', h261: 'h261', vc1: 'vc1', m2v: 'mpegvideo', m4e: 'm4v', obu: 'obu', dirac: 'dirac', mjpeg: 'mjpeg', dv: 'dv' }, SAME = new Set(['mp4', 'm4v', 'mov', '3gp', '3g2', 'f4v']);
 async function open(id: string, input: Input): Promise<Opened> {
-  let b = input.bytes; const { ext } = input; if (id === 'hls') return playlist(input, (name, bytes) => open(/ftyp|styp|moov/.test(String.fromCharCode(...bytes.subarray(4, 8))) ? 'mp4' : 'mpegts', { ...input, name, ext: 'ts', bytes }));
+  let b = input.bytes; const { ext } = input, big = input.far; if (id === 'hls') return playlist(input, (name, bytes) => open(/ftyp|styp|moov/.test(String.fromCharCode(...bytes.subarray(4, 8))) ? 'mp4' : 'mpegts', { ...input, name, ext: 'ts', bytes }));
   if (locked(id, b)) throw new Error('this film is locked, only its own player has the key');
-  if (SAME.has(id)) { const l = mp4(b); if (l?.parts.some(p => p.locked)) throw new Error('this film is locked, only its own player has the key'); if (!l && ext !== 'm4s' && /^[a-z]{4}$/.test(String.fromCharCode(...b.subarray(4, 8))) && !hasMoov(b)) throw new Error('this recording was never finished: its index is missing'); const o = await ready(b, l, 'video/mp4', ext); if (o) return o; }
-  if (id === 'webm') { const o = await ready(b, webm(b), 'video/webm', ext); if (o) return o; }
+  if (SAME.has(id) && big) { const { moov, part } = index(big), l = moov && mp4(moov); if (l?.parts.some(p => p.locked)) throw new Error('this film is locked, only its own player has the key'); if (!moov && !part) throw new Error('this recording was never finished: its index is missing'); const o = big.direct && await ready(big, l, 'video/mp4', ext); if (o) return o; }
+  else if (SAME.has(id)) { const l = mp4(b); if (l?.parts.some(p => p.locked)) throw new Error('this film is locked, only its own player has the key'); if (!l && ext !== 'm4s' && /^[a-z]{4}$/.test(String.fromCharCode(...b.subarray(4, 8))) && !hasMoov(b)) throw new Error('this recording was never finished: its index is missing'); const o = await ready(b, l, 'video/mp4', ext); if (o) return o; }
+  if (id === 'webm' && (!big || big.direct)) { const o = await ready(big ?? b, webm(b), 'video/webm', ext); if (o) return o; }
   if (id === 'video-cd') b = cd(b); let format = '', options = ''; if (id === 'yuv') { const g = guess(b, input.name); if (!g) throw new Error('its size cannot be guessed'); format = 'rawvideo'; options = `video_size=${g.w}x${g.h}:pixel_format=${g.format}:framerate=25`; }
-  const again = async () => { const f = await Film.open(b, format, options); return f && f.about.tracks.length ? f : null; }; let f = await again(); if (!f && FORCE[id]) { format = FORCE[id]; f = await again(); } if (!f) throw new Error('no film inside'); if ((id === 'h263' || id === 'h261') && !f.about.tracks.some(t => t.w)) throw new Error('no film inside');
-  return remake(b, f, again, ext);
+  const again = async () => { const f = await Film.open(big ?? near(b), format, options); return f && f.about.tracks.length ? f : null; }; let f = await again(); if (!f && FORCE[id]) { format = FORCE[id]; f = await again(); } if (!f) throw new Error('no film inside'); if ((id === 'h263' || id === 'h261') && !f.about.tracks.some(t => t.w)) throw new Error('no film inside');
+  return big && await stream(big, f, again) || remake(f, again, ext);
 }
 /** Copy protection leaves the wrapper readable and the pictures noise, so it has to be looked for. */
 function locked(id: string, b: Bytes): boolean {

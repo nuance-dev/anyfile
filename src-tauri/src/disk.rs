@@ -1,7 +1,8 @@
 //! What a window may read: the files a person gave it, and what lies in the same folder. The page is never trusted with a path of its own.
-use std::{cmp::Ordering, collections::HashMap, ffi::OsStr, fs, io::Read, iter::Peekable, path::{Component, Path, PathBuf}, str::Chars};
+use std::{cmp::Ordering, collections::HashMap, ffi::OsStr, fs, io::{Read, Seek, SeekFrom}, iter::Peekable, path::{Component, Path, PathBuf}, str::Chars};
 
 pub const LIMIT: u64 = 1 << 31;
+pub const PIECE: u64 = 1 << 30;
 
 #[derive(Debug, PartialEq)]
 pub enum No { Unknown, Outside, Missing, TooLarge }
@@ -124,6 +125,17 @@ pub fn read(path: &Path) -> Result<Vec<u8>, No> {
     Ok(out)
 }
 
+pub fn size(path: &Path) -> Result<u64, No> { fs::metadata(path).ok().filter(|m| m.is_file()).map(|m| m.len()).ok_or(No::Missing) }
+
+/// Part of a file, for one too big to hold: as much as there is of `n` bytes, and never more than a page may ask for at once.
+pub fn piece(path: &Path, at: u64, n: u64) -> Result<Vec<u8>, No> {
+    let n = n.min(size(path)?.saturating_sub(at)); if n > PIECE { return Err(No::TooLarge); } if n == 0 { return Ok(vec![]); }
+    let mut out = Vec::new();
+    out.try_reserve_exact(n as usize).map_err(|_| No::TooLarge)?;
+    fs::File::open(path).and_then(|mut f| { f.seek(SeekFrom::Start(at))?; f.take(n).read_to_end(&mut out) }).map_err(|_| No::Missing)?;
+    Ok(out)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -171,6 +183,12 @@ mod tests {
         assert!(g.step(&at, -1).unwrap().ends_with("model.obj")); assert!(g.step(&at, i64::MIN).is_some() || g.step(&at, i64::MAX).is_some());
         fs::remove_file(root.join("in/9.png")).unwrap(); assert!(g.step(&at, 1).unwrap().ends_with("10.png")); assert!(g.step(&at, -1).unwrap().ends_with("model.obj"));
         assert_eq!(g.step("/etc/passwd", 1), None);
+    }
+    #[test] fn pieces_end_with_the_file() {
+        let root = place("pieces"); let p = root.join("in/model.obj"); assert_eq!(size(&p), Ok(12));
+        assert_eq!(piece(&p, 3, 5).unwrap(), b"model"); assert_eq!(piece(&p, 9, 500).unwrap(), b"obj"); assert_eq!(piece(&p, 12, 5).unwrap(), b""); assert_eq!(piece(&p, u64::MAX, u64::MAX).unwrap(), b"");
+        assert_eq!(piece(&root.join("in"), 0, 1), Err(No::Missing)); assert_eq!(size(&root.join("none")), Err(No::Missing));
+        let big = root.join("in/big.bin"); fs::File::create(&big).unwrap().set_len(5 << 30).unwrap(); assert_eq!(size(&big), Ok(5 << 30)); assert_eq!(piece(&big, (5 << 30) - 2, 9).unwrap(), [0, 0]); assert_eq!(piece(&big, 0, PIECE + 1), Err(No::TooLarge)); fs::remove_file(big).unwrap();
     }
     #[test] fn a_lone_file_has_no_next() { let root = place("lone"); let mut g = Given::default(); let p = g.give(&root.join("in/textures")).unwrap(); assert!(p.ends_with("Wood.PNG")); assert_eq!(g.step(&p, 1), None); }
     #[test] fn natural_order() {

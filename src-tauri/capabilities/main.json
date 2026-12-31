@@ -6,6 +6,6 @@
   "permissions": [
     "core:event:allow-listen", "core:event:allow-unlisten",
     "core:window:allow-start-dragging", "core:window:allow-internal-toggle-maximize",
-    "allow-read", "allow-sibling", "allow-step", "allow-title", "allow-shape", "allow-pick", "allow-first", "allow-ready", "allow-lights", "allow-close", "allow-quit"
+    "allow-read", "allow-weigh", "allow-sibling", "allow-step", "allow-title", "allow-shape", "allow-pick", "allow-first", "allow-ready", "allow-lights", "allow-close", "allow-quit"
   ]
 }

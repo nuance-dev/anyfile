@@ -1,9 +1,10 @@
 // Files are read here, away from the window: a broken or hostile file can only break this worker, never the app.
 import { detect, looksText } from './detect.ts';
-import { decodeText } from './bytes.ts';
+import { decodeText, size as human } from './bytes.ts';
+import { far, lines } from './far.ts';
 import { checked } from './possible.ts';
 import { all, load } from './registry.ts';
-import type { Bytes, Input, Opened } from './types.ts';
+import type { Bytes, Far, Input, Opened } from './types.ts';
 
 /** The page's rules do not reach into a worker, and some libraries fetch what a file asks for. Only our own parts may be fetched. */
 const ours = (u: unknown) => { const x = new URL(String((u as Request)?.url ?? u), location.href); return x.protocol === 'blob:' || x.protocol === 'data:' || (x.protocol === location.protocol && x.host === location.host); };
@@ -16,20 +17,33 @@ let live: Opened | null = null; const asks = new Map<number, (b: Bytes | null) =
 const post = (m: unknown, t: Transferable[] = []) => (self as unknown as Worker).postMessage(m, t);
 const buffers = (v: unknown, seen = new Set<ArrayBufferLike>(), d = 0): Set<ArrayBufferLike> => { if (d > 6 || !v || typeof v !== 'object') return seen; if (ArrayBuffer.isView(v)) { if (v.buffer instanceof ArrayBuffer && v.byteLength > 65536 && v.byteLength === v.buffer.byteLength) seen.add(v.buffer); return seen; } const o = v as Record<string, unknown>; for (const k in o) buffers(o[k], seen, d + 1); return seen; };
 
-async function open(name: string, bytes: Bytes, first?: string, password?: string) {
-  const input: Input = { name, password, bytes, ext: name.toLowerCase().split('.').pop() ?? '', sibling: s => new Promise(r => { asks.set(++n, r); post({ ask: n, name: s }); }) };
+declare const FileReaderSync: new () => { readAsArrayBuffer(b: Blob): ArrayBuffer };
+/** Where a big file is: chosen in the browser, or on the disk behind the app, which answers the same address only for files it was given. */
+export interface Place { size: number; file?: File; url?: string }
+function reach({ size, file, url }: Place): Far {
+  if (file) { const r = new FileReaderSync(); return far(size, (at, n) => new Uint8Array(r.readAsArrayBuffer(file.slice(at, at + n))), true); }
+  return far(size, (at, n) => { const x = new XMLHttpRequest(); (ask as (...a: unknown[]) => void).call(x, 'GET', `${url}&at=${at}&n=${n}`, false); x.responseType = 'arraybuffer'; x.send(); if (x.status !== 200) throw new Error('This file could not be read.'); return new Uint8Array(x.response as ArrayBuffer); });
+}
+/** More than this never fits in one piece. */
+const MOST = 2 ** 31 - 1, TEXT = 2 ** 26;
+
+async function open(name: string, bytes: Bytes, first?: string, password?: string, place?: Place) {
+  const input: Input = { name, password, bytes, far: place && reach(place), ext: name.toLowerCase().split('.').pop() ?? '', sibling: s => new Promise(r => { asks.set(++n, r); post({ ask: n, name: s }); }) };
   let found = detect(all, name, bytes.subarray(0, 65536)); if (first) found = found.sort((a, b) => +(b.meta.id === first) - +(a.meta.id === first));
-  let why = ''; const kept = bytes.buffer;
+  let why = ''; const kept = bytes.buffer, big = input.far; if (big && !found[0]?.meta.far && big.size <= MOST) return post({ whole: true });
   for (const f of found.slice(0, 6)) {
-    try { const o = await (await load(f.family))(f.meta.id, input); if (!o?.view) continue; checked(o); live = o; const t = [...buffers(o.view)].filter(b => b !== kept) as ArrayBuffer[]; return post({ ok: true, id: f.meta.id, format: f.meta.name, group: f.meta.group, view: o.view, facts: Object.fromEntries(Object.entries(o.facts ?? {}).filter(([, v]) => v !== undefined && v !== '')), also: o.also, can: { read: !!o.read, page: !!o.page } }, t); }
+    if (big && !f.meta.far) { why ||= `${f.meta.name}: too big`; continue; }
+    try { const o = await (await load(f.family))(f.meta.id, input); if (!o?.view) continue; checked(o); live = o; const t = [...buffers(o.view)].filter(b => b !== kept) as ArrayBuffer[]; return post({ ok: true, id: f.meta.id, format: f.meta.name, group: f.meta.group, view: o.view, facts: Object.fromEntries(Object.entries(o.facts ?? {}).filter(([, v]) => v !== undefined && v !== '')), also: o.also, can: { read: !!o.read, page: !!o.page, film: !!o.film } }, t); }
     catch (e) { why ||= `${f.meta.name}: ${(e as Error).message}`; }
   }
+  if (big && big.size <= MOST) return post({ whole: true });
+  if (big && looksText(bytes)) { const l = lines(big, TEXT); return post({ ok: true, id: 'text', format: found[0]?.meta.group === 'code' ? found[0].meta.name : 'Text', group: 'code', view: { kind: 'text', text: decodeText(l.bytes) }, facts: { Shown: `the first ${human(l.bytes.length)}` }, can: {} }); }
   if (looksText(bytes)) return post({ ok: true, id: 'text', format: 'Text', group: 'code', view: { kind: 'text', text: decodeText(bytes) }, facts: {}, why, can: {} });
-  post({ ok: true, id: 'unknown', format: found[0]?.meta.name ?? 'Unknown', group: 'other', view: { kind: 'hex' }, facts: {}, why, can: {} });
+  post({ ok: true, id: 'unknown', format: found[0]?.meta.name ?? 'Unknown', group: 'other', view: { kind: 'hex', note: big && found[0] ? `${found[0].meta.name}, too big to open here` : undefined }, facts: big ? { Shown: `the first ${human(bytes.length)}` } : {}, why, can: {} });
 }
 
 self.onmessage ??= async ({ data: m }) => {
-  if (m.open) return open(m.name, m.bytes, m.first, m.password).catch(e => post({ ok: false, why: String(e) }));
+  if (m.open) return open(m.name, m.bytes, m.first, m.password, m.far).catch(e => post({ ok: false, why: String(e) }));
   if (m.answer) { asks.get(m.answer)?.(m.bytes); asks.delete(m.answer); return; }
-  if (m.call) { try { const r = await (m.fn === 'read' ? live!.read!(m.arg) : live!.page!(m.arg)); post({ call: m.call, r }); } catch (e) { post({ call: m.call, e: (e as Error).message }); } }
+  if (m.call) { try { const r: any = await (m.fn === 'read' ? live!.read!(m.arg) : m.fn === 'film' ? live!.film!(m.arg) : live!.page!(m.arg)); post({ call: m.call, r }, m.fn === 'film' ? [r.data.buffer] : []); } catch (e) { post({ call: m.call, e: (e as Error).message }); } }
 };

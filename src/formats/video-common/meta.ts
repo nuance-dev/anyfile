@@ -8,7 +8,7 @@ const every = (h: Bytes, from: number, step: number) => { let n = 0; for (let p 
 const nal = (h: Bytes) => h[0] || h[1] ? -1 : h[2] === 1 ? h[3] : !h[2] && h[3] === 1 ? h[4] : -1;
 /** Sound files share these wrappers and have names of their own. */
 const sound = (n: string) => ext(n, 'mka', 'weba', 'm4a', 'm4b', 'm4r', 'wma', 'ra', 'ram', 'oga', 'ogg', 'opus', 'spx');
-export default [
+export default ([
   { id: 'mp4', name: 'MPEG-4 film', ext: ['mp4', 'mp4v', 'mpg4', 'insv', 'lrv', 'ismv', 'cmfv', 'm4s', 'hdmov'], group: 'video', sniff: (h, n) => !sound(n) && /^(iso[m\d]|mp4\d|mp7\d|avc\d|av01|hvc1|dash|msdh|cmf|mmp4|MSNV|XAVC|ND[SXC]|piff|M4VP|FACE|KDDI|dby1)/.test(brand(h)) },
   { id: 'm4v', name: 'iTunes film', ext: ['m4v'], group: 'video', sniff: h => /^M4V[ H]/.test(brand(h)) },
   { id: 'mov', name: 'QuickTime film', ext: ['mov', 'qt', 'moov'], group: 'video', sniff: (h, n) => brand(h) === 'qt  ' || at(h, 4, 'moov') || (ext(n, 'mov', 'qt') && ['mdat', 'wide', 'free', 'skip', 'pnot'].some(t => at(h, 4, t))) },
@@ -51,4 +51,4 @@ export default [
   { id: 'dirac', name: 'Dirac film', ext: ['drc', 'dirac', 'vc2'], group: 'video', magic: [{ is: "'BBCD" }] },
   { id: 'mjpeg', name: 'Motion JPEG film', ext: ['mjpeg', 'mjpg'], group: 'video', sniff: (h, n) => ext(n, 'mjpeg', 'mjpg') && h[0] === 0xff && h[1] === 0xd8 },
   { id: 'hls', name: 'Streaming playlist (HLS)', ext: ['m3u8'], group: 'video', sniff: h => at(h, h[0] === 0xef ? 3 : 0, '#EXTM3U') && has(h, '#EXT-X-', 8192) },
-] satisfies Meta[];
+] satisfies Meta[] as Meta[]).map(m => /^(hls|yuv|video-cd)$/.test(m.id) ? m : { ...m, far: true });

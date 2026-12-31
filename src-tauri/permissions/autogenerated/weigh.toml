@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-weigh"
+description = "Enables the weigh command without any pre-configured scope."
+commands.allow = ["weigh"]
+
+[[permission]]
+identifier = "deny-weigh"
+description = "Denies the weigh command without any pre-configured scope."
+commands.deny = ["weigh"]

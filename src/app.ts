@@ -1,9 +1,11 @@
 import { size } from './core/bytes.ts';
+import { FAR, HEAD } from './core/far.ts';
 import { el, type Ctx, type Mounted, type PillSpec, type Reply } from './core/host.ts';
-import type { Bitmap, Bytes, Page, View } from './core/types.ts';
+import type { Bitmap, Bytes, Page, Reel, View } from './core/types.ts';
+import type { Place } from './core/worker.ts';
 import { shell } from './shell.ts';
 
-type Source = { name: string; bytes: Bytes; sibling(n: string): Promise<Bytes | null>; step?(by: number): Promise<Source | null>; reply?: Reply; read?(path: string): Promise<Bytes> };   // reply and read: a folder, which no reader has to open
+type Source = { name: string; bytes: Bytes; /** Too big to hold: bytes is only its beginning, unless whole() is asked for all of it. */ far?: Place; whole?(): Promise<Bytes>; sibling(n: string): Promise<Bytes | null>; step?(by: number): Promise<Source | null>; reply?: Reply; read?(path: string): Promise<Bytes> };   // reply and read: a folder, which no reader has to open
 type Way = 'drop' | 'in' | 'back' | 'next' | 'prev';
 type Now = { src: Source; reply: Reply; box: HTMLElement; m?: Mounted; urls: string[]; w: Worker; off: boolean; other: number; show(i: number): Promise<void> };
 const views = import.meta.glob<{ default: (h: HTMLElement, v: View, c: Ctx) => Mounted | Promise<Mounted> }>('./views/*.ts');
@@ -67,7 +69,7 @@ function read(src: Source, first?: string, password?: string) {
   const done = new Promise<Reply>((ok, no) => {
     w.onmessage = async ({ data: d }) => { if (d.ask) { const b = await src.sibling(d.name).catch(() => null); w.postMessage({ answer: d.ask, bytes: b }); } else if (d.call) { const c = calls.get(d.call)!; calls.delete(d.call); d.e ? c[1](new Error(d.e)) : c[0](d.r as never); } else d.ok ? ok(d) : no(new Error(d.why)); };
     w.onerror = e => { const x = new Error(e.message || 'worker'); no(x); calls.forEach(c => c[1](x)); calls.clear(); };
-    try { w.postMessage({ open: 1, name: src.name, bytes: src.bytes, first, password }); } catch (e) { no(e as Error); }
+    try { w.postMessage({ open: 1, name: src.name, bytes: src.bytes, first, password, far: src.far }); } catch (e) { no(e as Error); }
   }); return { w, call, done };
 }
 /** A path beside another one, with .. worked out. */
@@ -86,9 +88,12 @@ wait.onclick = stop;
 
 export async function open(from: Source | Promise<Source>, o: { name?: string; first?: string; password?: string; trail?: Source[]; way?: Way } = {}) {
   const t = begin(o.name ?? (from as Source).name ?? ''); let src: Source;
-  try { src = from instanceof Promise ? await from : from; } catch (e) { if (t === turn) { stop(); tell((e as Error).name === 'TooBig' ? 'This file is too big to open here.' : 'This file could not be read.'); } return; }
-  if (t !== turn) return; aim = src; const r = read(src, o.first, o.password), get = (p: string): Promise<Bytes> => src.read ? src.read(p) : r.call('read', p); task = r.w; let reply: Reply;
-  try { reply = src.reply ?? await r.done; } catch (e) { reply = { ok: true, id: 'unknown', format: 'Unknown', group: 'other', view: { kind: 'hex' }, facts: {}, why: String(e), can: {} }; }
+  try { src = from instanceof Promise ? await from : from; } catch (e) { if (t === turn) { stop(); tell('This file could not be read.'); } return; }
+  if (t !== turn) return; aim = src; let r = read(src, o.first, o.password); const get = (p: string): Promise<Bytes> => src.read ? src.read(p) : r.call('read', p); task = r.w; let reply: Reply;
+  try {
+    reply = src.reply ?? await r.done;
+    if ('whole' in reply) { r.w.terminate(); src.bytes = await src.whole!(); src.far = undefined; if (t !== turn) return; r = read(src, o.first, o.password); task = r.w; reply = await r.done; }   // its reader needs all of it at once
+  } catch (e) { reply = { ok: true, id: 'unknown', format: 'Unknown', group: 'other', view: { kind: 'hex' }, facts: {}, why: String(e), can: {} }; }
   if (t !== turn) return r.w.terminate(); task = null;
   if (reply.why) console.info('[muestro]', reply.why);
   if (reply.id === 'unknown' && reply.why && reply.view.kind === 'hex') reply.view.note ??= reply.format === 'Unknown' ? 'This file could not be read' : `${reply.format}, damaged or in a version that cannot be read yet`;
@@ -98,7 +103,7 @@ export async function open(from: Source | Promise<Source>, o: { name?: string; f
     const inside = (name: string, bytes: Bytes): Source => ({ name, bytes, sibling: async s => get(join(name, s)).catch(() => null), step: step && (async by => { const n = await step(by); return n && inside(n.name, n.bytes); }) });
     void open(inside(name, bytes), { trail: [...trail, src], way: 'in' }).then(() => { if (aim?.bytes === bytes && !task) title.on(2200); });
   };
-  const ctx = (): Ctx => ({ name: src.name, ext: src.name.toLowerCase().split('.').pop() ?? '', bytes: src.bytes, id: reply.id, group: reply.group, facts: reply.facts, unlock: password => void open(src, { first: reply.id, password, trail }), dark: dark.matches, read: get, page: i => r.call('page', i) as Promise<Page>, enter, pill: p => { if (now === me) setPill(p); }, url: b => { const u = URL.createObjectURL(new Blob([b.data as BlobPart], { type: b.type })); urls.push(u); return u; }, bitmap, shape: (w, h) => { if (now === me && !trail.length) shell.shape(w, h); } });
+  const ctx = (): Ctx => ({ name: src.name, ext: src.name.toLowerCase().split('.').pop() ?? '', bytes: src.bytes, id: reply.id, group: reply.group, facts: reply.facts, unlock: password => void open(src, { first: reply.id, password, trail }), dark: dark.matches, read: get, page: i => r.call('page', i) as Promise<Page>, film: from => r.call('film', from) as Promise<Reel>, self: type => { const f = src.far?.file; if (!f) return ''; const u = URL.createObjectURL(f.slice(0, f.size, type)); urls.push(u); return u; }, enter, pill: p => { if (now === me) setPill(p); }, url: b => { const u = URL.createObjectURL(new Blob([b.data as BlobPart], { type: b.type })); urls.push(u); return u; }, bitmap, shape: (w, h) => { if (now === me && !trail.length) shell.shape(w, h); } });
   const mount = async (v: View) => { const f = views[`./views/${v.kind}.ts`] ?? views['./views/hex.ts'], m = await (await f()).default(box, v, ctx()); if (me.off) m?.dispose?.(); else me.m = m; };
   stage.append(box);
   try { await mount(reply.view); } catch (e) { if (now === me) { console.error(e); box.replaceChildren(); box.dataset.broke = ''; await mount({ kind: 'hex', note: reply.view.kind === 'image' ? undefined : `${reply.format} that could not be shown` }); } }
@@ -128,7 +133,7 @@ export async function step(by: number) {
 function showFacts(on = !asking()) {
   if (on && !now) return; if (on) {
     facts.replaceChildren(); const d = el('dl', '', facts); el('h1', '', d, base(now!.src.name));
-    for (const [k, v] of Object.entries({ Kind: now!.reply.format, Size: now!.src.reply ? '' : size(now!.src.bytes.length), ...now!.reply.facts })) { if (v === '' || v == null) continue; el('dt', '', d, k); el('dd', '', d, String(v)); }
+    for (const [k, v] of Object.entries({ Kind: now!.reply.format, Size: now!.src.reply ? '' : size(now!.src.far?.size ?? now!.src.bytes.length), ...now!.reply.facts })) { if (v === '' || v == null) continue; el('dt', '', d, k); el('dd', '', d, String(v)); }
     const more = now!.reply.also ?? []; if (more.length > 3) { el('dt', '', d, 'Also'); const c = el('dd', 'more', d); more.forEach((a, i) => { el('button', '', c, a.name).onclick = () => { showFacts(false); void now?.show(i); }; }); }
     bar.off(); title.off();
   }
@@ -159,8 +164,8 @@ dark.addEventListener('change', async () => { if (!now) return; const o = now.ot
 /* Ways in */
 const go = (s: Source | Promise<Source>, name?: string, way?: Way) => { void open(s, { name, way }); };
 const fromFile = async (files: File[], i: number): Promise<Source> => {
-  const f = files[i], n = files.length; if (f.size > 2 ** 31 - 1) throw Object.assign(new Error(), { name: 'TooBig' });
-  return { name: f.name, bytes: new Uint8Array(await f.arrayBuffer()), sibling: async s => { const f = files.find(f => f.name.toLowerCase() === s.toLowerCase()); return f ? new Uint8Array(await f.arrayBuffer()) : null; }, step: n < 2 ? undefined : by => fromFile(files, ((i + by) % n + n) % n) };
+  const f = files[i], n = files.length, big = f.size > FAR, whole = async () => new Uint8Array(await f.arrayBuffer());
+  return { name: f.name, bytes: big ? new Uint8Array(await f.slice(0, HEAD).arrayBuffer()) : await whole(), ...(big ? { far: { size: f.size, file: f }, whole } : {}), sibling: async s => { const f = files.find(f => f.name.toLowerCase() === s.toLowerCase()); return f ? new Uint8Array(await f.arrayBuffer()) : null; }, step: n < 2 ? undefined : by => fromFile(files, ((i + by) % n + n) % n) };
 };
 const order = new Intl.Collator(undefined, { numeric: true });
 export async function openFiles(files: File[], way?: Way) { if (!files.length) return; const all = [...files].sort((a, b) => order.compare(a.name, b.name)); return open(fromFile(all, all.indexOf(files[0])), { name: files[0].name, way }); }

@@ -7,7 +7,7 @@ mod mac;
 
 use disk::{Given, No};
 use std::{collections::HashMap, path::{Path, PathBuf}, sync::Mutex, thread, time::{Duration, Instant}};
-use tauri::{AppHandle, DragDropEvent, Emitter, EventTarget, LogicalPosition, LogicalSize, Manager, PhysicalSize, State, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent, ipc::Response, webview::{Color, NewWindowResponse}, window::Monitor};
+use tauri::{http, AppHandle, DragDropEvent, Emitter, EventTarget, LogicalPosition, LogicalSize, Manager, PhysicalSize, State, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent, ipc::Response, webview::{Color, NewWindowResponse}, window::Monitor};
 use tauri_plugin_dialog::{DialogExt, MessageDialogKind};
 
 const LEAST: (f64, f64) = (420., 320.);
@@ -64,6 +64,25 @@ fn read(window: WebviewWindow, desk: State<Desk>, path: String) -> Result<Respon
         if e != No::Unknown { show(&window); window.dialog().message(&why).title("Muestro").kind(MessageDialogKind::Warning).parent(&window).show(|_| {}); }
         why
     })
+}
+
+/// How big a file is. One that is too big to hold is then read through `piece`.
+#[tauri::command(async)]
+fn weigh(window: WebviewWindow, desk: State<Desk>, path: String) -> Result<u64, String> {
+    desk.with(window.label(), |p| p.given.file(&path)).unwrap_or(Err(No::Unknown)).and_then(|f| disk::size(&f)).map_err(|_| "This file could not be read.".into())
+}
+
+/// piece://localhost/?path=…&at=…&n=… is part of a file, for the window that was given it. The page's workers wait for the answer, which they cannot do with a command.
+fn piece(app: &AppHandle, label: &str, address: &str) -> http::Response<Vec<u8>> {
+    let ask: HashMap<String, String> = tauri::Url::parse(address).map(|u| u.query_pairs().into_owned().collect()).unwrap_or_default();
+    let number = |k: &str| ask.get(k).and_then(|v| v.parse::<u64>().ok());
+    let got = match (ask.get("path"), number("at"), number("n")) {
+        (Some(path), Some(at), Some(n)) => app.state::<Desk>().with(label, |p| p.given.file(path)).unwrap_or(Err(No::Unknown)).and_then(|f| disk::piece(&f, at, n)),
+        _ => Err(No::Unknown),
+    };
+    if got.is_ok() { app.state::<Desk>().with(label, |p| { p.full = true; p.taken = true; }); }
+    // the page has another address than the piece; what may be read depends on the window, not on this
+    http::Response::builder().status(if got.is_ok() { 200 } else { 404 }).header("access-control-allow-origin", "*").header("content-type", "application/octet-stream").header("cache-control", "no-store").body(got.unwrap_or_default()).unwrap()
 }
 
 #[tauri::command(async)]
@@ -242,7 +261,8 @@ fn main() {
 
     app.plugin(tauri_plugin_dialog::init())
         .manage(Desk::default())
-        .invoke_handler(tauri::generate_handler![read, sibling, step, title, shape, pick, first, ready, lights, close, quit])
+        .register_asynchronous_uri_scheme_protocol("piece", |ctx, ask, answer| { let (app, label) = (ctx.app_handle().clone(), ctx.webview_label().to_owned()); thread::spawn(move || answer.respond(piece(&app, &label, &ask.uri().to_string()))); })
+        .invoke_handler(tauri::generate_handler![read, weigh, sibling, step, title, shape, pick, first, ready, lights, close, quit])
         .setup(|app| {
             let app = app.handle();
             // a Mac may already have sent the file that started the app

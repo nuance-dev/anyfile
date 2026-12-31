@@ -16,12 +16,19 @@ export interface Meta {
   wrapper?: boolean;
   /** Exact file names, e.g. ["Dockerfile"]. */
   names?: string[];
+  /** Can read a file in pieces: open() then gets `far`, and `bytes` is only the first megabyte. */
+  far?: boolean;
 }
+
+/** A file read where it lies. get gives as much as there is of n bytes. */
+export interface Far { readonly size: number; get(at: number, n: number): Bytes; /** The window can play the file itself. */ readonly direct?: boolean }
 
 export interface Input {
   name: string;               // "drawing.dwg"
   ext: string;                // "dwg"
   bytes: Bytes;
+  /** Only for types that say so, and only when the file is big. */
+  far?: Far;
   /** A file next to this one (shapefile parts, .mtl, .bin). Null when there is none. */
   sibling(name: string): Promise<Bytes | null>;
   /** What the person typed after a `locked` view. */
@@ -58,6 +65,8 @@ export type View =
   | { kind: 'audio'; blob?: Blobby; rate?: number; channels?: Float32Array[]; art?: Bitmap; title?: string; artist?: string }
   | { kind: 'notes'; tracks: { name?: string; notes: { t: number; d: number; n: number; v: number }[]; drum?: boolean; program?: number }[]; length: number }   // seconds, MIDI note numbers, 0..1
   | { kind: 'video'; blob: Blobby }
+  | { kind: 'video'; self: string }                                             // the file as it lies on the disk; self is its media type
+  | { kind: 'video'; stream: string; seconds: number }                          // written while it is watched: Opened.film gives the next piece
   | { kind: 'signal'; channels: { name: string; unit?: string; rate: number; data: Float32Array }[]; start?: number }
   | { kind: 'chart'; series: { name?: string; x: Float64Array | Float32Array; y: Float64Array | Float32Array }[]; x?: string; y?: string; flip?: boolean; bars?: boolean }
   | { kind: 'map'; features: { type: 'point' | 'line' | 'polygon'; coords: number[][][]; name?: string; props?: Record<string, Cell>; color?: string }[]; projected?: boolean }   // rings or parts of [x, y]; lon/lat unless projected
@@ -69,6 +78,9 @@ export type View =
   | { kind: 'locked'; wrong?: boolean }   // asks for the password, then open() runs again with it
   | { kind: 'hex'; note?: string };
 
+/** to: how far the film has been written, in seconds. */
+export interface Reel { data: Bytes; to: number; end: boolean }
+
 /** What open() returns. Functions stay in the worker; views reach them through ctx.call. */
 export interface Opened {
   view: View;
@@ -76,6 +88,8 @@ export interface Opened {
   facts?: Record<string, string | number | undefined>;
   read?(path: string): Promise<Bytes> | Bytes;
   page?(i: number): Promise<Page> | Page;
+  /** The next piece of a streamed film. With a time, from the last whole picture before it. */
+  film?(from: number | null): Promise<Reel> | Reel;
   /** Other ways to see the same file, e.g. the source of an SVG. */
   also?: { name: string; view: View }[];
 }

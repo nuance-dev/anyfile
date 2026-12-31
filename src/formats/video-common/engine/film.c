@@ -83,9 +83,13 @@ static int unhold(int64_t dts, AVStream *s) {
 }
 static void drain(AVCodecContext *e, AVStream *o) { while (avcodec_receive_packet(e, enc) >= 0) { if (mux(enc, o, e->time_base) < 0) failed++; av_packet_unref(enc); } }
 
+/** Before film_start: the new file is watched while it is written, so it comes in fragments and keeps the clock of the old one. Begins at the last whole picture before t. */
+static int live;
+API(film_live) int film_live(int v, double t) { live = 1; if (t <= 0) return 0; AVStream *s = in->streams[v]; for (unsigned i = 0; i < in->nb_streams; i++) if ((int)i != v) in->streams[i]->discard = AVDISCARD_ALL; int64_t at = av_rescale_q(llrint(t * 1e6) + (in->start_time != AV_NOPTS_VALUE ? in->start_time : 0), AV_TIME_BASE_Q, s->time_base); int r = av_seek_frame(in, v, at, AVSEEK_FLAG_BACKWARD); for (unsigned i = 0; i < in->nb_streams; i++) in->streams[i]->discard = AVDISCARD_DEFAULT; return r; }
+
 /** Picks tracks, says what to do with each, opens the new file. w and h are the size of new pictures, upright and with square pixels. */
 API(film_start) int film_start(int v, int vm, int a, int am, const char *kind, int w, int h, int bits, int speed) {
-  vi = v; ai = a; vmode = v < 0 ? NONE : vm; amode = a < 0 ? NONE : am; W = w; H = h; zero = in->start_time != AV_NOPTS_VALUE ? in->start_time / 1e6 : 0; vlast = -1; reached = 0; last_dts[0] = last_dts[1] = AV_NOPTS_VALUE; while (nheld) av_packet_free(&held[--nheld]); while (nearly) av_packet_free(&early[--nearly].p); vearly = 0; vback = aback = 0; settled = vmode != COPY; got = av_frame_alloc(); pkt = av_packet_alloc(); enc = av_packet_alloc();
+  vi = v; ai = a; vmode = v < 0 ? NONE : vm; amode = a < 0 ? NONE : am; W = w; H = h; zero = in->start_time != AV_NOPTS_VALUE ? in->start_time / 1e6 : 0; vlast = -1; reached = 0; last_dts[0] = last_dts[1] = AV_NOPTS_VALUE; while (nheld) av_packet_free(&held[--nheld]); while (nearly) av_packet_free(&early[--nearly].p); vearly = 0; vback = aback = 0; settled = vmode != COPY || live; got = av_frame_alloc(); pkt = av_packet_alloc(); enc = av_packet_alloc();
   for (unsigned i = 0; i < in->nb_streams; i++) if ((int)i != v && (int)i != a) in->streams[i]->discard = AVDISCARD_ALL;
   if (avformat_alloc_output_context2(&out, NULL, kind, NULL) < 0) return -1; uint8_t *buf = av_malloc(1 << 16); out->pb = avio_alloc_context(buf, 1 << 16, 1, NULL, NULL, wr, wsk); out->flags |= AVFMT_FLAG_CUSTOM_IO | AVFMT_FLAG_BITEXACT; out->strict_std_compliance = FF_COMPLIANCE_EXPERIMENTAL; out->max_interleave_delta = 0;
   if (vmode) { AVStream *s = in->streams[v]; AVRational f = av_guess_frame_rate(in, s, NULL); vgap = f.num > 0 && f.den > 0 && av_q2d(f) < 1000 ? 1 / av_q2d(f) : .04; vo = avformat_new_stream(out, NULL); turn = turn_of(s); vo->avg_frame_rate = f.num > 0 && f.den > 0 ? f : (AVRational){ 25, 1 };   // a film of one picture needs a length to be shown in Safari
@@ -98,7 +102,8 @@ API(film_start) int film_start(int v, int vm, int a, int am, const char *kind, i
     if (amode == COPY) { avcodec_parameters_copy(ao->codecpar, s->codecpar); ao->codecpar->codec_tag = 0; ao->time_base = s->time_base; }
     else { if (!(ad = decoder(s))) return -5; const AVCodec *c = avcodec_find_encoder(strcmp(kind, "mp4") ? AV_CODEC_ID_OPUS : AV_CODEC_ID_AAC); ae = avcodec_alloc_context3(c); ae->sample_rate = 48000; av_channel_layout_default(&ae->ch_layout, 2); ae->sample_fmt = c->id == AV_CODEC_ID_OPUS ? AV_SAMPLE_FMT_FLT : AV_SAMPLE_FMT_FLTP; ae->bit_rate = 160000; ae->time_base = (AVRational){ 1, 48000 }; if (out->oformat->flags & AVFMT_GLOBALHEADER) ae->flags |= AV_CODEC_FLAG_GLOBAL_HEADER;
       if (c->id == AV_CODEC_ID_OPUS) av_opt_set_int(ae->priv_data, "compression_level", 3, 0); if (avcodec_open2(ae, c, NULL) < 0) return -6; avcodec_parameters_from_context(ao->codecpar, ae); ao->time_base = ae->time_base; fifo = av_audio_fifo_alloc(ae->sample_fmt, 2, 48000); anext = AV_NOPTS_VALUE; } }
-  return avformat_write_header(out, NULL) < 0 ? -7 : 0;
+  AVDictionary *o = NULL; if (live && !strcmp(kind, "mp4")) { out->avoid_negative_ts = AVFMT_AVOID_NEG_TS_MAKE_NON_NEGATIVE; av_dict_set(&o, "movflags", "frag_keyframe+delay_moov+default_base_moof+frag_discont+skip_trailer", 0); av_dict_set(&o, "use_editlist", "0", 0); av_dict_set(&o, "frag_duration", "2000000", 0); }
+  return avformat_write_header(out, &o) < 0 ? -7 : 0;
 }
 
 // Lines of two moments in one picture show as combs: mix each line with its neighbours.
@@ -125,7 +130,7 @@ static void sound(int end) {
 static void heard(AVFrame *f) {
   if (f->sample_rate < 1000 || f->nb_samples <= 0 || f->ch_layout.nb_channels < 1) return; if (f->ch_layout.order == AV_CHANNEL_ORDER_UNSPEC) av_channel_layout_default(&f->ch_layout, f->ch_layout.nb_channels);
   if (!swr || sw_rate != f->sample_rate || sw_ch != f->ch_layout.nb_channels || sw_af != f->format) { swr_free(&swr); if (swr_alloc_set_opts2(&swr, &ae->ch_layout, ae->sample_fmt, 48000, &f->ch_layout, f->format, f->sample_rate, 0, NULL) < 0 || swr_init(swr) < 0) { swr_free(&swr); failed++; return; } sw_rate = f->sample_rate; sw_ch = f->ch_layout.nb_channels; sw_af = f->format; }
-  double t = f->best_effort_timestamp != AV_NOPTS_VALUE ? when(f->best_effort_timestamp, in->streams[ai]) : NAN; if (anext == AV_NOPTS_VALUE) anext = isnan(t) || t < 0 || t > 3600 ? 0 : llrint(t * 48000);
+  double t = f->best_effort_timestamp != AV_NOPTS_VALUE ? when(f->best_effort_timestamp, in->streams[ai]) : NAN; if (anext == AV_NOPTS_VALUE) anext = isnan(t) || t < 0 || (t > 3600 && !live) ? 0 : llrint(t * 48000);
   else if (!isnan(t)) { double gap = t * 48000 - (anext + av_audio_fifo_size(fifo) + swr_get_delay(swr, 48000)); if (gap > 9600 && gap < 48000 * 3600.) { sound(1); anext += FFMAX(0, llrint(t * 48000) - anext); } }
   int n = swr_get_out_samples(swr, f->nb_samples); if (n <= 0) return; uint8_t *b[8] = { 0 }; if (av_samples_alloc(b, NULL, 2, n, ae->sample_fmt, 0) < 0) return; n = swr_convert(swr, b, n, (const uint8_t **)f->extended_data, f->nb_samples); if (n > 0) av_audio_fifo_write(fifo, (void **)b, n); av_freep(&b[0]); sound(0); if (!vmode && anext / 48000. > reached) reached = anext / 48000.;
 }

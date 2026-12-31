@@ -1,15 +1,18 @@
 // The app's side of the shell: every path here was handed out by the app, which checks it again on the way back.
-import { invoke } from '@tauri-apps/api/core';
+import { convertFileSrc, invoke } from '@tauri-apps/api/core';
 import { getCurrentWebviewWindow } from '@tauri-apps/api/webviewWindow';
 import type { Source } from './app.ts';
+import { FAR, HEAD } from './core/far.ts';
 
 const here = getCurrentWebviewWindow(), mac = /Mac/.test(navigator.userAgent), say = (c: string, a?: Record<string, unknown>) => void invoke(c, a).catch(() => {});
 const get = async (c: string, a: Record<string, unknown>) => new Uint8Array(await invoke<ArrayBuffer>(c, a));
-const load = async (path: string): Promise<Source> => ({
-  name: path.split(mac ? '/' : /[\\/]/).pop()!, bytes: await get('read', { path }),
+/** A big file stays on the disk. The app answers this address with the parts it is asked for, and only to the window that was given the file. */
+const beginning = async (path: string, size: number) => { const url = `${convertFileSrc('', 'piece')}?path=${encodeURIComponent(path)}`, r = await fetch(`${url}&at=0&n=${HEAD}`); if (!r.ok) throw new Error('not read'); return { bytes: new Uint8Array(await r.arrayBuffer()), far: { size, url }, whole: () => get('read', { path }) }; };
+const load = async (path: string): Promise<Source> => { const size = await invoke<number>('weigh', { path }).catch(() => 0); return ({
+  name: path.split(mac ? '/' : /[\\/]/).pop()!, ...(size > FAR ? await beginning(path, size) : { bytes: await get('read', { path }) }),
   sibling: name => get('sibling', { path, name }).catch(() => null),
   step: async by => { const p = await invoke<string | null>('step', { path, by }); return p ? load(p) : null; },
-});
+}); };
 /** The invitation is for an empty window, not for one whose file is still on its way. */
 const invite = (on: boolean) => { const e = document.getElementById('empty'); if (e) e.style.visibility = on ? '' : 'hidden'; };
 

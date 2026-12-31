@@ -1,6 +1,6 @@
 // What browsers play by themselves. MP4 and WebM are read here just far enough to know, so that a common film opens without a decoder.
 import { Reader } from '../../core/bytes.ts';
-import type { Bytes } from '../../core/types.ts';
+import type { Bytes, Far } from '../../core/types.ts';
 
 /** codec: a WebCodecs name, or "" when no browser has it. */
 export interface Part { type: 'v' | 'a'; codec: string; name: string; w?: number; h?: number; rate?: number; channels?: number; fps?: number; extra?: Bytes; locked?: boolean }
@@ -29,6 +29,11 @@ const pick = (b: Bytes, x: Box | undefined, ...path: string[]): Box | undefined 
 /** The object type inside an esds box, where MP4 hides which codec "mp4a" or "mp4v" is. */
 function esds(b: Bytes, x: Box) { let p = x.at + 4; const len = () => { let n = 0; for (let i = 0; i < 4; i++) { const c = b[p++]; n = n * 128 + (c & 127); if (!(c & 128)) break; } return n; }; if (b[p++] !== 3) return -1; len(); p += 2; const f = b[p++]; if (f & 128) p += 2; if (f & 64) p += b[p] + 1; if (f & 32) p += 2; if (b[p++] !== 4) return -1; len(); return b[p]; }
 
+/** The index of a film, wherever it lies: at the end when a camera wrote it. part: a recording kept in many small films, or cut off. */
+export function index(f: Far): { moov: Bytes | null; part: boolean } {
+  let part = false; for (let p = 0, k = 0; p + 8 <= f.size && k < 1e4; k++) { const h = f.get(p, 16), v = new DataView(h.buffer, h.byteOffset, h.length), t = v.getUint32(4); let s = v.getUint32(0); if (s === 1 && h.length === 16) s = Number(v.getBigUint64(8)); if (s === 0) s = f.size - p; if (t === 0x6d6f6f66) part = true; if (t === 0x6d6f6f76) return { moov: s <= 2 ** 29 ? f.get(p, s) : null, part: true }; if (s < 8 || part) break; p += s; }
+  return { moov: null, part };
+}
 export function mp4(b: Bytes): Look | null {
   const top: Box = { t: '', at: 0, end: b.length }, moov = pick(b, top, 'moov'); if (!moov) return null; const r = new Reader(b, false), mvhd = pick(b, moov, 'mvhd'), out: Look = { parts: [], seconds: 0, title: '', same: true };
   if (mvhd) { r.seek(mvhd.at); const v = r.u8(); r.skip(v === 1 ? 19 : 11); const scale = r.u32(), d = v === 1 ? r.u64() : r.u32(); if (scale && d < 2 ** 32 * scale && d !== 0xffffffff) out.seconds = d / scale; }

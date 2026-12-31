@@ -1,6 +1,6 @@
 // The picture is the window. What the picture does not cover glows with its colours.
-import { el, type Mount } from '../core/host.ts';
-import type { Bytes } from '../core/types.ts';
+import { el, type Ctx, type Mount } from '../core/host.ts';
+import type { Bytes, Reel } from '../core/types.ts';
 
 const places = new WeakMap<Bytes, { t: number; on: boolean; muted: boolean }>();
 const CSS = `.vid{position:absolute;inset:0;background:#000;overflow:hidden}.vid.still{cursor:none}
@@ -11,17 +11,48 @@ const CSS = `.vid{position:absolute;inset:0;background:#000;overflow:hidden}.vid
 @media (prefers-reduced-motion:reduce){.vid video,.vid canvas{transition:none}}`;
 const clock = (t: number, long: boolean) => { t = Math.max(0, Math.floor(t + .001)); const s = String(t % 60).padStart(2, '0'), m = Math.floor(t / 60) % 60, h = Math.floor(t / 3600); return long ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`; };
 
+/** A film too big to hold: pieces are asked for a little ahead of what is on screen, and from another place when somebody jumps there. */
+function feed(film: HTMLVideoElement, type: string, seconds: number, next: Ctx['film'], url: (m: MediaSource) => string) {
+  const Source = (window.MediaSource ?? (window as unknown as { ManagedMediaSource?: typeof MediaSource }).ManagedMediaSource) as typeof MediaSource | undefined; if (!Source?.isTypeSupported(type)) return null;
+  const ms = new Source(); let sb: SourceBuffer, busy = false, off = false, want: number | null = 0, held: Reel | null = null, over = false, head = 0;
+  const idle = () => new Promise<void>((ok, no) => { if (!sb.updating) return ok(); const done = () => { sb.removeEventListener('updateend', done); sb.removeEventListener('error', bad); ok(); }, bad = () => { sb.removeEventListener('updateend', done); no(new Error('the film is damaged')); }; sb.addEventListener('updateend', done); sb.addEventListener('error', bad); });
+  /** The end of the stretch around a moment, or -1 when there is nothing. */
+  const until = (t: number) => { const b = sb.buffered; for (let i = 0; i < b.length; i++) if (t >= b.start(i) - .05 && t < b.end(i)) return b.end(i); return -1; };
+  const drop = async (a: number, b: number) => { if (b > a) { sb.remove(a, b); await idle(); } };
+  async function put(r: Reel): Promise<boolean> {
+    for (let go = 0; go < 3; go++) try { if (r.data.length) { sb.appendBuffer(r.data as BufferSource); await idle(); } return true; }
+      catch (e) { if ((e as Error).name !== 'QuotaExceededError') throw e; const t = film.currentTime; if (go) { const e = until(t); await drop(e < 0 ? t + 60 : e + 1, Infinity); } else await drop(0, t - 6); }
+    return false;
+  }
+  async function pump() {
+    if (busy || off || !sb) return; busy = true;
+    try {
+      while (!off) {
+        const t = film.currentTime, e = until(t);
+        if (want === null && e >= 0 && e < head - 3 && e < seconds - 1 && e - t < 8) want = e;   // back in a stretch that ends before the place that is being written
+        if (want !== null) { const at = want; want = null; held = null; over = false; if (ms.readyState === 'open') sb.abort(); held = await next(at); } else if (!held) { if (over || (e >= 0 && e - t > 25)) break; held = await next(null); }
+        if (off) return; if (want !== null) continue; if (!await put(held!)) break; head = held!.to; if (held!.end) { over = true; if (ms.readyState === 'open') ms.endOfStream(); } held = null;
+        if (until(film.currentTime) < 0) for (let i = 0, b = sb.buffered; i < b.length; i++) if (b.start(i) > film.currentTime && b.start(i) < film.currentTime + 1) { film.currentTime = b.start(i) + .001; break; }   // sound and pictures rarely begin together
+      }
+    } catch (e) { console.error(e); if (!off && ms.readyState === 'open') ms.endOfStream(film.readyState ? undefined : 'decode'); over = true; } finally { busy = false; }
+  }
+  ms.addEventListener('sourceopen', () => { if (sb || off) return; if (seconds) ms.duration = seconds; sb = ms.addSourceBuffer(type); void pump(); });
+  film.addEventListener('seeking', () => { if (sb && until(film.currentTime) < 0) want = film.currentTime; void pump(); }); film.addEventListener('timeupdate', () => void pump()); film.addEventListener('waiting', () => void pump());
+  film.src = url(ms); return () => { off = true; };
+}
+
 const mount: Mount<'video'> = async (host, v, ctx) => {
   el('style', '', host, CSS); const box = el('div', 'vid wait', host), glow = el('canvas', '', box), film = el('video', '', box), was = places.get(ctx.bytes); glow.width = 32; glow.height = 18; const g = glow.getContext('2d')!;
-  film.playsInline = true; film.preload = 'auto'; film.disableRemotePlayback = true; film.muted = was?.muted ?? false; film.src = ctx.url(v.blob);
+  film.playsInline = true; film.preload = 'auto'; film.disableRemotePlayback = true; film.muted = was?.muted ?? false; let unfeed: (() => void) | null = null;
+  if ('stream' in v) { let u = ''; const stop = feed(film, v.stream, v.seconds, ctx.film, m => u = URL.createObjectURL(m)); unfeed = () => { stop?.(); URL.revokeObjectURL(u); }; } else film.src = 'self' in v ? ctx.self(v.self) : ctx.url(v.blob);
   let gone = false, length = 0, want: number | null = null, frame = 1 / 30, last = -1, raf = 0, seekable = true;
   const until = (name: string, ms: number) => new Promise<void>(ok => { const t = setTimeout(done, ms); function done() { clearTimeout(t); film.removeEventListener(name, done); film.removeEventListener('error', done); ok(); } film.addEventListener(name, done); film.addEventListener('error', done); });
-  const stop = () => { gone = true; cancelAnimationFrame(raf); clearTimeout(idle); film.pause(); film.removeAttribute('src'); film.load(); };
+  const stop = () => { gone = true; unfeed?.(); cancelAnimationFrame(raf); clearTimeout(idle); film.pause(); film.removeAttribute('src'); film.load(); };
   let idle = 0, wait = false;
 
-  if (film.readyState < 1) await until('loadedmetadata', 15000);
+  if (film.src && film.readyState < 1) await until('loadedmetadata', 15000);
   if (film.error || film.readyState < 1) { film.remove(); glow.remove(); box.classList.remove('wait'); el('p', '', box, 'This video needs a decoder that is missing here'); return { dispose: stop }; }
-  if (film.duration === Infinity) { film.currentTime = 1e9; await until('durationchange', 4000); if (film.duration === Infinity) seekable = false; else { film.currentTime = 0; await until('seeked', 4000); } }   // recordings that never wrote their length
+  if ('stream' in v) seekable = v.seconds > 0; else if (film.duration === Infinity) { film.currentTime = 1e9; await until('durationchange', 4000); if (film.duration === Infinity) seekable = false; else { film.currentTime = 0; await until('seeked', 4000); } }   // recordings that never wrote their length
   length = Number.isFinite(film.duration) ? film.duration : 0; if (film.videoWidth) ctx.shape(film.videoWidth, film.videoHeight); else { film.remove(); glow.remove(); el('p', '', box, 'Sound only'); }
 
   const long = length >= 3600, now = () => want ?? film.currentTime;
