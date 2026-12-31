@@ -1,0 +1,12 @@
+# Synthetic daily air temperatures in degrees Celsius.
+@attribute series_name string
+@attribute elevation_m numeric
+@attribute start_timestamp date
+@frequency daily
+@horizon 2
+@missing true
+@equallength false
+@data
+Summit:1850:2025-03-01 00-00-00:-3.5,-2.1,?,0,1.2,-0.3,-2.8,-2.7,0.5
+Orchard:860:2025-03-03 00-00-00:3.4,4.1,4.7,?,2.2,2.7,5.4
+Lake:530:2025-03-01 00-00-00:4.2,5.1,5.3,6.2,7.1,6.8,5.2,5.0,7.4

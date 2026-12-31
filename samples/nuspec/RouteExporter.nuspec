@@ -1,0 +1,21 @@
+<package>
+  <metadata>
+    <id>RouteExporter</id>
+    <version>1.2.0</version>
+    <authors>RouteExporter contributors</authors>
+    <description>Export trail distances as JSON for desktop map editors.</description>
+    <dependencies>
+      <dependency id="Newtonsoft.Json" version="[13.0.3]" include="Runtime,Compile" />
+    </dependencies>
+    <references>
+      <reference file="RouteExporter.dll" />
+    </references>
+    <frameworkAssemblies>
+      <frameworkAssembly assemblyName="System.Xml" targetFramework="net48" />
+    </frameworkAssemblies>
+    <releaseNotes><![CDATA[Preserve the <distance> field when a route has no name.]]></releaseNotes>
+  </metadata>
+  <files>
+    <file src="bin\RouteExporter.dll" target="lib\net48" />
+  </files>
+</package>

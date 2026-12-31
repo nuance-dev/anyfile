@@ -1,0 +1,6 @@
+{"type":"meta","meta":{"schema_version":"ATIF-v2.0","document_type":"events"}}
+{"type":"event","trajectory_id":"proof","event":{"event_id":"e0","timestamp":"2026-12-20T10:00:00Z","trajectory":{"agent":{"name":"Label checker"},"title":"Print proof"}}}
+{"type":"event","trajectory_id":"proof","event":{"event_id":"e1","timestamp":"2026-12-20T10:00:01Z","step":{"source":"user","content":[{"text":"Check whether the label <nuts & bolts> fits on one line."}]}}}
+{"type":"event","trajectory_id":"proof","event":{"event_id":"e2","timestamp":"2026-12-20T10:00:02Z","step":{"source":"agent","content":[{"text":"I’ll measure the text."},{"action_id":"width"}],"actions":[{"action_id":"width","name":"measure","arguments":{"label":"<nuts & bolts>"}}],"stop_reason":"tools"}}}
+{"type":"event","trajectory_id":"proof","event":{"event_id":"e3","timestamp":"2026-12-20T10:00:03Z","action":{"action_id":"width","output":[{"text":"Text width 78 mm\nPrintable width 80 mm"}]}}}
+{"type":"event","trajectory_id":"proof","event":{"event_id":"e4","timestamp":"2026-12-20T10:00:04Z","step":{"source":"agent","content":[{"text":"It fits on one line with 2 mm to spare."}],"stop_reason":"completed"}}}

@@ -1,0 +1,11 @@
+Element(0x00 "Three contact tab" "" "" 0 0 0 0 0 100 0x00)
+(
+  Pad(-100 -40 -100 40 60 20 66 "A" "1" 0x0100)
+  Pad(0 -40 0 40 60 20 66 "B" "2" 0x0100)
+  Pad(100 -40 100 40 60 20 66 "C" "3" 0x0100)
+  ElementLine(-150 -60 -120 -90 8)
+  ElementLine(-120 -90 150 -90 8)
+  ElementLine(150 -90 150 90 8)
+  ElementLine(150 90 -150 90 8)
+  ElementLine(-150 90 -150 -60 8)
+)

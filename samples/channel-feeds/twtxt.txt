@@ -1,0 +1,6 @@
+# nick = nightshift
+# url = https://nightshift.example.org/twtxt.txt
+# description = A small telescope on a very windy roof.
+2025-10-04T23:18:00+02:00	@<cloudwatch https://cloudwatch.example.org/twtxt.txt> You were right about that gap in the clouds. Saturn at last!
+2025-10-04T20:42:11Z	Two things on the checklist: Rebalance the mount & find the red torch.
+2025-10-03T21:17:04.500Z	The note in the logbook reads “wind < 5 km/h”. The roof has other ideas.

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<usx version="3.1">
+  <book style="id" code="RUT">Original retelling for Muestro</book>
+  <para style="h">Ruth</para>
+  <para style="mt1">Ruth</para>
+  <chapter number="1" style="c" sid="RUT 1"/>
+  <para style="s1">The road home</para>
+  <para style="p"><verse number="22" style="v" sid="RUT 1:22"/>Naomi came home from Moab, with Ruth beside her. As they entered Bethlehem the barley harvest was just beginning.<verse eid="RUT 1:22"/></para>
+  <chapter eid="RUT 1"/>
+  <chapter number="2" style="c" sid="RUT 2"/>
+  <para style="s1">In the fields</para>
+  <para style="p"><verse number="1" style="v" sid="RUT 2:1"/>A man of standing lived there, a relative of Naomi’s husband Elimelech. His name was <char style="em">Boaz</char>.<verse eid="RUT 2:1"/> <verse number="2" style="v" sid="RUT 2:2"/>Ruth the Moabite said to Naomi, “Let me go out to the fields. Perhaps someone will let me gather the grain the cutters leave behind.”<note caller="+" style="f"><char style="fr">2:2 </char><char style="ft">Gathering the loose stalks after harvest is called gleaning.</char></note></para>
+  <para style="p" vid="RUT 2:2">“Go ahead, my daughter,” Naomi answered.<verse eid="RUT 2:2"/></para>
+  <para style="p"><verse number="3" style="v" sid="RUT 2:3"/>So Ruth went out and followed the harvesters. As it happened, she was working on the land of Boaz.<verse eid="RUT 2:3"/></para>
+  <chapter eid="RUT 2"/>
+</usx>

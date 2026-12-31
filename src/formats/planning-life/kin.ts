@@ -8,6 +8,7 @@ interface Event { date?: string; place?: string }
 interface Person { id: string; name: string; sex?: string; born?: Event; died?: Event; work?: string; as: string[]; of: string[] }
 interface Family { id: string; who: string[]; kids: string[]; wed?: Event }
 interface Kin { people: Map<string, Person>; families: Map<string, Family>; from?: string }
+export { family, joined, type Kin, type Person, type Family };
 
 const CARD = 158, TALL = 54, SIDE = 10, year = (d?: string) => { if (!d) return ''; const m = /(?:^|\D)(\d{3,4})(?!\d)(?!.*\bAND\b.*\d)/.exec(d) ?? /(?:^|\D)(\d{3,4})(?!\d)/.exec(d); return m ? `${/ABT|EST|CAL|about|circa|\bc\b/i.test(d) ? 'c. ' : ''}${m[1]}` : ''; };
 const life = (p: Person) => { const b = year(p.born?.date), d = year(p.died?.date); return b && d ? `${b} – ${d}` : b ? p.died ? `${b} –` : `born ${b}` : d ? `died ${d}` : ''; };

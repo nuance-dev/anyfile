@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testResults version="1.2">
+  <sample t="5" lt="0" ts="1700000000000" s="true" lb="Prepare cart" rc="200" rm="OK" tn="Shop 1-1" dt="text" by="12"/>
+  <httpSample t="147" lt="42" ts="1700000000010" s="false" lb="Browse catalog" rc="200" rm="OK" tn="Shop 1-1" dt="text" by="1260">
+    <httpSample t="80" lt="42" ts="1700000000010" s="true" lb="List products" rc="200" rm="OK" tn="Shop 1-1" dt="text" by="1120"/>
+    <httpSample t="67" lt="51" ts="1700000000090" s="false" lb="Check stock" rc="200" rm="OK" tn="Shop 1-1" dt="text" by="140">
+      <assertionResult>
+        <name>Availability</name>
+        <failure>true</failure>
+        <error>false</error>
+        <failureMessage>Expected &quot;in stock&quot; but found &quot;sold out&quot;</failureMessage>
+      </assertionResult>
+    </httpSample>
+  </httpSample>
+  <httpSample t="29" lt="18" ts="1700000000160" s="true" lb="Clear cart" rc="204" rm="No Content" tn="Shop 1-1" dt="text" by="92"/>
+</testResults>

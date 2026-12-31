@@ -1,0 +1,12 @@
+A01V3.0    02                              Example             1.0       TEST DATA           000-000-000001012020                                               
+B11        Time Trial                                                                                                   00101202001012020            L          
+B21        Test Pool                                                                                                                                            
+C11        PCDEMODemo Swim Club                Demo                                                                                                             
+C21        PCDEMOTEST COACH                                     2     2    0     0     2                                                                        
+D01        Example, Alpha              TEST00000000A   0101199030FF 2001   1UNOV01012020 2:05.00L                   2:02.12L     1 4     1                      
+D3010190ALP*EXAMAlpha                                                                                                                                           
+G01            Example, Alpha              TEST000000001 4  50C   28.34   59.50 1:31.82 2:02.12                                                F                
+D01        Example, Bravo              TEST00000001A   0101199030FF 2001   1UNOV01012020 2:05.00L                   2:04.39L     1 5     2                      
+D3010190BRA*EXAMBravo                                                                                                                                           
+G01            Example, Bravo              TEST000000011 4  50I   29.12   31.76   32.66   30.85                                                F                
+Z01        02                                2  1   2   1     4     2    0     0     2                                                                          

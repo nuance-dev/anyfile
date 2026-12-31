@@ -1,0 +1,2 @@
+- `plates.mets` is an original, hand-written METS 1 example, dedicated to the public domain under CC0 1.0. The album, file records and region coordinates are fictional. The referenced files are not bundled. The physical and logical maps describe different ways to read the same plates.
+- Specification and validation references: [Library of Congress METS schema](https://www.loc.gov/standards/mets/mets.xsd), [XLink schema](https://www.loc.gov/standards/mets/xlink.xsd) and [RFC 6207](https://www.rfc-editor.org/rfc/rfc6207.html).

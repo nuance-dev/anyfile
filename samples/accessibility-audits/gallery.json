@@ -1,0 +1,32 @@
+[
+  {
+    "code": "WCAG2AA.Principle1.Guideline1_1.1_1_1.H37",
+    "type": "error",
+    "typeCode": 1,
+    "message": "Describe the image or mark it as decorative with an empty alt attribute.",
+    "context": "<img id=\"cover\" src=\"cover.svg\">",
+    "selector": "#cover",
+    "runner": "htmlcs",
+    "runnerExtras": {}
+  },
+  {
+    "code": "heading-order",
+    "type": "warning",
+    "typeCode": 2,
+    "message": "Check the jump from the main heading to level three. (https://example.invalid/rules/heading-order)",
+    "context": "<h3>Seasonal prints</h3>",
+    "selector": "html > body > main > h3",
+    "runner": "axe",
+    "runnerExtras": { "impact": "moderate", "helpUrl": "https://example.invalid/rules/heading-order" }
+  },
+  {
+    "code": "WCAG2AA.Principle1.Guideline1_1.1_1_1.G73,G74",
+    "type": "notice",
+    "typeCode": 3,
+    "message": "Confirm that the description conveys the purpose of the diagram.",
+    "context": "<img id=\"layout\" alt=\"Gallery layout\" src=\"layout.svg\">",
+    "selector": "#layout",
+    "runner": "htmlcs",
+    "runnerExtras": {}
+  }
+]

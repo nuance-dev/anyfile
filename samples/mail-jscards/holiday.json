@@ -1,0 +1,10 @@
+{
+  "title": "Studio closed",
+  "uid": "cbe66e26-9ba2-44a1-84e1-d5a3334df80a",
+  "updated": "2025-03-11T07:00:00Z",
+  "@type": "Event",
+  "start": "2025-04-14T00:00:00",
+  "showWithoutTime": true,
+  "duration": "P1D",
+  "description": "The print room is closed for maintenance."
+}

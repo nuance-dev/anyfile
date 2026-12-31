@@ -1,0 +1,6 @@
+Content-Type: text/enriched
+Text-Width: 72
+
+<bold>Studio notes</bold>
+
+Keep the <italic>first</italic> print for the archive.

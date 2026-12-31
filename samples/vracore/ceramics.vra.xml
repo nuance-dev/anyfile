@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vra xmlns="http://www.vraweb.org/vracore4.htm">
+  <collection id="c1">
+    <descriptionSet>
+      <description>Test pieces for comparing the flow of glazes across incised clay.</description>
+    </descriptionSet>
+    <titleSet><title>Glaze studies</title></titleSet>
+    <worktypeSet><worktype>study collection</worktype></worktypeSet>
+    <work id="w1">
+      <agentSet>
+        <agent><name type="corporate">Sample Kiln Workshop</name><role>potter</role></agent>
+      </agentSet>
+      <dateSet>
+        <date type="creation"><earliestDate circa="true">1980</earliestDate><latestDate>1984</latestDate></date>
+      </dateSet>
+      <descriptionSet>
+        <description>Three rings cut into the rim catch a pool of blue glaze. The foot is unglazed.</description>
+      </descriptionSet>
+      <inscriptionSet>
+        <inscription><position>base</position><text type="mark">III</text></inscription>
+      </inscriptionSet>
+      <locationSet>
+        <location type="repository"><refid type="accession">CER.07</refid><name type="corporate">Study Cabinet</name></location>
+      </locationSet>
+      <materialSet>
+        <display>Stoneware with blue glaze</display>
+        <material>stoneware</material><material>glaze</material>
+      </materialSet>
+      <measurementsSet>
+        <measurements type="height" unit="cm">7.6</measurements>
+        <measurements type="diameter" unit="cm" extent="rim">18</measurements>
+      </measurementsSet>
+      <techniqueSet><technique>wheel throwing</technique><technique>incising</technique></techniqueSet>
+      <titleSet>
+        <title type="former">Trial 07</title>
+        <title type="descriptive" pref="true">Three-ring bowl</title>
+      </titleSet>
+      <worktypeSet><worktype>bowl</worktype></worktypeSet>
+      <image id="i1">
+        <descriptionSet><description>Detail of the three channels at the rim.</description></descriptionSet>
+        <measurementsSet><measurements type="width" unit="pixels">1200</measurements></measurementsSet>
+        <relationSet><relation type="imageOf" relids="w1">Three-ring bowl</relation></relationSet>
+        <titleSet><title type="partialView">Rim detail</title></titleSet>
+        <worktypeSet><worktype>digital photograph</worktype></worktypeSet>
+      </image>
+    </work>
+  </collection>
+</vra>
