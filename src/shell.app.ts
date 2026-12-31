@@ -28,6 +28,7 @@ if (mac) {
 });
 
 export default {
+  more: () => [],
   frame: () => convertFileSrc('', 'page'),
   async save(s: Source, b: Uint8Array): Promise<boolean | Partial<Source>> {
     const send = (c: string, path: string) => invoke<string | null>(c, b, { headers: { path: encodeURIComponent(path) } });

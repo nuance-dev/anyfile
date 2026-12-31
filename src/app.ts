@@ -17,6 +17,7 @@ let now: Now | null = null, trail: Source[] = [];
 /* The empty window: an invitation, and behind it the names of what it opens. */
 const empty = el('button', '', stage); empty.id = 'empty'; el('span', '', empty, touch.matches ? 'Open any file' : 'Drop any file');
 empty.onclick = async () => { const s = await shell.pick(); if (s) go(s); };
+const also = shell.more(), more = also.length ? el('nav', '', stage) : null; if (more) { more.id = 'more'; for (const [t, to] of also) el('a', '', more, t).href = to; }
 if (/[?&]open=/.test(location.search)) { empty.hidden = true; setTimeout(() => { empty.hidden = false; }, 2500); }
 setTimeout(async () => { if (now || task) return; spare ??= born(); (await import('./wall.ts')).default(empty); const look = await shell.news?.(); if (look && !now && !task) { el('button', '', pill, 'Check for updates').onclick = () => void look(); } }, 350);
 
@@ -110,7 +111,7 @@ export async function open(from: Source | Promise<Source>, o: { name?: string; f
   const mount = async (v: View) => { const f = views[`./views/${v.kind}.ts`] ?? views['./views/hex.ts'], m = await (await f()).default(box, v, ctx()); if (me.off) m?.dispose?.(); else me.m = m; };
   stage.append(box);
   try { await mount(reply.view); } catch (e) { if (now === me) { console.error(e); box.replaceChildren(); box.dataset.broke = ''; await mount({ kind: 'hex', note: reply.view.kind === 'image' ? undefined : `${reply.format} that could not be shown` }); } }
-  if (now !== me) return end(me); if (t === turn) settle(); empty.remove();
+  if (now !== me) return end(me); if (t === turn) settle(); empty.remove(); more?.remove();
   me.show = async i => { if (me.draft && me.draft !== held) { const n = await refresh(); if (n && i >= 0 && i !== me.other) await n.show(i); return; } const to = me.other = me.other === i ? -1 : i, v = to < 0 ? reply.view : reply.also![to].view; me.m?.dispose?.(); me.m = undefined; me.editing = false; box.replaceChildren(); box.classList.remove('in'); delete box.dataset.way; setPill(null); try { await mount(v); } catch (e) { console.error(e); if (to >= 0) { tell(`${reply.also![to].name} could not be shown.`); return me.show(to); } } box.classList.add('in'); setName(src.name); setPill(spec); const m = me.m as Mounted | undefined; if (!find.hidden) m?.find ? m.find(find.value) : closeFind(); };
   setName(src.name); setPill(spec); if (asked) showFacts(true); box.classList.add('in'); live.add(me); setTimeout(() => { for (const x of live) if (x !== now && x !== me) end(x); if (old && old !== now) end(old); }, 340);
   document.body.dataset.ready = reply.id; dispatchEvent(new CustomEvent('muestro', { detail: { id: reply.id, kind: reply.view.kind, why: reply.why, name: src.name, format: reply.format, depth: trail.length, broke: 'broke' in box.dataset } })); setTimeout(() => { if (now === me && !task) spare ??= born(); }, 2500);
@@ -181,7 +182,7 @@ addEventListener('keydown', async e => {
   if (mod && k === 'i' && now) return act(showFacts);
   if (mod && k === 'o') { e.preventDefault(); const s = await shell.pick(); if (s) go(s); return; }
   if (mod && '=+-01'.includes(k) && now) return act(() => now?.m?.zoom?.(k === '0' ? 'fit' : k === '1' ? 'actual' : k === '-' ? 1 / 1.4 : 1.4));
-  if (mod || e.altKey || at.matches?.('input,textarea') || k !== 'escape' && at.closest?.('[contenteditable]') || (k === ' ' || k === 'enter') && at.closest?.('#pill,#top,#facts,#empty')) return;
+  if (mod || e.altKey || at.matches?.('input,textarea') || k !== 'escape' && at.closest?.('[contenteditable]') || (k === ' ' || k === 'enter') && at.closest?.('#pill,#top,#facts,#empty,#more')) return;
   if (k === 'escape') { if (task) return stop(); if (asking()) return showFacts(false); if (!find.hidden) return endFind(); if (now?.m?.key?.(e)) return e.preventDefault(); if (now && now.other >= 0) return void now.show(now.other); if (trail.length) back(); return; }
   if (k === 'i') return showFacts();
   if (!asking() && now?.m?.key?.(e)) { e.preventDefault(); return wake(); }
