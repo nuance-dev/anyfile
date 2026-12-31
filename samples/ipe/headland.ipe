@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Muestro">
+<ipestyle name="coast">
+<layout paper="640 420" origin="20 20" frame="600 380"/>
+<color name="paper" value="0.99 0.956 0.862"/>
+<color name="sky" value="0.98 0.705 0.48"/>
+<color name="sun" value="1 0.91 0.57"/>
+<color name="haze" value="0.86 0.41 0.32"/>
+<color name="bay" value="0.15 0.56 0.56"/>
+<color name="rock" value="0.05 0.2 0.27"/>
+<pen name="foam" value="3"/>
+<opacity name="mist" value="0.55"/>
+<pathstyle cap="1" join="1" fillrule="eofill"/>
+</ipestyle>
+<page>
+<layer name="landscape"/>
+<layer name="birds"/>
+<layer name="draft"/>
+<view layers="landscape birds" active="birds"/>
+<path layer="landscape" fill="paper">-20 -20 m 620 -20 l 620 400 l -20 400 l h</path>
+<group clip="0 0 m 600 0 l 600 380 l 0 380 l h">
+<path fill="sky">0 0 m 600 0 l 600 380 l 0 380 l h</path>
+<path fill="sun">84 0 0 84 418 209 e</path>
+<path fill="haze">0 195 m 82 253 l 149 169 l 206 196 l 305 139 l 459 160 l 554 205 l 610 192 l 610 90 l 0 90 l h</path>
+<path fill="bay">0 0 m 600 0 l 600 139 l 0 139 l h</path>
+<path stroke="sun" pen="foam" opacity="mist">
+350 125 m 468 125 l 385 112 m 489 112 l 365 99 m 454 99 l 392 86 m 473 86 l
+412 73 m 453 73 l 378 61 m 429 61 l 412 48 m 461 48 l 400 35 m 424 35 l
+</path>
+<path stroke="paper" pen="foam" opacity="mist">
+236 119 m 312 119 l 281 108 m 327 108 l 519 120 m 554 120 l 506 100 m 588 100 l
+340 52 m 361 52 l 295 38 m 379 38 l 198 57 m 248 57 l
+</path>
+<path fill="rock">0 0 m 0 164 l 100 192 l 153 185 l 208 154 l 219 111 l 263 95 l 271 73 l 309 67 l 334 38 l 355 0 l h</path>
+<group matrix="1 0 0 1 115 183">
+<path fill="paper">-22 0 m 22 0 l 12 96 l -12 96 l h</path>
+<path fill="haze">-18 34 m 18 34 l 15 62 l -15 62 l h</path>
+<path fill="rock">-5 0 m 5 0 l 5 13 l 5 0 0 5 0 13 -5 13 a h</path>
+<path fill="rock">-19 91 m 19 91 l 19 98 l -19 98 l h</path>
+<path fill="sun" stroke="rock" pen="4">-12 98 m 12 98 l 12 117 l -12 117 l h</path>
+<path fill="rock">-21 117 m 21 117 l 0 136 l h</path>
+<path stroke="rock" pen="foam">0 132 m 0 144 l</path>
+</group>
+<path fill="rock">470 0 m 510 42 l 534 40 l 553 64 l 602 76 l 602 0 l h</path>
+</group>
+<group layer="birds" matrix="1.3 0 0 1.3 245 300">
+<path stroke="rock" pen="foam">-19 5 m -8 6 -2 2 0 -3 c 5 6 11 8 18 9 c</path>
+<path stroke="rock" pen="foam">24 -14 m 33 -13 38 -19 c 44 -11 52 -11 c</path>
+</group>
+<path layer="draft" stroke="black" pen="10">0 0 m 600 380 l</path>
+</page>
+</ipe>
