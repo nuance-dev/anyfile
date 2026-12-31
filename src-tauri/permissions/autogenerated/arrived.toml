@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-arrived"
+description = "Enables the arrived command without any pre-configured scope."
+commands.allow = ["arrived"]
+
+[[permission]]
+identifier = "deny-arrived"
+description = "Denies the arrived command without any pre-configured scope."
+commands.deny = ["arrived"]

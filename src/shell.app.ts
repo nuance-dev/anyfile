@@ -36,12 +36,15 @@ export default {
   dirty(on: boolean) { say('dirty', { on }); }, ask: (name: string) => invoke<'save' | 'drop' | 'stay'>('ask', { name }).catch(() => 'stay' as const),
   leaving(may: () => Promise<boolean>) { void here.listen('leave', async () => say('left', { go: await may() })); },
   title(t: string) { say('title', { title: t }); }, shape(w: number, h: number) { say('shape', { w, h }); },
+  /** The empty window's one control. A Mac has it in the menu. */
+  news: mac ? null : async () => { const u = await import('./update.ts'); return await u.mine ? u.look : null; },
   async pick() { const p = await invoke<string | null>('pick'); return p ? load(p) : null; },
   async start(go: (s: Source) => void) {
     const open = async (p: string) => { invite(false); try { go(await load(p)); } catch { invite(true); } };
     await here.listen<string>('open', e => open(e.payload));
     await here.listen<boolean>('over', e => { document.body.classList.toggle('over', e.payload); });
     await here.listen<string>('key', e => { dispatchEvent(new KeyboardEvent('keydown', { key: e.payload, metaKey: true })); });
+    const renew = () => import('./update.ts'); await here.listen('update', async () => (await renew()).look()); if (mac && await invoke<boolean>('wanted').catch(() => false)) void renew().then(u => u.look()); setTimeout(() => void renew().then(u => u.old()), 6000);
     const p = await invoke<string | null>('first'); if (p) await open(p);
   },
 };

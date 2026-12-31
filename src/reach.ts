@@ -24,9 +24,9 @@ addEventListener('muestro', e => { const s = (e as CustomEvent<Seen>).detail; ki
 
 /* One plain sentence, for what this machine or browser cannot do */
 let line: HTMLElement | null = null, gone = 0;
-export function tell(words: string, press?: () => void) {
+export function tell(words: string, press?: () => void, stay = press ? 0 : 7000) {
   line?.remove(); clearTimeout(gone); const n = line = el('button', '', document.body, words); n.id = 'tell'; n.setAttribute('role', 'alert'); const off = () => { n.classList.remove('on'); setTimeout(() => n.remove(), 300); }; n.onclick = () => { off(); press?.(); };
-  void n.offsetWidth; n.classList.add('on'); if (!press) gone = window.setTimeout(off, 7000);
+  void n.offsetWidth; n.classList.add('on'); if (stay) gone = window.setTimeout(off, stay); return n;
 }
 const lacking = (s: Seen) => {
   const gl = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } };

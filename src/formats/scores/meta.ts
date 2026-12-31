@@ -26,6 +26,7 @@ export default [
   { id: 'capella-xml', name: 'Capella score', ext: ['capx'], group: 'music', sniff: (b, n) => named(b, n, 'capx') || has(/<score\s+xmlns="http:\/\/www\.whc\.de/, 2048)(b) },
   { id: 'mscz', name: 'MuseScore score', ext: ['mscz'], group: 'music', sniff: zip(/[^\/\\\x00-\x1f]\.mscx/) },
   { id: 'mscx', name: 'MuseScore score, open form', ext: ['mscx'], group: 'music', sniff: has(/<museScore\s+version=/, 2048) },
+  { id: 'dorico', name: 'Dorico score', ext: ['dorico'], group: 'music', sniff: (b, n) => named(b, n, 'dorico') || zip(/supplementary_data\/scoreinfo|scorelibrary\.(dtn|xml)/)(b) },
   { id: 'tuxguitar', name: 'TuxGuitar song', ext: ['tg'], group: 'music', magic: [{ at: 1, is: '00 54 00 75 00 78 00 47 00 75 00 69 00 74 00 61 00 72' }], sniff: (b, n) => /\.tg$/i.test(n) && zip(/content\.xml/)(b) },
   { id: 'noteworthy', name: 'NoteWorthy score', ext: ['nwc'], group: 'music', magic: [{ is: "'[NoteWorthy ArtWare]" }, { is: "'[NWZ]" }] },
   { id: 'noteworthy-text', name: 'NoteWorthy score, as text', ext: ['nwctxt'], group: 'music', magic: [{ is: "'!NoteWorthyComposer" }] },

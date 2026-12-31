@@ -1,0 +1,54 @@
+# Uses the app the way a person does, on a real Mac, Windows and Linux: looks for a newer version, takes it, restarts into it; changes a cell, saves, and tries to leave with changes.
+# Two copies are built with a key made for this run only: 1.0.0, and 9.9.9 that it should turn into.
+name: Hands
+on:
+  workflow_dispatch:
+  push: { paths: [.github/workflows/hands.yml, 'scripts/hands.*'] }
+permissions: { contents: read }
+jobs:
+  hands:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, bundle: app, at: darwin-aarch64 }
+          - { os: windows-latest, bundle: nsis, at: windows-x86_64 }
+          - { os: ubuntu-22.04, bundle: appimage, at: linux-x86_64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults: { run: { shell: bash } }
+    env: { CARGO_TARGET_DIR: '${{ github.workspace }}/target', CARGO_PROFILE_DEV_DEBUG: '0', TAURI_SIGNING_PRIVATE_KEY_PASSWORD: test, APPLE_SIGNING_IDENTITY: '-', AT: '${{ matrix.at }}' }
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev patchelf xdg-utils file gstreamer1.0-plugins-base gstreamer1.0-plugins-good libfuse2 xvfb xdotool imagemagick dbus-x11
+      - run: npm ci && node scripts/assoc.mjs && npx vite build
+      - name: Two versions
+        run: |
+          mkdir -p srv app; npx tauri signer generate -w "$PWD/key" -p test --ci > /dev/null
+          for v in 9.9.9 1.0.0; do
+            node -e 'const [v,k]=process.argv.slice(1);require("fs").writeFileSync("c.json",JSON.stringify({version:v,build:{beforeBuildCommand:""},plugins:{updater:{dangerousInsecureTransportProtocol:true,endpoints:["http://127.0.0.1:8765/latest.json"],pubkey:require("fs").readFileSync("key.pub","utf8").trim()}}}))' $v
+            npx tauri build --ci --debug --bundles ${{ matrix.bundle }} --config c.json 2>&1 | tail -4
+            B=target/debug/bundle
+            case "$AT" in
+              darwin*) if [ $v = 9.9.9 ]; then tar -czf srv/new -C $B/macos Muestro.app; else cp -R $B/macos/Muestro.app app/; fi ;;
+              windows*) cp $B/nsis/*_${v}_*-setup.exe $([ $v = 9.9.9 ] && echo srv/new || echo app/setup.exe) ;;
+              linux*) cp $B/appimage/*_${v}_*.AppImage $([ $v = 9.9.9 ] && echo srv/new || echo app/Muestro.AppImage) ;;
+            esac
+          done
+          npx tauri signer sign -f key -p test srv/new > /dev/null
+          node -e 'const fs=require("fs");fs.writeFileSync("srv/latest.json",JSON.stringify({version:"9.9.9",platforms:{[process.env.AT]:{url:"http://127.0.0.1:8765/new",signature:fs.readFileSync("srv/new.sig","utf8").trim()}}}))'
+          ls -l srv app
+      - if: runner.os != 'Windows'
+        run: |
+          mkdir shots; (cd srv && python3 -m http.server 8765 > ../shots/server.log 2>&1 &)
+          ${{ runner.os == 'Linux' && 'dbus-run-session -- xvfb-run -a -s "-screen 0 1400x900x24" bash scripts/hands.linux.sh' || 'bash scripts/hands.mac.sh' }}
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/hands.ps1
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: { name: 'hands-${{ matrix.at }}', path: shots }

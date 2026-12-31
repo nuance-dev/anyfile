@@ -1,0 +1,18 @@
+# What a hand does, on Windows. Pictures go to shots/, the answers to the log.
+Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+Add-Type -TypeDefinition 'using System;using System.Runtime.InteropServices;public static class Hand{[StructLayout(LayoutKind.Sequential)]public struct R{public int L,T,Rr,B;}[DllImport("user32.dll")]public static extern bool GetWindowRect(IntPtr h,out R r);[DllImport("user32.dll")]public static extern bool SetForegroundWindow(IntPtr h);[DllImport("user32.dll")]public static extern bool SetCursorPos(int x,int y);[DllImport("user32.dll")]public static extern void mouse_event(uint f,int x,int y,uint d,UIntPtr e);[DllImport("user32.dll")]public static extern bool SetProcessDPIAware();}'
+[Hand]::SetProcessDPIAware() | Out-Null; New-Item -ItemType Directory shots -Force | Out-Null
+function Shot($n) { $r = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = New-Object System.Drawing.Bitmap $r.Width, $r.Height; [System.Drawing.Graphics]::FromImage($b).CopyFromScreen($r.Location, [System.Drawing.Point]::Empty, $r.Size); $b.Save("$PWD/shots/$n.png") }
+function Place { $p = Get-Process muestro | Where-Object MainWindowHandle | Select-Object -First 1; $r = New-Object Hand+R; [Hand]::GetWindowRect($p.MainWindowHandle, [ref]$r) | Out-Null; [Hand]::SetForegroundWindow($p.MainWindowHandle) | Out-Null; $r }
+function Tap($x, $y, $n = 1) { [Hand]::SetCursorPos($x + 2, $y + 2) | Out-Null; Start-Sleep -Milliseconds 200; [Hand]::SetCursorPos($x, $y) | Out-Null; [Hand]::mouse_event(1, 1, 0, 0, [UIntPtr]::Zero); Start-Sleep -Milliseconds 400; for ($i = 0; $i -lt $n; $i++) { [Hand]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero); [Hand]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero); Start-Sleep -Milliseconds 60 } }
+function Keys($k) { [System.Windows.Forms.SendKeys]::SendWait($k); Start-Sleep -Milliseconds 500 }
+$srv = Start-Process python -ArgumentList '-m', 'http.server', '8765' -WorkingDirectory srv -PassThru -WindowStyle Hidden
+Start-Process app/setup.exe -ArgumentList '/S' -Wait; $exe = "$env:LOCALAPPDATA\Muestro\muestro.exe"; "installed: $(Test-Path $exe) $((Get-Item $exe).VersionInfo.ProductVersion)"
+0..39 | ForEach-Object { $r = $_; (0..11 | ForEach-Object { if ($r) { $r * 100 + $_ } else { "Column $($_ + 1)" } }) -join ',' } | Set-Content sheet.csv; Start-Process $exe -ArgumentList (Resolve-Path sheet.csv).Path; Start-Sleep 14; $r = Place; "window $($r.L) $($r.T) $($r.Rr) $($r.B)"; Shot '1-sheet'
+$mx = [int](($r.L + $r.Rr) / 2); $my = [int](($r.T + $r.B) / 2)
+Tap $mx $my 2; Start-Sleep 1; Keys '^a'; Keys '424242'; Keys '{ENTER}'; Shot '2-changed'; Keys '^s'; Start-Sleep 3; Shot '3-saved'; $saved = @(Select-String 424242 sheet.csv).Count; "saved in the file: $saved"
+Tap $mx $my 2; Start-Sleep 1; Keys '^a'; Keys '777777'; Keys '{ENTER}'; Keys '^w'; Start-Sleep 2; Shot '4-leave'; Keys '{ESC}'; Start-Sleep 1; Shot '5-stayed'; Keys '^z'; Keys '^s'; Start-Sleep 2; "after undo and save: 777777 $(@(Select-String 777777 sheet.csv).Count), 424242 $(@(Select-String 424242 sheet.csv).Count)"
+Get-Process muestro | Stop-Process -Force; Start-Sleep 2; Start-Process $exe; Start-Sleep 12; $r = Place; $mx = [int](($r.L + $r.Rr) / 2); $one = (Get-Process muestro | Select-Object -First 1).Id
+Tap $mx ($r.B - 44); Start-Sleep 4; Shot '6-found'; $top = $r.T + 58; Tap $mx $top; Start-Sleep 4; Shot '7-updating'; Start-Sleep 25; Shot '8-updated'
+$v = (Get-Item $exe).VersionInfo.ProductVersion; $two = (Get-Process muestro -ErrorAction SilentlyContinue | Select-Object -First 1).Id; "version now: $v, restarted: $one -> $two"
+Stop-Process $srv -Force; if ($v -notlike '9.9.9*' -or $saved -ne 1 -or -not $two -or $one -eq $two) { exit 1 }

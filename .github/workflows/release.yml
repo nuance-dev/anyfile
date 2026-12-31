@@ -30,6 +30,8 @@ jobs:
       - name: Tag and version agree
         if: github.ref_type == 'tag'
         run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - name: Newer versions can be checked
+        run: node -e 'process.exit(JSON.parse(require("fs").readFileSync("src-tauri/tauri.conf.json")).plugins.updater.pubkey ? 0 : 1)'
       - name: Rust
         run: rustup toolchain install stable --profile minimal && rustup default stable && rustup target add ${{ matrix.target == 'universal-apple-darwin' && 'aarch64-apple-darwin x86_64-apple-darwin' || matrix.target }}
       - name: Linux libraries

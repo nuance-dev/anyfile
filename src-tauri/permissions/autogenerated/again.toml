@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-again"
+description = "Enables the again command without any pre-configured scope."
+commands.allow = ["again"]
+
+[[permission]]
+identifier = "deny-again"
+description = "Denies the again command without any pre-configured scope."
+commands.deny = ["again"]

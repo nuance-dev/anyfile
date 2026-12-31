@@ -18,7 +18,7 @@ let now: Now | null = null, trail: Source[] = [];
 const empty = el('button', '', stage); empty.id = 'empty'; el('span', '', empty, touch.matches ? 'Open any file' : 'Drop any file');
 empty.onclick = async () => { const s = await shell.pick(); if (s) go(s); };
 if (/[?&]open=/.test(location.search)) { empty.hidden = true; setTimeout(() => { empty.hidden = false; }, 2500); }
-setTimeout(async () => { if (now || task) return; spare ??= born(); (await import('./wall.ts')).default(empty); }, 350);
+setTimeout(async () => { if (now || task) return; spare ??= born(); (await import('./wall.ts')).default(empty); const look = await shell.news?.(); if (look && !now && !task) { el('button', '', pill, 'Check for updates').onclick = () => void look(); } }, 350);
 
 /* The pill and the name. Both appear when the pointer moves and leave by themselves. */
 const shown = (e: HTMLElement) => { let t = 0; const on = (ms = 1600) => { if (!e.childElementCount) return; e.classList.add('on'); clearTimeout(t); t = window.setTimeout(() => { if (e.matches(':hover') && !touch.matches || e.querySelector(':focus-visible') || e === pill && (!find.hidden || 'stay' in pill.dataset || now?.draft)) on(); else e.classList.remove('on'); }, ms); }; e.addEventListener('focusin', () => on()); return { on, off: () => { clearTimeout(t); e.classList.remove('on'); } }; };

@@ -4,6 +4,7 @@
 mod disk;
 #[cfg(target_os = "macos")]
 mod mac;
+mod update;
 
 use disk::{Given, No};
 use std::{collections::HashMap, path::{Path, PathBuf}, sync::{atomic::{AtomicBool, Ordering}, Mutex}, thread, time::{Duration, Instant, SystemTime}};
@@ -40,9 +41,11 @@ struct Pane {
 }
 
 #[derive(Default)]
-struct Desk { panes: Mutex<HashMap<String, Pane>>, made: Mutex<u32>, quitting: AtomicBool }
+pub(crate) struct Desk { panes: Mutex<HashMap<String, Pane>>, made: Mutex<u32>, quitting: AtomicBool }
 
 impl Desk {
+    /// Does any window hold changes that are not on the disk?
+    pub(crate) fn unsaved(&self) -> bool { self.panes.lock().unwrap().values().any(|p| p.dirty) }
     /// A name for a new window, written down while the list is still held, so that two starts at once cannot both make the first one.
     fn name(&self, panes: &mut HashMap<String, Pane>) -> String {
         let n = { let mut made = self.made.lock().unwrap(); *made += 1; *made }; let label = format!("w{n}");
@@ -331,12 +334,14 @@ fn main() {
     let app = app.menu(mac::menu).on_menu_event(mac::on_menu);
 
     app.plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .manage(update::Renewal::default())
         .manage(Desk::default())
         .register_asynchronous_uri_scheme_protocol("piece", |ctx, ask, answer| { let (app, label) = (ctx.app_handle().clone(), ctx.webview_label().to_owned()); thread::spawn(move || answer.respond(piece(&app, &label, &ask.uri().to_string()))); })
         // the empty frame that somebody else's page runs in: another address than the app's, so none of the app's rules or powers come with it
         // the rule in the answer holds even if the frame lost its own: such a page never has an origin, and without one the app does not listen to it
         .register_uri_scheme_protocol("page", |_, _| http::Response::builder().header("content-type", "text/html; charset=utf-8").header("content-security-policy", "sandbox allow-scripts allow-forms allow-pointer-lock").body(include_bytes!("../../public/live.html").to_vec()).unwrap())
-        .invoke_handler(tauri::generate_handler![read, weigh, sibling, step, title, shape, pick, first, ready, lights, close, quit, write, keep, dirty, ask, left])
+        .invoke_handler(tauri::generate_handler![read, weigh, sibling, step, title, shape, pick, first, ready, lights, close, quit, write, keep, dirty, ask, left, update::about, update::look, update::arrived, update::renew, update::again, update::page, wanted])
         .setup(|app| {
             let app = app.handle();
             #[cfg(target_os = "macos")]
@@ -361,6 +366,18 @@ fn new_or_empty(app: &AppHandle) {
     let empty = app.state::<Desk>().panes.lock().unwrap().iter().find(|(_, p)| !p.taken).map(|(l, _)| l.clone());
     match empty.and_then(|l| app.get_webview_window(&l)) { Some(w) => { let _ = w.unminimize(); let _ = w.set_focus(); } None => { let _ = make(app); } }
 }
+
+/// The menu asks the window in front to look for a newer version; with no window there is one first.
+#[cfg(target_os = "macos")]
+fn ask_update(app: &AppHandle) {
+    let front = app.webview_windows().into_values().find(|w| w.is_focused().unwrap_or(false)).or_else(|| app.webview_windows().into_values().next());
+    match front { Some(w) => { let _ = w.set_focus(); let _ = app.emit_to(EventTarget::webview_window(w.label()), "update", ()); } None => { WANTED.store(true, Ordering::Release); let _ = make(app); } }
+}
+/// Asked for while there was no window to ask in.
+static WANTED: AtomicBool = AtomicBool::new(false);
+/// The new window asks once whether that is why it was made.
+#[tauri::command(async)]
+fn wanted() -> bool { WANTED.swap(false, Ordering::AcqRel) }
 
 #[cfg(test)]
 mod tests {

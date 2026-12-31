@@ -11,9 +11,12 @@ pub fn menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
     let about = AboutMetadata { name: Some("Muestro".into()), version: Some(app.package_info().version.to_string()), ..Default::default() };
     let own = |id: &str, text: &str, key: &str| MenuItem::with_id(app, id, text, true, Some(key));
     let line = || Item::separator(app);
+    let first = Submenu::with_items(app, "Muestro", true, &[&Item::about(app, Some("About Muestro"), Some(about))?])?;
+    if !boxed() { first.append(&MenuItem::with_id(app, "update", "Check for Updates…", true, None::<&str>)?)?; }
+    first.append_items(&[&line()?, &Item::hide(app, None)?, &Item::hide_others(app, None)?, &line()?, &own("quit", "Quit Muestro", "Cmd+Q")?])?;
     Menu::with_items(app, &[
-        &Submenu::with_items(app, "Muestro", true, &[&Item::about(app, Some("About Muestro"), Some(about))?, &line()?, &Item::hide(app, None)?, &Item::hide_others(app, None)?, &line()?, &own("quit", "Quit Muestro", "Cmd+Q")?])?,
-        &Submenu::with_items(app, "File", true, &[&own("open", "Open…", "Cmd+O")?, &line()?, &Item::close_window(app, Some("Close"))?, &own("s", "Save", "Cmd+S")?])?,
+        &first,
+        &Submenu::with_items(app, "File", true, &[&own("open", "Open…", "Cmd+O")?, &line()?, &own("close", "Close", "Cmd+W")?, &own("s", "Save", "Cmd+S")?])?,
         &Submenu::with_items(app, "Edit", true, &[&Item::undo(app, None)?, &Item::redo(app, None)?, &line()?, &Item::cut(app, None)?, &Item::copy(app, None)?, &Item::paste(app, None)?, &Item::select_all(app, None)?])?,
         &Submenu::with_items(app, "View", true, &[&own("0", "Fit", "Cmd+0")?, &own("1", "Actual Size", "Cmd+1")?, &own("=", "Zoom In", "Cmd+=")?, &own("-", "Zoom Out", "Cmd+-")?])?,
     ])
@@ -22,9 +25,13 @@ pub fn menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
 pub fn on_menu(app: &AppHandle, event: MenuEvent) {
     let id = event.id().as_ref();
     if id == "quit" { crate::leave_all(app); }
+    else if id == "update" { crate::ask_update(app); }
     else if id == "open" {
         let to = app.clone();
         app.dialog().file().pick_files(move |files| { let files: Vec<_> = files.into_iter().flatten().filter_map(|f| f.into_path().ok()).collect(); thread::spawn(move || open(&to, files, None)); });
+    } else if id == "close" {
+        // the system's own Close asks the red button, which counts as switched off while it is faded out
+        if let Some(w) = app.webview_windows().into_values().find(|w| w.is_focused().unwrap_or(false)) { let _ = w.close(); }
     } else if let Some(w) = app.webview_windows().into_values().find(|w| w.is_focused().unwrap_or(false)) {
         let _ = app.emit_to(EventTarget::webview_window(w.label()), "key", id);
     }

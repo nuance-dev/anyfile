@@ -47,5 +47,12 @@
         "bundleMediaFramework": true
       }
     }
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": ["https://github.com/nuance-dev/muestro/releases/latest/download/latest.json"],
+      "pubkey": "",
+      "windows": { "installMode": "passive" }
+    }
   }
 }
