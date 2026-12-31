@@ -23,6 +23,14 @@ Files never leave your computer. [Check it](SECURITY.md).
 
 Stuck with one? [Publisher, winmail.dat, Pages, Project, Outlook](https://nuance-dev.github.io/muestro/open/).
 
+GitHub cannot show your file? [Link to it](https://nuance-dev.github.io/muestro/view?url=https://github.com/sparkfun/SparkFun_BME280_Breakout_Board/blob/master/Hardware/SparkFun_BME280_Breakout.brd), or put the badge in your README:
+
+[![View in Muestro](https://nuance-dev.github.io/muestro/badge.svg)](https://nuance-dev.github.io/muestro/view?url=https://github.com/sparkfun/SparkFun_BME280_Breakout_Board/blob/master/Hardware/SparkFun_BME280_Breakout.brd)
+
+```
+[![View in Muestro](https://nuance-dev.github.io/muestro/badge.svg)](https://nuance-dev.github.io/muestro/view?url=ADDRESS)
+```
+
 Spreadsheets, tables, text and code can be changed too. Double-click a cell, save with `⌘S`.
 
 `←` `→` next file · `I` facts · `⌘F` find
