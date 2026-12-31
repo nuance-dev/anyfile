@@ -11,6 +11,8 @@
 <a href="https://nuance-dev.github.io/muestro/"><b>Browser</b></a>
 </p>
 
+<p align="center"><code>brew install --cask nuance-dev/tap/muestro</code></p>
+
 <img src="docs/wall.webp" alt="Thirty windows, thirty kinds of file: Figma, SolidWorks, Photoshop, KiCad, a protein, a heart recording, a hurricane on radar, MuseScore, Ableton Live, a Super Nintendo game, Unity and others">
 
 Drop a file. That is the whole interface.
