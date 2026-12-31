@@ -269,14 +269,14 @@
         "rank": "Alternate"
       },
       {
-        "ext": ["261", "263", "264", "265", "26l", "3dl", "3g2", "3gp", "3gp2", "3gpp", "4xa", "4xm", "ae7", "aep", "aepx", "aet", "ale", "amv", "asf", "av1", "avc", "bdav", "bfi", "bik", "bik2", "bmv", "c93", "cak", "cast", "ccc", "cdg", "cdxl", "clf", "cmfv", "cmp4", "cmv", "cpk", "csp", "ctf", "cub", "cube", "dav", "dct", "dfa", "dirac", "divx", "drt", "dv", "dvr-ms", "dxa", "edl", "evo", "f4p", "f4v", "fcpxml", "film", "fla", "flc", "flh", "flv", "flx", "gdv", "gxf", "h261", "h263", "h264", "h265", "hdmov", "hevc", "i420", "iki", "insv", "ismv", "ivf", "jsv", "jv", "jvt", "k3g", "kdenlive", "kux", "llc", "look", "lrv", "m1v", "m2p", "m2t", "m2ts", "m2v", "m3d", "m4e", "m4s", "m4v", "mad", "mga", "mj2", "mjp2", "mjpeg", "mjpg", "mk3d", "moef", "moflex", "moov", "moti", "motn", "motr", "movie", "mp2v", "mp4v", "mpe", "mpeg", "mpeg4", "mpegts", "mpg", "mpg4", "mpv", "mv", "mv8", "mve", "mxf", "nsv", "nuv", "nv12", "obu", "ogm", "ogv", "ogx", "osp", "otio", "otioz", "pclx", "ppm", "prproj", "pva", "qt", "rcv", "rl2", "rmvb", "roq", "rpl", "rv", "san", "sfg", "sifz", "skm", "smjpeg", "snm", "spi1d", "spi3d", "spimtx", "str", "swf", "swt", "tdts", "tgq", "tgv", "thp", "tmv", "tnz", "tod", "tqi", "tsa", "tscproj", "tty", "ttyrec", "ttyrec2", "uv2", "uyvy", "vbc", "vc1", "vc2", "vf", "vfw", "vmd", "vob", "vp6", "vqa", "vqp", "vt", "vt100", "vt52", "webm", "westley", "wm", "wmv", "wtv", "x264", "x265", "xdts", "xfl", "xges", "xl", "xmeml", "xmv", "xvid", "y4m", "yop", "yuv", "yuy2", "yv12", "znm"],
+        "ext": ["261", "263", "264", "265", "26l", "3dl", "3g2", "3gp", "3gp2", "3gpp", "4xa", "4xm", "ae7", "aep", "aepx", "aet", "ale", "amv", "asf", "av1", "avc", "bdav", "bfi", "bik", "bik2", "bmv", "c93", "cak", "cast", "ccc", "cdg", "cdxl", "clf", "cmfv", "cmp4", "cmv", "cpk", "csp", "ctf", "cub", "cube", "dav", "dct", "dfa", "dirac", "divx", "drt", "dv", "dvr-ms", "dxa", "edl", "evo", "f4p", "f4v", "fcpxml", "film", "fla", "flc", "flh", "flv", "flx", "gdv", "gxf", "h261", "h263", "h264", "h265", "hdmov", "hevc", "i420", "iki", "insv", "ismv", "ivf", "jsv", "jv", "jvt", "k3g", "kdenlive", "kux", "llc", "look", "lrv", "m1v", "m2p", "m2t", "m2ts", "m2v", "m3d", "m4e", "m4s", "m4v", "mad", "mga", "mj2", "mjp2", "mjpeg", "mjpg", "mk3d", "mkv", "moef", "moflex", "moov", "moti", "motn", "motr", "movie", "mp2v", "mp4v", "mpe", "mpeg", "mpeg4", "mpegts", "mpg", "mpg4", "mpv", "mv", "mv8", "mve", "mxf", "nsv", "nuv", "nv12", "obu", "ogm", "ogv", "ogx", "osp", "otio", "otioz", "pclx", "ppm", "prproj", "pva", "qt", "rcv", "rl2", "rmvb", "roq", "rpl", "rv", "san", "sfg", "sifz", "skm", "smjpeg", "snm", "spi1d", "spi3d", "spimtx", "str", "swf", "swt", "tdts", "tgq", "tgv", "thp", "tmv", "tnz", "tod", "tqi", "tsa", "tscproj", "tty", "ttyrec", "ttyrec2", "uv2", "uyvy", "vbc", "vc1", "vc2", "vf", "vfw", "vmd", "vob", "vp6", "vqa", "vqp", "vt", "vt100", "vt52", "webm", "westley", "wm", "wmv", "wtv", "x264", "x265", "xdts", "xfl", "xges", "xl", "xmeml", "xmv", "xvid", "y4m", "yop", "yuv", "yuy2", "yv12", "znm"],
         "name": "Video",
         "role": "Viewer",
         "rank": "Alternate"
       },
       {
-        "ext": ["avi", "mkv", "mov", "mp4"],
-        "contentTypes": ["public.avi", "org.matroska.mkv", "com.apple.quicktime-movie", "public.mpeg-4"],
+        "ext": ["avi", "mov", "mp4"],
+        "contentTypes": ["public.avi", "com.apple.quicktime-movie", "public.mpeg-4"],
         "name": "Video",
         "role": "Viewer",
         "rank": "Alternate"
