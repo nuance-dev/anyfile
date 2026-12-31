@@ -1,0 +1,11 @@
+# Synthetic monthly passenger counts for three ferry routes.
+@attribute series_name string
+@attribute start_timestamp date
+@frequency monthly
+@horizon 3
+@missing false
+@equallength true
+@data
+Harbour:2023-01-01 00-00-00:380,410,490,535,615,760,840,805,690,545,445,495,402,429,513,587,673,798,904,831,721,584,476,529
+Lighthouse:2023-01-01 00-00-00:120,110,145,224,318,429,550,538,370,275,162,136,131,134,175,256,372,513,631,577,433,298,183,150
+Market:2023-01-01 00-00-00:338,331,369,354,387,355,320,304,410,395,398,465,371,364,393,385,401,389,341,321,432,429,436,502
