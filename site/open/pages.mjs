@@ -1,0 +1,42 @@
+// The pages for people who are stuck with one kind of file. A page is only here if its sample is ours to show and the type was tried on more files than our own.
+export default [
+  { slug: 'publisher', ext: '.pub', name: 'Microsoft Publisher', from: 'samples/publishing/brochure.pub', file: 'Brochure.pub', alt: 'A folded gallery brochure made in Publisher, open in Muestro with its text, colours and clip art',
+    title: 'Open a .pub file without Publisher', lead: 'Muestro shows Publisher files with their pages, text, pictures and tables. It is free and works on Windows, Mac and Linux, or right here in the browser.',
+    text: `<h2>Why your file stopped opening</h2>
+<p>Microsoft ended Publisher in October 2026. With Microsoft 365 you can <a href="https://support.microsoft.com/en-us/publisher/microsoft-publisher-will-no-longer-be-supported-after-october-2026">no longer open or edit .pub files in it</a>. The files themselves are fine, they only need another program.</p>
+<h2>What works and what doesn’t</h2>
+<ul><li>Files from Publisher 2002 and later open. We tried 21 public test files: 19 opened, and the two that didn’t were from Publisher 98 and 2000.</li><li>You can look, zoom and copy the text. You can’t edit the file.</li><li>If you don’t have a font the file uses, a similar one takes its place, so lines can break differently.</li></ul>
+<h2>If you need to edit it, or it’s older</h2>
+<p>Try LibreOffice Draw, which is free and opens .pub files for editing. Complex layouts can shift. If somebody near you still has a bought copy of Publisher, ask them to save the file as PDF too.</p>
+<h2>Is it really a Publisher file?</h2>
+<p>Some .pub files are keys for logging in to servers. They are a single line of text that starts with <code>ssh-</code>. Muestro tells the two apart.</p>` },
+  { slug: 'winmail-dat', ext: 'winmail.dat', name: 'winmail.dat', from: 'samples/mail-people/winmail.dat', file: 'winmail.dat', alt: 'A winmail.dat file open in Muestro: the message and the five files that were attached to it',
+    title: 'Open a winmail.dat file and save what is inside', lead: 'Somebody sent you files and all you got is winmail.dat. Open it here: you see the message and every attachment, and you can save each one.',
+    text: `<h2>How to get your files out</h2>
+<ol><li>Save winmail.dat from your mail program.</li><li>Open it with the button above.</li><li>Click an attachment, then choose “Save a copy”.</li></ol>
+<p>Saving a copy works here in the browser now, and in the apps from the version after 1.4.1.</p>
+<h2>Why you got it</h2>
+<p>Outlook sometimes packs a message in a format of its own, called Rich Text or TNEF. Gmail, Apple Mail and others then show one strange file instead of the attachments. To stop it, ask the sender to set the message format in Outlook to HTML and send it again.</p>
+<h2>What works and what doesn’t</h2>
+<ul><li>We tried 22 public test files. All 18 with something in them opened. The other four hold an empty message.</li><li>Meetings show as a card with time and place.</li><li>If an attachment is missing here, it was most likely never in the file. Ask the sender.</li></ul>` },
+  { slug: 'pages', ext: '.pages', name: 'Apple Pages', from: 'samples/iwork/boxes-and-arrow.pages', file: 'Boxes and arrow.pages', alt: 'A Pages document with a table, text boxes and shapes, open in Muestro',
+    title: 'Open a .pages file on Windows', lead: 'Muestro shows Apple Pages documents on Windows, Linux or in any browser. You need no Mac and no Apple account.',
+    text: `<h2>What works and what doesn’t</h2>
+<ul><li>Documents from Pages ’09 and from Pages 2013 and later open. We tried 10 public test files: nine opened, and the tenth has a password.</li><li>Text, tables, pictures, shapes, headers and footnotes are drawn. Lines and pages can break in other places than on a Mac.</li><li>You can look and copy the text. You can’t edit the document.</li></ul>
+<h2>If you need to edit it</h2>
+<p>Sign in at <a href="https://www.icloud.com/pages">icloud.com</a> with a free Apple account and upload the document there. Or ask the sender for a copy: in Pages, File, Export To, Word.</p>
+<h2>If it has a password</h2>
+<p>Muestro can’t open it. Ask the sender for a copy without one.</p>` },
+  { slug: 'mpp', ext: '.mpp', name: 'Microsoft Project', from: 'samples/planning-life/home move.mpp', file: 'Home move.mpp', alt: 'A Microsoft Project plan for a house move, open in Muestro as a chart of tasks and dates',
+    title: 'Open an .mpp file without Microsoft Project', lead: 'Muestro shows the plan as a chart: tasks, dates, dependencies and who does what. It is free, and the file stays on your computer.',
+    text: `<h2>What works and what doesn’t</h2>
+<ul><li>Plans from Project 2000 up to 2019 open in our tests. We tried 22 public test files: of the 16 that hold tasks, all but one from before Project 2000 opened.</li><li>You see the tasks as a chart, and as a table with the button at the bottom.</li><li>A plan with no tasks in it, only people or calendars, doesn’t open.</li><li>You can’t change the plan. It shows the tasks, not the costs or resource sheets.</li></ul>
+<h2>If you need to edit it</h2>
+<p>ProjectLibre is free and opens .mpp files for editing. Or ask the sender for a PDF or an Excel export if you only need the dates.</p>` },
+  { slug: 'msg', ext: '.msg', name: 'Outlook message', from: 'samples/mail-people/Trip plan.msg', file: 'Trip plan.msg', alt: 'An Outlook message with a table, a picture and an attachment, open in Muestro',
+    title: 'Open an Outlook .msg file on Mac or Windows', lead: 'Muestro shows a saved Outlook message as it was sent, with its pictures and attachments. You don’t need Outlook or an account.',
+    text: `<h2>What works and what doesn’t</h2>
+<ul><li>We tried 53 public test files. 52 opened, as messages, meetings, contacts, tasks or notes. The last one is empty.</li><li>Click an attachment to look at it, then choose “Save a copy” to keep it. That works here in the browser now, and in the apps from the version after 1.4.1.</li><li>Pictures that a message would load from the internet stay out, so the sender can’t see that you opened it.</li><li>You can’t reply from here.</li></ul>
+<h2>A whole mailbox</h2>
+<p>Muestro also opens .pst and .ost files from Outlook, .mbox files and .eml messages.</p>` },
+];
