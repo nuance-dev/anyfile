@@ -1,0 +1,5 @@
+{"type":"meta","meta":{"schema_version":"ATIF-v2.0","document_type":"trajectories"}}
+{"type":"trajectory","trajectory_id":"stock","trajectory":{"title":"Packing list","agent":{"name":"Shelf helper","model":{"name":"demo-model"}},"status":"completed","step_count":3,"first_step_id":1}}
+{"type":"step","trajectory_id":"stock","step":{"step_id":1,"source":"user","content":[{"type":"text","text":"Can we pack six kits with one clamp and two washers each?"}]}}
+{"type":"step","trajectory_id":"stock","step":{"step_id":2,"source":"agent","content":[{"type":"text","text":"I’ll check both bins."},{"type":"action","action_id":"bin-a"},{"type":"action","action_id":"bin-b"}],"actions":[{"action_id":"bin-a","name":"inventory","arguments":{"item":"clamp"},"output":[{"type":"data","data":{"available":8}}]},{"action_id":"bin-b","name":"inventory","arguments":{"item":"washer"},"output":[{"type":"data","data":{"available":10}}]}],"stop_reason":"tools"}}
+{"type":"step","trajectory_id":"stock","step":{"step_id":3,"source":"agent","content":[{"type":"text","text":"We can pack five kits. For six, we need two more washers."}],"stop_reason":"completed"}}
