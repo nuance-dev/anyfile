@@ -17,7 +17,7 @@ pub fn menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
     Menu::with_items(app, &[
         &first,
         &Submenu::with_items(app, "File", true, &[&own("open", "Open…", "Cmd+O")?, &line()?, &own("close", "Close", "Cmd+W")?, &own("s", "Save", "Cmd+S")?])?,
-        &Submenu::with_items(app, "Edit", true, &[&Item::undo(app, None)?, &Item::redo(app, None)?, &line()?, &Item::cut(app, None)?, &Item::copy(app, None)?, &Item::paste(app, None)?, &Item::select_all(app, None)?])?,
+        &Submenu::with_items(app, "Edit", true, &[&own("z", "Undo", "Cmd+Z")?, &own("Z", "Redo", "Cmd+Shift+Z")?, &line()?, &Item::cut(app, None)?, &Item::copy(app, None)?, &Item::paste(app, None)?, &Item::select_all(app, None)?])?,
         &Submenu::with_items(app, "View", true, &[&own("0", "Fit", "Cmd+0")?, &own("1", "Actual Size", "Cmd+1")?, &own("=", "Zoom In", "Cmd+=")?, &own("-", "Zoom Out", "Cmd+-")?])?,
     ])
 }
@@ -103,7 +103,8 @@ pub fn fade(window: &WebviewWindow, on: bool) {
         // SAFETY: the pointer belongs to this live window, and AppKit is only touched on the main thread.
         let ns = unsafe { &*p.cast::<NSWindow>() };
         for kind in [NSWindowButton::CloseButton, NSWindowButton::MiniaturizeButton, NSWindowButton::ZoomButton] {
-            if let Some(b) = ns.standardWindowButton(kind) { b.animator().setAlphaValue(if on { 1. } else { 0. }); }
+            // never quite 0: the system counts a button nobody can see as switched off, and Cmd+M and screen readers press it
+            if let Some(b) = ns.standardWindowButton(kind) { b.animator().setAlphaValue(if on { 1. } else { 0.01 }); }
         }
     });
 }

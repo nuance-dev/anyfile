@@ -43,7 +43,8 @@ export default {
     const open = async (p: string) => { invite(false); try { go(await load(p)); } catch { invite(true); } };
     await here.listen<string>('open', e => open(e.payload));
     await here.listen<boolean>('over', e => { document.body.classList.toggle('over', e.payload); });
-    await here.listen<string>('key', e => { dispatchEvent(new KeyboardEvent('keydown', { key: e.payload, metaKey: true })); });
+    // Undo belongs to whatever is being typed in. Where nobody answers the key, the field's own undo does.
+    await here.listen<string>('key', e => { const key = e.payload, undo = key === 'z' || key === 'Z', at = undo ? document.activeElement ?? document.body : window; if (at.dispatchEvent(new KeyboardEvent('keydown', { key, metaKey: true, shiftKey: key === 'Z', bubbles: true, cancelable: true })) && undo) document.execCommand(key === 'z' ? 'undo' : 'redo'); });
     const renew = () => import('./update.ts'); await here.listen('update', async () => (await renew()).look()); if (mac && await invoke<boolean>('wanted').catch(() => false)) void renew().then(u => u.look()); setTimeout(() => void renew().then(u => u.old()), 6000);
     const p = await invoke<string | null>('first'); if (p) await open(p);
   },
