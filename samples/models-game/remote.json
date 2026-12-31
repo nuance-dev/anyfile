@@ -1,0 +1,8 @@
+[
+  {"file": "ninja.mesh", "url": "https://raw.githubusercontent.com/OGRECave/ogre/master/Samples/Media/models/ninja.mesh", "license": "not stated for the model"},
+  {"file": "ogrehead.mesh", "url": "https://raw.githubusercontent.com/OGRECave/ogre/master/Samples/Media/models/ogrehead.mesh", "license": "not stated for the model"},
+  {"file": "seagull.m3d", "url": "https://raw.githubusercontent.com/raysan5/raylib/master/examples/models/resources/models/m3d/seagull.m3d", "license": "Free, says the file"},
+  {"file": "mrfixit.iqm", "url": "https://raw.githubusercontent.com/lsalzman/iqm/master/demo/mrfixit.iqm", "license": "not stated for the model"},
+  {"file": "aerowalk.bsp", "url": "https://raw.githubusercontent.com/icewind1991/vbsp/master/test.bsp", "license": "not stated, community level for Quake III"},
+  {"file": "koth_bagel_rc2a.bsp", "url": "https://raw.githubusercontent.com/icewind1991/vbsp/master/koth_bagel_rc2a.bsp", "license": "not stated, community level for Team Fortress 2"}
+]

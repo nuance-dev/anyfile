@@ -1,0 +1,20 @@
+#VRML V1.0 ascii
+Separator {
+  DEF Red Material { diffuseColor 0.82 0.2 0.18 shininess 0.6 }
+  Separator { Translation { translation 0 1.5 0 } Cube { width 4.4 height 1.3 depth 2 } }
+  Separator { Translation { translation 0.7 2.75 0 } Rotation { rotation 0 0 1 1.5708 } Cylinder { radius 0.85 height 3.2 } }
+  Separator { Material { diffuseColor 0.15 0.17 0.2 } Translation { translation 1.7 4 0 } Cylinder { radius 0.28 height 1.1 } Translation { translation 0 0.75 0 } Cone { bottomRadius 0.6 height -0.8 } }
+  Separator { Material { diffuseColor 0.2 0.45 0.7 } Translation { translation -1.45 3.1 0 } Cube { width 1.5 height 2.2 depth 2 } Material { diffuseColor 0.15 0.17 0.2 } Translation { translation 0 1.2 0 } Cube { width 1.9 height 0.2 depth 2.4 } }
+  Separator { Material { diffuseColor 0.95 0.75 0.25 } Translation { translation 2.5 2.75 0 } Sphere { radius 0.35 } }
+  Separator {
+    Material { diffuseColor 0.95 0.75 0.25 }
+    DEF Wheel Separator { Translation { translation -1.4 0.7 1.15 } Rotation { rotation 1 0 0 1.5708 } Cylinder { radius 0.7 height 0.25 } Material { diffuseColor 0.15 0.17 0.2 } Cylinder { radius 0.2 height 0.5 } }
+    Separator { Translation { translation 1.4 0 0 } USE Wheel } Separator { Translation { translation 2.8 0 0 } USE Wheel }
+    Separator { Translation { translation 0 0 -2.3 } USE Wheel } Separator { Translation { translation 1.4 0 -2.3 } USE Wheel } Separator { Translation { translation 2.8 0 -2.3 } USE Wheel }
+  }
+  Separator {
+    Coordinate3 { point [ 2.2 0.9 -1, 2.2 0.9 1, 3.3 0.1 1, 3.3 0.1 -1, 2.2 0.1 1, 2.2 0.1 -1 ] }
+    Material { diffuseColor [ 0.15 0.17 0.2, 0.95 0.75 0.25, 0.82 0.2 0.18 ] } MaterialBinding { value PER_FACE_INDEXED }
+    IndexedFaceSet { coordIndex [ 0, 1, 2, 3, -1, 1, 4, 2, -1, 0, 3, 5, -1 ] materialIndex [ 0, 1, 1 ] }
+  }
+}

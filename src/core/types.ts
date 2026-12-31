@@ -1,0 +1,80 @@
+// The whole contract between formats and views. A format turns bytes into one of these views. Nothing here touches the DOM.
+
+export type Bytes = Uint8Array<ArrayBufferLike>;
+
+/** What a format says about itself. Loaded at start for every format, so keep it tiny. */
+export interface Meta {
+  id: string;                 // unique, lowercase, e.g. "psd"
+  name: string;               // "Photoshop document"
+  ext: string[];              // without the dot, most common first
+  group: 'image' | 'raw' | 'vector' | 'design' | 'document' | 'book' | 'table' | 'data' | 'code' | 'config' | 'archive' | 'disk' | 'audio' | 'music' | 'video' | 'subtitle' | '3d' | 'cad' | 'electronics' | 'map' | 'science' | 'medical' | 'font' | 'game' | 'rom' | 'mail' | 'system' | 'web' | 'crypto' | 'other';
+  /** Byte signatures. Any one that matches wins over the extension. "50 4B 03 04" with ?? as wildcard, or plain text after "'". */
+  magic?: { at?: number; is: string }[];
+  /** Only when magic is not enough (ZIP or XML based files): look at the first 64 KB. Must be fast and never throw. */
+  sniff?: (head: Bytes, name: string) => boolean;
+  /** ZIP, gzip and friends: a box that other types come in. Anything that knows what is inside wins. */
+  wrapper?: boolean;
+  /** Exact file names, e.g. ["Dockerfile"]. */
+  names?: string[];
+}
+
+export interface Input {
+  name: string;               // "drawing.dwg"
+  ext: string;                // "dwg"
+  bytes: Bytes;
+  /** A file next to this one (shapefile parts, .mtl, .bin). Null when there is none. */
+  sibling(name: string): Promise<Bytes | null>;
+}
+
+export interface Blobby { type: string; data: Bytes }
+export interface Bitmap { w: number; h: number; rgba?: Uint8Array | Uint8ClampedArray; blob?: Blobby }
+export type Cell = string | number | boolean | null;
+export interface Page { w: number; h: number; svg?: string; image?: Bitmap; html?: string; name?: string }
+/** Colours are sRGB 0..1. Texture row 0 is v = 0, as in glTF (flip v for OBJ). matrix is column-major. lines: pairs of points. y-up models face +z, z-up models face -y. Subtract the origin of map-scale coordinates before Float32Array. size: CSS pixels, or model units when under 1. */
+export interface Mesh {
+  positions: Float32Array;    // xyz triplets
+  indices?: Uint32Array; normals?: Float32Array; uvs?: Float32Array;
+  colors?: Float32Array;      // rgb per vertex, 0..1
+  color?: [number, number, number]; opacity?: number; metal?: number; rough?: number;
+  texture?: Bitmap; matrix?: number[]; name?: string;
+  mode?: 'triangles' | 'lines' | 'points'; size?: number;
+}
+export interface Entry { path: string; size?: number; dir?: boolean; date?: number; encrypted?: boolean }
+export type Json = null | boolean | number | string | Json[] | { [k: string]: Json };
+
+export type View =
+  | { kind: 'image'; w: number; h: number; rgba?: Uint8Array | Uint8ClampedArray; blob?: Blobby; frames?: { rgba: Uint8Array | Uint8ClampedArray; ms: number }[]; pixelated?: boolean; aspect?: number }   // aspect: pixel width / height
+  | { kind: 'pages'; pages: Page[] }                                            // paper: scrolls down
+  | { kind: 'pages'; count: number; size: [number, number] }                    // same, but each page is asked for with Opened.page(i)
+  | { kind: 'boards'; boards: (Page & { x: number; y: number; page?: string })[]; background?: string }   // infinite canvas: Figma, CAD, maps of screens
+  | { kind: 'text'; text: string; lang?: string; wrap?: boolean }               // lang: a Shiki language id
+  | { kind: 'doc'; html: string; css?: string; images?: Record<string, Blobby> }  // flowing document; <img src="img:key"> reads from images
+  | { kind: 'table'; sheets: { name: string; rows: Cell[][]; header?: boolean; widths?: number[]; total?: number }[] }
+  | { kind: 'mesh'; meshes: Mesh[]; up?: 'y' | 'z' }
+  | { kind: 'molecule'; atoms: { el: string; x: number; y: number; z: number; chain?: string; res?: string; ca?: boolean }[]; bonds?: [number, number, number?][]; ribbon?: boolean }
+  | { kind: 'volume'; w: number; h: number; d: number; data: Int16Array | Uint16Array | Uint8Array | Float32Array; spacing?: [number, number, number]; window?: [number, number]; invert?: boolean }   // window: [centre, width]; row 0 is the front of the body, slice 0 the lowest
+  | { kind: 'audio'; blob?: Blobby; rate?: number; channels?: Float32Array[]; art?: Bitmap; title?: string; artist?: string }
+  | { kind: 'notes'; tracks: { name?: string; notes: { t: number; d: number; n: number; v: number }[]; drum?: boolean; program?: number }[]; length: number }   // seconds, MIDI note numbers, 0..1
+  | { kind: 'video'; blob: Blobby }
+  | { kind: 'signal'; channels: { name: string; unit?: string; rate: number; data: Float32Array }[]; start?: number }
+  | { kind: 'chart'; series: { name?: string; x: Float64Array | Float32Array; y: Float64Array | Float32Array }[]; x?: string; y?: string; flip?: boolean; bars?: boolean }
+  | { kind: 'map'; features: { type: 'point' | 'line' | 'polygon'; coords: number[][][]; name?: string; props?: Record<string, Cell>; color?: string }[]; projected?: boolean }   // rings or parts of [x, y]; lon/lat unless projected
+  | { kind: 'tree'; root: Json; }
+  | { kind: 'files'; entries: Entry[] }                                         // archives and disks: entries open with Opened.read(path)
+  | { kind: 'font'; blob?: Blobby; name: string; glyphs?: { d: string; w: number; code?: number }[]; em?: number; up?: boolean; bitmapGlyphs?: Bitmap[] }
+  | { kind: 'mail'; from?: string; to?: string; subject?: string; date?: string; html?: string; text?: string; attachments?: Entry[] }
+  | { kind: 'cards'; cards: { title?: string; lines: [string, string][]; image?: Bitmap }[] }   // contacts, events, saves, certificates: few facts, well set
+  | { kind: 'hex'; note?: string };
+
+/** What open() returns. Functions stay in the worker; views reach them through ctx.call. */
+export interface Opened {
+  view: View;
+  /** Small true facts, shown only when asked for: { Camera: "Canon EOS R5" } */
+  facts?: Record<string, string | number | undefined>;
+  read?(path: string): Promise<Bytes> | Bytes;
+  page?(i: number): Promise<Page> | Page;
+  /** Other ways to see the same file, e.g. the source of an SVG. */
+  also?: { name: string; view: View }[];
+}
+
+export type Open = (id: string, input: Input) => Promise<Opened> | Opened;

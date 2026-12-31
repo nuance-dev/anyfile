@@ -1,0 +1,23 @@
+; A fragment shader that paints everything one colour
+               OpCapability Shader
+          %1 = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %colour
+               OpExecutionMode %main OriginUpperLeft
+               OpName %main "main"
+               OpName %colour "colour"
+               OpDecorate %colour Location 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+      %float = OpTypeFloat 32
+    %v4float = OpTypeVector %float 4
+%_ptr_Output_v4float = OpTypePointer Output %v4float
+     %colour = OpVariable %_ptr_Output_v4float Output
+    %float_1 = OpConstant %float 1
+  %float_0_2 = OpConstant %float 0.2
+        %red = OpConstantComposite %v4float %float_1 %float_0_2 %float_0_2 %float_1
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+               OpStore %colour %red
+               OpReturn
+               OpFunctionEnd

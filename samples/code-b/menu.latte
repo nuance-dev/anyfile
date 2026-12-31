@@ -1,0 +1,26 @@
+{templateType App\MenuTemplate}
+{layout '@layout.latte'}
+
+{block title}Lunch{/block}
+
+{block content}
+    <h1 n:inner-foreach="$days as $day">{$day->name|capitalize}</h1>
+
+    <table n:if="$dishes">
+        <tr n:foreach="$dishes as $dish" n:class="$dish->vegan ? vegan, $iterator->odd ? odd">
+            <td>{$dish->name}</td>
+            <td>{$dish->price|number:2} €</td>
+            <td><a n:href="Order:add $dish->id" n:tag-if="$user->isLoggedIn()">Order</a></td>
+        </tr>
+    </table>
+
+    {* Shown when the kitchen is closed *}
+    {if !$dishes}
+        <p>The kitchen is closed until {$opens|date:'j. n. Y'}.</p>
+    {/if}
+
+    {define chart, array $values}
+        {foreach $values as $v}<i style="height: {$v}%"></i>{/foreach}
+    {/define}
+    {include chart, values: $visits}
+{/block}

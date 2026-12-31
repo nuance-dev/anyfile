@@ -1,0 +1,13 @@
+{
+	// Snippets for this project
+	"New test": {
+		"scope": "typescript,javascript",
+		"prefix": "test",
+		"body": ["test('${1:it works}', () => {", "\texpect(${2:value}).toBe(${3|true,false,null|});", "});", "$0"],
+		"description": "A test with one check"
+	},
+	"File heading": {
+		"prefix": ["head", "header"],
+		"body": ["// ${TM_FILENAME}, written on ${CURRENT_DATE}", "$0"]
+	}
+}

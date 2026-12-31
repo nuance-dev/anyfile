@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<modsCollection xmlns="http://www.loc.gov/mods/v3">
+  <mods version="3.7">
+    <titleInfo><nonSort>The</nonSort><title>voyage of the Beagle</title></titleInfo>
+    <name type="personal"><namePart type="family">Darwin</namePart><namePart type="given">Charles</namePart><role><roleTerm type="text">author</roleTerm></role></name>
+    <typeOfResource>text</typeOfResource><genre>Travel writing</genre>
+    <originInfo><place><placeTerm type="text">London</placeTerm></place><publisher>Henry Colburn</publisher><dateIssued>1839</dateIssued></originInfo>
+    <language><languageTerm type="text">English</languageTerm></language>
+    <physicalDescription><extent>615 pages, illustrated</extent></physicalDescription>
+    <abstract>A naturalist's journal of five years around the world, with the birds, rocks and people he met.</abstract>
+    <subject><topic>Natural history</topic></subject><subject><geographic>South America</geographic><topic>Description and travel</topic></subject>
+  </mods>
+  <mods version="3.7">
+    <titleInfo><title>Map of the Galápagos Islands</title></titleInfo>
+    <name type="corporate"><namePart>Hydrographic Office</namePart><role><roleTerm type="text">cartographer</roleTerm></role></name>
+    <typeOfResource>cartographic</typeOfResource><originInfo><dateIssued>1841</dateIssued></originInfo>
+    <physicalDescription><extent>1 map, 47 x 62 cm</extent></physicalDescription>
+    <identifier type="local">MAP-1841-07</identifier><location><shelfLocator>Map case 4</shelfLocator></location>
+  </mods>
+</modsCollection>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob: data:; font-src 'self' blob: data:; connect-src 'self' blob: data: ipc: http://ipc.localhost; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Anyfile</title>
+<meta name="description" content="Opens any file.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101011" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="./icons/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="Anyfile"><meta name="mobile-web-app-capable" content="yes">
+<script src="./old.js" defer></script>
+<link rel="stylesheet" href="/src/app.css">
+</head>
+<body>
+<main id="stage"></main>
+<noscript>Anyfile needs JavaScript, which is turned off here.</noscript>
+<script type="module" src="/src/app.ts"></script>
+</body>
+</html>

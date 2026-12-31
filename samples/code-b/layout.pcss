@@ -1,0 +1,31 @@
+@import "tailwindcss/base";
+@custom-media --wide (width >= 60rem);
+@custom-selector :--heading h1, h2, h3;
+
+:root {
+  --ink: oklch(0.25 0.02 260);
+  --accent: color-mod(var(--ink) blend(orange 60%));
+}
+
+:--heading {
+  color: var(--ink);
+  text-wrap: balance;
+
+  & + p { margin-block-start: 0.4em; }
+}
+
+.sidebar {
+  @apply sticky top-4 rounded-xl p-6;
+  display: none;
+
+  @media (--wide) { display: block; }
+
+  &:has(> nav[open]) {
+    outline: 2px solid var(--accent);
+  }
+}
+
+@define-mixin icon $name, $size: 24px {
+  background: url("icons/$name.svg") center / $size no-repeat;
+}
+.search { @mixin icon search, 20px; }

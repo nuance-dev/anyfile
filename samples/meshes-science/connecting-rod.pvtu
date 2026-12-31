@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<VTKFile type="PUnstructuredGrid" version="0.1" byte_order="LittleEndian">
+  <PUnstructuredGrid GhostLevel="0">
+    <PPointData Scalars="Stress">
+      <PDataArray type="Float32" Name="Stress"/>
+    </PPointData>
+    <PPoints>
+      <PDataArray type="Float32" NumberOfComponents="3"/>
+    </PPoints>
+    <Piece Source="_rod/_0.vtu"/>
+    <Piece Source="_rod/_1.vtu"/>
+    <Piece Source="_rod/_2.vtu"/>
+  </PUnstructuredGrid>
+</VTKFile>

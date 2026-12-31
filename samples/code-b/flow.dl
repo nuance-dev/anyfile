@@ -1,0 +1,23 @@
+// Which variables can point where? A small analysis
+.type Var <: symbol
+.type Object <: symbol
+
+.decl new(v: Var, o: Object)
+.decl assign(to: Var, from: Var)
+.decl store(base: Var, field: symbol, from: Var)
+.decl load(to: Var, base: Var, field: symbol)
+.input new, assign, store, load
+
+.decl points_to(v: Var, o: Object)
+.decl heap(o: Object, field: symbol, target: Object)
+
+points_to(v, o) :- new(v, o).
+points_to(v, o) :- assign(v, w), points_to(w, o).
+heap(o, f, t)   :- store(b, f, v), points_to(b, o), points_to(v, t).
+points_to(v, t) :- load(v, b, f), points_to(b, o), heap(o, f, t).
+
+.decl alias(a: Var, b: Var)
+alias(a, b) :- points_to(a, o), points_to(b, o), a < b.
+
+.output alias(IO=file, delimiter=",")
+.printsize points_to

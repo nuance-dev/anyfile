@@ -1,0 +1,74 @@
+// Boards kept as JSON: tscircuit's circuit JSON and EasyEDA's standard files.
+import type { Input, Opened } from '../../core/types.ts';
+import { decodeText } from '../../core/bytes.ts';
+import { arc, Ink, ngon, oval, place, rings, rrect, turn, type Pt } from './ink.ts';
+import { show, type Hole } from './board.ts';
+
+type Any = Record<string, unknown>;
+const json = (b: Uint8Array): unknown => { try { return JSON.parse(decodeText(b)); } catch { throw new Error('This file is damaged: its JSON stops making sense.'); } };
+const pair = (): [Ink, Ink] => [new Ink(), new Ink()];
+
+export function circuitJson({ bytes }: Input): Opened {
+  let j = json(bytes); if (j && typeof j === 'object' && !Array.isArray(j)) j = (j as Any).circuitJson ?? (j as Any).circuit_json; if (!Array.isArray(j) || !j.some(e => typeof (e as Any)?.type === 'string' && /^(source|pcb|schematic)_/.test((e as Any).type as string))) throw new Error('This is not a tscircuit file.');
+  const list = j.filter((e): e is Any => !!e && typeof e === 'object'), n = (e: Any, k: string, or = 0) => typeof e[k] === 'number' && Number.isFinite(e[k]) ? e[k] as number : or, s = (e: Any, k: string) => typeof e[k] === 'string' ? e[k] as string : '', P = (q: unknown): Pt => [n((q ?? {}) as Any, 'x'), -n((q ?? {}) as Any, 'y')], route = (q: unknown) => Array.isArray(q) ? q.map(P) : [];
+  if (!list.some(e => /^pcb_(board|smtpad|trace|plated_hole)$/.test(s(e, 'type')))) throw new Error('This circuit has no board yet, only its parts.');
+  const board = list.find(e => e.type === 'pcb_board') ?? {}, layers = ['top', ...Array.from({ length: Math.max(0, Math.min(30, n(board, 'num_layers', 2)) - 2) }, (_, i) => `inner${i + 1}`), 'bottom'], inks = new Map(layers.map(l => [l, new Ink()])), cu = (l: string) => inks.get(l) ?? new Ink(), silk = pair(), mask = pair(), paste = pair(), side = (l: string) => l === 'bottom' ? 1 : 0, holes: Hole[] = [], outline: Pt[][] = [];
+  for (const b of list) if (b.type === 'pcb_board' || b.type === 'pcb_panel' && !list.some(e => e.type === 'pcb_board')) { const o = route(b.outline), c = P(b.center), w = n(b, 'width'), h = n(b, 'height'); if (o.length > 2) outline.push(o); else if (w > 0 && h > 0) outline.push(place(b.shape === 'circle' ? ngon(w, 90) : rrect(w, h, n(b, 'border_radius')), c[0], c[1])); }
+  const form = (e: Any, w: number, h: number): Pt[] => { const [x, y] = P(e), deg = n(e, 'ccw_rotation'), r = n(e, 'corner_radius', n(e, 'rect_border_radius')); return place(/circle/.test(s(e, 'shape')) && !(n(e, 'width') > 0) ? ngon(w, 40) : /pill|oval/.test(s(e, 'shape')) ? oval(w, h) : rrect(w, h, r), x, y, deg); };
+  const bare = (e: Any) => e.is_covered_with_solder_mask !== true, slot = (e: Any, w: number, h: number, plated: boolean, deg = n(e, 'hole_ccw_rotation', n(e, 'ccw_rotation'))) => { const [x0, y0] = P(e), x = x0 + n(e, 'hole_offset_x'), y = y0 - n(e, 'hole_offset_y'), d = Math.min(w, h), k = Math.abs(w - h) / 2, a = turn(w > h ? k : 0, w > h ? 0 : k, deg); if (d > 0) holes.push({ x: x - a[0], y: y - a[1], d, to: k > .001 ? [x + a[0], y + a[1]] : undefined, plated }); };
+  for (const e of list) {
+    const l = s(e, 'layer') || 'top', ink = cu(l), i = side(l); switch (e.type) {
+      case 'pcb_smtpad': case 'pcb_solder_paste': { const d = n(e, 'radius') * 2, w = n(e, 'width', d), h = n(e, 'height', d), p = e.shape === 'polygon' ? route(e.points) : form(e, w, h); if (e.type === 'pcb_solder_paste') paste[i].fill(p); else { ink.fill(p); if (bare(e)) mask[i].fill(p, [], .05); } break; }
+      case 'pcb_plated_hole': { const od = n(e, 'outer_diameter'), w = n(e, 'rect_pad_width', n(e, 'outer_width', od)), h = n(e, 'rect_pad_height', n(e, 'outer_height', od)), sq = /rect_pad/.test(s(e, 'shape')), p = e.shape === 'hole_with_polygon_pad' ? route(e.pad_outline).map(q => [q[0] + P(e)[0], q[1] + P(e)[1]] as Pt) : sq ? place(rrect(w, h, n(e, 'rect_border_radius')), ...P(e), n(e, 'rect_ccw_rotation', n(e, 'ccw_rotation'))) : form(e, w, h), hd = n(e, 'hole_diameter'); for (const k of inks.values()) k.fill(p); if (bare(e)) for (const m of mask) m.fill(p, [], .05); slot(e, n(e, 'hole_width', hd), n(e, 'hole_height', hd), true); break; }
+      case 'pcb_hole': slot(e, n(e, 'hole_width', n(e, 'hole_diameter')), n(e, 'hole_height', n(e, 'hole_diameter')), false); break;
+      case 'pcb_via': { const [x, y] = P(e); for (const k of inks.values()) k.dot(x, y, n(e, 'outer_diameter', .6) / 2); holes.push({ x, y, d: n(e, 'hole_diameter', .3), plated: true, tented: true }); break; }
+      case 'pcb_trace': { const r = Array.isArray(e.route) ? (e.route as Any[]) : [], vias = list.some(v => v.type === 'pcb_via'); let run: Pt[] = [], on = '', w = .15; const end = () => { if (run.length > 1) cu(on).line(run, w); run = []; }; for (const q of r) { if (q.route_type === 'via') { const [x, y] = P(q); run.push([x, y]); end(); if (!vias) { for (const k of inks.values()) k.dot(x, y, .3); holes.push({ x, y, d: .3, plated: true, tented: true }); } on = s(q, 'to_layer') || on; run = [[x, y]]; continue; } const ly = s(q, 'layer') || on, qw = n(q, 'width', w); if (run.length && (ly !== on || Math.abs(qw - w) > 1e-6)) { if (ly === on) run.push(P(q)); end(); } on = ly; w = qw; run.push(P(q)); } end(); break; }
+      case 'pcb_copper_pour': { const shape = e.shape, b = (e.brep_shape ?? {}) as Any, ring = (r: unknown): Pt[] => { const v = ((r ?? {}) as Any).vertices; return route(v); }; if (shape === 'brep') ink.fill(ring(b.outer_ring), Array.isArray(b.inner_rings) ? b.inner_rings.map(ring) : []); else if (shape === 'polygon') ink.fill(route(e.points)); else { const c = P(e.center ?? e); ink.fill(place(rrect(n(e, 'width'), n(e, 'height'), 0), c[0], c[1], n(e, 'rotation'))); } if (e.covered_with_solder_mask === false) mask[i].take(ink); break; }
+      case 'pcb_cutout': { const c = P(e.center); if (e.shape === 'polygon') outline.push(route(e.points)); else if (e.shape === 'circle') outline.push(place(ngon(2 * n(e, 'radius'), 60), c[0], c[1])); else outline.push(place(rrect(n(e, 'width'), n(e, 'height'), n(e, 'corner_radius')), c[0], c[1], n(e, 'rotation', n(e, 'ccw_rotation')))); break; }
+      case 'pcb_silkscreen_path': silk[i].line(route(e.route), n(e, 'stroke_width', .1)); break; case 'pcb_silkscreen_line': silk[i].line([[n(e, 'x1'), -n(e, 'y1')], [n(e, 'x2'), -n(e, 'y2')]], n(e, 'stroke_width', .1)); break;
+      case 'pcb_silkscreen_circle': { const c = P(e.center), p = place(ngon(2 * n(e, 'radius'), 60), c[0], c[1]); if (e.is_filled) silk[i].fill(p); else silk[i].line(p, n(e, 'stroke_width', .1), true); break; } case 'pcb_silkscreen_rect': { const c = P(e.center), p = place(rrect(n(e, 'width'), n(e, 'height'), n(e, 'corner_radius')), c[0], c[1], n(e, 'ccw_rotation')); if (e.is_filled) silk[i].fill(p); else silk[i].line(p, n(e, 'stroke_width', .1), true); break; }
+      case 'pcb_silkscreen_text': case 'pcb_copper_text': { const h = n(e, 'font_size', 1) * .72, a = s(e, 'anchor_alignment'), [x, y] = P(e.anchor_position); (e.type === 'pcb_copper_text' ? ink : silk[i]).words(s(e, 'text'), x, y, { w: h, h, pen: h / 7, deg: n(e, 'ccw_rotation'), hj: /left/.test(a) ? -1 : /right/.test(a) ? 1 : 0, vj: /top/.test(a) ? -1 : /bottom/.test(a) ? 1 : 0, mirror: i === 1 }); break; }
+    }
+  }
+  const name = list.find(e => e.type === 'source_project_metadata');
+  return show({ outline, copper: layers.map((l, i) => ({ name: i === 0 ? 'Top copper' : i === layers.length - 1 ? 'Bottom copper' : `Inner copper ${i}`, ink: cu(l) })), mask, silk, paste, holes, look: { mask: s(board, 'solder_mask_color') || undefined, silk: s(board, 'silkscreen_color') || undefined }, facts: { Title: name && s(name, 'name') || undefined, Parts: list.filter(e => e.type === 'pcb_component').length || undefined, Nets: list.filter(e => e.type === 'source_net').length || undefined } });
+}
+
+const U = .254;
+/** An SVG path in EasyEDA's units as runs of points. */
+function trace(d: string, ox: number, oy: number): { p: Pt[]; shut: boolean }[] {
+  const out: { p: Pt[]; shut: boolean }[] = [], t = d.match(/[a-zA-Z]|-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?/g) ?? []; let i = 0, c = '', x = 0, y = 0, cur: { p: Pt[]; shut: boolean } | null = null; const n = () => parseFloat(t[i++] ?? '') || 0, q = (a: number, b: number): Pt => [(a - ox) * U, (b - oy) * U];
+  while (i < t.length) {
+    if (/[a-z]/i.test(t[i])) c = t[i++]; const r = c >= 'a', C = c.toUpperCase(), bx = r ? x : 0, by = r ? y : 0; if (C === 'Z') { if (cur) cur.shut = true; c = ''; continue; } if (!C) { i++; continue; }
+    if (C === 'M') { x = bx + n(); y = by + n(); out.push(cur = { p: [q(x, y)], shut: false }); c = r ? 'l' : 'L'; continue; } if (!cur) out.push(cur = { p: [q(x, y)], shut: false });
+    if (C === 'L') { x = bx + n(); y = by + n(); cur.p.push(q(x, y)); } else if (C === 'H') { x = bx + n(); cur.p.push(q(x, y)); } else if (C === 'V') { y = by + n(); cur.p.push(q(x, y)); }
+    else if (C === 'C' || C === 'Q') { const v = Array.from({ length: C === 'C' ? 6 : 4 }, n), X = v[v.length - 2] + bx, Y = v[v.length - 1] + by, a = C === 'C' ? [v[0] + bx, v[1] + by, v[2] + bx, v[3] + by] : [x + (v[0] + bx - x) * 2 / 3, y + (v[1] + by - y) * 2 / 3, X + (v[0] + bx - X) * 2 / 3, Y + (v[1] + by - Y) * 2 / 3]; for (let k = 1; k <= 12; k++) { const s = k / 12, m = 1 - s; cur.p.push(q(m ** 3 * x + 3 * m * m * s * a[0] + 3 * m * s * s * a[2] + s ** 3 * X, m ** 3 * y + 3 * m * m * s * a[1] + 3 * m * s * s * a[3] + s ** 3 * Y)); } x = X; y = Y; }
+    else if (C === 'A') { let R = Math.abs(n()); n(); n(); const big = n() !== 0, cw = n() !== 0, X = bx + n(), Y = by + n(), h = Math.hypot(X - x, Y - y) / 2; if (h > 1e-9 && R > 0) { R = Math.max(R, h); const m = Math.sqrt(R * R - h * h) * (big === cw ? -1 : 1), cx = (x + X) / 2 - (Y - y) / (2 * h) * m, cy = (y + Y) / 2 + (X - x) / (2 * h) * m, a = Math.atan2(y - cy, x - cx); let s = Math.atan2(Y - cy, X - cx) - a; if (cw && s < 0) s += 2 * Math.PI; if (!cw && s > 0) s -= 2 * Math.PI; for (const z of arc(cx, cy, R, a, s).slice(1)) cur.p.push(q(z[0], z[1])); } x = X; y = Y; } else i++;
+  }
+  return out;
+}
+export function easyEda({ bytes }: Input): Opened {
+  let j = json(bytes) as Any; if (!Array.isArray(j?.shape) && j?.dataStr) j = (typeof j.dataStr === 'string' ? json(new TextEncoder().encode(j.dataStr)) : j.dataStr) as Any; if (!Array.isArray(j?.shape)) throw new Error('This is not an EasyEDA board.');
+  const cv = String(j.canvas ?? '').split('~'), ox = parseFloat(cv[16]) || 0, oy = parseFloat(cv[17]) || 0, inner = (Array.isArray(j.layers) ? j.layers : []).map(l => String(l).split('~')).filter(l => +l[0] >= 21 && +l[0] <= 52 && l[5] === 'true').map(l => +l[0]);
+  const inks = new Map<number, Ink>(), at = (l: number) => { let k = inks.get(l); if (!k) inks.set(l, k = new Ink()); return k; }, holes: Hole[] = [], edges: Pt[][] = [], cu = [1, ...inner, 2], N = (v?: string) => parseFloat(v ?? '') || 0, X = (v?: string) => (N(v) - ox) * U, Y = (v?: string) => (N(v) - oy) * U, xy = (v = ''): Pt[] => { const a = v.trim().split(/[\s,]+/).map(Number), o: Pt[] = []; for (let i = 0; i + 1 < a.length; i += 2) o.push([(a[i] - ox) * U, (a[i + 1] - oy) * U]); return o; }; let parts = 0;
+  const pen = (layer: number, p: Pt[], w: number, shut = false) => { if (!p.length) return; if (layer === 10) edges.push(shut ? [...p, p[0]] : p); else if (layer === 11) for (const c of cu) at(c).line(p, w, shut); else at(layer).line(p, w, shut); };
+  const bore = (x: number, y: number, d: number, long: number, deg: number, pts: Pt[], plated: boolean, tented = false) => { if (!(d > 0)) return; if (pts.length > 1) holes.push({ x: pts[0][0], y: pts[0][1], d, to: pts[1], plated }); else if (long > d + .001) { const a = turn(0, (long - d) / 2, deg); holes.push({ x: x - a[0], y: y - a[1], d, to: [x + a[0], y + a[1]], plated }); } else holes.push({ x, y, d, plated, tented }); };
+  const draw = (raw: string, deep = 0) => {
+    const a = raw.split('~'); switch (a[0]) {
+      case 'LIB': if (deep < 4) { parts++; for (const s of raw.split('#@$').slice(1)) draw(s, deep + 1); } break;
+      case 'TRACK': pen(+a[2], xy(a[4]), N(a[1]) * U); break; case 'ARC': for (const t of trace(a[4] ?? '', ox, oy)) pen(+a[2], t.p, N(a[1]) * U); break;
+      case 'CIRCLE': { const p = place(ngon(2 * N(a[3]) * U, 72), X(a[1]), Y(a[2])); pen(+a[5], p, N(a[4]) * U, true); break; }
+      case 'RECT': { const x = X(a[1]), y = Y(a[2]), w = N(a[3]) * U, h = N(a[4]) * U, p: Pt[] = [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], l = +a[5]; if (l === 10 || a[9] === 'none') pen(l, p, N(a[8]) * U, true); else for (const c of l === 11 ? cu : [l]) at(c).fill(p, [], N(a[8]) * U / 2); break; }
+      case 'TEXT': if (a[12] !== 'none') for (const t of trace(a[11] ?? '', ox, oy)) { const w = N(a[4]) * U; if (w > 0) pen(+a[7], t.p, w, t.shut); else if (t.p.length > 2) at(+a[7]).fill(t.p); } break;
+      case 'SOLIDREGION': { const l = +a[1], t = trace(a[3] ?? '', ox, oy).map(r => r.p).filter(p => p.length > 2); if (a[4] === 'cutout') break; if (a[4] === 'npth') { edges.push(...t.map(p => [...p, p[0]])); break; } if (t.length) for (const c of l === 11 ? cu : [l]) at(c).fill(t[0], t.slice(1)); break; }
+      case 'COPPERAREA': { let f: unknown; try { f = JSON.parse(a[10] || '[]'); } catch { f = []; } if (Array.isArray(f)) for (const g of f) { const t = (Array.isArray(g) ? g : [g]).flatMap(d => trace(String(d), ox, oy)).map(r => r.p).filter(p => p.length > 2); if (t.length) at(+a[2]).fill(t[0], t.slice(1)); } break; }
+      case 'VIA': { const x = X(a[1]), y = Y(a[2]), r = N(a[3]) * U / 2; for (const c of cu) at(c).dot(x, y, r); holes.push({ x, y, d: 2 * N(a[5]) * U, plated: true, tented: true }); break; } case 'HOLE': bore(X(a[1]), Y(a[2]), 2 * N(a[3]) * U, 0, 0, [], false); break;
+      case 'PAD': {
+        const x = X(a[2]), y = Y(a[3]), w = N(a[4]) * U, h = N(a[5]) * U, l = +a[6], deg = N(a[11]), pts = xy(a[10]), p = a[1] === 'POLYGON' && pts.length > 2 || a[1] === 'RECT' && pts.length === 4 ? pts : place(a[1] === 'ELLIPSE' ? w === h ? ngon(w, 48) : oval(w, h) : a[1] === 'OVAL' ? oval(w, h) : rrect(w, h, 0), x, y, deg), d = 2 * N(a[9]) * U, grow = (a[18] ? N(a[18]) : .2) * U; if (deep > 5) break;
+        for (const c of l === 11 ? cu : [l]) at(c).fill(p); if (l === 1 || l === 11) at(7).fill(p, [], grow); if (l === 2 || l === 11) at(8).fill(p, [], grow); if (l === 1 || l === 2) at(l + 4).fill(p); bore(x, y, d, N(a[13]) * U, deg, xy(a[14]), a[15] !== 'N'); break;
+      }
+    }
+  };
+  for (const s of j.shape as unknown[]) if (typeof s === 'string') draw(s); const g = (l: number) => at(l);
+  return show({ outline: rings(edges), copper: cu.map((c, i) => ({ name: i === 0 ? 'Top copper' : i === cu.length - 1 ? 'Bottom copper' : `Inner copper ${i}`, ink: g(c) })), mask: [g(7), g(8)], silk: [g(3), g(4)], paste: [g(5), g(6)], holes, more: [{ name: 'Notes', ink: g(12) }], facts: { Parts: parts || undefined } });
+}

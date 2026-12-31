@@ -1,0 +1,17 @@
+[
+ { "file": "SA10091.vc1", "url": "https://fate-suite.ffmpeg.org/vc1/SA10091.vc1", "license": "not stated, tests only" },
+ { "file": "SMM0015.rcv", "url": "https://fate-suite.ffmpeg.org/vc1/SMM0015.rcv", "license": "not stated, tests only" },
+ { "file": "vts.profile-main.drc", "url": "https://fate-suite.ffmpeg.org/dirac/vts.profile-main.drc", "license": "not stated, tests only" },
+ { "file": "witchblade-51kbps.nsv", "url": "https://fate-suite.ffmpeg.org/nsv/witchblade-51kbps.nsv", "license": "not stated, tests only" },
+ { "file": "spygames-2MB.rmvb", "url": "https://fate-suite.ffmpeg.org/real/spygames-2MB.rmvb", "license": "not stated, tests only" },
+ { "file": "law-and-order-partial.wtv", "url": "https://fate-suite.ffmpeg.org/wtv/law-and-order-partial.wtv", "license": "not stated, tests only" },
+ { "file": "svq3-Vertical400kbit.mov", "url": "https://fate-suite.ffmpeg.org/svq3/Vertical400kbit.sorenson3.mov", "license": "not stated, tests only" },
+ { "file": "indeo41.avi", "url": "https://fate-suite.ffmpeg.org/iv41/indeo41-partial.avi", "license": "not stated, tests only" },
+ { "file": "cinepak.avi", "url": "https://fate-suite.ffmpeg.org/cvid/laracroft-cinepak-partial.avi", "license": "not stated, tests only" },
+ { "file": "prores.mov", "url": "https://fate-suite.ffmpeg.org/prores/Sequence_1-Apple_ProRes_422.mov", "license": "not stated, tests only" },
+ { "file": "xdcam.mxf", "url": "https://fate-suite.ffmpeg.org/mxf/C0023S01.mxf", "license": "not stated, tests only" },
+ { "file": "tape.dv", "url": "https://samples.ffmpeg.org/DV-raw/small_test2.dv", "license": "not stated, tests only" },
+ { "file": "mpeg-in-ogm.ogm", "url": "https://samples.ffmpeg.org/ogg/mpeg-in-ogm.ogm", "license": "not stated, tests only" },
+ { "file": "PVA_test-partial.pva", "url": "https://fate-suite.ffmpeg.org/pva/PVA_test-partial.pva", "license": "not stated, tests only" },
+ { "file": "camcorder.mod", "url": "https://samples.ffmpeg.org/camera-dvr/Example_JVC_MOD_VIDEO.MOD", "license": "not stated, tests only" }
+]

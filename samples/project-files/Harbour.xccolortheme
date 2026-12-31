@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>DVTFontAndColorVersion</key>
+	<integer>1</integer>
+	<key>DVTSourceTextBackground</key>
+	<string>0.98 0.976 0.957 1</string>
+	<key>DVTSourceTextCurrentLineHighlightColor</key>
+	<string>0.945 0.937 0.902 1</string>
+	<key>DVTSourceTextInsertionPointColor</key>
+	<string>0.878 0.353 0.2 1</string>
+	<key>DVTSourceTextSelectionColor</key>
+	<string>0.796 0.875 0.937 1</string>
+	<key>DVTSourceTextSyntaxColors</key>
+	<dict>
+		<key>xcode.syntax.comment</key>
+		<string>0.541 0.565 0.592 1</string>
+		<key>xcode.syntax.declaration.type</key>
+		<string>0.541 0.361 0.059 1</string>
+		<key>xcode.syntax.identifier.constant</key>
+		<string>0.439 0.271 0.702 1</string>
+		<key>xcode.syntax.identifier.function</key>
+		<string>0.075 0.392 0.682 1</string>
+		<key>xcode.syntax.identifier.variable</key>
+		<string>0.055 0.447 0.447 1</string>
+		<key>xcode.syntax.identifier.variable.system</key>
+		<string>0.055 0.447 0.447 1</string>
+		<key>xcode.syntax.keyword</key>
+		<string>0.761 0.247 0.125 1</string>
+		<key>xcode.syntax.number</key>
+		<string>0.439 0.271 0.702 1</string>
+		<key>xcode.syntax.plain</key>
+		<string>0.133 0.157 0.184 1</string>
+		<key>xcode.syntax.string</key>
+		<string>0.184 0.451 0.231 1</string>
+	</dict>
+	<key>DVTSourceTextSyntaxFonts</key>
+	<dict>
+		<key>xcode.syntax.comment</key>
+		<string>SFMono-RegularItalic - 13.0</string>
+		<key>xcode.syntax.keyword</key>
+		<string>SFMono-Semibold - 13.0</string>
+		<key>xcode.syntax.plain</key>
+		<string>SFMono-Regular - 13.0</string>
+	</dict>
+</dict>
+</plist>

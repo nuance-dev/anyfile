@@ -1,0 +1,14 @@
+CACHE MANIFEST
+# version 7, 2026-12-12
+
+CACHE:
+/
+/style.css
+/plates/jellyfish.jpg
+/plates/orchids.jpg
+
+NETWORK:
+/search
+
+FALLBACK:
+/plates/ /offline.html

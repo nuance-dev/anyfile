@@ -1,0 +1,32 @@
+MODULE Shop;
+
+REQUIRE Authentication, Time;
+NAMESPACE Shop;
+
+CLASS Product 'Product';
+name 'Name' = DATA ISTRING[100] (Product) IN id NONULL;
+price 'Price' = DATA NUMERIC[10,2] (Product);
+
+CLASS Order 'Order';
+date 'Date' = DATA DATE (Order) NONULL;
+quantity 'Quantity' = DATA INTEGER (Order, Product);
+
+sum 'Sum' (Order o) = GROUP SUM quantity(o, Product p) * price(p);
+
+CONSTRAINT quantity(Order o, Product p) < 0
+    MESSAGE 'You cannot order less than nothing';
+
+FORM order 'Order'
+    OBJECTS o = Order PANEL
+    PROPERTIES(o) date, READONLY sum
+
+    OBJECTS p = Product
+    PROPERTIES(p) READONLY name, READONLY price
+    PROPERTIES quantity(o, p)
+
+    EDIT Order OBJECT o
+;
+
+WHEN SET(date(Order o)) DO {
+    MESSAGE 'A new order: ' + STRING(sum(o));
+}

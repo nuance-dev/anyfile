@@ -1,0 +1,29 @@
+Bootstrap: docker
+From: debian:12-slim
+
+%labels
+    Version 1.4
+    Purpose "Read alignment"
+
+%environment
+    export LC_ALL=C.UTF-8
+    export PATH=/opt/tools/bin:$PATH
+
+%post
+    apt-get update
+    apt-get install -y --no-install-recommends bwa samtools python3
+    rm -rf /var/lib/apt/lists/*
+
+%files
+    scripts/align.sh /opt/tools/bin/align
+
+%runscript
+    exec align "$@"
+
+%test
+    bwa 2>&1 | grep -q Version
+    samtools --version
+
+%help
+    Aligns reads to a genome and sorts the result.
+        ./analysis.sif reads.fastq genome.fa > out.bam

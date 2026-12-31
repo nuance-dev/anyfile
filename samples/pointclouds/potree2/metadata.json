@@ -1,0 +1,74 @@
+{
+ "version": "2.0",
+ "name": "lion",
+ "description": "",
+ "points": 11501,
+ "projection": "",
+ "hierarchy": {
+  "firstChunkSize": 418,
+  "stepSize": 4,
+  "depth": 3
+ },
+ "offset": [
+  -0.748212993144989,
+  -2.77640599822998,
+  2.55482128334045
+ ],
+ "scale": [
+  0.001,
+  0.001,
+  0.001
+ ],
+ "spacing": 0.036206745312500004,
+ "boundingBox": {
+  "min": [
+   -0.748212993144989,
+   -2.77640599822998,
+   2.55482128334045
+  ],
+  "max": [
+   3.8862504068550114,
+   1.8580574017700204,
+   7.189284683340451
+  ]
+ },
+ "encoding": "BROTLI",
+ "attributes": [
+  {
+   "name": "position",
+   "description": "",
+   "size": 12,
+   "numElements": 3,
+   "elementSize": 4,
+   "type": "int32",
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "max": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "rgb",
+   "description": "",
+   "size": 6,
+   "numElements": 3,
+   "elementSize": 2,
+   "type": "uint16",
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "max": [
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+<Styles><Style ss:ID="Default" ss:Name="Normal"/><Style ss:ID="d"><NumberFormat ss:Format="d\ mmm\ yyyy"/></Style><Style ss:ID="n"><NumberFormat ss:Format="#,##0"/></Style><Style ss:ID="p"><NumberFormat ss:Format="0.0%"/></Style></Styles>
+<Worksheet ss:Name="Lighthouses"><Table>
+<Column ss:Width="140"/>
+<Row><Cell ss:MergeAcross="3"><Data ss:Type="String">Lighthouses by height</Data></Cell></Row>
+<Row ss:Index="3"><Cell><Data ss:Type="String">Light</Data></Cell><Cell><Data ss:Type="String">Height cm</Data></Cell><Cell><Data ss:Type="String">First lit</Data></Cell><Cell><Data ss:Type="String">Of the tallest</Data></Cell></Row>
+<Row><Cell><Data ss:Type="String">Jeddah</Data></Cell><Cell ss:StyleID="n"><Data ss:Type="Number">13300</Data></Cell><Cell ss:StyleID="d"><Data ss:Type="DateTime">1990-01-01T00:00:00.000</Data></Cell><Cell ss:StyleID="p" ss:Formula="=RC[-2]/R4C2"><Data ss:Type="Number">1.0</Data></Cell></Row>
+<Row><Cell><Data ss:Type="String">Île Vierge</Data></Cell><Cell ss:StyleID="n"><Data ss:Type="Number">8250</Data></Cell><Cell ss:StyleID="d"><Data ss:Type="DateTime">1902-03-01T00:00:00.000</Data></Cell><Cell ss:StyleID="p" ss:Formula="=RC[-2]/R4C2"><Data ss:Type="Number">0.6203007518796992</Data></Cell></Row>
+<Row><Cell><Data ss:Type="String">Tower of Hercules</Data></Cell><Cell ss:StyleID="n"><Data ss:Type="Number">5500</Data></Cell><Cell><Data ss:Type="String">Roman times</Data></Cell><Cell ss:StyleID="p" ss:Formula="=RC[-2]/R4C2"><Data ss:Type="Number">0.41353383458646614</Data></Cell></Row>
+<Row><Cell><Data ss:Type="String">Fastnet</Data></Cell><Cell ss:StyleID="n"><Data ss:Type="Number">5400</Data></Cell><Cell ss:StyleID="d"><Data ss:Type="DateTime">1904-06-27T00:00:00.000</Data></Cell><Cell ss:StyleID="p" ss:Formula="=RC[-2]/R4C2"><Data ss:Type="Number">0.40601503759398494</Data></Cell></Row>
+<Row><Cell><Data ss:Type="String">Beachy Head</Data></Cell><Cell ss:StyleID="n"><Data ss:Type="Number">4300</Data></Cell><Cell ss:StyleID="d"><Data ss:Type="DateTime">1902-10-02T00:00:00.000</Data></Cell><Cell ss:StyleID="p" ss:Formula="=RC[-2]/R4C2"><Data ss:Type="Number">0.3233082706766917</Data></Cell></Row>
+</Table></Worksheet></Workbook>

@@ -1,0 +1,10 @@
+[
+  { "file": "kfm.sff", "url": "https://raw.githubusercontent.com/ikemen-engine/Ikemen_GO-Elecbyte-Screenpack/HEAD/chars/kfm/kfm.sff", "license": "CC BY-NC 3.0, for testing only" },
+  { "file": "kfm.air", "url": "https://raw.githubusercontent.com/ikemen-engine/Ikemen_GO-Elecbyte-Screenpack/HEAD/chars/kfm/kfm.air", "license": "CC BY-NC 3.0, for testing only" },
+  { "file": "spineboy-pro.json", "url": "https://raw.githubusercontent.com/EsotericSoftware/spine-runtimes/HEAD/examples/spineboy/export/spineboy-pro.json", "license": "Spine examples licence, not for commercial use, for testing only" },
+  { "file": "spineboy.atlas", "url": "https://raw.githubusercontent.com/EsotericSoftware/spine-runtimes/HEAD/examples/spineboy/export/spineboy.atlas", "license": "Spine examples licence, not for commercial use, for testing only" },
+  { "file": "spineboy.png", "url": "https://raw.githubusercontent.com/EsotericSoftware/spine-runtimes/HEAD/examples/spineboy/export/spineboy.png", "license": "Spine examples licence, not for commercial use, for testing only" },
+  { "file": "raptor-pro.json", "url": "https://raw.githubusercontent.com/EsotericSoftware/spine-runtimes/HEAD/examples/raptor/export/raptor-pro.json", "license": "Spine examples licence, not for commercial use, for testing only" },
+  { "file": "raptor.atlas", "url": "https://raw.githubusercontent.com/EsotericSoftware/spine-runtimes/HEAD/examples/raptor/export/raptor.atlas", "license": "Spine examples licence, not for commercial use, for testing only" },
+  { "file": "raptor.png", "url": "https://raw.githubusercontent.com/EsotericSoftware/spine-runtimes/HEAD/examples/raptor/export/raptor.png", "license": "Spine examples licence, not for commercial use, for testing only" }
+]

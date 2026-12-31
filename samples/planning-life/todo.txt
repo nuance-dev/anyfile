@@ -1,0 +1,10 @@
+(A) 2025-03-01 Post the birthday parcel +family @town due:2025-03-04
+(A) Call the plumber about the boiler @phone
+(B) 2025-02-27 Finish chapter four +thesis @desk due:2025-03-10
+(B) Draw the map for chapter five +thesis @desk
+(C) Plant the sweet peas +garden @home
+(C) Sharpen the kitchen knives @home
+Choose a book for the train +holiday
+Learn three words of Norwegian a day +holiday
+x 2025-03-01 2025-02-20 Book the ferry to Bergen +holiday
+x 2025-02-28 2025-02-21 Return the library books @town

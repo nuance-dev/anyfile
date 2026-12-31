@@ -1,0 +1,26 @@
+#include <stdio.h>
+#include <string.h>
+
+EXEC SQL INCLUDE SQLCA;
+
+EXEC SQL BEGIN DECLARE SECTION;
+    VARCHAR part[31];
+    int     quantity;
+EXEC SQL END DECLARE SECTION;
+
+int print_low_stock(int limit)
+{
+    EXEC SQL DECLARE low CURSOR FOR
+        SELECT part_name, quantity FROM stock
+        WHERE quantity < :limit ORDER BY quantity;
+
+    EXEC SQL OPEN low;
+    EXEC SQL WHENEVER NOT FOUND DO break;
+    for (;;) {
+        EXEC SQL FETCH low INTO :part, :quantity;
+        part.arr[part.len] = '\0';
+        printf("%-30s %6d\n", part.arr, quantity);
+    }
+    EXEC SQL CLOSE low;
+    return sqlca.sqlcode;
+}

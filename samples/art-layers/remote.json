@@ -1,0 +1,19 @@
+[
+  { "file": "space-trader.xcf", "url": "https://opengameart.org/sites/default/files/traders.xcf", "license": "CC0" },
+  { "file": "ringed-planet.xcf", "url": "https://opengameart.org/sites/default/files/gasgiantrings.xcf", "license": "CC0" },
+  { "file": "spellbook.xcf", "url": "https://opengameart.org/sites/default/files/spellbookForFlare.xcf", "license": "CC0" },
+  { "file": "pizza.acorn", "url": "https://flyingmeat.com/acorn/docs/technotes/ACTN002_images/pizza.acorn", "license": "Published by the makers of Acorn as a sample for developers" },
+  { "file": "krita-4-resources.bundle", "url": "https://invent.kde.org/graphics/krita/-/raw/master/krita/data/bundles/Krita_4_Default_Resources.bundle", "license": "CC0" },
+  { "file": "textures.bundle", "url": "https://invent.kde.org/graphics/krita/-/raw/master/krita/data/bundles/Krita_Artists_SeExpr_examples.bundle", "license": "CC-BY-SA" },
+  { "file": "rgba-brushes.bundle", "url": "https://invent.kde.org/graphics/krita/-/raw/master/krita/data/bundles/RGBA_brushes.bundle", "license": "Same as the default Krita brushes, says the bundle" },
+  { "file": "landscape.ora", "url": "https://raw.githubusercontent.com/mypaint/mypaint/master/tests/bigimage.ora", "license": "GPL-2.0-or-later" },
+  { "file": "atmosphere.kgm", "url": "https://invent.kde.org/graphics/krita/-/raw/master/krita/data/gamutmasks/Atmosphere_With_Accent.kgm", "license": "GPL-3.0 project" },
+  { "file": "basic-brush.kpp", "url": "https://invent.kde.org/graphics/krita/-/raw/master/krita/data/paintoppresets/b)_Basic-5_Size_default.kpp", "license": "GPL-3.0 project" },
+  { "file": "watercolour-splats.kpp", "url": "https://invent.kde.org/graphics/krita/-/raw/master/krita/data/paintoppresets/j)_WaterC_Special_Splats.kpp", "license": "GPL-3.0 project" },
+  { "file": "gradient.kra", "url": "https://invent.kde.org/frameworks/kimageformats/-/raw/master/autotests/read/kra/src443_32bit.kra", "license": "LGPL-2.1-or-later project" },
+  { "file": "cake-16bit.xcf", "url": "https://raw.githubusercontent.com/KDE/kimageformats/master/autotests/read/xcf/birthday16.xcf", "license": "LGPL-2.1-or-later project" },
+  { "file": "grey-layers.xcf", "url": "https://raw.githubusercontent.com/KDE/kimageformats/master/autotests/read/xcf/bug_476755_gray_layers.xcf", "license": "LGPL-2.1-or-later project" },
+  { "file": "groups.xcf", "url": "https://raw.githubusercontent.com/FHPythonUtils/GimpFormats/master/tests/xcf_document/src/layer_groups.xcf", "license": "LGPL-3.0" },
+  { "file": "crossing-strokes.dptxt", "url": "https://raw.githubusercontent.com/drawpile/Drawpile/2.1.0/tests/test_sketch.dptxt", "license": "GPL-3.0" },
+  { "file": "tiles.dptxt", "url": "https://raw.githubusercontent.com/drawpile/Drawpile/2.1.0/tests/test_puttile.dptxt", "license": "GPL-3.0" }
+]

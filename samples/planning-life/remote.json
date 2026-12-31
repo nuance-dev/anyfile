@@ -1,0 +1,7 @@
+[
+  { "file": "residential construction.mpp", "url": "https://raw.githubusercontent.com/aspose-tasks/Aspose.Tasks-for-Java/master/Examples/src/main/resources/com/aspose/tasks/examples/Miscellaneous/ReportingServices/Residential%20Construction.mpp", "license": "MIT" },
+  { "file": "software plan.mpp", "url": "https://raw.githubusercontent.com/aspose-tasks/Aspose.Tasks-for-Java/master/Examples/src/main/resources/com/aspose/tasks/examples/Miscellaneous/ReportingServices/Software%20Development%20Plan.mpp", "license": "MIT" },
+  { "file": "example.gramps", "url": "https://raw.githubusercontent.com/gramps-project/gramps/master/example/gramps/example.gramps", "license": "GPL-2.0-or-later" },
+  { "file": "example.beancount", "url": "https://raw.githubusercontent.com/beancount/fava/main/contrib/examples/example.beancount", "license": "MIT" },
+  { "file": "anki update.apkg", "url": "https://raw.githubusercontent.com/ankitects/anki/main/pylib/tests/support/update1.apkg", "license": "AGPL-3.0-or-later" }
+]

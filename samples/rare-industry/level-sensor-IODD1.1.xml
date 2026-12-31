@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<IODevice xmlns="http://www.io-link.com/IODD/2010/10" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <DocumentInfo version="V1.0" releaseDate="2026-10-20" copyright="Made for testing file viewers"/>
+  <ProfileHeader><ProfileIdentification>IO Device Profile</ProfileIdentification><ProfileRevision>1.1</ProfileRevision></ProfileHeader>
+  <ProfileBody>
+    <DeviceIdentity vendorId="65535" vendorName="Example Sensors" deviceId="4711">
+      <VendorText textId="T_Vendor"/><DeviceName textId="T_Name"/><DeviceFamily textId="T_Family"/>
+      <DeviceVariantCollection>
+        <DeviceVariant productId="LS-100"><Name textId="T_V1"/><Description textId="T_V1D"/></DeviceVariant>
+        <DeviceVariant productId="LS-250"><Name textId="T_V2"/><Description textId="T_V2D"/></DeviceVariant>
+      </DeviceVariantCollection>
+    </DeviceIdentity>
+    <DeviceFunction>
+      <VariableCollection>
+        <Variable id="V_High" index="80" accessRights="rw" defaultValue="800"><Datatype xsi:type="UIntegerT" bitLength="16"/><Name textId="T_High"/><Description textId="T_HighD"/></Variable>
+        <Variable id="V_Tag" index="24" accessRights="rw"><Datatype xsi:type="StringT" fixedLength="32" encoding="UTF-8"/><Name textId="T_Tag"/></Variable>
+      </VariableCollection>
+      <ProcessDataCollection><ProcessData id="PD"><ProcessDataIn id="PDI" bitLength="32"><Datatype xsi:type="RecordT" bitLength="32">
+        <RecordItem subindex="1" bitOffset="16"><SimpleDatatype xsi:type="UIntegerT" bitLength="16"/><Name textId="T_Level"/></RecordItem>
+        <RecordItem subindex="2" bitOffset="0"><SimpleDatatype xsi:type="BooleanT"/><Name textId="T_Full"/></RecordItem>
+      </Datatype></ProcessDataIn></ProcessData></ProcessDataCollection>
+    </DeviceFunction>
+  </ProfileBody>
+  <CommNetworkProfile xsi:type="IOLinkCommNetworkProfileT" iolinkRevision="V1.1"><TransportLayers><PhysicalLayer bitrate="COM2" minCycleTime="5000" sioSupported="true"/></TransportLayers></CommNetworkProfile>
+  <ExternalTextCollection><PrimaryLanguage xml:lang="en">
+    <Text id="T_Vendor" value="Sensors for tanks"/><Text id="T_Name" value="Level sensor LS"/><Text id="T_Family" value="Ultrasonic level"/>
+    <Text id="T_V1" value="LS-100"/><Text id="T_V1D" value="Tanks up to 1 m"/><Text id="T_V2" value="LS-250"/><Text id="T_V2D" value="Tanks up to 2.5 m"/>
+    <Text id="T_High" value="High level"/><Text id="T_HighD" value="The full signal turns on above this level, in mm"/><Text id="T_Tag" value="Name of the tank"/>
+    <Text id="T_Level" value="Level"/><Text id="T_Full" value="Full"/>
+  </PrimaryLanguage></ExternalTextCollection>
+</IODevice>

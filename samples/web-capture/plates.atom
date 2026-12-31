@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>Plates of the week</title>
+<subtitle>One old print, every Saturday morning.</subtitle>
+<link href="https://plates.example/plates.atom" rel="self"/>
+<link href="https://plates.example/"/>
+<updated>2026-12-12T10:15:00Z</updated>
+<id>https://plates.example/</id>
+<entry>
+<title>Sea anemones</title>
+<link href="https://plates.example/anemones.html"/>
+<id>https://plates.example/anemones.html</id>
+<updated>2026-12-12T10:15:00Z</updated>
+<author><name>The print room</name></author>
+<content type="html">&lt;p&gt;They look like &lt;em&gt;flowers&lt;/em&gt; and hunt like nettles. Each tentacle carries thousands of tiny harpoons, fired by touch.&lt;/p&gt;&lt;p&gt;Plate 49 sets fifteen of them in one tank, which no aquarium would dare.&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>What an ammonite knows</title>
+<link href="https://plates.example/ammonites.html"/>
+<id>https://plates.example/ammonites.html</id>
+<updated>2026-12-05T08:00:00Z</updated>
+<author><name>The print room</name></author>
+<content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>Gone for sixty-six million years, and still the best clock there is for dating rock.</p><ul><li>The seams between the chambers fold more with every age.</li><li>A layer of rock with the right seam has a date, give or take a few hundred thousand years.</li></ul></div></content>
+</entry>
+<entry>
+<title>One petal is a landing place</title>
+<link href="https://plates.example/orchids.html"/>
+<id>https://plates.example/orchids.html</id>
+<updated>2026-11-28T08:00:00Z</updated>
+<author><name>The print room</name></author>
+<content type="html">&lt;p&gt;The rest is advertising. &lt;a href="/orchids.html"&gt;See the plate&lt;/a&gt;.&lt;/p&gt;</content>
+</entry>
+</feed>

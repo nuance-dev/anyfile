@@ -1,0 +1,301 @@
+[ver]
+	4
+[sty]
+	
+[files]
+[charset]
+	82
+	ANSI (Windows, IBM CP 1252)
+[revisions]
+	0
+[prn]
+	
+[lang]
+	1
+[desc]
+	
+	
+	
+	
+	
+	0
+[fopts]
+	0
+	1
+	0
+	0
+[lnopts]
+	2
+	Body Text
+	1
+[docopts]
+	5
+	2
+[GramStyle]
+	Academic Writing
+[tag]
+	Body Text
+	2
+	[fnt]
+		Times New Roman
+		240
+		0
+		16384
+	[algn]
+		1
+		1
+		0
+		0
+		0
+	[spc]
+		33
+		273
+		1
+		0
+		160
+		1
+		100
+	[brk]
+		4
+	[line]
+		8
+		0
+		1
+		0
+		1
+		1
+		1
+		10
+		10
+		1
+	[spec]
+		0
+		0
+		
+		0
+		1
+		1
+		0
+		0
+		0
+		0
+	[nfmt]
+		280
+		1
+		2
+		.
+		,
+		$
+	Body Text
+	0
+	0
+[tag]
+	Title
+	3
+	[fnt]
+		Arial
+		400
+		8010256
+		1
+	[algn]
+		4
+		1
+		0
+		0
+		0
+	[spc]
+		33
+		273
+		1
+		0
+		320
+		1
+		100
+	[brk]
+		4
+	[line]
+		8
+		0
+		1
+		0
+		1
+		1
+		1
+		10
+		10
+		1
+	[spec]
+		0
+		0
+		
+		0
+		1
+		1
+		0
+		0
+		0
+		0
+	[nfmt]
+		280
+		1
+		2
+		.
+		,
+		$
+	Title
+	0
+	0
+[tag]
+	Subhead
+	4
+	[fnt]
+		Arial
+		260
+		8010256
+		1
+	[algn]
+		1
+		1
+		0
+		0
+		0
+	[spc]
+		33
+		273
+		1
+		160
+		80
+		1
+		100
+	[brk]
+		4
+	[line]
+		8
+		0
+		1
+		0
+		1
+		1
+		1
+		10
+		10
+		1
+	[spec]
+		0
+		0
+		
+		0
+		1
+		1
+		0
+		0
+		0
+		0
+	[nfmt]
+		280
+		1
+		2
+		.
+		,
+		$
+	Subhead
+	0
+	0
+[tag]
+	Number List
+	5
+	[fnt]
+		Times New Roman
+		240
+		0
+		16384
+	[algn]
+		1
+		1
+		0
+		0
+		0
+	[spc]
+		33
+		273
+		1
+		0
+		60
+		1
+		100
+	[brk]
+		4
+	[line]
+		8
+		0
+		1
+		0
+		1
+		1
+		1
+		10
+		10
+		1
+	[spec]
+		0
+		0
+		
+		0
+		1
+		1
+		0
+		0
+		0
+		0
+	[nfmt]
+		280
+		1
+		2
+		.
+		,
+		$
+	Number List
+	0
+	0
+[edoc]
+@Title@A Short Guide to Paper Boats
+
+A paper boat asks for one sheet, two hands and about a minute. It carries no cargo and 
+keeps no schedule. It is also the first ship most people ever launch, and the only one 
+they build before breakfast.
+
+@Subhead@What you need
+
+Any sheet with a long side and a short side will do. Thin paper folds well and sinks 
+early. Thick paper sails for an hour but fights every fold. <+#>Ordinary writing paper<-#> 
+is the best of both, and there is usually some on the desk.
+
+Paper	Folds	Floats for
+
+Newspaper	easily	4 minutes
+
+Writing paper	well	20 minutes
+
+Wrapping paper	loudly	35 minutes
+
+Card	badly	1 hour
+
+@Subhead@How to fold it
+
+@Number List@1.  Fold the sheet in half, top to bottom, with the fold away from you.
+
+@Number List@2.  Bring both upper corners to the middle, so the paper looks like a roof.
+
+@Number List@3.  Turn up the strip along the bottom, once on each side.
+
+@Number List@4.  Open the hat, press it flat the other way, and turn up the two points.
+
+@Number List@5.  Open it again, then pull the two outer tips apart. <+!>There is your boat.<-!>
+
+@Subhead@At sea
+
+Set it down gently and give it a push with one finger. A boat that leans has a heavy fold 
+on one side. A boat that spins is <+#>only looking around<-#>. Neither is a reason to swim 
+after it.
+
+>

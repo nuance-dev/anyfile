@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://plates.example/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<url><loc>https://plates.example/jellyfish.html</loc><lastmod>2026-12-01</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+<url><loc>https://plates.example/anemones.html</loc><lastmod>2026-12-02</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+<url><loc>https://plates.example/siphonophores.html</loc><lastmod>2026-12-03</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+<url><loc>https://plates.example/ammonites.html</loc><lastmod>2026-12-04</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+<url><loc>https://plates.example/orchids.html</loc><lastmod>2026-12-05</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+</urlset>

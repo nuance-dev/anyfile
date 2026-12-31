@@ -1,0 +1,55 @@
+<qgis_style version="2">
+<symbols/>
+<colorramps>
+<colorramp type="preset" name="PergamonTerrain" tags="Pergamon,Terrain">
+<Option type="Map">
+<Option type="QString" name="preset_color_0" value="179,193,157,255"/>
+<Option type="QString" name="preset_color_1" value="218,217,180,255"/>
+<Option type="QString" name="preset_color_2" value="231,220,175,255"/>
+<Option type="QString" name="preset_color_3" value="208,188,158,255"/>
+<Option type="QString" name="preset_color_4" value="210,185,161,255"/>
+<Option type="QString" name="preset_color_5" value="189,128,120,255"/>
+<Option type="QString" name="preset_color_6" value="194,120,115,255"/>
+<Option type="QString" name="preset_color_7" value="181,94,93,255"/>
+<Option type="QString" name="preset_color_8" value="147,88,87,255"/>
+<Option type="QString" name="preset_color_9" value="229,221,200,255"/>
+<Option type="QString" name="preset_color_name_0" value="0. Light Green"/>
+<Option type="QString" name="preset_color_name_1" value="1. Beige"/>
+<Option type="QString" name="preset_color_name_2" value="2. Cream"/>
+<Option type="QString" name="preset_color_name_3" value="3. Tan"/>
+<Option type="QString" name="preset_color_name_4" value="4. Peach"/>
+<Option type="QString" name="preset_color_name_5" value="5. Coral"/>
+<Option type="QString" name="preset_color_name_6" value="6. Reddish Brown"/>
+<Option type="QString" name="preset_color_name_7" value="7. Dark Coral"/>
+<Option type="QString" name="preset_color_name_8" value="8. Dark Red"/>
+<Option type="QString" name="preset_color_name_9" value="9. Off White"/>
+<Option type="QString" name="rampType" value="preset"/>
+</Option>
+</colorramp>
+<colorramp type="preset" name="PergamonBathymetry" tags="Pergamon,Bathymetry">
+<Option type="Map">
+<Option type="QString" name="preset_color_0" value="204,209,200,255"/>
+<Option type="QString" name="preset_color_1" value="185,207,193,255"/>
+<Option type="QString" name="preset_color_2" value="180,208,195,255"/>
+<Option type="QString" name="preset_color_3" value="169,203,192,255"/>
+<Option type="QString" name="preset_color_4" value="162,197,186,255"/>
+<Option type="QString" name="preset_color_5" value="145,188,177,255"/>
+<Option type="QString" name="preset_color_6" value="140,183,177,255"/>
+<Option type="QString" name="preset_color_7" value="141,176,170,255"/>
+<Option type="QString" name="preset_color_name_0" value="0. Pale Blue-Green "/>
+<Option type="QString" name="preset_color_name_1" value="1. Light Blue-Green"/>
+<Option type="QString" name="preset_color_name_2" value="2. Aqua"/>
+<Option type="QString" name="preset_color_name_3" value="3. Seafoam"/>
+<Option type="QString" name="preset_color_name_4" value="4. Teal"/>
+<Option type="QString" name="preset_color_name_5" value="5. Medium Sea Green"/>
+<Option type="QString" name="preset_color_name_6" value="6. Dark Aqua"/>
+<Option type="QString" name="preset_color_name_7" value="7. Dark Teal"/>
+<Option type="QString" name="rampType" value="preset"/>
+</Option>
+</colorramp>
+</colorramps>
+<textformats/>
+<labelsettings/>
+<legendpatchshapes/>
+<symbols3d/>
+</qgis_style>

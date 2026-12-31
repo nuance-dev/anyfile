@@ -1,0 +1,31 @@
+CLASS MACHINE
+CATEGORY !!Reader
+  KEYNAME "Software\Policies\Example\Reader"
+  POLICY !!Updates
+    EXPLAIN !!Updates_Help
+    PART !!Mode DROPDOWNLIST REQUIRED
+      VALUENAME "UpdateMode"
+    END PART
+  END POLICY
+END CATEGORY
+CLASS USER
+CATEGORY !!Reader
+  KEYNAME "Software\Policies\Example\Reader"
+  CATEGORY !!Privacy
+    POLICY !!History
+      EXPLAIN !!History_Help
+      PART !!Days NUMERIC MIN 1 MAX 365
+        VALUENAME "HistoryDays"
+      END PART
+    END POLICY
+  END CATEGORY
+END CATEGORY
+[strings]
+Reader="Example Reader"
+Privacy="Privacy"
+Updates="Choose how updates are installed"
+Updates_Help="Updates can install by themselves, wait for an answer, or never install."
+Mode="When an update is ready"
+History="Limit the reading history"
+History_Help="How many days of history are kept before they are deleted."
+Days="Days to keep"

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xbel PUBLIC "+//IDN python.org//DTD XML Bookmark Exchange Language 1.0//EN//XML" "http://pyxml.sourceforge.net/topics/dtds/xbel-1.0.dtd">
+<xbel version="1.0">
+  <title>Links worth keeping</title>
+  <folder>
+    <title>Bookmarks bar</title>
+    <bookmark href="https://images.nasa.gov/">
+      <title>NASA image library</title>
+    </bookmark>
+    <bookmark href="https://www.biodiversitylibrary.org/">
+      <title>Biodiversity Heritage Library</title>
+    </bookmark>
+    <bookmark href="https://www.gutenberg.org/">
+      <title>Project Gutenberg</title>
+    </bookmark>
+    <folder>
+      <title>Kitchen</title>
+      <bookmark href="https://bread.example/hydration">
+        <title>Bread, by the numbers</title>
+      </bookmark>
+      <bookmark href="https://kitchen.example/lemon">
+        <title>What to do with one lemon</title>
+      </bookmark>
+      <bookmark href="https://kitchen.example/knives">
+        <title>Knife sharpening, slowly</title>
+      </bookmark>
+    </folder>
+    <folder>
+      <title>Maps and walks</title>
+      <bookmark href="https://www.openstreetmap.org/">
+        <title>OpenStreetMap</title>
+      </bookmark>
+      <bookmark href="https://tides.example/harbour">
+        <title>Tide tables</title>
+      </bookmark>
+      <bookmark href="https://www.naturalearthdata.com/">
+        <title>Natural Earth</title>
+      </bookmark>
+    </folder>
+  </folder>
+  <folder>
+    <title>Other bookmarks</title>
+    <bookmark href="https://www.unicode.org/standard/standard.html">
+      <title>The Unicode standard</title>
+    </bookmark>
+    <bookmark href="https://house.example/fitted-sheet">
+      <title>How to fold a fitted sheet</title>
+    </bookmark>
+    <bookmark href="https://www.rfc-editor.org/rfc/rfc1149">
+      <title>RFC 1149: IP over avian carriers</title>
+    </bookmark>
+  </folder>
+</xbel>

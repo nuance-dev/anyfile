@@ -1,0 +1,45 @@
+# A small feature file: ligatures, old style figures, a contextual swash and kerning.
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+languagesystem latn TRK;
+
+@figures = [zero one two three four five six seven eight nine];
+@figures.osf = [zero.osf one.osf two.osf three.osf four.osf five.osf six.osf seven.osf eight.osf nine.osf];
+@round = [o c e d q];
+@quotes = [quoteleft quoteright quotedblleft quotedblright];
+
+feature liga {
+  sub f f i by f_f_i;
+  sub f f l by f_f_l;
+  sub f i by fi;
+  sub f l by fl;
+  script latn;
+  language TRK exclude_dflt;   # Turkish keeps its dotless i apart
+    sub f f by f_f;
+} liga;
+
+feature onum {
+  sub @figures by @figures.osf;
+} onum;
+
+feature calt {
+  lookup swash {
+    sub [R K]' [space period comma] by [R.swsh K.swsh];
+  } swash;
+} calt;
+
+feature frac {
+  sub slash by fraction;
+  sub @figures' fraction by [zero.numr one.numr two.numr three.numr four.numr five.numr six.numr seven.numr eight.numr nine.numr];
+} frac;
+
+feature kern {
+  pos A V -72;
+  pos A @quotes -90;
+  enum pos [T Y] @round -64;
+  pos L quoteright -110;
+} kern;
+
+table GDEF {
+  GlyphClassDef [A-Z a-z], [f_f_i f_f_l fi fl], [acutecomb gravecomb], ;
+} GDEF;

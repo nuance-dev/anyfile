@@ -1,0 +1,9 @@
+{
+    "$schema": "https://aka.ms/terminal-profiles-schema",
+    "defaultProfile": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
+    "profiles": { "list": [ { "guid": "{574e775e-4f2a-5b96-ac1e-a2962a402336}", "name": "PowerShell", "colorScheme": "Harbour at night" }, { "guid": "{2c4de342-38b7-51cf-b940-2309a097f518}", "name": "Ubuntu", "colorScheme": "Harbour by day" } ] },
+    "schemes": [
+        { "name": "Harbour at night", "background": "#10243A", "foreground": "#DFE9F1", "cursorColor": "#FF7A59", "selectionBackground": "#2A4F75", "black": "#0B1826", "red": "#F2635A", "green": "#7FC8A9", "yellow": "#F2CF8D", "blue": "#7DB7FF", "purple": "#C5B3FF", "cyan": "#7ADAE0", "white": "#C6D5E1", "brightBlack": "#48647D", "brightRed": "#FF8A80", "brightGreen": "#A2E3C7", "brightYellow": "#FFE3AE", "brightBlue": "#A6CEFF", "brightPurple": "#DBCFFF", "brightCyan": "#A3EEF2", "brightWhite": "#FFFFFF" },
+        { "name": "Harbour by day", "background": "#FAF9F4", "foreground": "#22282F", "cursorColor": "#E05A33", "selectionBackground": "#CBDFEF", "black": "#22282F", "red": "#C23F20", "green": "#2F733B", "yellow": "#8A5C0F", "blue": "#1364AE", "purple": "#7045B3", "cyan": "#0E7272", "white": "#D9D6CB", "brightBlack": "#8A9097", "brightRed": "#E05A33", "brightGreen": "#4A9A58", "brightYellow": "#B57E22", "brightBlue": "#3A87D0", "brightPurple": "#9169D0", "brightCyan": "#2C9797", "brightWhite": "#FFFFFF" }
+    ]
+}

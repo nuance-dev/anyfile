@@ -1,0 +1,22 @@
+# Pay by department and title
+let tax = salary -> salary * 0.24
+
+from employees
+filter start_date > @2021-01-01
+derive {
+  net_salary = salary - (tax salary),
+  cost = salary + benefits,
+}
+filter cost > 0
+group {department, title} (
+  aggregate {
+    people = count this,
+    mean_net = average net_salary,
+    sum_cost = sum cost,
+  }
+)
+join side:left d=departments (==department)
+filter sum_cost > 100_000
+sort {-sum_cost, title}
+take 1..20
+select {d.name, title, people, mean_net, share = s"{sum_cost} / SUM({sum_cost}) OVER ()"}

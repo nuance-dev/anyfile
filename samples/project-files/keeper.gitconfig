@@ -1,0 +1,14 @@
+[user]
+	name = Harbour Keeper
+	email = keeper@tide.example
+[core]
+	editor = vim
+	autocrlf = input
+[alias]
+	st = status -sb
+	last = log -1 --stat
+	undo = reset --soft HEAD~1
+[pull]
+	rebase = true
+[url "git@git.example:"]
+	insteadOf = https://git.example/

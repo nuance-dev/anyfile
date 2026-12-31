@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-sibling"
+description = "Enables the sibling command without any pre-configured scope."
+commands.allow = ["sibling"]
+
+[[permission]]
+identifier = "deny-sibling"
+description = "Denies the sibling command without any pre-configured scope."
+commands.deny = ["sibling"]

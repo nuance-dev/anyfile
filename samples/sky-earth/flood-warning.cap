@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+    <identifier>urn:oid:2.49.0.1.840.0.38bc06874dbbf3ead0438919f1cb4c65ffb3c2e6.001.1</identifier>
+    <sender>w-nws.webmaster@noaa.gov</sender>
+    <sent>2026-12-30T19:11:00-08:00</sent>
+    <status>Actual</status>
+    <msgType>Update</msgType>
+    <source>211803 v2.3.0</source>
+    <scope>Public</scope>
+    <code>IPAWSv1.0</code>
+    <references>w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.d68a9faddf9c3695137443a5491da32efeff92a5.001.1,2026-12-30T13:13:00-08:00</references>
+    <info>
+        <language>en-US</language>
+        <category>Met</category>
+        <event>Flood Warning</event>
+        <responseType>Avoid</responseType>
+        <urgency>Expected</urgency>
+        <severity>Severe</severity>
+        <certainty>Likely</certainty>
+        <eventCode>
+            <valueName>SAME</valueName>
+            <value>FLW</value>
+        </eventCode>
+        <eventCode>
+            <valueName>NationalWeatherService</valueName>
+            <value>FAW</value>
+        </eventCode>
+        <effective>2026-12-30T19:11:00-08:00</effective>
+        <onset>2026-12-30T19:11:00-08:00</onset>
+        <expires>2026-12-30T21:30:00-08:00</expires>
+        <senderName>NWS San Francisco CA</senderName>
+        <headline>Flood Warning issued December 30 at 7:11PM PST until December 30 at 9:30PM PST by NWS San Francisco CA</headline>
+        <description>* WHAT...Flooding caused by excessive rainfall continues.
+
+* WHERE...Mark West Creek Watershed in Central Sonoma County in
+northern California...
+
+* WHEN...Until 930 PM PST.
+
+* IMPACTS...Routes and infrastructure adjacent to creeks, small
+streams, and tributaries in the Mark West Creek watershed will be
+impacted by flood waters. Areas most prone to flooding include Mark
+West Creek, Santa Rosa Creek, Laguna de Santa Rosa, and Windsor
+Creek. Flooding of rivers, creeks, streams, and other low-lying and
+flood-prone locations is imminent or occurring. Streams continue to
+rise due to excess runoff from earlier rainfall.
+
+* ADDITIONAL DETAILS...
+- At 710 PM PST, Gauge reports indicated heavy rain. Flooding is
+already occurring in Mark West Creek Watershed. Between 2 and 4
+inches of rain have fallen over the past 24hrs.
+- Some locations that will experience flooding include...
+Santa Rosa, Rohnert Park, Windsor, Cotati, Larkfield-Wikiup,
+South Santa Rosa Cdp, Forestville and Graton.
+- http://www.weather.gov/safety/flood
+</description>
+        <instruction>Turn around, don't drown when encountering flooded roads. Most flood
+deaths occur in vehicles.
+
+Be especially cautious at night when it is harder to recognize the
+dangers of flooding.
+
+Be aware of your surroundings and do not drive on flooded roads.</instruction>
+        <web>http://www.weather.gov</web>
+        <parameter>
+            <valueName>AWIPSidentifier</valueName>
+            <value>FLWMTR</value>
+        </parameter>
+        <parameter>
+            <valueName>WMOidentifier</valueName>
+            <value>WGUS46 KMTR 310311</value>
+        </parameter>
+        <parameter>
+            <valueName>NWSheadline</valueName>
+            <value>FLOOD WARNING FOR MARK WEST CREEK WATERSHED NOW IN EFFECT UNTIL 930 PM PST THIS EVENING</value>
+        </parameter>
+        <parameter>
+            <valueName>BLOCKCHANNEL</valueName>
+            <value>EAS</value>
+        </parameter>
+        <parameter>
+            <valueName>BLOCKCHANNEL</valueName>
+            <value>NWEM</value>
+        </parameter>
+        <parameter>
+            <valueName>EAS-ORG</valueName>
+            <value>WXR</value>
+        </parameter>
+        <parameter>
+            <valueName>VTEC</valueName>
+            <value>/O.EXT.KMTR.FA.W.0007.000000T0000Z-261231T0530Z/</value>
+        </parameter>
+        <parameter>
+            <valueName>eventEndingTime</valueName>
+            <value>2026-12-30T21:30:00-08:00</value>
+        </parameter>
+        <parameter>
+            <valueName>BLOCKCHANNEL</valueName>
+            <value>CMAS</value>
+        </parameter>
+        <parameter>
+            <valueName>expiredReferences</valueName>
+            <value>w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.449e559104b56142491a132f6fe6562584478f91.001.1,2026-12-30T06:51:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.72792382b0a73e1fadef8a93a383777a583e8f00.001.1,2026-12-30T01:39:00-08:00</value>
+        </parameter>
+        <area>
+            <areaDesc>Sonoma, CA</areaDesc>
+            <polygon>38.58,-122.84 38.56,-122.8 38.5,-122.73 38.45,-122.78 38.37,-122.71 38.32,-122.69 38.32,-122.7 38.36,-122.78 38.39,-122.81 38.41,-122.82 38.43,-122.85 38.43,-122.87 38.48,-122.92 38.51,-122.93 38.51,-122.9 38.52,-122.88 38.52,-122.87 38.58,-122.87 38.58,-122.84</polygon>
+            <geocode>
+                <valueName>SAME</valueName>
+                <value>006097</value>
+            </geocode>
+            <geocode>
+                <valueName>UGC</valueName>
+                <value>CAC097</value>
+            </geocode>
+        </area>
+    </info>
+</alert>

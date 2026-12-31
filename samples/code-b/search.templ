@@ -1,0 +1,34 @@
+package views
+
+import (
+	"fmt"
+	"example.org/library/books"
+)
+
+css shelf(width int) {
+	max-width: { fmt.Sprintf("%dpx", width) };
+	margin: 0 auto;
+}
+
+templ Search(query string, found []books.Book) {
+	@Layout("Search") {
+		<form hx-get="/search" hx-trigger="input delay:200ms" hx-target="#found">
+			<input type="search" name="q" value={ query } placeholder="Title or subject"/>
+		</form>
+		<ul id="found" class={ shelf(640), templ.KV("empty", len(found) == 0) }>
+			for _, book := range found {
+				@row(book)
+			}
+			if len(found) == 0 && query != "" {
+				<li>Nothing about { query }.</li>
+			}
+		</ul>
+	}
+}
+
+templ row(b books.Book) {
+	<li>
+		<a href={ templ.URL("/books/" + b.ID) }>{ b.Title }</a>
+		<small>{ fmt.Sprint(b.Year) }</small>
+	</li>
+}

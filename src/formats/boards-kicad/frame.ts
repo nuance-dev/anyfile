@@ -1,0 +1,31 @@
+// Drawing frames: KiCad's own default one, and any other written as a worksheet file.
+import type { Input, Opened } from '../../core/types.ts';
+import { decodeText } from '../../core/bytes.ts';
+import { place, type Pt } from './ink.ts';
+import { all, flag, isL, num, one, parse, str, type S } from './sexp.ts';
+import { Sheet } from './sheet.ts';
+export const PAPER: Record<string, [number, number]> = { A5: [210, 148], A4: [297, 210], A3: [420, 297], A2: [594, 420], A1: [841, 594], A0: [1189, 841], A: [279.4, 215.9], B: [431.8, 279.4], C: [558.8, 431.8], D: [863.6, 558.8], E: [1117.6, 863.6], USLetter: [279.4, 215.9], USLegal: [355.6, 215.9], USLedger: [431.8, 279.4], GERBER: [812.8, 812.8] };
+const INK = '#840000';
+const EDGE = ['ltcorner', 'lbcorner'].map(c => `(line(start 50 2 ${c})(end 50 0 ${c})(repeat 30)(incrx 50))(tbtext "1"(pos 25 1 ${c})(font(size 1.3 1.3))(repeat 100)(incrx 50))`).join('') + ['ltcorner', 'rtcorner'].map(c => `(line(start 0 50 ${c})(end 2 50 ${c})(repeat 30)(incry 50))(tbtext "A"(pos 1 25 ${c})(font(size 1.3 1.3))(justify center)(repeat 100)(incry 50))`).join('');
+const BLOCK = [['110 5.5', '2 5.5'], ['110 8.5', '2 8.5'], ['110 12.5', '2 12.5'], ['110 18.5', '2 18.5'], ['90 8.5', '90 5.5'], ['26 8.5', '26 2']].map(([a, b]) => `(line(start ${a})(end ${b}))`).join('') + '(tbtext "Date: ${ISSUE_DATE}"(pos 87 6.9))(tbtext "Rev: ${REVISION}"(pos 24 6.9)(font bold))(tbtext "Size: ${PAPER}"(pos 109 6.9))(tbtext "Id: ${#}/${##}"(pos 24 4.1))(tbtext "Title: ${TITLE}"(pos 109 10.7)(font(size 2 2)bold italic))(tbtext "File: ${FILENAME}"(pos 109 14.3))(tbtext "Sheet: ${SHEETPATH}"(pos 109 17))(tbtext "${COMPANY}"(pos 109 20)(font bold))' + [1, 2, 3, 4].map((n, i) => `(tbtext "\${COMMENT${n}}"(pos 109 ${23 + 3 * i}))`).join('');
+const USUAL = `(kicad_wks(setup(textsize 1.5 1.5)(linewidth 0.15)(textlinewidth 0.15)(left_margin 10)(right_margin 10)(top_margin 10)(bottom_margin 10))(rect(start 110 34)(end 2 2))(rect(start 0 0 ltcorner)(end 0 0)(repeat 2)(incrx 2)(incry 2))${EDGE}${BLOCK})`;
+const OLD: Record<string, string> = { D: 'ISSUE_DATE', R: 'REVISION', Z: 'PAPER', S: '#', N: '##', T: 'TITLE', F: 'FILENAME', P: 'SHEETPATH', Y: 'COMPANY', K: 'KICAD_VERSION', L: 'LAYER', C0: 'COMMENT1', C1: 'COMMENT2', C2: 'COMMENT3', C3: 'COMMENT4' };
+export function frame(sh: Sheet, w: number, h: number, vars: Record<string, string>, from?: S, colour = INK) {
+  const l = from ?? parse(USUAL)[0] as S, su = one(l, 'setup'), L = num(one(su, 'left_margin'), 1, 10), R = w - num(one(su, 'right_margin'), 1, 10), T = num(one(su, 'top_margin'), 1, 10), B = h - num(one(su, 'bottom_margin'), 1, 10), pen = num(one(su, 'linewidth'), 1, .15), size = num(one(su, 'textsize'), 1, 1.5);
+  const at = (p: S | undefined): { p: Pt; dx: number; dy: number } => { const c = p?.find((k): k is string => typeof k === 'string' && k.endsWith('corner')) ?? 'rbcorner', x = num(p, 1), y = num(p, 2), left = c[0] === 'l', top = c[1] === 't'; return { p: [left ? L + x : R - x, top ? T + y : B - y], dx: left ? 1 : -1, dy: top ? 1 : -1 }; }, inside = (p: Pt) => p[0] >= L - .01 && p[0] <= R + .01 && p[1] >= T - .01 && p[1] <= B + .01;
+  for (const k of l) if (isL(k)) {
+    const n = Math.min(100, num(one(k, 'repeat'), 1, 1)), ix = num(one(k, 'incrx')), iy = num(one(k, 'incry')), lw = num(one(k, 'linewidth'), 1, pen) || pen;
+    for (let i = 0; i < n; i++) {
+      if (k[0] === 'line' || k[0] === 'rect') { const a = at(one(k, 'start')), b = at(one(k, 'end')), p: Pt = [a.p[0] + a.dx * ix * i, a.p[1] + a.dy * iy * i], q: Pt = [b.p[0] + b.dx * ix * i, b.p[1] + b.dy * iy * i]; if (i && (!inside(p) || !inside(q))) break; sh.path(k[0] === 'line' ? [p, q] : [p, [q[0], p[1]], q, [p[0], q[1]]], { stroke: colour, w: lw, shut: k[0] === 'rect' }); }
+      else if (k[0] === 'tbtext') {
+        const a = at(one(k, 'pos')), p: Pt = [a.p[0] + a.dx * ix * i, a.p[1] + a.dy * iy * i]; if (i && !inside(p)) break; let s = str(k, 1).replace(/%(C\d|[A-Z])/g, (m, c: string) => OLD[c] ? '${' + OLD[c] + '}' : m); if (i) s = /^\d+$/.test(s) ? String(+s + i) : s.length === 1 ? String.fromCharCode(s.charCodeAt(0) + i) : s;
+        s = s.replace(/\$\{([^}]*)\}/g, (_, v: string) => vars[v.toUpperCase()] ?? '').replace(/%%/g, '%'); const j = one(k, 'justify') ?? [], ft = one(k, 'font'); sh.say(s, p[0], p[1], { h: num(one(ft, 'size'), 2, size), colour, deg: num(one(k, 'rotate')), hj: j.includes('center') ? 0 : j.includes('right') ? 1 : -1, vj: j.includes('top') ? -1 : j.includes('bottom') ? 1 : 0, bold: !!ft && flag(ft, 'bold'), italic: !!ft && flag(ft, 'italic') });
+      } else if (k[0] === 'polygon') { const a = at(one(k, 'pos')), deg = num(one(k, 'rotate')); for (const pts of all(k, 'pts')) { const p = all(pts, 'xy').map(q => [num(q, 1), num(q, 2)] as Pt); if (p.length > 2) sh.path(place(p, a.p[0] + a.dx * ix * i, a.p[1] + a.dy * iy * i, deg), { fill: colour, stroke: colour, w: num(one(k, 'linewidth')) || .001, shut: true }); } }
+      else if (k[0] === 'bitmap') { const d = (one(k, 'pngdata') ?? one(k, 'data') ?? []).slice(1).map(x => isL(x) ? str(x, 1) : x).join('').replace(/\s/g, ''), hex = /^[\da-fA-F]+$/.test(d); let b: Uint8Array; try { b = hex ? Uint8Array.from(d.match(/../g) ?? [], x => parseInt(x, 16)) : Uint8Array.from(atob(d), c => c.charCodeAt(0)); } catch { continue; } if (b.length < 30) continue; const v = new DataView(b.buffer), sc = num(one(k, 'scale'), 1, 1) * 25.4 / 300, W = v.getUint32(16) * sc, H = v.getUint32(20) * sc, a = at(one(k, 'pos')); sh.picture(a.p[0] + a.dx * ix * i - W / 2, a.p[1] + a.dy * iy * i - H / 2, W, H, 'image/png', b); }
+    }
+  }
+}
+export function kicadWks({ bytes, name }: Input): Opened {
+  const l = parse(decodeText(bytes)).find((x): x is S => isL(x) && /^(page_layout|drawing_sheet|kicad_wks)$/.test(String(x[0]))); if (!l) throw new Error('This is not a KiCad drawing sheet.'); const sh = new Sheet(), [w, h] = PAPER.A4;
+  frame(sh, w, h, { TITLE: 'Title', COMPANY: 'Company', REVISION: '1', ISSUE_DATE: 'Date', PAPER: 'A4', '#': '1', '##': '1', FILENAME: name.replace(/\.kicad_wks$/, ''), SHEETPATH: '/', COMMENT1: 'Comment 1', COMMENT2: 'Comment 2', COMMENT3: 'Comment 3', COMMENT4: 'Comment 4' }, l); return { view: { kind: 'boards', boards: [sh.board(undefined, '#fff', { w, h })] }, facts: { Shown: 'on A4 paper' } };
+}

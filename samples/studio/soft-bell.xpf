@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!DOCTYPE lmms-project>
+<lmms-project version="1.0" type="instrumenttracksettings" creator="LMMS" creatorversion="1.2.2">
+  <head/>
+  <instrumenttracksettings name="Soft bell" muted="0" solo="0">
+    <instrumenttrack vol="92" pan="0" pitch="0" basenote="57" fxch="0" usemasterpitch="1">
+      <instrument name="tripleoscillator">
+        <tripleoscillator vol0="33" vol1="24" vol2="18" pan0="0" pan1="-30" pan2="30" coarse0="0" coarse1="12" coarse2="19" wavetype0="0" wavetype1="0" wavetype2="1" modalgo1="2" modalgo2="2"/>
+      </instrument>
+      <eldata fcut="6200" fres="0.6" ftype="0" fwet="1">
+        <elvol att="0.01" hold="0.1" dec="0.7" sustain="0.1" rel="0.5" amt="1"/>
+        <elcut att="0" hold="0.2" dec="0.5" sustain="0.4" rel="0.1" amt="0.3"/>
+      </eldata>
+      <chordcreator chord-enabled="0" chordrange="1" chord="0"/>
+      <arpeggiator arp-enabled="0" arptime="100" arpgate="100" arpdir="0"/>
+      <fxchain enabled="1" numofeffects="0"/>
+    </instrumenttrack>
+  </instrumenttracksettings>
+</lmms-project>

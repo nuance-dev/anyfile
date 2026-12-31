@@ -1,0 +1,26 @@
+dml 1.4;
+
+device simple_uart;
+
+param desc = "a very small serial port";
+
+import "utility.dml";
+
+connect console {
+    interface serial_device;
+}
+
+bank regs {
+    param register_size = 4;
+
+    register data @ 0x00 "write a character here" {
+        method write(uint64 value) {
+            log info, 2: "sent %c", cast(value, char);
+            console.serial_device.write(value & 0xff);
+        }
+    }
+
+    register status @ 0x04 is (read_only) {
+        field ready @ [0] { param init_val = 1; }
+    }
+}

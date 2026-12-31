@@ -1,0 +1,21 @@
+# A small web service
+include "defaults"
+
+service {
+  name = lighthouse
+  port = 8080
+  port = ${?PORT}
+  timeout = 5 seconds
+  workers = 4
+}
+
+database = {
+  url = "jdbc:postgresql://localhost/"${service.name}
+  pool { min = 2, max = 16 }
+}
+
+// Lists can grow
+routes = [ /health, /lamps, "/keepers/{id}" ]
+routes += /logs
+
+production = ${service} { workers = 32, timeout = 2 seconds }

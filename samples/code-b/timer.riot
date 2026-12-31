@@ -1,0 +1,32 @@
+<timer>
+  <p class={ state.left < 10 ? 'soon' : '' }>
+    { Math.floor(state.left / 60) }:{ String(state.left % 60).padStart(2, '0') }
+  </p>
+  <button onclick={ toggle }>{ state.running ? 'Pause' : 'Start' }</button>
+  <ul if={ state.laps.length }>
+    <li each={ lap in state.laps }>{ lap }</li>
+  </ul>
+
+  <style>
+    .soon { color: crimson; }
+    p { font: 3rem/1 ui-monospace, monospace; }
+  </style>
+
+  <script>
+    export default {
+      state: { left: 180, running: false, laps: [] },
+
+      toggle() {
+        this.update({ running: !this.state.running })
+        clearInterval(this.clock)
+        if (this.state.running) {
+          this.clock = setInterval(() => this.update({ left: Math.max(0, this.state.left - 1) }), 1000)
+        }
+      },
+
+      onBeforeUnmount() {
+        clearInterval(this.clock)
+      }
+    }
+  </script>
+</timer>

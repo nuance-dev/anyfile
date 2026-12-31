@@ -1,0 +1,30 @@
+{
+  # Settings for a small greenhouse. Quotes and commas are optional here.
+  name: Tomato house
+  location: South wall, behind the shed
+
+  climate: {
+    day: 24      # degrees Celsius
+    night: 17
+    humidity: 0.65
+    vents: [ "north", "roof" ]
+  }
+
+  watering: [
+    { bed: "tomatoes", litres: 12, at: "06:30" }
+    { bed: "basil", litres: 3.5, at: "07:00" }
+    { bed: "chillies", litres: 4, at: "07:15" }
+  ]
+
+  /* Text can run over several lines
+     and keeps its shape. */
+  notes:
+    '''
+    Open the roof vent before noon.
+      Shade cloth from June.
+    Never water the leaves.
+    '''
+
+  alarm: true
+  sensor: null
+}

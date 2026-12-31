@@ -1,0 +1,32 @@
+// Customer entry view
+Use Windows.pkg
+Use cCustomerDataDictionary.dd
+
+Object oCustomerView is a dbView
+    Set Label to "Customers"
+    Set Size to 120 260
+    Set Location to 5 5
+
+    Object oCustomer_DD is a cCustomerDataDictionary
+    End_Object
+
+    Set Main_DD to oCustomer_DD
+
+    Object oCustomer_Name is a dbForm
+        Entry_Item Customer.Name
+        Set Label to "Name"
+        Set Size to 13 160
+        Set Location to 20 60
+    End_Object
+
+    Procedure CountCustomers
+        Integer iCount
+        Clear Customer
+        Find gt Customer by Index.1
+        While (Found)
+            Increment iCount
+            Find gt Customer by Index.1
+        Loop
+        Send Info_Box (SFormat("%1 customers", iCount))
+    End_Procedure
+End_Object

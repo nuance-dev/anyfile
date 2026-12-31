@@ -1,0 +1,24 @@
+<% layout('./layout', { title: it.user.name }) %>
+
+<section class="profile">
+  <h1><%= it.user.name %></h1>
+  <% if (it.user.bio) { %>
+    <p><%~ it.markdown(it.user.bio) %></p>
+  <% } %>
+
+  <h2>Badges</h2>
+  <ul>
+    <% for (const badge of it.user.badges) { %>
+      <li class="badge badge--<%= badge.colour %>">
+        <%= badge.name %> <small><%= badge.earned.toLocaleDateString('en-GB') %></small>
+      </li>
+    <% } %>
+  </ul>
+
+  <% const next = it.levels.find(l => l.points > it.user.points) %>
+  <% if (next) { %>
+    <progress max="<%= next.points %>" value="<%= it.user.points %>"></progress>
+  <% } %>
+
+  <%~ include('./footer', it) %>
+</section>

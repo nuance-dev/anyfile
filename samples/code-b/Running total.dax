@@ -1,0 +1,25 @@
+Sales Running Total =
+VAR LastDay = MAX ( 'Date'[Date] )
+RETURN
+    CALCULATE (
+        SUM ( Sales[Amount] ),
+        FILTER ( ALLSELECTED ( 'Date'[Date] ), 'Date'[Date] <= LastDay )
+    )
+
+-- Growth against the same months last year
+Sales Growth % =
+VAR ThisYear = [Sales]
+VAR LastYear = CALCULATE ( [Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+RETURN
+    IF ( NOT ISBLANK ( LastYear ), DIVIDE ( ThisYear - LastYear, LastYear ) )
+
+EVALUATE
+TOPN (
+    10,
+    SUMMARIZECOLUMNS (
+        Product[Category],
+        "Sales", [Sales],
+        "Growth", [Sales Growth %]
+    ),
+    [Sales], DESC
+)

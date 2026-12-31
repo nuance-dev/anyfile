@@ -1,0 +1,243 @@
+{ "type": "Feature", "properties": { "name": "Vatican City", "country": "Vatican", "population": 832 }, "geometry": { "type": "Point", "coordinates": [ 12.4533865, 41.9032822 ] } }
+{ "type": "Feature", "properties": { "name": "San Marino", "country": "San Marino", "population": 29579 }, "geometry": { "type": "Point", "coordinates": [ 12.4417702, 43.9360958 ] } }
+{ "type": "Feature", "properties": { "name": "Vaduz", "country": "Liechtenstein", "population": 36281 }, "geometry": { "type": "Point", "coordinates": [ 9.5166695, 47.1337238 ] } }
+{ "type": "Feature", "properties": { "name": "Lobamba", "country": "eSwatini", "population": 9782 }, "geometry": { "type": "Point", "coordinates": [ 31.1999971, -26.4666675 ] } }
+{ "type": "Feature", "properties": { "name": "Luxembourg", "country": "Luxembourg", "population": 107260 }, "geometry": { "type": "Point", "coordinates": [ 6.1300028, 49.6116604 ] } }
+{ "type": "Feature", "properties": { "name": "Palikir", "country": "Federated States of Micronesia", "population": 4645 }, "geometry": { "type": "Point", "coordinates": [ 158.1499743, 6.9166437 ] } }
+{ "type": "Feature", "properties": { "name": "Majuro", "country": "Marshall Islands", "population": 25400 }, "geometry": { "type": "Point", "coordinates": [ 171.3800002, 7.1030043 ] } }
+{ "type": "Feature", "properties": { "name": "Funafuti", "country": "Tuvalu", "population": 4749 }, "geometry": { "type": "Point", "coordinates": [ 179.2166471, -8.516652 ] } }
+{ "type": "Feature", "properties": { "name": "Melekeok", "country": "Palau", "population": 7026 }, "geometry": { "type": "Point", "coordinates": [ 134.6265485, 7.4873962 ] } }
+{ "type": "Feature", "properties": { "name": "Bir Lehlou", "country": "Western Sahara", "population": 500 }, "geometry": { "type": "Point", "coordinates": [ -9.6525222, 26.1191667 ] } }
+{ "type": "Feature", "properties": { "name": "Monaco", "country": "Monaco", "population": 36371 }, "geometry": { "type": "Point", "coordinates": [ 7.4069132, 43.7396457 ] } }
+{ "type": "Feature", "properties": { "name": "Tarawa", "country": "Kiribati", "population": 28802 }, "geometry": { "type": "Point", "coordinates": [ 173.0175708, 1.3381875 ] } }
+{ "type": "Feature", "properties": { "name": "Moroni", "country": "Comoros", "population": 128698 }, "geometry": { "type": "Point", "coordinates": [ 43.2402441, -11.7041577 ] } }
+{ "type": "Feature", "properties": { "name": "Andorra", "country": "Andorra", "population": 53998 }, "geometry": { "type": "Point", "coordinates": [ 1.5265943, 42.5107535 ] } }
+{ "type": "Feature", "properties": { "name": "Port-of-Spain", "country": "Trinidad and Tobago", "population": 294934 }, "geometry": { "type": "Point", "coordinates": [ -61.5170309, 10.6519971 ] } }
+{ "type": "Feature", "properties": { "name": "Kigali", "country": "Rwanda", "population": 860000 }, "geometry": { "type": "Point", "coordinates": [ 30.0585859, -1.9516442 ] } }
+{ "type": "Feature", "properties": { "name": "Mbabane", "country": "eSwatini", "population": 90138 }, "geometry": { "type": "Point", "coordinates": [ 31.1333345, -26.3166508 ] } }
+{ "type": "Feature", "properties": { "name": "Juba", "country": "South Sudan", "population": 111975 }, "geometry": { "type": "Point", "coordinates": [ 31.5800256, 4.8299752 ] } }
+{ "type": "Feature", "properties": { "name": "The Hague", "country": "Netherlands", "population": 1406000 }, "geometry": { "type": "Point", "coordinates": [ 4.2699613, 52.0800368 ] } }
+{ "type": "Feature", "properties": { "name": "Ljubljana", "country": "Slovenia", "population": 314807 }, "geometry": { "type": "Point", "coordinates": [ 14.514969, 46.0552883 ] } }
+{ "type": "Feature", "properties": { "name": "Bratislava", "country": "Slovakia", "population": 423737 }, "geometry": { "type": "Point", "coordinates": [ 17.1169808, 48.1500183 ] } }
+{ "type": "Feature", "properties": { "name": "Doha", "country": "Qatar", "population": 1450000 }, "geometry": { "type": "Point", "coordinates": [ 51.5329679, 25.286556 ] } }
+{ "type": "Feature", "properties": { "name": "Podgorica", "country": "Montenegro", "population": 145850 }, "geometry": { "type": "Point", "coordinates": [ 19.2663069, 42.4659725 ] } }
+{ "type": "Feature", "properties": { "name": "Sri Jayawardenepura Kotte", "country": "Sri Lanka", "population": 115826 }, "geometry": { "type": "Point", "coordinates": [ 79.949993, 6.9000039 ] } }
+{ "type": "Feature", "properties": { "name": "Baguio", "country": "Philippines", "population": 447824 }, "geometry": { "type": "Point", "coordinates": [ 120.5699426, 16.4299907 ] } }
+{ "type": "Feature", "properties": { "name": "Dodoma", "country": "Tanzania", "population": 218269 }, "geometry": { "type": "Point", "coordinates": [ 35.7500036, -6.1833061 ] } }
+{ "type": "Feature", "properties": { "name": "Bern", "country": "Switzerland", "population": 275329 }, "geometry": { "type": "Point", "coordinates": [ 7.4669755, 46.9166828 ] } }
+{ "type": "Feature", "properties": { "name": "Laayoune", "country": "Morocco", "population": 188084 }, "geometry": { "type": "Point", "coordinates": [ -13.2000059, 27.1499823 ] } }
+{ "type": "Feature", "properties": { "name": "Pristina", "country": "Kosovo", "population": 465186 }, "geometry": { "type": "Point", "coordinates": [ 21.1659843, 42.6667096 ] } }
+{ "type": "Feature", "properties": { "name": "Roseau", "country": "Dominica", "population": 23336 }, "geometry": { "type": "Point", "coordinates": [ -61.387013, 15.3010156 ] } }
+{ "type": "Feature", "properties": { "name": "Djibouti", "country": "Djibouti", "population": 923000 }, "geometry": { "type": "Point", "coordinates": [ 43.1480017, 11.5950145 ] } }
+{ "type": "Feature", "properties": { "name": "Putrajaya", "country": "Malaysia", "population": 67964 }, "geometry": { "type": "Point", "coordinates": [ 101.6950374, 2.9325152 ] } }
+{ "type": "Feature", "properties": { "name": "Kyoto", "country": "Japan", "population": 1805000 }, "geometry": { "type": "Point", "coordinates": [ 135.7480521, 35.0319381 ] } }
+{ "type": "Feature", "properties": { "name": "Banjul", "country": "The Gambia", "population": 43094 }, "geometry": { "type": "Point", "coordinates": [ -16.5917015, 13.4538765 ] } }
+{ "type": "Feature", "properties": { "name": "Skopje", "country": "North Macedonia", "population": 494087 }, "geometry": { "type": "Point", "coordinates": [ 21.4334615, 42.0000061 ] } }
+{ "type": "Feature", "properties": { "name": "Bridgetown", "country": "Barbados", "population": 191152 }, "geometry": { "type": "Point", "coordinates": [ -59.6165267, 13.1020026 ] } }
+{ "type": "Feature", "properties": { "name": "Porto-Novo", "country": "Benin", "population": 300000 }, "geometry": { "type": "Point", "coordinates": [ 2.6166255, 6.483311 ] } }
+{ "type": "Feature", "properties": { "name": "Bujumbura", "country": "Burundi", "population": 331700 }, "geometry": { "type": "Point", "coordinates": [ 29.3600061, -3.3760872 ] } }
+{ "type": "Feature", "properties": { "name": "Kingstown", "country": "Saint Vincent and the Grenadines", "population": 49485 }, "geometry": { "type": "Point", "coordinates": [ -61.2202364, 13.155756 ] } }
+{ "type": "Feature", "properties": { "name": "Castries", "country": "Saint Lucia", "population": 37963 }, "geometry": { "type": "Point", "coordinates": [ -60.9928754, 14.0078746 ] } }
+{ "type": "Feature", "properties": { "name": "Basseterre", "country": "Saint Kitts and Nevis", "population": 21887 }, "geometry": { "type": "Point", "coordinates": [ -62.7170093, 17.3020305 ] } }
+{ "type": "Feature", "properties": { "name": "Port Louis", "country": "Mauritius", "population": 595491 }, "geometry": { "type": "Point", "coordinates": [ 57.4999939, -20.1666386 ] } }
+{ "type": "Feature", "properties": { "name": "Saint George's", "country": "Grenada", "population": 33734 }, "geometry": { "type": "Point", "coordinates": [ -61.7416432, 12.0526334 ] } }
+{ "type": "Feature", "properties": { "name": "Manama", "country": "Bahrain", "population": 563920 }, "geometry": { "type": "Point", "coordinates": [ 50.5830517, 26.2361363 ] } }
+{ "type": "Feature", "properties": { "name": "Saint John's", "country": "Antigua and Barbuda", "population": 35499 }, "geometry": { "type": "Point", "coordinates": [ -61.8500338, 17.1180365 ] } }
+{ "type": "Feature", "properties": { "name": "Montevideo", "country": "Uruguay", "population": 1513000 }, "geometry": { "type": "Point", "coordinates": [ -56.1868234, -34.9053764 ] } }
+{ "type": "Feature", "properties": { "name": "Lomé", "country": "Togo", "population": 1452000 }, "geometry": { "type": "Point", "coordinates": [ 1.2208113, 6.1338829 ] } }
+{ "type": "Feature", "properties": { "name": "Tunis", "country": "Tunisia", "population": 2412500 }, "geometry": { "type": "Point", "coordinates": [ 10.1796781, 36.8027781 ] } }
+{ "type": "Feature", "properties": { "name": "Abu Dhabi", "country": "United Arab Emirates", "population": 603492 }, "geometry": { "type": "Point", "coordinates": [ 54.3665934, 24.4666836 ] } }
+{ "type": "Feature", "properties": { "name": "Ashgabat", "country": "Turkmenistan", "population": 727700 }, "geometry": { "type": "Point", "coordinates": [ 58.3832991, 37.9499949 ] } }
+{ "type": "Feature", "properties": { "name": "Lusaka", "country": "Zambia", "population": 1328000 }, "geometry": { "type": "Point", "coordinates": [ 28.2813817, -15.4146984 ] } }
+{ "type": "Feature", "properties": { "name": "Harare", "country": "Zimbabwe", "population": 1572000 }, "geometry": { "type": "Point", "coordinates": [ 31.0427636, -17.8158438 ] } }
+{ "type": "Feature", "properties": { "name": "Dili", "country": "East Timor", "population": 234331 }, "geometry": { "type": "Point", "coordinates": [ 125.5794559, -8.5593884 ] } }
+{ "type": "Feature", "properties": { "name": "Port Vila", "country": "Vanuatu", "population": 44040 }, "geometry": { "type": "Point", "coordinates": [ 168.3166406, -17.7333504 ] } }
+{ "type": "Feature", "properties": { "name": "Tegucigalpa", "country": "Honduras", "population": 946000 }, "geometry": { "type": "Point", "coordinates": [ -87.2194752, 14.1039908 ] } }
+{ "type": "Feature", "properties": { "name": "Georgetown", "country": "Guyana", "population": 264350 }, "geometry": { "type": "Point", "coordinates": [ -58.1670286, 6.8019737 ] } }
+{ "type": "Feature", "properties": { "name": "Reykjavík", "country": "Iceland", "population": 166212 }, "geometry": { "type": "Point", "coordinates": [ -21.936546, 64.1434595 ] } }
+{ "type": "Feature", "properties": { "name": "Port-au-Prince", "country": "Haiti", "population": 1998000 }, "geometry": { "type": "Point", "coordinates": [ -72.3379804, 18.5429705 ] } }
+{ "type": "Feature", "properties": { "name": "Kampala", "country": "Uganda", "population": 1420000 }, "geometry": { "type": "Point", "coordinates": [ 32.5813777, 0.3186048 ] } }
+{ "type": "Feature", "properties": { "name": "Paramaribo", "country": "Suriname", "population": 254169 }, "geometry": { "type": "Point", "coordinates": [ -55.1670309, 5.8350301 ] } }
+{ "type": "Feature", "properties": { "name": "Niamey", "country": "Niger", "population": 915000 }, "geometry": { "type": "Point", "coordinates": [ 2.1147102, 13.5186518 ] } }
+{ "type": "Feature", "properties": { "name": "Dushanbe", "country": "Tajikistan", "population": 1086244 }, "geometry": { "type": "Point", "coordinates": [ 68.7738794, 38.5600352 ] } }
+{ "type": "Feature", "properties": { "name": "Asunción", "country": "Paraguay", "population": 1870000 }, "geometry": { "type": "Point", "coordinates": [ -57.6258338, -25.2906708 ] } }
+{ "type": "Feature", "properties": { "name": "Managua", "country": "Nicaragua", "population": 920000 }, "geometry": { "type": "Point", "coordinates": [ -86.2704375, 12.1549624 ] } }
+{ "type": "Feature", "properties": { "name": "Freetown", "country": "Sierra Leone", "population": 827000 }, "geometry": { "type": "Point", "coordinates": [ -13.2361616, 8.4719573 ] } }
+{ "type": "Feature", "properties": { "name": "Islamabad", "country": "Pakistan", "population": 780000 }, "geometry": { "type": "Point", "coordinates": [ 73.0806302, 33.6893685 ] } }
+{ "type": "Feature", "properties": { "name": "Kathmandu", "country": "Nepal", "population": 895000 }, "geometry": { "type": "Point", "coordinates": [ 85.3146964, 27.7186378 ] } }
+{ "type": "Feature", "properties": { "name": "Bloemfontein", "country": "South Africa", "population": 463064 }, "geometry": { "type": "Point", "coordinates": [ 26.2299129, -29.1199939 ] } }
+{ "type": "Feature", "properties": { "name": "Pretoria", "country": "South Africa", "population": 1338000 }, "geometry": { "type": "Point", "coordinates": [ 28.2274832, -25.7049747 ] } }
+{ "type": "Feature", "properties": { "name": "Port Moresby", "country": "Papua New Guinea", "population": 283733 }, "geometry": { "type": "Point", "coordinates": [ 147.1925036, -9.4647078 ] } }
+{ "type": "Feature", "properties": { "name": "Honiara", "country": "Solomon Islands", "population": 76328 }, "geometry": { "type": "Point", "coordinates": [ 159.9497657, -9.4379943 ] } }
+{ "type": "Feature", "properties": { "name": "Panama City", "country": "Panama", "population": 1281000 }, "geometry": { "type": "Point", "coordinates": [ -79.534983, 8.969963 ] } }
+{ "type": "Feature", "properties": { "name": "Rabat", "country": "Morocco", "population": 1705000 }, "geometry": { "type": "Point", "coordinates": [ -6.8364082, 34.0253073 ] } }
+{ "type": "Feature", "properties": { "name": "Chișinău", "country": "Moldova", "population": 688134 }, "geometry": { "type": "Point", "coordinates": [ 28.8577111, 47.0050236 ] } }
+{ "type": "Feature", "properties": { "name": "Maputo", "country": "Mozambique", "population": 1446000 }, "geometry": { "type": "Point", "coordinates": [ 32.5872171, -25.9533316 ] } }
+{ "type": "Feature", "properties": { "name": "Mogadishu", "country": "Somalia", "population": 1100000 }, "geometry": { "type": "Point", "coordinates": [ 45.3647318, 2.0686272 ] } }
+{ "type": "Feature", "properties": { "name": "Muscat", "country": "Oman", "population": 734697 }, "geometry": { "type": "Point", "coordinates": [ 58.3783106, 23.585179 ] } }
+{ "type": "Feature", "properties": { "name": "Colombo", "country": "Sri Lanka", "population": 217000 }, "geometry": { "type": "Point", "coordinates": [ 79.8577506, 6.9319658 ] } }
+{ "type": "Feature", "properties": { "name": "Ulaanbaatar", "country": "Mongolia", "population": 885000 }, "geometry": { "type": "Point", "coordinates": [ 106.9146699, 47.9186193 ] } }
+{ "type": "Feature", "properties": { "name": "Windhoek", "country": "Namibia", "population": 268132 }, "geometry": { "type": "Point", "coordinates": [ 17.0835461, -22.5700061 ] } }
+{ "type": "Feature", "properties": { "name": "Abuja", "country": "Nigeria", "population": 1576000 }, "geometry": { "type": "Point", "coordinates": [ 7.489505, 9.0546204 ] } }
+{ "type": "Feature", "properties": { "name": "Bissau", "country": "Guinea Bissau", "population": 403339 }, "geometry": { "type": "Point", "coordinates": [ -15.5983608, 11.8650238 ] } }
+{ "type": "Feature", "properties": { "name": "Amman", "country": "Jordan", "population": 1060000 }, "geometry": { "type": "Point", "coordinates": [ 35.9313541, 31.9519711 ] } }
+{ "type": "Feature", "properties": { "name": "Vilnius", "country": "Lithuania", "population": 542366 }, "geometry": { "type": "Point", "coordinates": [ 25.3166353, 54.6833663 ] } }
+{ "type": "Feature", "properties": { "name": "Riga", "country": "Latvia", "population": 742572 }, "geometry": { "type": "Point", "coordinates": [ 24.0999654, 56.9500238 ] } }
+{ "type": "Feature", "properties": { "name": "Bishkek", "country": "Kyrgyzstan", "population": 837000 }, "geometry": { "type": "Point", "coordinates": [ 74.5832584, 42.8750253 ] } }
+{ "type": "Feature", "properties": { "name": "Maseru", "country": "Lesotho", "population": 361324 }, "geometry": { "type": "Point", "coordinates": [ 27.4832731, -29.3166744 ] } }
+{ "type": "Feature", "properties": { "name": "Antananarivo", "country": "Madagascar", "population": 1697000 }, "geometry": { "type": "Point", "coordinates": [ 47.514678, -18.9146915 ] } }
+{ "type": "Feature", "properties": { "name": "Quito", "country": "Ecuador", "population": 1701000 }, "geometry": { "type": "Point", "coordinates": [ -78.501997, -0.2130423 ] } }
+{ "type": "Feature", "properties": { "name": "San José", "country": "Costa Rica", "population": 1284000 }, "geometry": { "type": "Point", "coordinates": [ -84.078814, 9.9303707 ] } }
+{ "type": "Feature", "properties": { "name": "San Salvador", "country": "El Salvador", "population": 1433000 }, "geometry": { "type": "Point", "coordinates": [ -89.2155758, 13.7032803 ] } }
+{ "type": "Feature", "properties": { "name": "Kingston", "country": "Jamaica", "population": 937700 }, "geometry": { "type": "Point", "coordinates": [ -76.7674337, 17.9770766 ] } }
+{ "type": "Feature", "properties": { "name": "N'Djamena", "country": "Chad", "population": 989000 }, "geometry": { "type": "Point", "coordinates": [ 15.0472025, 12.1150424 ] } }
+{ "type": "Feature", "properties": { "name": "Malabo", "country": "Equatorial Guinea", "population": 155963 }, "geometry": { "type": "Point", "coordinates": [ 8.7832775, 3.7500153 ] } }
+{ "type": "Feature", "properties": { "name": "Asmara", "country": "Eritrea", "population": 620802 }, "geometry": { "type": "Point", "coordinates": [ 38.9333235, 15.3333393 ] } }
+{ "type": "Feature", "properties": { "name": "Zagreb", "country": "Croatia", "population": 722526 }, "geometry": { "type": "Point", "coordinates": [ 15.9999947, 45.8000067 ] } }
+{ "type": "Feature", "properties": { "name": "Tallinn", "country": "Estonia", "population": 394024 }, "geometry": { "type": "Point", "coordinates": [ 24.7280407, 59.4338774 ] } }
+{ "type": "Feature", "properties": { "name": "Lilongwe", "country": "Malawi", "population": 646750 }, "geometry": { "type": "Point", "coordinates": [ 33.783302, -13.9832951 ] } }
+{ "type": "Feature", "properties": { "name": "Guatemala City", "country": "Guatemala", "population": 1024000 }, "geometry": { "type": "Point", "coordinates": [ -90.5289114, 14.6230805 ] } }
+{ "type": "Feature", "properties": { "name": "Libreville", "country": "Gabon", "population": 578156 }, "geometry": { "type": "Point", "coordinates": [ 9.457965, 0.3853886 ] } }
+{ "type": "Feature", "properties": { "name": "Suva", "country": "Fiji", "population": 175399 }, "geometry": { "type": "Point", "coordinates": [ 178.4417073, -18.1330159 ] } }
+{ "type": "Feature", "properties": { "name": "Valparaíso", "country": "Chile", "population": 854000 }, "geometry": { "type": "Point", "coordinates": [ -71.6170262, -33.0477394 ] } }
+{ "type": "Feature", "properties": { "name": "Nouakchott", "country": "Mauritania", "population": 742144 }, "geometry": { "type": "Point", "coordinates": [ -15.9753404, 18.086427 ] } }
+{ "type": "Feature", "properties": { "name": "Bamako", "country": "Mali", "population": 1494000 }, "geometry": { "type": "Point", "coordinates": [ -8.001985, 12.6519605 ] } }
+{ "type": "Feature", "properties": { "name": "Beirut", "country": "Lebanon", "population": 1846000 }, "geometry": { "type": "Point", "coordinates": [ 35.5077624, 33.873921 ] } }
+{ "type": "Feature", "properties": { "name": "Tbilisi", "country": "Georgia", "population": 1100000 }, "geometry": { "type": "Point", "coordinates": [ 44.7888496, 41.7269558 ] } }
+{ "type": "Feature", "properties": { "name": "Nur-Sultan", "country": "Kazakhstan", "population": 345604 }, "geometry": { "type": "Point", "coordinates": [ 71.4277742, 51.1811253 ] } }
+{ "type": "Feature", "properties": { "name": "Vientiane", "country": "Laos", "population": 754000 }, "geometry": { "type": "Point", "coordinates": [ 102.59998, 17.9666927 ] } }
+{ "type": "Feature", "properties": { "name": "Brazzaville", "country": "Congo (Brazzaville)", "population": 1355000 }, "geometry": { "type": "Point", "coordinates": [ 15.2827436, -4.2572399 ] } }
+{ "type": "Feature", "properties": { "name": "Conakry", "country": "Guinea", "population": 1494000 }, "geometry": { "type": "Point", "coordinates": [ -13.6821809, 9.5334687 ] } }
+{ "type": "Feature", "properties": { "name": "Yamoussoukro", "country": "Ivory Coast", "population": 206499 }, "geometry": { "type": "Point", "coordinates": [ -5.2755026, 6.818381 ] } }
+{ "type": "Feature", "properties": { "name": "Ottawa", "country": "Canada", "population": 1145000 }, "geometry": { "type": "Point", "coordinates": [ -75.7019612, 45.4186427 ] } }
+{ "type": "Feature", "properties": { "name": "Belgrade", "country": "Serbia", "population": 1099000 }, "geometry": { "type": "Point", "coordinates": [ 20.4660448, 44.8205913 ] } }
+{ "type": "Feature", "properties": { "name": "Bandar Seri Begawan", "country": "Brunei", "population": 296500 }, "geometry": { "type": "Point", "coordinates": [ 114.9332841, 4.8833311 ] } }
+{ "type": "Feature", "properties": { "name": "Sucre", "country": "Bolivia", "population": 224838 }, "geometry": { "type": "Point", "coordinates": [ -65.2595156, -19.0409708 ] } }
+{ "type": "Feature", "properties": { "name": "Belmopan", "country": "Belize", "population": 15220 }, "geometry": { "type": "Point", "coordinates": [ -88.767073, 17.2520335 ] } }
+{ "type": "Feature", "properties": { "name": "Bangui", "country": "Central African Republic", "population": 831925 }, "geometry": { "type": "Point", "coordinates": [ 18.5582881, 4.3666443 ] } }
+{ "type": "Feature", "properties": { "name": "Yaoundé", "country": "Cameroon", "population": 1611000 }, "geometry": { "type": "Point", "coordinates": [ 11.5147049, 3.8686465 ] } }
+{ "type": "Feature", "properties": { "name": "Tirana", "country": "Albania", "population": 895350 }, "geometry": { "type": "Point", "coordinates": [ 19.818883, 41.3275407 ] } }
+{ "type": "Feature", "properties": { "name": "Yerevan", "country": "Armenia", "population": 1102000 }, "geometry": { "type": "Point", "coordinates": [ 44.5116055, 40.1830966 ] } }
+{ "type": "Feature", "properties": { "name": "Baku", "country": "Azerbaijan", "population": 2122300 }, "geometry": { "type": "Point", "coordinates": [ 49.8602713, 40.3972179 ] } }
+{ "type": "Feature", "properties": { "name": "Phnom Penh", "country": "Cambodia", "population": 1466000 }, "geometry": { "type": "Point", "coordinates": [ 104.9146886, 11.551976 ] } }
+{ "type": "Feature", "properties": { "name": "La Paz", "country": "Bolivia", "population": 1590000 }, "geometry": { "type": "Point", "coordinates": [ -68.151931, -16.4960278 ] } }
+{ "type": "Feature", "properties": { "name": "Cotonou", "country": "Benin", "population": 762000 }, "geometry": { "type": "Point", "coordinates": [ 2.4043548, 6.3629804 ] } }
+{ "type": "Feature", "properties": { "name": "Sofia", "country": "Bulgaria", "population": 1185000 }, "geometry": { "type": "Point", "coordinates": [ 23.3147082, 42.6852953 ] } }
+{ "type": "Feature", "properties": { "name": "Minsk", "country": "Belarus", "population": 1805000 }, "geometry": { "type": "Point", "coordinates": [ 27.5646813, 53.9019233 ] } }
+{ "type": "Feature", "properties": { "name": "Thimphu", "country": "Bhutan", "population": 98676 }, "geometry": { "type": "Point", "coordinates": [ 89.639014, 27.4729859 ] } }
+{ "type": "Feature", "properties": { "name": "Gaborone", "country": "Botswana", "population": 208411 }, "geometry": { "type": "Point", "coordinates": [ 25.9119478, -24.6463135 ] } }
+{ "type": "Feature", "properties": { "name": "Canberra", "country": "Australia", "population": 327700 }, "geometry": { "type": "Point", "coordinates": [ 149.1290262, -35.2830285 ] } }
+{ "type": "Feature", "properties": { "name": "Ouagadougou", "country": "Burkina Faso", "population": 1149000 }, "geometry": { "type": "Point", "coordinates": [ -1.5266696, 12.3722618 ] } }
+{ "type": "Feature", "properties": { "name": "Sarajevo", "country": "Bosnia and Herzegovina", "population": 696731 }, "geometry": { "type": "Point", "coordinates": [ 18.3830017, 43.8500224 ] } }
+{ "type": "Feature", "properties": { "name": "Naypyidaw", "country": "Myanmar", "population": 930000 }, "geometry": { "type": "Point", "coordinates": [ 96.1166727, 19.7685029 ] } }
+{ "type": "Feature", "properties": { "name": "Nuku'alofa", "country": "Tonga", "population": 42620 }, "geometry": { "type": "Point", "coordinates": [ -175.2205645, -21.1385124 ] } }
+{ "type": "Feature", "properties": { "name": "Hargeisa", "country": "Somaliland", "population": 477876 }, "geometry": { "type": "Point", "coordinates": [ 44.06531, 9.5600224 ] } }
+{ "type": "Feature", "properties": { "name": "Victoria", "country": "Seychelles", "population": 33576 }, "geometry": { "type": "Point", "coordinates": [ 55.4499898, -4.6166317 ] } }
+{ "type": "Feature", "properties": { "name": "São Tomé", "country": "Sao Tome and Principe", "population": 88219 }, "geometry": { "type": "Point", "coordinates": [ 6.7296498, 0.3374664 ] } }
+{ "type": "Feature", "properties": { "name": "Apia", "country": "Samoa", "population": 61916 }, "geometry": { "type": "Point", "coordinates": [ -171.768599, -13.835715 ] } }
+{ "type": "Feature", "properties": { "name": "Valletta", "country": "Malta", "population": 368250 }, "geometry": { "type": "Point", "coordinates": [ 14.5147107, 35.8997325 ] } }
+{ "type": "Feature", "properties": { "name": "Malé", "country": "Maldives", "population": 112927 }, "geometry": { "type": "Point", "coordinates": [ 73.5089005, 4.172037 ] } }
+{ "type": "Feature", "properties": { "name": "Jerusalem", "country": "Israel", "population": 1029300 }, "geometry": { "type": "Point", "coordinates": [ 35.2066259, 31.7784078 ] } }
+{ "type": "Feature", "properties": { "name": "Praia", "country": "Cape Verde", "population": 113364 }, "geometry": { "type": "Point", "coordinates": [ -23.5166889, 14.916698 ] } }
+{ "type": "Feature", "properties": { "name": "Nassau", "country": "The Bahamas", "population": 227940 }, "geometry": { "type": "Point", "coordinates": [ -77.3500438, 25.0833901 ] } }
+{ "type": "Feature", "properties": { "name": "Nicosia", "country": "Cyprus", "population": 224300 }, "geometry": { "type": "Point", "coordinates": [ 33.3666349, 35.1666765 ] } }
+{ "type": "Feature", "properties": { "name": "Wellington", "country": "New Zealand", "population": 393400 }, "geometry": { "type": "Point", "coordinates": [ 174.7772009, -41.292068 ] } }
+{ "type": "Feature", "properties": { "name": "Hanoi", "country": "Vietnam", "population": 4378000 }, "geometry": { "type": "Point", "coordinates": [ 105.8480683, 21.0352731 ] } }
+{ "type": "Feature", "properties": { "name": "Ankara", "country": "Turkey", "population": 3716000 }, "geometry": { "type": "Point", "coordinates": [ 32.8624458, 39.9291844 ] } }
+{ "type": "Feature", "properties": { "name": "Budapest", "country": "Hungary", "population": 1679000 }, "geometry": { "type": "Point", "coordinates": [ 19.0813748, 47.5019522 ] } }
+{ "type": "Feature", "properties": { "name": "Sanaa", "country": "Yemen", "population": 2008000 }, "geometry": { "type": "Point", "coordinates": [ 44.2046475, 15.3566792 ] } }
+{ "type": "Feature", "properties": { "name": "Bucharest", "country": "Romania", "population": 1942000 }, "geometry": { "type": "Point", "coordinates": [ 26.0980008, 44.4353177 ] } }
+{ "type": "Feature", "properties": { "name": "Damascus", "country": "Syria", "population": 2466000 }, "geometry": { "type": "Point", "coordinates": [ 36.29805, 33.5019799 ] } }
+{ "type": "Feature", "properties": { "name": "Lisbon", "country": "Portugal", "population": 2812000 }, "geometry": { "type": "Point", "coordinates": [ -9.1468122, 38.7246687 ] } }
+{ "type": "Feature", "properties": { "name": "Khartoum", "country": "Sudan", "population": 4754000 }, "geometry": { "type": "Point", "coordinates": [ 32.5322334, 15.5900241 ] } }
+{ "type": "Feature", "properties": { "name": "Oslo", "country": "Norway", "population": 835000 }, "geometry": { "type": "Point", "coordinates": [ 10.7480333, 59.9186361 ] } }
+{ "type": "Feature", "properties": { "name": "Warsaw", "country": "Poland", "population": 1707000 }, "geometry": { "type": "Point", "coordinates": [ 21.0053467, 52.230872 ] } }
+{ "type": "Feature", "properties": { "name": "Pyongyang", "country": "North Korea", "population": 3300000 }, "geometry": { "type": "Point", "coordinates": [ 125.7527449, 39.0213846 ] } }
+{ "type": "Feature", "properties": { "name": "Dar es Salaam", "country": "Tanzania", "population": 2930000 }, "geometry": { "type": "Point", "coordinates": [ 39.266396, -6.7980667 ] } }
+{ "type": "Feature", "properties": { "name": "Dublin", "country": "Ireland", "population": 1059000 }, "geometry": { "type": "Point", "coordinates": [ -6.2569795, 53.3467312 ] } }
+{ "type": "Feature", "properties": { "name": "Monrovia", "country": "Liberia", "population": 1041000 }, "geometry": { "type": "Point", "coordinates": [ -10.7996604, 6.3145816 ] } }
+{ "type": "Feature", "properties": { "name": "Kuala Lumpur", "country": "Malaysia", "population": 1448000 }, "geometry": { "type": "Point", "coordinates": [ 101.6886993, 3.1397969 ] } }
+{ "type": "Feature", "properties": { "name": "Havana", "country": "Cuba", "population": 2174000 }, "geometry": { "type": "Point", "coordinates": [ -82.366128, 23.1339047 ] } }
+{ "type": "Feature", "properties": { "name": "Prague", "country": "Czechia", "population": 1162000 }, "geometry": { "type": "Point", "coordinates": [ 14.4229395, 50.0869665 ] } }
+{ "type": "Feature", "properties": { "name": "Kuwait City", "country": "Kuwait", "population": 2063000 }, "geometry": { "type": "Point", "coordinates": [ 47.9763553, 29.3716635 ] } }
+{ "type": "Feature", "properties": { "name": "Santo Domingo", "country": "Dominican Republic", "population": 2154000 }, "geometry": { "type": "Point", "coordinates": [ -69.9297423, 18.4707451 ] } }
+{ "type": "Feature", "properties": { "name": "Accra", "country": "Ghana", "population": 2121000 }, "geometry": { "type": "Point", "coordinates": [ -0.2186616, 5.5519805 ] } }
+{ "type": "Feature", "properties": { "name": "Tripoli", "country": "Libya", "population": 2189000 }, "geometry": { "type": "Point", "coordinates": [ 13.1800118, 32.8925 ] } }
+{ "type": "Feature", "properties": { "name": "Tel Aviv", "country": "Israel", "population": 3112000 }, "geometry": { "type": "Point", "coordinates": [ 34.7680659, 32.0819373 ] } }
+{ "type": "Feature", "properties": { "name": "Helsinki", "country": "Finland", "population": 1115000 }, "geometry": { "type": "Point", "coordinates": [ 24.9324569, 60.1638038 ] } }
+{ "type": "Feature", "properties": { "name": "København", "country": "Denmark", "population": 1085000 }, "geometry": { "type": "Point", "coordinates": [ 12.5615399, 55.68051 ] } }
+{ "type": "Feature", "properties": { "name": "Abidjan", "country": "Ivory Coast", "population": 3802000 }, "geometry": { "type": "Point", "coordinates": [ -4.0202068, 5.3231261 ] } }
+{ "type": "Feature", "properties": { "name": "Brasília", "country": "Brazil", "population": 3716996 }, "geometry": { "type": "Point", "coordinates": [ -47.9179981, -15.7813944 ] } }
+{ "type": "Feature", "properties": { "name": "Brussels", "country": "Belgium", "population": 1743000 }, "geometry": { "type": "Point", "coordinates": [ 4.3313707, 50.8352629 ] } }
+{ "type": "Feature", "properties": { "name": "Dhaka", "country": "Bangladesh", "population": 12797394 }, "geometry": { "type": "Point", "coordinates": [ 90.4066336, 23.7250056 ] } }
+{ "type": "Feature", "properties": { "name": "Luanda", "country": "Angola", "population": 5172900 }, "geometry": { "type": "Point", "coordinates": [ 13.2324812, -8.8363403 ] } }
+{ "type": "Feature", "properties": { "name": "Algiers", "country": "Algeria", "population": 3354000 }, "geometry": { "type": "Point", "coordinates": [ 3.0486067, 36.7650107 ] } }
+{ "type": "Feature", "properties": { "name": "Yangon", "country": "Myanmar", "population": 4088000 }, "geometry": { "type": "Point", "coordinates": [ 96.1647318, 16.7853 ] } }
+{ "type": "Feature", "properties": { "name": "San Francisco", "country": "United States of America", "population": 3450000 }, "geometry": { "type": "Point", "coordinates": [ -122.3995996, 37.7842627 ] } }
+{ "type": "Feature", "properties": { "name": "Denver", "country": "United States of America", "population": 2313000 }, "geometry": { "type": "Point", "coordinates": [ -104.9859618, 39.7411339 ] } }
+{ "type": "Feature", "properties": { "name": "Houston", "country": "United States of America", "population": 4459000 }, "geometry": { "type": "Point", "coordinates": [ -95.3484363, 29.7412728 ] } }
+{ "type": "Feature", "properties": { "name": "Miami", "country": "United States of America", "population": 5585000 }, "geometry": { "type": "Point", "coordinates": [ -80.2260519, 25.7895566 ] } }
+{ "type": "Feature", "properties": { "name": "Atlanta", "country": "United States of America", "population": 4506000 }, "geometry": { "type": "Point", "coordinates": [ -84.3676419, 33.7394573 ] } }
+{ "type": "Feature", "properties": { "name": "Chicago", "country": "United States of America", "population": 8990000 }, "geometry": { "type": "Point", "coordinates": [ -87.6352366, 41.8479613 ] } }
+{ "type": "Feature", "properties": { "name": "Caracas", "country": "Venezuela", "population": 2985000 }, "geometry": { "type": "Point", "coordinates": [ -66.9189831, 10.5029444 ] } }
+{ "type": "Feature", "properties": { "name": "Kyiv", "country": "Ukraine", "population": 2709000 }, "geometry": { "type": "Point", "coordinates": [ 30.5146821, 50.4353132 ] } }
+{ "type": "Feature", "properties": { "name": "Dubai", "country": "United Arab Emirates", "population": 1379000 }, "geometry": { "type": "Point", "coordinates": [ 55.2869456, 25.2149119 ] } }
+{ "type": "Feature", "properties": { "name": "Tashkent", "country": "Uzbekistan", "population": 2184000 }, "geometry": { "type": "Point", "coordinates": [ 69.2688229, 41.3038282 ] } }
+{ "type": "Feature", "properties": { "name": "Madrid", "country": "Spain", "population": 5567000 }, "geometry": { "type": "Point", "coordinates": [ -3.6852975, 40.4019721 ] } }
+{ "type": "Feature", "properties": { "name": "Geneva", "country": "Switzerland", "population": 1240000 }, "geometry": { "type": "Point", "coordinates": [ 6.140028, 46.2100075 ] } }
+{ "type": "Feature", "properties": { "name": "Stockholm", "country": "Sweden", "population": 1264000 }, "geometry": { "type": "Point", "coordinates": [ 18.0663002, 59.3241272 ] } }
+{ "type": "Feature", "properties": { "name": "Bangkok", "country": "Thailand", "population": 6704000 }, "geometry": { "type": "Point", "coordinates": [ 100.5146988, 13.7519451 ] } }
+{ "type": "Feature", "properties": { "name": "Lima", "country": "Peru", "population": 8012000 }, "geometry": { "type": "Point", "coordinates": [ -77.052008, -12.0460668 ] } }
+{ "type": "Feature", "properties": { "name": "Dakar", "country": "Senegal", "population": 2604000 }, "geometry": { "type": "Point", "coordinates": [ -17.475076, 14.7177776 ] } }
+{ "type": "Feature", "properties": { "name": "Johannesburg", "country": "South Africa", "population": 3435000 }, "geometry": { "type": "Point", "coordinates": [ 28.0280639, -26.1680989 ] } }
+{ "type": "Feature", "properties": { "name": "Amsterdam", "country": "Netherlands", "population": 1031000 }, "geometry": { "type": "Point", "coordinates": [ 4.9146943, 52.3519145 ] } }
+{ "type": "Feature", "properties": { "name": "Casablanca", "country": "Morocco", "population": 3181000 }, "geometry": { "type": "Point", "coordinates": [ -7.6183133, 33.6019221 ] } }
+{ "type": "Feature", "properties": { "name": "Seoul", "country": "South Korea", "population": 9796000 }, "geometry": { "type": "Point", "coordinates": [ 126.9977851, 37.568295 ] } }
+{ "type": "Feature", "properties": { "name": "Manila", "country": "Philippines", "population": 11100000 }, "geometry": { "type": "Point", "coordinates": [ 120.9802713, 14.6061048 ] } }
+{ "type": "Feature", "properties": { "name": "Monterrey", "country": "Mexico", "population": 3712000 }, "geometry": { "type": "Point", "coordinates": [ -100.3319306, 25.671941 ] } }
+{ "type": "Feature", "properties": { "name": "Berlin", "country": "Germany", "population": 3406000 }, "geometry": { "type": "Point", "coordinates": [ 13.3996028, 52.5237645 ] } }
+{ "type": "Feature", "properties": { "name": "Ürümqi", "country": "China", "population": 3575000 }, "geometry": { "type": "Point", "coordinates": [ 87.5730598, 43.8069581 ] } }
+{ "type": "Feature", "properties": { "name": "Chengdu", "country": "China", "population": 4123000 }, "geometry": { "type": "Point", "coordinates": [ 104.0680736, 30.6719459 ] } }
+{ "type": "Feature", "properties": { "name": "Ōsaka", "country": "Japan", "population": 11294000 }, "geometry": { "type": "Point", "coordinates": [ 135.5037542, 34.6910952 ] } }
+{ "type": "Feature", "properties": { "name": "Kinshasa", "country": "Congo (Kinshasa)", "population": 7843000 }, "geometry": { "type": "Point", "coordinates": [ 15.313026, -4.3277782 ] } }
+{ "type": "Feature", "properties": { "name": "New Delhi", "country": "India", "population": 317797 }, "geometry": { "type": "Point", "coordinates": [ 77.19998, 28.600023 ] } }
+{ "type": "Feature", "properties": { "name": "Bengaluru", "country": "India", "population": 6787000 }, "geometry": { "type": "Point", "coordinates": [ 77.5580639, 12.971941 ] } }
+{ "type": "Feature", "properties": { "name": "Athens", "country": "Greece", "population": 3242000 }, "geometry": { "type": "Point", "coordinates": [ 23.7313752, 37.9852721 ] } }
+{ "type": "Feature", "properties": { "name": "Baghdad", "country": "Iraq", "population": 5054000 }, "geometry": { "type": "Point", "coordinates": [ 44.3919229, 33.3405944 ] } }
+{ "type": "Feature", "properties": { "name": "Addis Ababa", "country": "Ethiopia", "population": 3100000 }, "geometry": { "type": "Point", "coordinates": [ 38.6980586, 9.0352562 ] } }
+{ "type": "Feature", "properties": { "name": "Tehran", "country": "Iran", "population": 7873000 }, "geometry": { "type": "Point", "coordinates": [ 51.4223982, 35.6738886 ] } }
+{ "type": "Feature", "properties": { "name": "Vancouver", "country": "Canada", "population": 2313328 }, "geometry": { "type": "Point", "coordinates": [ -123.1235901, 49.2753624 ] } }
+{ "type": "Feature", "properties": { "name": "Toronto", "country": "Canada", "population": 5213000 }, "geometry": { "type": "Point", "coordinates": [ -79.3894586, 43.6646445 ] } }
+{ "type": "Feature", "properties": { "name": "Buenos Aires", "country": "Argentina", "population": 12795000 }, "geometry": { "type": "Point", "coordinates": [ -58.4325127, -34.6107146 ] } }
+{ "type": "Feature", "properties": { "name": "Kabul", "country": "Afghanistan", "population": 3277000 }, "geometry": { "type": "Point", "coordinates": [ 69.1813142, 34.5186361 ] } }
+{ "type": "Feature", "properties": { "name": "Vienna", "country": "Austria", "population": 2400000 }, "geometry": { "type": "Point", "coordinates": [ 16.3646931, 48.2019611 ] } }
+{ "type": "Feature", "properties": { "name": "Melbourne", "country": "Australia", "population": 4170000 }, "geometry": { "type": "Point", "coordinates": [ 144.9730704, -37.8180855 ] } }
+{ "type": "Feature", "properties": { "name": "Taipei", "country": "Taiwan", "population": 6900273 }, "geometry": { "type": "Point", "coordinates": [ 121.5683333, 25.0358333 ] } }
+{ "type": "Feature", "properties": { "name": "Auckland", "country": "New Zealand", "population": 1377200 }, "geometry": { "type": "Point", "coordinates": [ 174.763027, -36.8480549 ] } }
+{ "type": "Feature", "properties": { "name": "Los Angeles", "country": "United States of America", "population": 12500000 }, "geometry": { "type": "Point", "coordinates": [ -118.2319865, 34.0492193 ] } }
+{ "type": "Feature", "properties": { "name": "Washington,  D.C.", "country": "United States of America", "population": 4338000 }, "geometry": { "type": "Point", "coordinates": [ -77.0113644, 38.9014952 ] } }
+{ "type": "Feature", "properties": { "name": "New York", "country": "United States of America", "population": 19040000 }, "geometry": { "type": "Point", "coordinates": [ -73.9957175, 40.7215617 ] } }
+{ "type": "Feature", "properties": { "name": "London", "country": "United Kingdom", "population": 8567000 }, "geometry": { "type": "Point", "coordinates": [ -0.1186677, 51.5019406 ] } }
+{ "type": "Feature", "properties": { "name": "Istanbul", "country": "Turkey", "population": 10061000 }, "geometry": { "type": "Point", "coordinates": [ 28.9742768, 41.0176017 ] } }
+{ "type": "Feature", "properties": { "name": "Riyadh", "country": "Saudi Arabia", "population": 4465000 }, "geometry": { "type": "Point", "coordinates": [ 46.720487, 24.6344975 ] } }
+{ "type": "Feature", "properties": { "name": "Cape Town", "country": "South Africa", "population": 3215000 }, "geometry": { "type": "Point", "coordinates": [ 18.4330423, -33.9180651 ] } }
+{ "type": "Feature", "properties": { "name": "Moscow", "country": "Russia", "population": 10452000 }, "geometry": { "type": "Point", "coordinates": [ 37.613577, 55.75411 ] } }
+{ "type": "Feature", "properties": { "name": "Mexico City", "country": "Mexico", "population": 19028000 }, "geometry": { "type": "Point", "coordinates": [ -99.1329341, 19.4443883 ] } }
+{ "type": "Feature", "properties": { "name": "Lagos", "country": "Nigeria", "population": 9466000 }, "geometry": { "type": "Point", "coordinates": [ 3.3895852, 6.4452075 ] } }
+{ "type": "Feature", "properties": { "name": "Rome", "country": "Italy", "population": 3339000 }, "geometry": { "type": "Point", "coordinates": [ 12.4813126, 41.8979015 ] } }
+{ "type": "Feature", "properties": { "name": "Beijing", "country": "China", "population": 11106000 }, "geometry": { "type": "Point", "coordinates": [ 116.3942009, 39.9017203 ] } }
+{ "type": "Feature", "properties": { "name": "Nairobi", "country": "Kenya", "population": 3010000 }, "geometry": { "type": "Point", "coordinates": [ 36.814711, -1.2814009 ] } }
+{ "type": "Feature", "properties": { "name": "Jakarta", "country": "Indonesia", "population": 9125000 }, "geometry": { "type": "Point", "coordinates": [ 106.8274918, -6.1724718 ] } }
+{ "type": "Feature", "properties": { "name": "Bogota", "country": "Colombia", "population": 7772000 }, "geometry": { "type": "Point", "coordinates": [ -74.0852898, 4.5983694 ] } }
+{ "type": "Feature", "properties": { "name": "Cairo", "country": "Egypt", "population": 11893000 }, "geometry": { "type": "Point", "coordinates": [ 31.2480224, 30.0519062 ] } }
+{ "type": "Feature", "properties": { "name": "Shanghai", "country": "China", "population": 14987000 }, "geometry": { "type": "Point", "coordinates": [ 121.4345588, 31.2183983 ] } }
+{ "type": "Feature", "properties": { "name": "Tokyo", "country": "Japan", "population": 35676000 }, "geometry": { "type": "Point", "coordinates": [ 139.7494616, 35.6869628 ] } }
+{ "type": "Feature", "properties": { "name": "Mumbai", "country": "India", "population": 18978000 }, "geometry": { "type": "Point", "coordinates": [ 72.8758394, 19.0684085 ] } }
+{ "type": "Feature", "properties": { "name": "Paris", "country": "France", "population": 9904000 }, "geometry": { "type": "Point", "coordinates": [ 2.3529925, 48.8580923 ] } }
+{ "type": "Feature", "properties": { "name": "Santiago", "country": "Chile", "population": 5720000 }, "geometry": { "type": "Point", "coordinates": [ -70.6505041, -33.4402051 ] } }
+{ "type": "Feature", "properties": { "name": "Kolkata", "country": "India", "population": 14787000 }, "geometry": { "type": "Point", "coordinates": [ 88.3691255, 22.5695789 ] } }
+{ "type": "Feature", "properties": { "name": "Rio de Janeiro", "country": "Brazil", "population": 11748000 }, "geometry": { "type": "Point", "coordinates": [ -43.2121175, -22.9073081 ] } }
+{ "type": "Feature", "properties": { "name": "São Paulo", "country": "Brazil", "population": 18845000 }, "geometry": { "type": "Point", "coordinates": [ -46.6269658, -23.5567337 ] } }
+{ "type": "Feature", "properties": { "name": "Sydney", "country": "Australia", "population": 4630000 }, "geometry": { "type": "Point", "coordinates": [ 151.2125478, -33.8713734 ] } }
+{ "type": "Feature", "properties": { "name": "Singapore", "country": "Singapore", "population": 5183700 }, "geometry": { "type": "Point", "coordinates": [ 103.8538748, 1.2949793 ] } }
+{ "type": "Feature", "properties": { "name": "Hong Kong", "country": "Hong Kong S.A.R.", "population": 7206000 }, "geometry": { "type": "Point", "coordinates": [ 114.1830635, 22.3069268 ] } }

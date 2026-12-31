@@ -1,0 +1,37 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
+load("//tools:images.bzl", "png_icons")
+
+package(default_visibility = ["//visibility:private"])
+
+cc_library(
+    name = "planets",
+    srcs = glob(["src/*.cc"], exclude = ["src/main.cc"]),
+    hdrs = glob(["include/**/*.h"]),
+    includes = ["include"],
+    visibility = ["//visibility:public"],
+    deps = ["@abseil-cpp//absl/time"],
+)
+
+png_icons(
+    name = "icons",
+    src = "data/orrery.svg",
+    sizes = [16, 32, 128, 512],
+)
+
+cc_binary(
+    name = "orrery",
+    srcs = ["src/main.cc"],
+    data = [":icons"],
+    linkopts = select({
+        "@platforms//os:windows": [],
+        "//conditions:default": ["-lm"],
+    }),
+    deps = [":planets"],
+)
+
+cc_test(
+    name = "kepler_test",
+    size = "small",
+    srcs = ["tests/kepler_test.cc"],
+    deps = [":planets", "@googletest//:gtest_main"],
+)

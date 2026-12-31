@@ -1,0 +1,21 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "A1B2C3D4E5.example.plates"
+        ],
+        "components": [
+          {
+            "/": "/plates/*",
+            "comment": "Every plate opens in the app"
+          },
+          {
+            "/": "/cart",
+            "exclude": true
+          }
+        ]
+      }
+    ]
+  }
+}

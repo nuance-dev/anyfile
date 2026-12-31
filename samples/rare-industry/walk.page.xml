@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15"><Metadata><Creator>Made for testing file viewers</Creator><Created>2026-10-20T10:00:00</Created><LastChange>2026-10-20T10:00:00</LastChange></Metadata>
+<Page imageFilename="walk-001.tif" imageWidth="1240" imageHeight="1754">
+<TextRegion id="r0" type="heading"><Coords points="180,220 1040,220 1040,290 180,290"/><TextLine id="l0"><Coords points="180,220 915,220 915,284 180,284"/><TextEquiv><Unicode>A walk to the lighthouse</Unicode></TextEquiv></TextLine>
+</TextRegion>
+<TextRegion id="r1" type="paragraph"><Coords points="180,380 1040,380 1040,680 180,680"/><TextLine id="l1"><Coords points="180,380 849,380 849,424 180,424"/><TextEquiv><Unicode>It was a bright cold day and the</Unicode></TextEquiv></TextLine>
+<TextLine id="l2"><Coords points="180,438 873,438 873,482 180,482"/><TextEquiv><Unicode>tide was out. We walked along the</Unicode></TextEquiv></TextLine>
+<TextLine id="l3"><Coords points="180,496 897,496 897,540 180,540"/><TextEquiv><Unicode>sand until the lighthouse was only</Unicode></TextEquiv></TextLine>
+<TextLine id="l4"><Coords points="180,554 852,554 852,598 180,598"/><TextEquiv><Unicode>a white mark behind us, and then</Unicode></TextEquiv></TextLine>
+<TextLine id="l5"><Coords points="180,612 525,612 525,656 180,656"/><TextEquiv><Unicode>sat down to eat.</Unicode></TextEquiv></TextLine>
+</TextRegion>
+<ImageRegion id="i1"><Coords points="180,760 1040,760 1040,1320 180,1320"/></ImageRegion></Page></PcGts>

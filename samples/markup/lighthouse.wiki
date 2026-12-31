@@ -1,0 +1,33 @@
+{{Infobox building
+| name = Point Farewell Light
+| location = Northern tip of the island
+| height = 42 m
+| first lit = 1871
+| range = 21 nautical miles
+}}
+'''Point Farewell Light''' is a [[lighthouse]] on the northern tip of the island. It was first lit in 1871 and has been [[Automation|automatic]] since 1988.<ref>Harbour office, ''Annual report'', 1988.</ref>
+
+== History ==
+The first tower was built of [[timber]] and lasted ''eleven weeks''. The second is made of local [[granite]] and shows no sign of leaving.
+
+=== The keepers ===
+{| class="wikitable"
+! Years !! Keeper's animals !! Storms logged
+|-
+| 1871–1902 || Two goats || 311
+|-
+| 1902–1947 || A donkey || 508
+|-
+| 1947–1988 || Nine cats, in turn || 460
+|}
+
+== Light ==
+* One white flash every ten seconds
+* Lens of the first order, 920 mm
+*# polished every noon
+* Horn: two blasts a minute, <math>f = 180\,\mathrm{Hz}</math>
+
+== References ==
+<references />
+
+[[Category:Lighthouses]]

@@ -1,0 +1,7 @@
+[
+  { "file": "garden-luminance.exr", "url": "https://raw.githubusercontent.com/AcademySoftwareFoundation/openexr-images/main/LuminanceChroma/Garden.exr", "license": "BSD-3-Clause" },
+  { "file": "leaves-deep.exr", "url": "https://raw.githubusercontent.com/AcademySoftwareFoundation/openexr-images/main/v2/LowResLeftView/Leaves.exr", "license": "BSD-3-Clause" },
+  { "file": "forest-deep.exr", "url": "https://raw.githubusercontent.com/AcademySoftwareFoundation/openexr-images/main/v2/LowResLeftView/composited.exr", "license": "BSD-3-Clause" },
+  { "file": "beachball-10-parts.exr", "url": "https://raw.githubusercontent.com/AcademySoftwareFoundation/openexr-images/main/Beachball/multipart.0001.exr", "license": "BSD-3-Clause" },
+  { "file": "stone.pic", "url": "https://raw.githubusercontent.com/AcademySoftwareFoundation/OpenImageIO-images/main/softimage/astone64.pic", "license": "origin unknown, fetched for testing only" }
+]

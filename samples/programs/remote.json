@@ -1,0 +1,10 @@
+[
+  { "file": "putty.exe", "url": "https://the.earth.li/~sgtatham/putty/0.83/w32/putty.exe", "license": "MIT" },
+  { "file": "putty-2002.exe", "url": "https://the.earth.li/~sgtatham/putty/0.52/x86/putty.exe", "license": "MIT" },
+  { "file": "FBI.3dsx", "url": "https://github.com/Steveice10/FBI/releases/download/2.6.1/FBI.3dsx", "license": "MIT" },
+  { "file": "loader.dol", "url": "https://raw.githubusercontent.com/FIX94/Nintendont/master/loader/loader.dol", "license": "GPL-2.0, only fetched for tests" },
+  { "file": "TestsAndroguard.dex", "url": "https://raw.githubusercontent.com/androguard/androguard/v3.3.5/examples/android/TestsAndroguard/bin/classes.dex", "license": "Apache-2.0" },
+  { "file": "ovmf.fd", "url": "https://retrage.github.io/edk2-nightly/bin/RELEASEX64_OVMF.fd", "license": "BSD-2-Clause-Patent" },
+  { "file": "shell.efi", "url": "https://retrage.github.io/edk2-nightly/bin/RELEASEX64_Shell.efi", "license": "BSD-2-Clause-Patent" },
+  { "file": "vgabios-stdvga.rom", "url": "https://raw.githubusercontent.com/qemu/qemu/master/pc-bios/vgabios-stdvga.bin", "license": "LGPL-3.0, only fetched for tests" }
+]

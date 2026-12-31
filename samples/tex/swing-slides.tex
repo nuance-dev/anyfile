@@ -1,0 +1,57 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+\usepackage{amsmath,booktabs}
+\title[A wide swing]{How late is a wide swing?}
+\subtitle{The period of a pendulum}
+\author{A. Sample}
+\institute{Institute of Open Skies}
+\date{4 March 2026}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Today}\tableofcontents\end{frame}
+\section{A rod and a weight}
+\begin{frame}{A rod and a weight}
+  \begin{itemize}
+    \item<1-> A weight on a rod obeys $\ddot\theta + \frac{g}{\ell}\sin\theta = 0$
+    \item<2-> For small angles every swing takes
+      \[ T_0 = 2\pi\sqrt{\ell/g} \]
+    \item<3-> A rod of 0.994 m \alert{beats seconds}
+  \end{itemize}
+\end{frame}
+\section{The exact answer}
+\begin{frame}{The exact answer}
+  \begin{columns}
+    \begin{column}{.5\textwidth}
+      \begin{block}{Gauss}
+        \[ T = \frac{T_0}{M(1, \cos\frac{\theta_0}{2})} \]
+      \end{block}
+      \begin{alertblock}{Mind the angle}
+        $\theta_0$ is the widest angle, not the width of the swing.
+      \end{alertblock}
+    \end{column}
+    \begin{column}{.45\textwidth}
+      \begin{tabular}{rr}
+        \toprule
+        $\theta_0$ & late in a day \\
+        \midrule
+        $2^\circ$ & 6.6 s \\
+        $10^\circ$ & 164 s \\
+        $90^\circ$ & 3.7 h \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+\end{frame}
+\section{For a clock}
+\begin{frame}{For a clock}
+  \begin{enumerate}
+    \item Keep the swing small
+    \item Keep the swing the \textbf{same}
+    \item Let the rod shorten as it swings wide
+  \end{enumerate}
+  \begin{exampleblock}{Huygens, 1673}
+    Curved cheeks beside the thread do the last one.
+  \end{exampleblock}
+\end{frame}
+\end{document}

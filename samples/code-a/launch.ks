@@ -1,0 +1,29 @@
+// Takes a rocket to a round orbit at 100 km.
+CLEARSCREEN.
+SET target TO 100000.
+LOCK pitch TO MAX(5, 90 * (1 - SHIP:APOAPSIS / target)).
+
+FROM { LOCAL n IS 3. } UNTIL n = 0 STEP { SET n TO n - 1. } DO {
+    PRINT "..." + n.
+    WAIT 1.
+}
+
+LOCK THROTTLE TO 1.0.
+LOCK STEERING TO HEADING(90, pitch).
+STAGE.
+
+WHEN MAXTHRUST = 0 AND STAGE:NUMBER > 0 THEN {
+    PRINT "Staging.".
+    STAGE.
+    PRESERVE.
+}
+
+WAIT UNTIL SHIP:APOAPSIS > target.
+LOCK THROTTLE TO 0.
+WAIT UNTIL ETA:APOAPSIS < 15.
+
+LOCK STEERING TO PROGRADE.
+LOCK THROTTLE TO 1.
+WAIT UNTIL SHIP:PERIAPSIS > target * 0.95.
+LOCK THROTTLE TO 0.
+PRINT "Welcome to space.".

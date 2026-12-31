@@ -1,0 +1,6 @@
+[
+  {"file": "every-shape.oas", "url": "https://raw.githubusercontent.com/klayout/klayout/master/testdata/oasis/t9.1.oas", "license": "GPL-3.0"},
+  {"file": "timer-555.circuitjs.txt", "url": "https://raw.githubusercontent.com/sharpie7/circuitjs1/master/src/com/lushprojects/circuitjs1/public/circuits/555square.txt", "license": "GPL-2.0"},
+  {"file": "processor.dig", "url": "https://raw.githubusercontent.com/hneemann/Digital/master/src/main/dig/processor/Processor.dig", "license": "GPL-3.0"},
+  {"file": "flash-bridge-artix.bit", "url": "https://raw.githubusercontent.com/quartiq/bscan_spi_bitstreams/master/bscan_spi_xc7a35t.bit", "license": "MIT"}
+]

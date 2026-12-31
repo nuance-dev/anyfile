@@ -1,0 +1,399 @@
+{
+ "id": "TEAPARTY01",
+ "fps": {
+  "num": 25,
+  "den": 1
+ },
+ "display_ratio": {
+  "num": 16,
+  "den": 9
+ },
+ "width": 1920,
+ "height": 1080,
+ "sample_rate": 48000,
+ "channels": 2,
+ "duration": 300,
+ "scale": 15.0,
+ "tick_pixels": 100,
+ "playhead_position": 0,
+ "profile": "HD 1080p 25 fps",
+ "layers": [
+  {
+   "id": "L1",
+   "number": 1000000,
+   "y": 0,
+   "label": "Music",
+   "lock": false
+  },
+  {
+   "id": "L2",
+   "number": 2000000,
+   "y": 0,
+   "label": "Birds",
+   "lock": false
+  },
+  {
+   "id": "L3",
+   "number": 3000000,
+   "y": 0,
+   "label": "",
+   "lock": false
+  },
+  {
+   "id": "L4",
+   "number": 4000000,
+   "y": 0,
+   "label": "",
+   "lock": false
+  },
+  {
+   "id": "L5",
+   "number": 5000000,
+   "y": 0,
+   "label": "Titles",
+   "lock": false
+  }
+ ],
+ "files": [
+  {
+   "id": "F0",
+   "path": "garden-wide.mp4",
+   "media_type": "video",
+   "duration": 38.4,
+   "has_video": true,
+   "has_audio": true,
+   "width": 1920,
+   "height": 1080,
+   "fps": {
+    "num": 25,
+    "den": 1
+   }
+  },
+  {
+   "id": "F1",
+   "path": "hatter-close.mp4",
+   "media_type": "video",
+   "duration": 52.0,
+   "has_video": true,
+   "has_audio": true,
+   "width": 1920,
+   "height": 1080,
+   "fps": {
+    "num": 25,
+    "den": 1
+   }
+  },
+  {
+   "id": "F2",
+   "path": "alice-close.mp4",
+   "media_type": "video",
+   "duration": 47.2,
+   "has_video": true,
+   "has_audio": true,
+   "width": 1920,
+   "height": 1080,
+   "fps": {
+    "num": 25,
+    "den": 1
+   }
+  },
+  {
+   "id": "F3",
+   "path": "dormouse.mov",
+   "media_type": "video",
+   "duration": 12.5,
+   "has_video": true,
+   "has_audio": true,
+   "width": 1920,
+   "height": 1080,
+   "fps": {
+    "num": 25,
+    "den": 1
+   }
+  },
+  {
+   "id": "F4",
+   "path": "teapot.png",
+   "media_type": "image",
+   "duration": 3600,
+   "has_video": true,
+   "has_audio": false,
+   "width": 1920,
+   "height": 1080,
+   "fps": {
+    "num": 25,
+    "den": 1
+   }
+  },
+  {
+   "id": "F5",
+   "path": "waltz-in-a.mp3",
+   "media_type": "audio",
+   "duration": 94.0,
+   "has_video": false,
+   "has_audio": true,
+   "width": 0,
+   "height": 0,
+   "fps": {
+    "num": 25,
+    "den": 1
+   }
+  },
+  {
+   "id": "F6",
+   "path": "birds.wav",
+   "media_type": "audio",
+   "duration": 60.0,
+   "has_video": false,
+   "has_audio": true,
+   "width": 0,
+   "height": 0,
+   "fps": {
+    "num": 25,
+    "den": 1
+   }
+  },
+  {
+   "id": "F7",
+   "path": "title.svg",
+   "media_type": "image",
+   "duration": 3600,
+   "has_video": true,
+   "has_audio": false,
+   "width": 1920,
+   "height": 1080,
+   "fps": {
+    "num": 25,
+    "den": 1
+   }
+  }
+ ],
+ "clips": [
+  {
+   "id": "C70.8",
+   "file_id": "F7",
+   "title": "title.svg",
+   "layer": 5000000,
+   "position": 0.8,
+   "start": 0,
+   "end": 5,
+   "reader": {
+    "path": "title.svg",
+    "has_video": true,
+    "has_audio": false
+   }
+  },
+  {
+   "id": "C00",
+   "file_id": "F0",
+   "title": "garden-wide.mp4",
+   "layer": 3000000,
+   "position": 0,
+   "start": 2,
+   "end": 11.5,
+   "reader": {
+    "path": "garden-wide.mp4",
+    "has_video": true,
+    "has_audio": true
+   }
+  },
+  {
+   "id": "C18.5",
+   "file_id": "F1",
+   "title": "hatter-close.mp4",
+   "layer": 3000000,
+   "position": 8.5,
+   "start": 4,
+   "end": 13,
+   "reader": {
+    "path": "hatter-close.mp4",
+    "has_video": true,
+    "has_audio": true
+   }
+  },
+  {
+   "id": "C217",
+   "file_id": "F2",
+   "title": "alice-close.mp4",
+   "layer": 3000000,
+   "position": 17,
+   "start": 10,
+   "end": 20.4,
+   "reader": {
+    "path": "alice-close.mp4",
+    "has_video": true,
+    "has_audio": true
+   }
+  },
+  {
+   "id": "C127.4",
+   "file_id": "F1",
+   "title": "hatter-close.mp4",
+   "layer": 3000000,
+   "position": 27.4,
+   "start": 20,
+   "end": 29.6,
+   "reader": {
+    "path": "hatter-close.mp4",
+    "has_video": true,
+    "has_audio": true
+   }
+  },
+  {
+   "id": "C336.0",
+   "file_id": "F3",
+   "title": "dormouse.mov",
+   "layer": 3000000,
+   "position": 36.0,
+   "start": 1,
+   "end": 9.5,
+   "reader": {
+    "path": "dormouse.mov",
+    "has_video": true,
+    "has_audio": true
+   }
+  },
+  {
+   "id": "C244.5",
+   "file_id": "F2",
+   "title": "alice-close.mp4",
+   "layer": 3000000,
+   "position": 44.5,
+   "start": 30,
+   "end": 42,
+   "reader": {
+    "path": "alice-close.mp4",
+    "has_video": true,
+    "has_audio": true
+   }
+  },
+  {
+   "id": "C056.5",
+   "file_id": "F0",
+   "title": "garden-wide.mp4",
+   "layer": 3000000,
+   "position": 56.5,
+   "start": 14,
+   "end": 25,
+   "reader": {
+    "path": "garden-wide.mp4",
+    "has_video": true,
+    "has_audio": true
+   }
+  },
+  {
+   "id": "C420.2",
+   "file_id": "F4",
+   "title": "teapot.png",
+   "layer": 4000000,
+   "position": 20.2,
+   "start": 0,
+   "end": 4,
+   "reader": {
+    "path": "teapot.png",
+    "has_video": true,
+    "has_audio": false
+   }
+  },
+  {
+   "id": "C448",
+   "file_id": "F4",
+   "title": "teapot.png",
+   "layer": 4000000,
+   "position": 48,
+   "start": 0,
+   "end": 5,
+   "reader": {
+    "path": "teapot.png",
+    "has_video": true,
+    "has_audio": false
+   }
+  },
+  {
+   "id": "C50",
+   "file_id": "F5",
+   "title": "waltz-in-a.mp3",
+   "layer": 1000000,
+   "position": 0,
+   "start": 0,
+   "end": 67.5,
+   "reader": {
+    "path": "waltz-in-a.mp3",
+    "has_video": false,
+    "has_audio": true
+   }
+  },
+  {
+   "id": "C60",
+   "file_id": "F6",
+   "title": "birds.wav",
+   "layer": 2000000,
+   "position": 0,
+   "start": 0,
+   "end": 24,
+   "reader": {
+    "path": "birds.wav",
+    "has_video": false,
+    "has_audio": true
+   }
+  },
+  {
+   "id": "C650",
+   "file_id": "F6",
+   "title": "birds.wav",
+   "layer": 2000000,
+   "position": 50,
+   "start": 10,
+   "end": 27.5,
+   "reader": {
+    "path": "birds.wav",
+    "has_video": false,
+    "has_audio": true
+   }
+  }
+ ],
+ "effects": [
+  {
+   "id": "T1",
+   "title": "Fade",
+   "type": "Mask",
+   "layer": 3000000,
+   "position": 8.5,
+   "start": 0,
+   "end": 1.0
+  },
+  {
+   "id": "T2",
+   "title": "Fade",
+   "type": "Mask",
+   "layer": 3000000,
+   "position": 56.0,
+   "start": 0,
+   "end": 1.0
+  }
+ ],
+ "markers": [
+  {
+   "id": "M1",
+   "position": 17,
+   "icon": "blue.png",
+   "vector": "blue"
+  },
+  {
+   "id": "M2",
+   "position": 44.5,
+   "icon": "red.png",
+   "vector": "red"
+  }
+ ],
+ "export_path": "",
+ "history": {
+  "undo": [],
+  "redo": []
+ },
+ "settings": {},
+ "version": {
+  "openshot-qt": "3.2.1",
+  "libopenshot": "0.3.3"
+ }
+}

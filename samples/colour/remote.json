@@ -1,0 +1,17 @@
+[
+  { "file": "photoshop.acb", "url": "https://invent.kde.org/graphics/krita/-/raw/master/libs/pigment/tests/data/photoshop.acb", "license": "Krita test data (GPL project)" },
+  { "file": "photoshop.act", "url": "https://invent.kde.org/graphics/krita/-/raw/master/libs/pigment/tests/data/photoshop.act", "license": "Krita test data (GPL project)" },
+  { "file": "photoshop.ase", "url": "https://invent.kde.org/graphics/krita/-/raw/master/libs/pigment/tests/data/photoshop.ase", "license": "Krita test data (GPL project)" },
+  { "file": "jasc.pal", "url": "https://invent.kde.org/graphics/krita/-/raw/master/libs/pigment/tests/data/jasc.pal", "license": "Krita test data (GPL project)" },
+  { "file": "ms-riff.pal", "url": "https://invent.kde.org/graphics/krita/-/raw/master/libs/pigment/tests/data/ms_riff.pal", "license": "Krita test data (GPL project)" },
+  { "file": "scribus.xml", "url": "https://invent.kde.org/graphics/krita/-/raw/master/libs/pigment/tests/data/scribus.xml", "license": "Krita test data (GPL project)" },
+  { "file": "swatchbook.sbz", "url": "https://invent.kde.org/graphics/krita/-/raw/master/libs/pigment/tests/data/swatchbook.sbz", "license": "CC BY 3.0, says the file" },
+  { "file": "mar-ka.abr", "url": "https://invent.kde.org/graphics/krita/-/raw/master/libs/brush/tests/data/brushes_by_mar_ka_d338ela.abr", "license": "Krita test data (GPL project)" },
+  { "file": "styles.asl", "url": "https://invent.kde.org/graphics/krita/-/raw/master/sdk/tests/data/asl/multiple_styles.asl", "license": "Krita test data (GPL project)" },
+  { "file": "special.abr", "url": "https://raw.githubusercontent.com/Agamnentzar/ag-psd/master/test/abr-read/special/src.abr", "license": "MIT" },
+  { "file": "sample-and-pattern.abr", "url": "https://raw.githubusercontent.com/Agamnentzar/ag-psd/master/test/abr-read/sample-and-pattern/src.abr", "license": "MIT" },
+  { "file": "cmyk-press.icc", "url": "https://raw.githubusercontent.com/mm2/Little-CMS/master/testbed/test1.icc", "license": "MIT" },
+  { "file": "comp2.spi3d", "url": "https://raw.githubusercontent.com/AcademySoftwareFoundation/OpenColorIO/main/tests/data/files/comp2.spi3d", "license": "BSD-3-Clause" },
+  { "file": "es-coffee.grd", "url": "https://gitlab.com/jjg/cptutils/-/raw/master/src/test/fixtures/grd5/ES_Coffe.grd", "license": "cptutils test data (GPL project)" },
+  { "file": "sunrise.ggr", "url": "https://gitlab.com/jjg/cptutils/-/raw/master/src/test/fixtures/ggr/Sunrise.ggr", "license": "cptutils test data (GPL project)" }
+]

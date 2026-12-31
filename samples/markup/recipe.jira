@@ -1,0 +1,27 @@
+h1. Sourdough release 2.0
+
+*Status:* {color:green}ready to bake{color}  *Owner:* the night shift
+
+{panel:title=What changed}
+The dough now rests *overnight* in the cold. Crust is up, complaints are down.
+{panel}
+
+h2. Steps
+# Feed the starter at 18:00
+# Mix, rest, fold
+## four folds, half an hour apart
+# Shape and chill until morning
+
+||Loaf||Water||Oven||
+|Country|75 %|250 °C|
+|Rye|85 %|230 °C|
+|Focaccia|80 %|_as hot as it goes_|
+
+{warning}Do not open the oven in the first twenty minutes.{warning}
+
+{code:python}
+def water(flour, hydration=0.75):
+    return flour * hydration
+{code}
+
+bq. Good bread is mostly waiting.

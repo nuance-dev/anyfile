@@ -1,0 +1,39 @@
+module example-toaster {
+  yang-version 1.1;
+  namespace "urn:example:toaster";
+  prefix toast;
+
+  organization "Example";
+  description "A toaster that can be managed over the network.";
+
+  revision 2024-05-01 {
+    description "First version.";
+  }
+
+  typedef doneness {
+    type uint8 { range "1 .. 10"; }
+  }
+
+  container toaster {
+    leaf status {
+      type enumeration { enum up; enum down; }
+      config false;
+    }
+    leaf darkness-factor {
+      type uint32;
+      default 1000;
+      units "milliseconds";
+    }
+  }
+
+  rpc make-toast {
+    input {
+      leaf doneness { type doneness; default 5; }
+      leaf bread { type string { length "1..40"; } }
+    }
+  }
+
+  notification toast-done {
+    leaf outcome { type enumeration { enum done; enum burnt; } }
+  }
+}

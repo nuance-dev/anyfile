@@ -1,0 +1,105 @@
+{
+ "userId": "8:clara.winter",
+ "exportDate": "2026-03-01T10:00",
+ "conversations": [
+  {
+   "id": "8:mei.tanaka",
+   "displayName": "Mei Tanaka",
+   "version": 1,
+   "properties": {},
+   "threadProperties": null,
+   "MessageList": [
+    {
+     "id": "8",
+     "displayName": null,
+     "originalarrivaltime": "2026-10-09T17:41:00.000Z",
+     "messagetype": "RichText",
+     "version": 1,
+     "content": "No promises 😄 https://example.org/hut",
+     "conversationid": "8:mei.tanaka",
+     "from": "8:clara.winter"
+    },
+    {
+     "id": "7",
+     "displayName": "Mei Tanaka",
+     "originalarrivaltime": "2026-10-09T17:40:00.000Z",
+     "messagetype": "RichText",
+     "version": 1,
+     "content": "I am ten minutes behind you, save me some soup",
+     "conversationid": "8:mei.tanaka",
+     "from": "8:mei.tanaka"
+    },
+    {
+     "id": "6",
+     "displayName": null,
+     "originalarrivaltime": "2026-10-09T17:31:00.000Z",
+     "messagetype": "RichText",
+     "version": 1,
+     "content": "We made it. Look at this light",
+     "conversationid": "8:mei.tanaka",
+     "from": "8:clara.winter"
+    },
+    {
+     "id": "5",
+     "displayName": null,
+     "originalarrivaltime": "2026-10-09T17:31:00.000Z",
+     "messagetype": "RichText",
+     "version": 1,
+     "content": "<URIObject type=\"Picture.1\" uri=\"x\"><OriginalName v=\"hut.jpg\"/></URIObject>",
+     "conversationid": "8:mei.tanaka",
+     "from": "8:clara.winter"
+    },
+    {
+     "id": "4",
+     "displayName": null,
+     "originalarrivaltime": "2026-10-08T21:06:00.000Z",
+     "messagetype": "RichText",
+     "version": 1,
+     "content": "❤️",
+     "conversationid": "8:mei.tanaka",
+     "from": "8:clara.winter"
+    },
+    {
+     "id": "3",
+     "displayName": "Mei Tanaka",
+     "originalarrivaltime": "2026-10-08T21:05:00.000Z",
+     "messagetype": "RichText",
+     "version": 1,
+     "content": "I am bringing bread. Two rye, one with walnuts.",
+     "conversationid": "8:mei.tanaka",
+     "from": "8:mei.tanaka"
+    },
+    {
+     "id": "2",
+     "displayName": null,
+     "originalarrivaltime": "2026-10-08T21:03:00.000Z",
+     "messagetype": "RichText",
+     "version": 1,
+     "content": "I have the tickets 🎟️",
+     "conversationid": "8:mei.tanaka",
+     "from": "8:clara.winter"
+    },
+    {
+     "id": "1",
+     "displayName": null,
+     "originalarrivaltime": "2026-10-08T21:03:00.000Z",
+     "messagetype": "RichText",
+     "version": 1,
+     "content": "Yes! Train at <b raw_pre=\"*\" raw_post=\"*\">7:40</b>",
+     "conversationid": "8:mei.tanaka",
+     "from": "8:clara.winter"
+    },
+    {
+     "id": "0",
+     "displayName": "Mei Tanaka",
+     "originalarrivaltime": "2026-10-08T21:02:00.000Z",
+     "messagetype": "RichText",
+     "version": 1,
+     "content": "Are we still on for the hut tomorrow?",
+     "conversationid": "8:mei.tanaka",
+     "from": "8:mei.tanaka"
+    }
+   ]
+  }
+ ]
+}

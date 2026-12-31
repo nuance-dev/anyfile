@@ -1,0 +1,44 @@
+---
+title: "Reading a tide table"
+format:
+  html:
+    code-fold: true
+---
+
+## Why twice a day?
+
+The Moon pulls the sea towards it, and the Earth turns underneath. A harbour therefore meets two bulges of water each day, a little later every time: the main tide comes back every **12 hours and 25 minutes**.
+
+A simple tide is a sum of a few cosines,
+
+$$
+h(t) = h_0 + \sum_{k} a_k \cos\left(\frac{2\pi t}{T_k} - \varphi_k\right),
+$$
+
+where $a_k$ is the height and $T_k$ the period of each part.
+
+::: {.callout-tip}
+When Sun and Moon pull in line, their parts add up. That is a spring tide.
+:::
+
+```{python}
+#| label: fig-tide
+#| fig-cap: "Two weeks of water in a harbour"
+import numpy as np
+import matplotlib.pyplot as plt
+
+t = np.linspace(0, 14 * 24, 2000)
+moon = 1.8 * np.cos(2 * np.pi * t / 12.42)
+sun = 0.7 * np.cos(2 * np.pi * t / 12.00)
+
+plt.plot(t / 24, moon + sun)
+plt.xlabel("Day")
+plt.ylabel("Metres")
+```
+
+| Part | Name | Period (h) | Height (m) |
+|:-----|:-----|-----------:|-----------:|
+| Moon | M2   | 12.42      | 1.8        |
+| Sun  | S2   | 12.00      | 0.7        |
+
+The curve shows the slow beat between the two.

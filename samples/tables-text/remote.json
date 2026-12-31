@@ -1,0 +1,4 @@
+[
+  { "file": "regress.gnumeric", "url": "https://raw.githubusercontent.com/GNOME/gnumeric/HEAD/samples/regress.gnumeric", "license": "GPL-2.0 or GPL-3.0, only fetched for tests" },
+  { "file": "airport-codes.csv", "url": "https://raw.githubusercontent.com/datasets/airport-codes/HEAD/data/airport-codes.csv", "license": "PDDL-1.0" }
+]

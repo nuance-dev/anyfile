@@ -1,0 +1,233 @@
+<tnz version="71.1" framecount="96">
+ <generator>
+  "made for the test"
+ </generator>
+ <properties>
+  <outputs>
+   <output name="main">
+    <rate>
+     24 
+    </rate>
+   </output>
+  </outputs>
+ </properties>
+ <levelSet>
+  <levels>
+<level id='2'>
+ "background" <info dpiType="image"/>
+ <path>
+  "+drawings/background.png"
+ </path>
+</level>
+<level id='3'>
+ "walker" <info dpiType="image"/>
+ <path>
+  "+drawings/walker.pli"
+ </path>
+</level>
+<level id='4'>
+ "ghost" <info dpiType="image"/>
+ <path>
+  "+drawings/x-ghost.tlv"
+ </path>
+</level>
+<level id='5'>
+ "title" <info dpiType="image"/>
+ <path>
+  "+drawings/title.png"
+ </path>
+</level>
+  </levels>
+ </levelSet>
+ <xsheet>
+  <columns>
+<levelColumn id='10'>
+ <status>
+  0 
+ </status>
+ <cells>
+  <cell>
+   0 96 <level id='2'/> 1 0 
+  </cell>
+ </cells>
+</levelColumn>
+<levelColumn id='11'>
+ <status>
+  0 
+ </status>
+ <cells>
+  <cell>
+   0 2 <level id='3'/> 1 0 
+  </cell>
+  <cell>
+   2 2 <level id='3'/> 2 0 
+  </cell>
+  <cell>
+   4 2 <level id='3'/> 3 0 
+  </cell>
+  <cell>
+   6 2 <level id='3'/> 4 0 
+  </cell>
+  <cell>
+   8 2 <level id='3'/> 5 0 
+  </cell>
+  <cell>
+   10 2 <level id='3'/> 6 0 
+  </cell>
+  <cell>
+   12 2 <level id='3'/> 7 0 
+  </cell>
+  <cell>
+   14 2 <level id='3'/> 8 0 
+  </cell>
+  <cell>
+   16 2 <level id='3'/> 9 0 
+  </cell>
+  <cell>
+   18 2 <level id='3'/> 10 0 
+  </cell>
+  <cell>
+   20 2 <level id='3'/> 11 0 
+  </cell>
+  <cell>
+   22 2 <level id='3'/> 12 0 
+  </cell>
+  <cell>
+   24 2 <level id='3'/> 1 0 
+  </cell>
+  <cell>
+   26 2 <level id='3'/> 2 0 
+  </cell>
+  <cell>
+   28 2 <level id='3'/> 3 0 
+  </cell>
+  <cell>
+   30 2 <level id='3'/> 4 0 
+  </cell>
+  <cell>
+   32 2 <level id='3'/> 5 0 
+  </cell>
+  <cell>
+   34 2 <level id='3'/> 6 0 
+  </cell>
+  <cell>
+   36 2 <level id='3'/> 7 0 
+  </cell>
+  <cell>
+   38 2 <level id='3'/> 8 0 
+  </cell>
+  <cell>
+   40 2 <level id='3'/> 9 0 
+  </cell>
+  <cell>
+   42 2 <level id='3'/> 10 0 
+  </cell>
+  <cell>
+   44 2 <level id='3'/> 11 0 
+  </cell>
+  <cell>
+   46 2 <level id='3'/> 12 0 
+  </cell>
+  <cell>
+   48 2 <level id='3'/> 1 0 
+  </cell>
+  <cell>
+   50 2 <level id='3'/> 2 0 
+  </cell>
+  <cell>
+   52 2 <level id='3'/> 3 0 
+  </cell>
+  <cell>
+   54 2 <level id='3'/> 4 0 
+  </cell>
+  <cell>
+   56 2 <level id='3'/> 5 0 
+  </cell>
+  <cell>
+   58 2 <level id='3'/> 6 0 
+  </cell>
+  <cell>
+   60 2 <level id='3'/> 7 0 
+  </cell>
+  <cell>
+   62 2 <level id='3'/> 8 0 
+  </cell>
+  <cell>
+   64 2 <level id='3'/> 9 0 
+  </cell>
+  <cell>
+   66 2 <level id='3'/> 10 0 
+  </cell>
+  <cell>
+   68 2 <level id='3'/> 11 0 
+  </cell>
+  <cell>
+   70 2 <level id='3'/> 12 0 
+  </cell>
+  <cell>
+   72 2 <level id='3'/> 1 0 
+  </cell>
+  <cell>
+   74 2 <level id='3'/> 2 0 
+  </cell>
+  <cell>
+   76 2 <level id='3'/> 3 0 
+  </cell>
+  <cell>
+   78 2 <level id='3'/> 4 0 
+  </cell>
+  <cell>
+   80 2 <level id='3'/> 5 0 
+  </cell>
+  <cell>
+   82 2 <level id='3'/> 6 0 
+  </cell>
+  <cell>
+   84 2 <level id='3'/> 7 0 
+  </cell>
+  <cell>
+   86 2 <level id='3'/> 8 0 
+  </cell>
+  <cell>
+   88 2 <level id='3'/> 9 0 
+  </cell>
+  <cell>
+   90 2 <level id='3'/> 10 0 
+  </cell>
+  <cell>
+   92 2 <level id='3'/> 11 0 
+  </cell>
+  <cell>
+   94 2 <level id='3'/> 12 0 
+  </cell>
+ </cells>
+</levelColumn>
+<levelColumn id='12'>
+ <status>
+  0 
+ </status>
+ <cells>
+  <cell>
+   24 16 <level id='4'/> 1 1 
+  </cell>
+  <cell>
+   40 16 <level id='4'/> 1 1 
+  </cell>
+  <cell>
+   56 16 <level id='4'/> 1 1 
+  </cell>
+ </cells>
+</levelColumn>
+<levelColumn id='13'>
+ <status>
+  0 
+ </status>
+ <cells>
+  <cell>
+   72 24 <level id='5'/> 1 0 
+  </cell>
+ </cells>
+</levelColumn>
+  </columns>
+ </xsheet>
+</tnz>

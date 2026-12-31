@@ -1,0 +1,13 @@
+material Fiend
+{
+	technique
+	{
+		pass
+		{
+			texture_unit
+			{
+				texture _fiend.png
+			}
+		}
+	}
+}

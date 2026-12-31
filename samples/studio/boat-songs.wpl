@@ -1,0 +1,17 @@
+<?wpl version="1.0"?>
+<smil>
+    <head>
+        <meta name="Generator" content="Microsoft Windows Media Player -- 12.0.19041.1"/>
+        <title>Boat songs</title>
+    </head>
+    <body>
+        <seq>
+            <media src="..\Boat songs\01 Paper boats.flac" albumTitle="Boat songs" trackTitle="Paper boats" trackArtist="Low Tide Orchestra" duration="178000"/>
+            <media src="..\Boat songs\02 Kitchen beat.flac" albumTitle="Boat songs" trackTitle="Kitchen beat" trackArtist="The Spoons" duration="92000"/>
+            <media src="..\Boat songs\03 Harbour lights.flac" albumTitle="Boat songs" trackTitle="Harbour lights" trackArtist="Low Tide Orchestra" duration="241000"/>
+            <media src="..\Boat songs\04 Nine umbrellas.flac" albumTitle="Boat songs" trackTitle="Nine umbrellas" trackArtist="Marble Post" duration="203000"/>
+            <media src="..\Boat songs\05 Slow lift to the roof.flac" albumTitle="Boat songs" trackTitle="Slow lift to the roof" trackArtist="Marble Post" duration="312000"/>
+            <media src="..\Boat songs\06 Salt.flac" albumTitle="Boat songs" trackTitle="Salt" trackArtist="Anna and the Ferry" duration="187000"/>
+        </seq>
+    </body>
+</smil>

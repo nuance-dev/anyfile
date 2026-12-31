@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<PropertyList>
+  <version type="int">2</version>
+  <departure><airport type="string">KSEA</airport></departure>
+  <destination><airport type="string">KSFO</airport></destination>
+  <route>
+    <wp n="1"><type type="string">navaid</type><ident type="string">BTG</ident><lon type="double">-122.5915</lon><lat type="double">45.7478</lat><altitude-ft type="double">34000</altitude-ft></wp>
+    <wp n="2"><type type="string">navaid</type><ident type="string">EUG</ident><lon type="double">-123.2228</lon><lat type="double">44.1208</lat><altitude-ft type="double">34000</altitude-ft></wp>
+    <wp n="3"><type type="string">navaid</type><ident type="string">FJS</ident><lon type="double">-122.459</lon><lat type="double">41.775</lat><altitude-ft type="double">34000</altitude-ft></wp>
+    <wp n="4"><type type="string">navaid</type><ident type="string">RBL</ident><lon type="double">-122.2362</lon><lat type="double">40.0989</lat><altitude-ft type="double">34000</altitude-ft></wp>
+    <wp n="5"><type type="string">navaid</type><ident type="string">KSFO</ident><lon type="double">-122.375</lon><lat type="double">37.6189</lat><altitude-ft type="double">13</altitude-ft></wp>
+  </route>
+</PropertyList>

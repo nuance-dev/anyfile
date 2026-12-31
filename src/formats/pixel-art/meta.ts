@@ -1,0 +1,37 @@
+import type { Bytes, Meta } from '../../core/types.ts';
+/** The same bytes are asked for by many types here: read them once. */
+const memo = <A extends number[]>(f: (h: Bytes, ...a: A) => string) => { let last: Bytes | null = null, said: Record<string, string> = {}; return (h: Bytes, ...a: A) => { if (h !== last) { last = h; said = {}; } return said[a.join()] ??= f(h, ...a); }; };
+const text = memo((h: Bytes) => new TextDecoder('latin1').decode(h)), zip = (h: Bytes) => h[0] === 0x50 && h[1] === 0x4b;
+export default [
+  { id: 'aseprite', name: 'Aseprite sprite', ext: ['aseprite', 'ase'], group: 'image', magic: [{ at: 4, is: 'E0 A5' }], sniff: h => h[4] === 0xe0 && h[5] === 0xa5 && h[128 + 4] === 0xfa && h[128 + 5] === 0xf1 },
+  { id: 'piskel', name: 'Piskel sprite', ext: ['piskel'], group: 'image', sniff: h => /^\s*\{\s*"modelVersion"/.test(text(h.subarray(0, 200))) },
+  { id: 'pixilart', name: 'Pixilart drawing', ext: ['pixil'], group: 'image', sniff: h => /"application"\s*:\s*"pixil"/.test(text(h.subarray(0, 400))) },
+  { id: 'pyxel-edit', name: 'Pyxel Edit tileset', ext: ['pyxel'], group: 'image', sniff: h => zip(h) && text(h.subarray(0, 4096)).includes('docData.json') },
+  { id: 'pixelorama', name: 'Pixelorama project', ext: ['pxo'], group: 'image', magic: [{ is: "'GCPF" }], sniff: h => zip(h) && text(h.subarray(0, 60)).includes('data.json') },
+  { id: 'graphicsgale', name: 'GraphicsGale sprite', ext: ['gal'], group: 'image', magic: [{ is: "'GaleX200" }, { is: "'Gale106" }] },
+  { id: 'edge', name: 'EDGE sprite', ext: ['edg'], group: 'image', magic: [{ is: "'EDGE2" }, { is: '45 44 47 45 00' }] },
+  { id: 'grafx2', name: 'GrafX2 picture', ext: ['pkm'], group: 'image', magic: [{ is: '50 4B 4D 00' }] },
+  { id: 'pyxres', name: 'Pyxel resources', ext: ['pyxres'], group: 'image', sniff: h => zip(h) && text(h.subarray(0, 120)).includes('pyxel_resource') },
+  { id: 'spritemate', name: 'Spritemate sprites', ext: ['spm'], group: 'image', sniff: h => /^\s*\{[^[]*"sprites"\s*:/.test(text(h.subarray(0, 600))) && /"multicolor"/.test(text(h.subarray(0, 2000))) },
+  { id: 'spritepad', name: 'SpritePad sprites', ext: ['spd'], group: 'image', magic: [{ is: "'SPD" }] },
+  { id: 'sprite-json', name: 'Sprite sheet', ext: ['json'], group: 'game', sniff: (h, n) => { const t = text(h); return !/\.paper2dsprites$/i.test(n) && /^\s*\{/.test(t) && /"(frames|textures)"\s*:\s*[[{]/.test(t) && /"(spriteSourceSize|sourceSize)"\s*:/.test(t) && !/paper2d/i.test(t); } },
+  { id: 'egret-sheet', name: 'Egret sprite sheet', ext: ['json'], group: 'game', sniff: h => { const t = text(h); return /"file"\s*:\s*"/.test(t) && /"frames"\s*:\s*\{/.test(t) && /"sourceW"\s*:/.test(t); } },
+  { id: 'starling-atlas', name: 'Starling texture atlas', ext: ['xml'], group: 'game', sniff: h => /<TextureAtlas[\s>][^]*?<(SubTexture|sprite)\s/.test(text(h)) },
+  { id: 'gdx-atlas', name: 'libGDX texture atlas', ext: ['atlas'], group: 'game', sniff: h => /^\s*[^\r\n:]+\.(png|jpe?g|webp|cim|ktx|pvr)\s*\r?\n\s*(size|format|filter|repeat|pma|scale)\s*:/i.test(text(h.subarray(0, 1000))) },
+  { id: 'cocos-plist', name: 'Cocos sprite sheet', ext: ['plist'], group: 'game', sniff: h => { const t = text(h); return /<plist/.test(t) && /<key>frames<\/key>/.test(t) && /<key>(spriteSourceSize|sourceSize|textureRect|originalWidth|spriteOffset)<\/key>/.test(t); } },
+  { id: 'unity-tpsheet', name: 'Unity sprite sheet', ext: ['tpsheet'], group: 'game', sniff: h => { const t = text(h.subarray(0, 4096)); return /^:format=\d/m.test(t) && /^:texture=/m.test(t); } },
+  { id: 'godot-tpsheet', name: 'Godot sprite sheet', ext: ['tpsheet'], group: 'game', sniff: h => { const t = text(h); return /"textures"\s*:/.test(t) && /"sprites"\s*:/.test(t) && /"region"\s*:/.test(t); } },
+  { id: 'paper2d', name: 'Unreal sprite sheet', ext: ['paper2dsprites'], group: 'game', sniff: (h, n) => /\.paper2dsprites$/i.test(n) || /"target"\s*:\s*"paper2d"/i.test(text(h)) },
+  { id: 'darkfunction-sprites', name: 'darkFunction sprite sheet', ext: ['sprites'], group: 'game', sniff: h => /<img\s[^>]*>\s*<definitions>/.test(text(h.subarray(0, 2000))) },
+  { id: 'darkfunction-anim', name: 'darkFunction animation', ext: ['anim'], group: 'game', sniff: h => /<animations\s[^>]*spriteSheet=/.test(text(h.subarray(0, 2000))) },
+  { id: 'easeljs-sheet', name: 'EaselJS sprite sheet', ext: ['json'], group: 'game', sniff: h => { const t = text(h); return /"images"\s*:\s*\[/.test(t) && /"frames"\s*:\s*(\[\s*\[|\{\s*"(width|height|regX|regY|count)")/.test(t); } },
+  { id: 'mugen-sff', name: 'M.U.G.E.N sprites', ext: ['sff'], group: 'game', magic: [{ is: "'ElecbyteSpr" }] },
+  { id: 'mugen-air', name: 'M.U.G.E.N animations', ext: ['air'], group: 'game', sniff: h => /^[ \t]*\[\s*begin action\s+-?\d+\s*\]/im.test(text(h)) },
+  { id: 'nine-patch', name: 'Nine-patch picture', ext: ['9.png'], group: 'image', sniff: (h, n) => /\.9\.png$/i.test(n) && h[0] === 0x89 && h[1] === 0x50 },
+  { id: 'hex-palette', name: 'Colour palette', ext: ['hex'], group: 'design', sniff: h => /^\s*(#?[\da-f]{6}[ \t]*\r?\n){2}/i.test(text(h.subarray(0, 60))) && !/[^\s#\da-f]/i.test(text(h)) },
+  { id: 'paintnet-palette', name: 'Paint.NET palette', ext: ['txt'], group: 'design', sniff: h => /^\ufeff?;\s*paint\.net palette/i.test(text(h.subarray(0, 200)).replace(/^\xef\xbb\xbf/, '')) },
+  { id: 'dragonbones-sheet', name: 'DragonBones sprite sheet', ext: ['json'], group: 'game', sniff: h => { const t = text(h); return /^\s*\{/.test(t) && /"SubTexture"\s*:\s*\[/.test(t); } },
+  { id: 'dragonbones', name: 'DragonBones animation', ext: ['json'], group: 'game', sniff: h => { const t = text(h); return /^\s*\{/.test(t) && /"armature"\s*:\s*\[/.test(t) && /"(frameRate|isGlobal|compatibleVersion|version)"\s*:/.test(t); } },
+  { id: 'spine', name: 'Spine animation', ext: ['json'], group: 'game', sniff: h => { const t = text(h); return /^\s*\{/.test(t) && /"bones"\s*:\s*\[\s*\{\s*"name"/.test(t) && /"(spine|slots)"\s*:/.test(t); } },
+  { id: 'spriter', name: 'Spriter animation', ext: ['scml', 'scon'], group: 'game', sniff: h => /<spriter_data[\s>]|"scon_version"\s*:/.test(text(h)) },
+] satisfies Meta[];

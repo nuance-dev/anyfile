@@ -1,0 +1,735 @@
+namespace = "zdoom";
+thing
+{
+x = 80.0;
+y = 256.0;
+angle = 0;
+type = 1;
+skill1 = true;
+single = true;
+}
+
+thing
+{
+x = 300.0;
+y = 400.0;
+angle = 270;
+type = 2001;
+skill1 = true;
+single = true;
+}
+
+thing
+{
+x = 560.0;
+y = 80.0;
+angle = 90;
+type = 3004;
+skill1 = true;
+single = true;
+}
+
+thing
+{
+x = 760.0;
+y = 560.0;
+angle = 315;
+type = 3001;
+skill1 = true;
+single = true;
+}
+
+thing
+{
+x = 1180.0;
+y = 120.0;
+angle = 135;
+type = 3001;
+skill1 = true;
+single = true;
+}
+
+thing
+{
+x = 960.0;
+y = 330.0;
+angle = 0;
+type = 2018;
+skill1 = true;
+single = true;
+}
+
+thing
+{
+x = 740.0;
+y = 120.0;
+angle = 45;
+type = 2012;
+skill1 = true;
+single = true;
+}
+
+vertex
+{
+x = 0.0;
+y = 0.0;
+}
+
+vertex
+{
+x = 0.0;
+y = 512.0;
+}
+
+vertex
+{
+x = 640.0;
+y = 512.0;
+}
+
+vertex
+{
+x = 640.0;
+y = 320.0;
+}
+
+vertex
+{
+x = 640.0;
+y = 192.0;
+}
+
+vertex
+{
+x = 640.0;
+y = 0.0;
+}
+
+vertex
+{
+x = 672.0;
+y = 320.0;
+}
+
+vertex
+{
+x = 672.0;
+y = 192.0;
+}
+
+vertex
+{
+x = 672.0;
+y = 640.0;
+}
+
+vertex
+{
+x = 1100.0;
+y = 640.0;
+}
+
+vertex
+{
+x = 1240.0;
+y = 480.0;
+}
+
+vertex
+{
+x = 1240.0;
+y = 60.0;
+}
+
+vertex
+{
+x = 672.0;
+y = 60.0;
+}
+
+vertex
+{
+x = 1073.0;
+y = 275.0;
+}
+
+vertex
+{
+x = 1090.0;
+y = 330.0;
+}
+
+vertex
+{
+x = 1025.0;
+y = 235.0;
+}
+
+vertex
+{
+x = 960.0;
+y = 220.0;
+}
+
+vertex
+{
+x = 895.0;
+y = 235.0;
+}
+
+vertex
+{
+x = 847.0;
+y = 275.0;
+}
+
+vertex
+{
+x = 830.0;
+y = 330.0;
+}
+
+vertex
+{
+x = 847.0;
+y = 385.0;
+}
+
+vertex
+{
+x = 895.0;
+y = 425.0;
+}
+
+vertex
+{
+x = 960.0;
+y = 440.0;
+}
+
+vertex
+{
+x = 1025.0;
+y = 425.0;
+}
+
+vertex
+{
+x = 1073.0;
+y = 385.0;
+}
+
+linedef
+{
+v1 = 0;
+v2 = 1;
+sidefront = 0;
+blocking = true;
+}
+
+linedef
+{
+v1 = 1;
+v2 = 2;
+sidefront = 1;
+blocking = true;
+}
+
+linedef
+{
+v1 = 2;
+v2 = 3;
+sidefront = 2;
+blocking = true;
+}
+
+linedef
+{
+v1 = 3;
+v2 = 4;
+sidefront = 3;
+sideback = 4;
+twosided = true;
+special = 12;
+}
+
+linedef
+{
+v1 = 4;
+v2 = 5;
+sidefront = 5;
+blocking = true;
+}
+
+linedef
+{
+v1 = 5;
+v2 = 0;
+sidefront = 6;
+blocking = true;
+}
+
+linedef
+{
+v1 = 3;
+v2 = 6;
+sidefront = 7;
+blocking = true;
+}
+
+linedef
+{
+v1 = 6;
+v2 = 7;
+sidefront = 8;
+sideback = 9;
+twosided = true;
+special = 12;
+}
+
+linedef
+{
+v1 = 7;
+v2 = 4;
+sidefront = 10;
+blocking = true;
+}
+
+linedef
+{
+v1 = 6;
+v2 = 8;
+sidefront = 11;
+blocking = true;
+}
+
+linedef
+{
+v1 = 8;
+v2 = 9;
+sidefront = 12;
+blocking = true;
+}
+
+linedef
+{
+v1 = 9;
+v2 = 10;
+sidefront = 13;
+blocking = true;
+}
+
+linedef
+{
+v1 = 10;
+v2 = 11;
+sidefront = 14;
+blocking = true;
+}
+
+linedef
+{
+v1 = 11;
+v2 = 12;
+sidefront = 15;
+blocking = true;
+}
+
+linedef
+{
+v1 = 12;
+v2 = 7;
+sidefront = 16;
+blocking = true;
+}
+
+linedef
+{
+v1 = 13;
+v2 = 14;
+sidefront = 17;
+sideback = 18;
+twosided = true;
+}
+
+linedef
+{
+v1 = 15;
+v2 = 13;
+sidefront = 19;
+sideback = 20;
+twosided = true;
+}
+
+linedef
+{
+v1 = 16;
+v2 = 15;
+sidefront = 21;
+sideback = 22;
+twosided = true;
+}
+
+linedef
+{
+v1 = 17;
+v2 = 16;
+sidefront = 23;
+sideback = 24;
+twosided = true;
+}
+
+linedef
+{
+v1 = 18;
+v2 = 17;
+sidefront = 25;
+sideback = 26;
+twosided = true;
+}
+
+linedef
+{
+v1 = 19;
+v2 = 18;
+sidefront = 27;
+sideback = 28;
+twosided = true;
+}
+
+linedef
+{
+v1 = 20;
+v2 = 19;
+sidefront = 29;
+sideback = 30;
+twosided = true;
+}
+
+linedef
+{
+v1 = 21;
+v2 = 20;
+sidefront = 31;
+sideback = 32;
+twosided = true;
+}
+
+linedef
+{
+v1 = 22;
+v2 = 21;
+sidefront = 33;
+sideback = 34;
+twosided = true;
+}
+
+linedef
+{
+v1 = 23;
+v2 = 22;
+sidefront = 35;
+sideback = 36;
+twosided = true;
+}
+
+linedef
+{
+v1 = 24;
+v2 = 23;
+sidefront = 37;
+sideback = 38;
+twosided = true;
+}
+
+linedef
+{
+v1 = 14;
+v2 = 24;
+sidefront = 39;
+sideback = 40;
+twosided = true;
+}
+
+sidedef
+{
+sector = 0;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 0;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 0;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 0;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 3;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 0;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 0;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 3;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 3;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 1;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 3;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 1;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 1;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 1;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 1;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 1;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 1;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 2;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 1;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 2;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 1;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 2;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 1;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 2;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 1;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 2;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 1;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 2;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 1;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 2;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 1;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 2;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 1;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 2;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 1;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 2;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 1;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 2;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 1;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 2;
+texturemiddle = "STARTAN2";
+}
+
+sidedef
+{
+sector = 1;
+texturemiddle = "STARTAN2";
+}
+
+sector
+{
+heightfloor = 0;
+heightceiling = 128;
+texturefloor = "FLOOR4_8";
+textureceiling = "CEIL3_5";
+lightlevel = 200;
+}
+
+sector
+{
+heightfloor = 0;
+heightceiling = 128;
+texturefloor = "FLAT5";
+textureceiling = "CEIL3_5";
+lightlevel = 130;
+}
+
+sector
+{
+heightfloor = 0;
+heightceiling = 128;
+texturefloor = "NUKAGE1";
+textureceiling = "CEIL3_5";
+lightlevel = 255;
+}
+
+sector
+{
+heightfloor = 0;
+heightceiling = 128;
+texturefloor = "FLAT1";
+textureceiling = "CEIL3_5";
+lightlevel = 90;
+}
+

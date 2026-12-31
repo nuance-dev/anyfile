@@ -1,0 +1,9 @@
+[
+  { "file": "logo-anim.fla", "url": "https://raw.githubusercontent.com/ruffle-rs/ruffle/master/web/packages/demo/public/logo-anim.fla", "license": "MIT or Apache-2.0" },
+  { "file": "acid-mask.fla", "url": "https://raw.githubusercontent.com/ruffle-rs/ruffle/master/tests/tests/swfs/from_shumway/acid/acid-mask/test.fla", "license": "Apache-2.0" },
+  { "file": "walk.sif", "url": "https://raw.githubusercontent.com/synfig/synfig/master/synfig-core/examples/walk/walk.sif", "license": "GPL-2.0-or-later" },
+  { "file": "warpcube.sif", "url": "https://raw.githubusercontent.com/synfig/synfig/master/synfig-core/examples/warpcube.sif", "license": "GPL-2.0-or-later" },
+  { "file": "camera-path-test.pclx", "url": "https://raw.githubusercontent.com/pencil2d/pencil/master/tests/data/camera-path-test.pclx", "license": "GPL-2.0" },
+  { "file": "pekira_beach.ppm", "url": "https://raw.githubusercontent.com/jaames/flipnote.js/master/test/samples/pekira_beach.ppm", "license": "not stated (test file of flipnote.js)" },
+  { "file": "scratch.pli", "url": "https://raw.githubusercontent.com/opentoonz/opentoonz/master/stuff/library/vector%20brushes/scratch.pli", "license": "BSD-3-Clause" }
+]

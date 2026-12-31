@@ -1,0 +1,20 @@
+jsoniq version "1.0";
+
+(: Countries with more than two large cities :)
+for $city in collection("cities")
+where $city.population gt 1000000
+let $country := $city.country
+group by $country
+let $count := count($city)
+where $count gt 2
+order by $count descending
+return {
+  "country": $country,
+  "cities": $count,
+  "largest": (
+    for $c in $city
+    order by $c.population descending
+    return $c.name
+  )[1],
+  "names": [ $city.name ]
+}

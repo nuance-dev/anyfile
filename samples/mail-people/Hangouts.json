@@ -1,0 +1,244 @@
+{
+ "conversations": [
+  {
+   "conversation": {
+    "conversation_id": {
+     "id": "c1"
+    },
+    "conversation": {
+     "id": {
+      "id": "c1"
+     },
+     "type": "STICKY_ONE_TO_ONE",
+     "self_conversation_state": {
+      "self_read_state": {
+       "participant_id": {
+        "gaia_id": "1",
+        "chat_id": "1"
+       }
+      }
+     },
+     "participant_data": [
+      {
+       "id": {
+        "gaia_id": "1",
+        "chat_id": "1"
+       },
+       "fallback_name": "Clara Winter"
+      },
+      {
+       "id": {
+        "gaia_id": "2",
+        "chat_id": "2"
+       },
+       "fallback_name": "Mei Tanaka"
+      }
+     ]
+    }
+   },
+   "events": [
+    {
+     "conversation_id": {
+      "id": "c1"
+     },
+     "sender_id": {
+      "gaia_id": "2",
+      "chat_id": "x"
+     },
+     "timestamp": "1791493320000000",
+     "chat_message": {
+      "message_content": {
+       "segment": [
+        {
+         "type": "TEXT",
+         "text": "Are we still on for the hut tomorrow?"
+        }
+       ]
+      }
+     },
+     "event_id": "0",
+     "event_type": "REGULAR_CHAT_MESSAGE"
+    },
+    {
+     "conversation_id": {
+      "id": "c1"
+     },
+     "sender_id": {
+      "gaia_id": "1",
+      "chat_id": "x"
+     },
+     "timestamp": "1791493380000001",
+     "chat_message": {
+      "message_content": {
+       "segment": [
+        {
+         "type": "TEXT",
+         "text": "Yes! Train at 7:40"
+        }
+       ]
+      }
+     },
+     "event_id": "1",
+     "event_type": "REGULAR_CHAT_MESSAGE"
+    },
+    {
+     "conversation_id": {
+      "id": "c1"
+     },
+     "sender_id": {
+      "gaia_id": "1",
+      "chat_id": "x"
+     },
+     "timestamp": "1791493380000002",
+     "chat_message": {
+      "message_content": {
+       "segment": [
+        {
+         "type": "TEXT",
+         "text": "I have the tickets \ud83c\udf9f\ufe0f"
+        }
+       ]
+      }
+     },
+     "event_id": "2",
+     "event_type": "REGULAR_CHAT_MESSAGE"
+    },
+    {
+     "conversation_id": {
+      "id": "c1"
+     },
+     "sender_id": {
+      "gaia_id": "2",
+      "chat_id": "x"
+     },
+     "timestamp": "1791493500000003",
+     "chat_message": {
+      "message_content": {
+       "segment": [
+        {
+         "type": "TEXT",
+         "text": "I am bringing bread. Two rye, one with walnuts."
+        }
+       ]
+      }
+     },
+     "event_id": "3",
+     "event_type": "REGULAR_CHAT_MESSAGE"
+    },
+    {
+     "conversation_id": {
+      "id": "c1"
+     },
+     "sender_id": {
+      "gaia_id": "1",
+      "chat_id": "x"
+     },
+     "timestamp": "1791493560000004",
+     "chat_message": {
+      "message_content": {
+       "segment": [
+        {
+         "type": "TEXT",
+         "text": "\u2764\ufe0f"
+        }
+       ]
+      }
+     },
+     "event_id": "4",
+     "event_type": "REGULAR_CHAT_MESSAGE"
+    },
+    {
+     "conversation_id": {
+      "id": "c1"
+     },
+     "sender_id": {
+      "gaia_id": "1",
+      "chat_id": "x"
+     },
+     "timestamp": "1791567060000005",
+     "chat_message": {
+      "message_content": {
+       "attachment": [
+        {
+         "embed_item": {
+          "type": [
+           "PLUS_PHOTO"
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "event_id": "5",
+     "event_type": "REGULAR_CHAT_MESSAGE"
+    },
+    {
+     "conversation_id": {
+      "id": "c1"
+     },
+     "sender_id": {
+      "gaia_id": "1",
+      "chat_id": "x"
+     },
+     "timestamp": "1791567060000006",
+     "chat_message": {
+      "message_content": {
+       "segment": [
+        {
+         "type": "TEXT",
+         "text": "We made it. Look at this light"
+        }
+       ]
+      }
+     },
+     "event_id": "6",
+     "event_type": "REGULAR_CHAT_MESSAGE"
+    },
+    {
+     "conversation_id": {
+      "id": "c1"
+     },
+     "sender_id": {
+      "gaia_id": "2",
+      "chat_id": "x"
+     },
+     "timestamp": "1791567600000007",
+     "chat_message": {
+      "message_content": {
+       "segment": [
+        {
+         "type": "TEXT",
+         "text": "I am ten minutes behind you, save me some soup"
+        }
+       ]
+      }
+     },
+     "event_id": "7",
+     "event_type": "REGULAR_CHAT_MESSAGE"
+    },
+    {
+     "conversation_id": {
+      "id": "c1"
+     },
+     "sender_id": {
+      "gaia_id": "1",
+      "chat_id": "x"
+     },
+     "timestamp": "1791567660000008",
+     "chat_message": {
+      "message_content": {
+       "segment": [
+        {
+         "type": "TEXT",
+         "text": "No promises \ud83d\ude04 https://example.org/hut"
+        }
+       ]
+      }
+     },
+     "event_id": "8",
+     "event_type": "REGULAR_CHAT_MESSAGE"
+    }
+   ]
+  }
+ ]
+}

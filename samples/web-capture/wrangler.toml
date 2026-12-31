@@ -1,0 +1,10 @@
+name = "plates"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+
+[[routes]]
+pattern = "plates.example"
+custom_domain = true

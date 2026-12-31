@@ -1,0 +1,12 @@
+[
+  {"file": "marten.orf", "url": "https://raw.githubusercontent.com/drewnoakes/metadata-extractor-images/main/orf/OM%20Sytem%20OM-1.orf", "license": "free to use"},
+  {"file": "tokyo-lights.orf", "url": "https://raw.githubusercontent.com/drewnoakes/metadata-extractor-images/main/orf/Olympus%20E30.orf", "license": "free to use"},
+  {"file": "minaret.orf", "url": "https://raw.githubusercontent.com/drewnoakes/metadata-extractor-images/main/orf/Olympus%20C5050Z.orf", "license": "free to use"},
+  {"file": "mountains.rw2", "url": "https://raw.githubusercontent.com/drewnoakes/metadata-extractor-images/main/rw2/Panasonic%20DMC-GF3.rw2", "license": "free to use"},
+  {"file": "yarn.rwl", "url": "https://raw.githubusercontent.com/drewnoakes/metadata-extractor-images/main/rwl/Leica%20V-LUX%20(Typ%20114).rwl", "license": "free to use"},
+  {"file": "posters.pef", "url": "https://raw.githubusercontent.com/drewnoakes/metadata-extractor-images/main/pef/Pentax%20K-x.pef", "license": "free to use"},
+  {"file": "padlock.srw", "url": "https://raw.githubusercontent.com/drewnoakes/metadata-extractor-images/main/srw/Samsung%20NX3000.srw", "license": "free to use"},
+  {"file": "wedding.dcr", "url": "https://raw.githubusercontent.com/drewnoakes/metadata-extractor-images/main/dcr/Kodak%20DCS%20Pro%20SLRn.dcr", "license": "free to use"},
+  {"file": "market.x3f", "url": "https://raw.githubusercontent.com/drewnoakes/metadata-extractor-images/main/x3f/RAW_SIGMA_SD10.X3F", "license": "free to use"},
+  {"file": "mural.gpr", "url": "https://raw.githubusercontent.com/gopro/gpr/master/data/samples/Hero6/GOPR0024.GPR", "license": "Apache-2.0 or MIT"}
+]

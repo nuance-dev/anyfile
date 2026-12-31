@@ -1,0 +1,10 @@
+[
+  { "file": "iphone-arrow.heic", "url": "https://raw.githubusercontent.com/bigcat88/pillow_heif/master/tests/images/heif_other/arrow.heic", "license": "BSD-3-Clause" },
+  { "file": "sony-cat.hif", "url": "https://raw.githubusercontent.com/bigcat88/pillow_heif/master/tests/images/heif_other/cat.hif", "license": "BSD-3-Clause" },
+  { "file": "big-buck-bunny.heics", "url": "https://cdn.jsdelivr.net/gh/nokiatech/heif_conformance@master/conformance_files/C041.heic", "license": "Nokia HEIF License, for testing only; pictures from Big Buck Bunny, CC-BY-3.0" },
+  { "file": "clock.bpg", "url": "https://bellard.org/bpg/clock.bpg", "license": "none stated, not redistributed" },
+  { "file": "cinemagraph.bpg", "url": "https://bellard.org/bpg/cinemagraph-6.bpg", "license": "none stated, not redistributed" },
+  { "file": "spinning-fox.flif", "url": "https://cdn.jsdelivr.net/npm/libflif.js@1.0.0/sample/spinfox.flif", "license": "ISC" },
+  { "file": "balloon.jpf", "url": "https://raw.githubusercontent.com/python-pillow/Pillow/main/Tests/images/balloon.jpf", "license": "MIT-CMU" },
+  { "file": "panel-hdr.jxr", "url": "https://raw.githubusercontent.com/bvibber/jpegxr/main/samples/panel-hdr.jxr", "license": "BSD-2-Clause" }
+]

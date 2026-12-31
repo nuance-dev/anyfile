@@ -1,0 +1,27 @@
+extends layout
+
+mixin card(film)
+  article.card(class={seen: film.seen})
+    img(src=film.poster alt=`Poster of ${film.title}` loading="lazy")
+    h3= film.title
+    p.meta #{film.year}, #[em #{film.minutes} minutes]
+    block
+
+block content
+  h1 Tonight at the cinema
+  if films.length
+    each film in films
+      +card(film)
+        if film.seats < 10
+          strong Only #{film.seats} seats left
+        a.button(href=`/book/${film.id}`) Book
+  else
+    p.
+      Nothing tonight.
+      Come back tomorrow.
+
+  //- not shown in the page
+  script.
+    document.querySelectorAll('.card').forEach((card) => {
+      card.addEventListener('click', () => card.classList.toggle('open'))
+    })

@@ -1,0 +1,13 @@
+[
+  { "file": "army-seal.cdr", "url": "https://telparia.com/fileFormatSamples/image/cdr/ARMYSEAL.CDR", "license": "not stated, a file from the period: linked for testing, not included" },
+  { "file": "dali.cdr", "url": "https://telparia.com/fileFormatSamples/image/cdr/DALI.CDR", "license": "not stated, a file from the period: linked for testing, not included" },
+  { "file": "motorbike.xar", "url": "https://telparia.com/fileFormatSamples/image/xara/_motorbike6.xar_yzzukg3k58vubvpyvik8x8y5c", "license": "not stated, a file from the period: linked for testing, not included" },
+  { "file": "watch.xar", "url": "https://telparia.com/fileFormatSamples/image/xara/Watch4.xar", "license": "not stated, a file from the period: linked for testing, not included" },
+  { "file": "painter.fh", "url": "https://telparia.com/fileFormatSamples/image/freeHandDrawing/painter.fh", "license": "not stated, a file from the period: linked for testing, not included" },
+  { "file": "wrench.fh3", "url": "https://telparia.com/fileFormatSamples/image/freeHandDrawing/wrench", "license": "not stated, a file from the period: linked for testing, not included" },
+  { "file": "porsche.dr2d", "url": "https://telparia.com/fileFormatSamples/image/dr2d/porsche.dr2d", "license": "not stated, a file from the period: linked for testing, not included" },
+  { "file": "dragon.draw", "url": "https://telparia.com/fileFormatSamples/image/acornDraw/fantasy_01", "license": "not stated, a file from the period: linked for testing, not included" },
+  { "file": "factory.gem", "url": "https://telparia.com/fileFormatSamples/image/gemMetafile/factory.gem", "license": "not stated, a file from the period: linked for testing, not included" },
+  { "file": "chest.wpg", "url": "https://telparia.com/fileFormatSamples/image/wpg/chest.wpg", "license": "not stated, a file from the period: linked for testing, not included" },
+  { "file": "battery.vsd", "url": "https://raw.githubusercontent.com/apache/poi/trunk/test-data/diagram/NegativeChunkLength.vsd", "license": "Apache-2.0" }
+]

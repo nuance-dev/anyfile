@@ -1,0 +1,1765 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+  <INFO name="QUERY_STATUS" value="OK"/>
+  <TABLE>
+    <FIELD ID="pl_name" arraysize="*" datatype="char" name="pl_name">
+  <DESCRIPTION><![CDATA[ Planet Name ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="hostname" arraysize="*" datatype="char" name="hostname">
+  <DESCRIPTION><![CDATA[ Host Name ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="discoverymethod" arraysize="*" datatype="char" name="discoverymethod">
+  <DESCRIPTION><![CDATA[ Discovery Method ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="disc_year" datatype="int" name="disc_year"/>
+    <FIELD ID="sy_dist" datatype="double" name="sy_dist" unit="pc"/>
+    <FIELD ID="pl_rade" datatype="double" name="pl_rade" unit="Earth Radius"/>
+    <FIELD ID="pl_bmasse" datatype="double" name="pl_bmasse" unit="Earth Mass"/>
+    <FIELD ID="pl_orbper" datatype="double" name="pl_orbper" unit="days"/>
+    <FIELD ID="pl_eqt" datatype="double" name="pl_eqt" unit="K"/>
+    <DATA>
+      <TABLEDATA>
+        <TR>
+        <TD><![CDATA[Proxima Cen b]]></TD>
+        <TD><![CDATA[Proxima Cen]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2016</TD>
+        <TD>1.30119000</TD>
+        <TD>1.02000000</TD>
+        <TD>1.05500000</TD>
+        <TD>11.18465000000</TD>
+        <TD>218.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Proxima Cen d]]></TD>
+        <TD><![CDATA[Proxima Cen]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2025</TD>
+        <TD>1.30119000</TD>
+        <TD>0.69200000</TD>
+        <TD>0.26000000</TD>
+        <TD>5.12338000000</TD>
+        <TD>282.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Barnard c]]></TD>
+        <TD><![CDATA[Barnard's star]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2025</TD>
+        <TD>1.82655000</TD>
+        <TD>0.74300000</TD>
+        <TD>0.33500000</TD>
+        <TD>4.12440000000</TD>
+        <TD>400.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Barnard d]]></TD>
+        <TD><![CDATA[Barnard's star]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2025</TD>
+        <TD>1.82655000</TD>
+        <TD>0.69400000</TD>
+        <TD>0.26300000</TD>
+        <TD>2.34020000000</TD>
+        <TD>483.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Barnard e]]></TD>
+        <TD><![CDATA[Barnard's star]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2025</TD>
+        <TD>1.82655000</TD>
+        <TD>0.63700000</TD>
+        <TD>0.19300000</TD>
+        <TD>6.73920000000</TD>
+        <TD>340.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Barnard b]]></TD>
+        <TD><![CDATA[Barnard's star]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2024</TD>
+        <TD>1.82655000</TD>
+        <TD>0.72000000</TD>
+        <TD>0.29900000</TD>
+        <TD>3.15420000000</TD>
+        <TD>438.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[eps Eri b]]></TD>
+        <TD><![CDATA[eps Eri]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2000</TD>
+        <TD>3.20260000</TD>
+        <TD>13.80000000</TD>
+        <TD>317.82840700</TD>
+        <TD>2680.00000000000</TD>
+        <TD>112.26</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 887 d]]></TD>
+        <TD><![CDATA[GJ 887]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2026</TD>
+        <TD>3.28679000</TD>
+        <TD>2.34000000</TD>
+        <TD>6.10000000</TD>
+        <TD>50.77000000000</TD>
+        <TD>241.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 887 b]]></TD>
+        <TD><![CDATA[GJ 887]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2020</TD>
+        <TD>3.28679000</TD>
+        <TD>1.80000000</TD>
+        <TD>3.90000000</TD>
+        <TD>9.26190000000</TD>
+        <TD>426.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 887 c]]></TD>
+        <TD><![CDATA[GJ 887]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2020</TD>
+        <TD>3.28679000</TD>
+        <TD>2.43000000</TD>
+        <TD>6.50000000</TD>
+        <TD>21.78400000000</TD>
+        <TD>320.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 887 e]]></TD>
+        <TD><![CDATA[GJ 887]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2026</TD>
+        <TD>3.28679000</TD>
+        <TD>1.12000000</TD>
+        <TD>1.46000000</TD>
+        <TD>4.42490000000</TD>
+        <TD>544.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Ross 128 b]]></TD>
+        <TD><![CDATA[Ross 128]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2017</TD>
+        <TD>3.37454000</TD>
+        <TD>1.11000000</TD>
+        <TD>1.40000000</TD>
+        <TD>9.86580000000</TD>
+        <TD>301.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Gl 725 A b]]></TD>
+        <TD><![CDATA[Gl 725 A]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2025</TD>
+        <TD>3.52140000</TD>
+        <TD>1.48000000</TD>
+        <TD>2.78000000</TD>
+        <TD>11.22010000000</TD>
+        <TD>376.10</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 15 A b]]></TD>
+        <TD><![CDATA[GJ 15 A]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2014</TD>
+        <TD>3.56228000</TD>
+        <TD>1.55000000</TD>
+        <TD>3.03000000</TD>
+        <TD>11.44070000000</TD>
+        <TD>550.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 15 A c]]></TD>
+        <TD><![CDATA[GJ 15 A]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2018</TD>
+        <TD>3.56228000</TD>
+        <TD>6.67000000</TD>
+        <TD>36.00000000</TD>
+        <TD>7600.00000000000</TD>
+        <TD>46.14</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[tau Cet f]]></TD>
+        <TD><![CDATA[tau Cet]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2017</TD>
+        <TD>3.60304000</TD>
+        <TD>1.81000000</TD>
+        <TD>3.93000000</TD>
+        <TD>636.13000000000</TD>
+        <TD>201.97</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[tau Cet g]]></TD>
+        <TD><![CDATA[tau Cet]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2017</TD>
+        <TD>3.60304000</TD>
+        <TD>1.18000000</TD>
+        <TD>1.75000000</TD>
+        <TD>20.00000000000</TD>
+        <TD>639.65</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[tau Cet h]]></TD>
+        <TD><![CDATA[tau Cet]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2017</TD>
+        <TD>3.60304000</TD>
+        <TD>1.19000000</TD>
+        <TD>1.83000000</TD>
+        <TD>49.41000000000</TD>
+        <TD>473.22</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[eps Ind A b]]></TD>
+        <TD><![CDATA[eps Ind A]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2019</TD>
+        <TD>3.63857000</TD>
+        <TD>12.70000000</TD>
+        <TD>2065.88464550</TD>
+        <TD>25450.00000000000</TD>
+        <TD>275.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 1061 d]]></TD>
+        <TD><![CDATA[GJ 1061]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2020</TD>
+        <TD>3.67278000</TD>
+        <TD>1.16000000</TD>
+        <TD>1.67000000</TD>
+        <TD>13.06600000000</TD>
+        <TD>242.03</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 1061 c]]></TD>
+        <TD><![CDATA[GJ 1061]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2020</TD>
+        <TD>3.67278000</TD>
+        <TD>1.19000000</TD>
+        <TD>1.81000000</TD>
+        <TD>6.68210000000</TD>
+        <TD>304.12</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 1061 b]]></TD>
+        <TD><![CDATA[GJ 1061]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2020</TD>
+        <TD>3.67278000</TD>
+        <TD>1.04000000</TD>
+        <TD>1.11000000</TD>
+        <TD>3.20730000000</TD>
+        <TD>388.11</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[YZ Cet c]]></TD>
+        <TD><![CDATA[YZ Cet]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2017</TD>
+        <TD>3.71207000</TD>
+        <TD>1.05000000</TD>
+        <TD>1.14000000</TD>
+        <TD>3.05989000000</TD>
+        <TD>410.30</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[YZ Cet d]]></TD>
+        <TD><![CDATA[YZ Cet]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2017</TD>
+        <TD>3.71207000</TD>
+        <TD>1.03000000</TD>
+        <TD>1.09000000</TD>
+        <TD>4.65626000000</TD>
+        <TD>356.70</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[YZ Cet b]]></TD>
+        <TD><![CDATA[YZ Cet]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2017</TD>
+        <TD>3.71207000</TD>
+        <TD>0.91300000</TD>
+        <TD>0.70000000</TD>
+        <TD>2.02087000000</TD>
+        <TD>471.20</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Teegarden's Star c]]></TD>
+        <TD><![CDATA[Teegarden's Star]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2019</TD>
+        <TD>3.83078000</TD>
+        <TD>1.02000000</TD>
+        <TD>1.05000000</TD>
+        <TD>11.41600000000</TD>
+        <TD>209.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Teegarden's Star b]]></TD>
+        <TD><![CDATA[Teegarden's Star]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2019</TD>
+        <TD>3.83078000</TD>
+        <TD>1.05000000</TD>
+        <TD>1.16000000</TD>
+        <TD>4.90634000000</TD>
+        <TD>277.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Teegarden's Star d]]></TD>
+        <TD><![CDATA[Teegarden's Star]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2024</TD>
+        <TD>3.83078000</TD>
+        <TD>0.95400000</TD>
+        <TD>0.82000000</TD>
+        <TD>26.13000000000</TD>
+        <TD>159.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Kapteyn c]]></TD>
+        <TD><![CDATA[Kapteyn]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2014</TD>
+        <TD>3.93305000</TD>
+        <TD>2.54000000</TD>
+        <TD>7.00000000</TD>
+        <TD>121.54000000000</TD>
+        <TD>165.59</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Wolf 1061 d]]></TD>
+        <TD><![CDATA[Wolf 1061]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2015</TD>
+        <TD>4.30592000</TD>
+        <TD>2.69000000</TD>
+        <TD>7.70000000</TD>
+        <TD>217.21000000000</TD>
+        <TD>130.24</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Wolf 1061 b]]></TD>
+        <TD><![CDATA[Wolf 1061]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2015</TD>
+        <TD>4.30592000</TD>
+        <TD>1.21000000</TD>
+        <TD>1.91000000</TD>
+        <TD>4.88690000000</TD>
+        <TD>461.10</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Wolf 1061 c]]></TD>
+        <TD><![CDATA[Wolf 1061]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2015</TD>
+        <TD>4.30592000</TD>
+        <TD>1.66000000</TD>
+        <TD>3.41000000</TD>
+        <TD>17.87190000000</TD>
+        <TD>299.30</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 9066 c]]></TD>
+        <TD><![CDATA[GJ 9066]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2020</TD>
+        <TD>4.47100000</TD>
+        <TD>9.60000000</TD>
+        <TD>66.74396547</TD>
+        <TD>771.36000000000</TD>
+        <TD>65.66</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 674 b]]></TD>
+        <TD><![CDATA[GJ 674]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2007</TD>
+        <TD>4.54896000</TD>
+        <TD>3.33000000</TD>
+        <TD>11.09000000</TD>
+        <TD>4.69380000000</TD>
+        <TD>530.80</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 687 b]]></TD>
+        <TD><![CDATA[GJ 687]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2014</TD>
+        <TD>4.54939000</TD>
+        <TD>4.32000000</TD>
+        <TD>17.20000000</TD>
+        <TD>38.14200000000</TD>
+        <TD>263.65</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 687 c]]></TD>
+        <TD><![CDATA[GJ 687]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2020</TD>
+        <TD>4.54939000</TD>
+        <TD>4.14000000</TD>
+        <TD>16.00000000</TD>
+        <TD>727.56200000000</TD>
+        <TD>98.62</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 876 d]]></TD>
+        <TD><![CDATA[GJ 876]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2005</TD>
+        <TD>4.67517000</TD>
+        <TD>2.51000000</TD>
+        <TD>6.83000000</TD>
+        <TD>1.93778000000</TD>
+        <TD>603.09</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 876 e]]></TD>
+        <TD><![CDATA[GJ 876]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2010</TD>
+        <TD>4.67517000</TD>
+        <TD>3.92000000</TD>
+        <TD>14.60000000</TD>
+        <TD>124.26000000000</TD>
+        <TD>150.46</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 876 b]]></TD>
+        <TD><![CDATA[GJ 876]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>1998</TD>
+        <TD>4.67517000</TD>
+        <TD>13.30000000</TD>
+        <TD>723.22350000</TD>
+        <TD>61.11660000000</TD>
+        <TD>190.60</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 876 c]]></TD>
+        <TD><![CDATA[GJ 876]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2000</TD>
+        <TD>4.67517000</TD>
+        <TD>14.00000000</TD>
+        <TD>226.98460000</TD>
+        <TD>30.08810000000</TD>
+        <TD>241.66</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 1002 b]]></TD>
+        <TD><![CDATA[GJ 1002]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2022</TD>
+        <TD>4.84867000</TD>
+        <TD>1.03000000</TD>
+        <TD>1.08000000</TD>
+        <TD>10.34650000000</TD>
+        <TD>230.90</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 1002 c]]></TD>
+        <TD><![CDATA[GJ 1002]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2022</TD>
+        <TD>4.84867000</TD>
+        <TD>1.10000000</TD>
+        <TD>1.36000000</TD>
+        <TD>21.20200000000</TD>
+        <TD>181.70</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 832 b]]></TD>
+        <TD><![CDATA[GJ 832]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2008</TD>
+        <TD>4.96435000</TD>
+        <TD>13.80000000</TD>
+        <TD>314.65012293</TD>
+        <TD>3853.00000000000</TD>
+        <TD>57.84</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 682 c]]></TD>
+        <TD><![CDATA[GJ 682]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2014</TD>
+        <TD>5.00671000</TD>
+        <TD>2.89000000</TD>
+        <TD>8.70000000</TD>
+        <TD>57.32000000000</TD>
+        <TD>190.08</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 682 b]]></TD>
+        <TD><![CDATA[GJ 682]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2014</TD>
+        <TD>5.00671000</TD>
+        <TD>1.93000000</TD>
+        <TD>4.40000000</TD>
+        <TD>17.47800000000</TD>
+        <TD>281.93</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 3323 b]]></TD>
+        <TD><![CDATA[GJ 3323]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2017</TD>
+        <TD>5.37484000</TD>
+        <TD>1.23000000</TD>
+        <TD>2.02000000</TD>
+        <TD>5.36360000000</TD>
+        <TD>290.06</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 3323 c]]></TD>
+        <TD><![CDATA[GJ 3323]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2017</TD>
+        <TD>5.37484000</TD>
+        <TD>1.32000000</TD>
+        <TD>2.31000000</TD>
+        <TD>40.54000000000</TD>
+        <TD>147.80</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 251 b]]></TD>
+        <TD><![CDATA[GJ 251]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2020</TD>
+        <TD>5.58057000</TD>
+        <TD>1.79000000</TD>
+        <TD>3.85000000</TD>
+        <TD>14.23700000000</TD>
+        <TD>336.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 251 c]]></TD>
+        <TD><![CDATA[GJ 251]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2025</TD>
+        <TD>5.58057000</TD>
+        <TD>1.80000000</TD>
+        <TD>3.88000000</TD>
+        <TD>53.64700000000</TD>
+        <TD>216.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HD 95735 c]]></TD>
+        <TD><![CDATA[GJ 411]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2021</TD>
+        <TD>5.67577300</TD>
+        <TD>3.76000000</TD>
+        <TD>13.60000000</TD>
+        <TD>2946.00000000000</TD>
+        <TD>63.49</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 411 b]]></TD>
+        <TD><![CDATA[GJ 411]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2019</TD>
+        <TD>5.67577300</TD>
+        <TD>1.45000000</TD>
+        <TD>2.69000000</TD>
+        <TD>12.93940000000</TD>
+        <TD>349.83</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 229 b]]></TD>
+        <TD><![CDATA[GJ 229]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2014</TD>
+        <TD>5.75624000</TD>
+        <TD>3.97000000</TD>
+        <TD>14.93793513</TD>
+        <TD>579.47495000000</TD>
+        <TD>111.85</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 229 A c]]></TD>
+        <TD><![CDATA[GJ 229]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2020</TD>
+        <TD>5.75624000</TD>
+        <TD>2.87000000</TD>
+        <TD>8.58136699</TD>
+        <TD>121.93268000000</TD>
+        <TD>188.10</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HD 180617 b]]></TD>
+        <TD><![CDATA[HD 180617]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2018</TD>
+        <TD>5.91059000</TD>
+        <TD>3.53000000</TD>
+        <TD>12.21400000</TD>
+        <TD>105.91100000000</TD>
+        <TD>201.80</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 273 c]]></TD>
+        <TD><![CDATA[GJ 273]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2017</TD>
+        <TD>5.92153500</TD>
+        <TD>1.06000000</TD>
+        <TD>1.18000000</TD>
+        <TD>4.72340000000</TD>
+        <TD>462.26</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 273 b]]></TD>
+        <TD><![CDATA[GJ 273]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2017</TD>
+        <TD>5.92153500</TD>
+        <TD>1.51000000</TD>
+        <TD>2.89000000</TD>
+        <TD>18.64980000000</TD>
+        <TD>292.47</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HD 20794 d]]></TD>
+        <TD><![CDATA[HD 20794]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2011</TD>
+        <TD>6.00278000</TD>
+        <TD>2.04000000</TD>
+        <TD>4.80000000</TD>
+        <TD>89.68000000000</TD>
+        <TD>388.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HD 20794 e]]></TD>
+        <TD><![CDATA[HD 20794]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2017</TD>
+        <TD>6.00278000</TD>
+        <TD>2.03000000</TD>
+        <TD>4.77000000</TD>
+        <TD>147.02000000000</TD>
+        <TD>352.04</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HD 20794 f]]></TD>
+        <TD><![CDATA[HD 20794]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2025</TD>
+        <TD>6.00278000</TD>
+        <TD>2.28000000</TD>
+        <TD>5.82000000</TD>
+        <TD>647.60000000000</TD>
+        <TD>214.52</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HD 20794 b]]></TD>
+        <TD><![CDATA[HD 20794]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2011</TD>
+        <TD>6.00278000</TD>
+        <TD>1.45000000</TD>
+        <TD>2.70000000</TD>
+        <TD>18.31400000000</TD>
+        <TD>660.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HN Lib b]]></TD>
+        <TD><![CDATA[HN Lib]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2023</TD>
+        <TD>6.24442000</TD>
+        <TD>2.20000000</TD>
+        <TD>5.46000000</TD>
+        <TD>36.11600000000</TD>
+        <TD>234.40</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 896 A b]]></TD>
+        <TD><![CDATA[GJ 896 A]]></TD>
+        <TD><![CDATA[Astrometry]]></TD>
+        <TD>2022</TD>
+        <TD>6.26022000</TD>
+        <TD>13.30000000</TD>
+        <TD>718.29219982</TD>
+        <TD>284.39000000000</TD>
+        <TD>126.70</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 581 c]]></TD>
+        <TD><![CDATA[GJ 581]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2007</TD>
+        <TD>6.29810000</TD>
+        <TD>2.50000000</TD>
+        <TD>6.81000000</TD>
+        <TD>12.92110000000</TD>
+        <TD>346.13</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 581 b]]></TD>
+        <TD><![CDATA[GJ 581]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2005</TD>
+        <TD>6.29810000</TD>
+        <TD>4.79000000</TD>
+        <TD>20.50000000</TD>
+        <TD>5.36860000000</TD>
+        <TD>464.32</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 581 e]]></TD>
+        <TD><![CDATA[GJ 581]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2009</TD>
+        <TD>6.29810000</TD>
+        <TD>1.38000000</TD>
+        <TD>2.48000000</TD>
+        <TD>3.14810000000</TD>
+        <TD>554.37</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 338 B b]]></TD>
+        <TD><![CDATA[GJ 338 B]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2020</TD>
+        <TD>6.33256000</TD>
+        <TD>3.25000000</TD>
+        <TD>10.60000000</TD>
+        <TD>24.42200000000</TD>
+        <TD>391.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 625 b]]></TD>
+        <TD><![CDATA[GJ 625]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2017</TD>
+        <TD>6.47249000</TD>
+        <TD>1.49000000</TD>
+        <TD>2.82000000</TD>
+        <TD>14.62800000000</TD>
+        <TD>335.59</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HD 219134 f]]></TD>
+        <TD><![CDATA[HD 219134]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2015</TD>
+        <TD>6.53127000</TD>
+        <TD>1.26200000</TD>
+        <TD>7.30000000</TD>
+        <TD>22.71700000000</TD>
+        <TD>522.60</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HD 219134 b]]></TD>
+        <TD><![CDATA[HD 219134]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2015</TD>
+        <TD>6.53127000</TD>
+        <TD>1.55400000</TD>
+        <TD>4.60800000</TD>
+        <TD>3.09292600000</TD>
+        <TD>930.10</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HD 219134 d]]></TD>
+        <TD><![CDATA[HD 219134]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2015</TD>
+        <TD>6.53127000</TD>
+        <TD>1.55400000</TD>
+        <TD>16.17000000</TD>
+        <TD>46.85900000000</TD>
+        <TD>410.50</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HD 219134 g]]></TD>
+        <TD><![CDATA[HD 219134]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2015</TD>
+        <TD>6.53127000</TD>
+        <TD>3.28000000</TD>
+        <TD>10.80622000</TD>
+        <TD>94.20000000000</TD>
+        <TD>339.34</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HD 219134 h]]></TD>
+        <TD><![CDATA[HD 219134]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2015</TD>
+        <TD>6.53127000</TD>
+        <TD>12.70000000</TD>
+        <TD>108.06220000</TD>
+        <TD>2247.00000000000</TD>
+        <TD>117.88</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HD 219134 c]]></TD>
+        <TD><![CDATA[HD 219134]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2015</TD>
+        <TD>6.53127000</TD>
+        <TD>1.46500000</TD>
+        <TD>4.24400000</TD>
+        <TD>6.76458000000</TD>
+        <TD>715.90</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Gl 725 B c]]></TD>
+        <TD><![CDATA[Gl 725 B]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2026</TD>
+        <TD>6.84235700</TD>
+        <TD>1.66000000</TD>
+        <TD>3.40000000</TD>
+        <TD>37.90000000000</TD>
+        <TD>215.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[LTT 1445 A c]]></TD>
+        <TD><![CDATA[LTT 1445 A]]></TD>
+        <TD><![CDATA[Transit]]></TD>
+        <TD>2022</TD>
+        <TD>6.86929000</TD>
+        <TD>1.14700000</TD>
+        <TD>1.54000000</TD>
+        <TD>3.12390350000</TD>
+        <TD>508.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[LTT 1445 A b]]></TD>
+        <TD><![CDATA[LTT 1445 A]]></TD>
+        <TD><![CDATA[Transit]]></TD>
+        <TD>2019</TD>
+        <TD>6.86929000</TD>
+        <TD>1.34000000</TD>
+        <TD>2.73000000</TD>
+        <TD>5.35876350000</TD>
+        <TD>431.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 393 b]]></TD>
+        <TD><![CDATA[GJ 393]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2021</TD>
+        <TD>7.03149000</TD>
+        <TD>1.17000000</TD>
+        <TD>1.71000000</TD>
+        <TD>7.02679000000</TD>
+        <TD>485.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 4274 b]]></TD>
+        <TD><![CDATA[GJ 4274]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2026</TD>
+        <TD>7.23556000</TD>
+        <TD>1.53000000</TD>
+        <TD>2.97000000</TD>
+        <TD>1.63390000000</TD>
+        <TD>548.53</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 4274 c]]></TD>
+        <TD><![CDATA[GJ 4274]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2026</TD>
+        <TD>7.23556000</TD>
+        <TD>2.83000000</TD>
+        <TD>8.39000000</TD>
+        <TD>69.57000000000</TD>
+        <TD>157.32</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 667 C f]]></TD>
+        <TD><![CDATA[GJ 667 C]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2013</TD>
+        <TD>7.24396000</TD>
+        <TD>1.45000000</TD>
+        <TD>2.70000000</TD>
+        <TD>39.02600000000</TD>
+        <TD></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 667 C g]]></TD>
+        <TD><![CDATA[GJ 667 C]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2013</TD>
+        <TD>7.24396000</TD>
+        <TD>1.99000000</TD>
+        <TD>4.60000000</TD>
+        <TD>256.20000000000</TD>
+        <TD></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 667 C e]]></TD>
+        <TD><![CDATA[GJ 667 C]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2013</TD>
+        <TD>7.24396000</TD>
+        <TD>1.45000000</TD>
+        <TD>2.70000000</TD>
+        <TD>62.24000000000</TD>
+        <TD></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 667 C b]]></TD>
+        <TD><![CDATA[GJ 667 C]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2012</TD>
+        <TD>7.24396000</TD>
+        <TD>2.25000000</TD>
+        <TD>5.68000000</TD>
+        <TD>7.20300000000</TD>
+        <TD></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 667 C c]]></TD>
+        <TD><![CDATA[GJ 667 C]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2013</TD>
+        <TD>7.24396000</TD>
+        <TD>1.77000000</TD>
+        <TD>3.80000000</TD>
+        <TD>28.14000000000</TD>
+        <TD></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 514 b]]></TD>
+        <TD><![CDATA[GJ 514]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2022</TD>
+        <TD>7.61778000</TD>
+        <TD>2.13000000</TD>
+        <TD>5.20000000</TD>
+        <TD>140.43000000000</TD>
+        <TD>202.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 3378 b]]></TD>
+        <TD><![CDATA[GJ 3378]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2026</TD>
+        <TD>7.72274000</TD>
+        <TD>1.32000000</TD>
+        <TD>2.30000000</TD>
+        <TD>21.45000000000</TD>
+        <TD>272.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 1151 c]]></TD>
+        <TD><![CDATA[GJ 1151]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2023</TD>
+        <TD>8.03625000</TD>
+        <TD>3.25000000</TD>
+        <TD>10.62000000</TD>
+        <TD>389.70000000000</TD>
+        <TD>88.30</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 486 b]]></TD>
+        <TD><![CDATA[GJ 486]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2021</TD>
+        <TD>8.07426000</TD>
+        <TD>1.28900000</TD>
+        <TD>2.77000000</TD>
+        <TD>1.46712127000</TD>
+        <TD>696.30</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Gl 686 b]]></TD>
+        <TD><![CDATA[Gl 686]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2018</TD>
+        <TD>8.15728000</TD>
+        <TD>2.46000000</TD>
+        <TD>6.62400000</TD>
+        <TD>15.53000000000</TD>
+        <TD>379.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 1289 b]]></TD>
+        <TD><![CDATA[GJ 1289]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2024</TD>
+        <TD>8.35147000</TD>
+        <TD>2.38000000</TD>
+        <TD>6.27000000</TD>
+        <TD>111.74000000000</TD>
+        <TD>150.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[61 Vir b]]></TD>
+        <TD><![CDATA[61 Vir]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2009</TD>
+        <TD>8.50332000</TD>
+        <TD>2.11000000</TD>
+        <TD>5.10000000</TD>
+        <TD>4.21500000000</TD>
+        <TD>1177.85</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[61 Vir d]]></TD>
+        <TD><![CDATA[61 Vir]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2009</TD>
+        <TD>8.50332000</TD>
+        <TD>5.11000000</TD>
+        <TD>22.90000000</TD>
+        <TD>123.01000000000</TD>
+        <TD>382.51</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[61 Vir c]]></TD>
+        <TD><![CDATA[61 Vir]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2009</TD>
+        <TD>8.50332000</TD>
+        <TD>4.46000000</TD>
+        <TD>18.20000000</TD>
+        <TD>38.02100000000</TD>
+        <TD>565.87</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[CD Cet b]]></TD>
+        <TD><![CDATA[CD Cet]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2020</TD>
+        <TD>8.60715000</TD>
+        <TD>1.82000000</TD>
+        <TD>3.95000000</TD>
+        <TD>2.29070000000</TD>
+        <TD>464.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HD 192310 b]]></TD>
+        <TD><![CDATA[HD 192310]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2011</TD>
+        <TD>8.79687000</TD>
+        <TD>4.27000000</TD>
+        <TD>16.90000000</TD>
+        <TD>74.72000000000</TD>
+        <TD>355.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HD 192310 c]]></TD>
+        <TD><![CDATA[HD 192310]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2011</TD>
+        <TD>8.79687000</TD>
+        <TD>5.25000000</TD>
+        <TD>24.00000000</TD>
+        <TD>525.80000000000</TD>
+        <TD>185.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 849 c]]></TD>
+        <TD><![CDATA[GJ 849]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2014</TD>
+        <TD>8.80058000</TD>
+        <TD>13.80000000</TD>
+        <TD>314.65012293</TD>
+        <TD>5990.00000000000</TD>
+        <TD>50.41</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 849 b]]></TD>
+        <TD><![CDATA[GJ 849]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2006</TD>
+        <TD>8.80058000</TD>
+        <TD>13.90000000</TD>
+        <TD>283.82076745</TD>
+        <TD>1925.31000000000</TD>
+        <TD>73.63</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 433 c]]></TD>
+        <TD><![CDATA[GJ 433]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2014</TD>
+        <TD>9.06456000</TD>
+        <TD>6.27000000</TD>
+        <TD>32.42200000</TD>
+        <TD>5094.10500000000</TD>
+        <TD>53.76</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 433 b]]></TD>
+        <TD><![CDATA[GJ 433]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2013</TD>
+        <TD>9.06456000</TD>
+        <TD>2.33000000</TD>
+        <TD>6.04300000</TD>
+        <TD>7.37050000000</TD>
+        <TD>473.94</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 433 d]]></TD>
+        <TD><![CDATA[GJ 433]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2020</TD>
+        <TD>9.06456000</TD>
+        <TD>2.14000000</TD>
+        <TD>5.22300000</TD>
+        <TD>36.05900000000</TD>
+        <TD>279.71</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 367 b]]></TD>
+        <TD><![CDATA[GJ 367]]></TD>
+        <TD><![CDATA[Transit]]></TD>
+        <TD>2021</TD>
+        <TD>9.41263000</TD>
+        <TD>0.73600000</TD>
+        <TD>0.50300000</TD>
+        <TD>0.32192260000</TD>
+        <TD>1329.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 367 c]]></TD>
+        <TD><![CDATA[GJ 367]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2023</TD>
+        <TD>9.41263000</TD>
+        <TD>1.86000000</TD>
+        <TD>4.13000000</TD>
+        <TD>11.53010000000</TD>
+        <TD></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 367 d]]></TD>
+        <TD><![CDATA[GJ 367]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2023</TD>
+        <TD>9.41263000</TD>
+        <TD>2.33000000</TD>
+        <TD>6.03000000</TD>
+        <TD>34.36900000000</TD>
+        <TD></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 357 b]]></TD>
+        <TD><![CDATA[GJ 357]]></TD>
+        <TD><![CDATA[Transit]]></TD>
+        <TD>2019</TD>
+        <TD>9.44181000</TD>
+        <TD>1.20000000</TD>
+        <TD>1.83000000</TD>
+        <TD>3.93060000000</TD>
+        <TD>518.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 357 c]]></TD>
+        <TD><![CDATA[GJ 357]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2019</TD>
+        <TD>9.44181000</TD>
+        <TD>1.66000000</TD>
+        <TD>3.40000000</TD>
+        <TD>9.12470000000</TD>
+        <TD>401.20</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 357 d]]></TD>
+        <TD><![CDATA[GJ 357]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2019</TD>
+        <TD>9.44181000</TD>
+        <TD>2.34000000</TD>
+        <TD>6.10000000</TD>
+        <TD>55.66100000000</TD>
+        <TD>219.60</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HD 285968 b]]></TD>
+        <TD><![CDATA[HD 285968]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2008</TD>
+        <TD>9.47045000</TD>
+        <TD>2.83000000</TD>
+        <TD>8.40000000</TD>
+        <TD>8.78360000000</TD>
+        <TD>450.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 3512 c]]></TD>
+        <TD><![CDATA[GJ 3512]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2020</TD>
+        <TD>9.48637000</TD>
+        <TD>14.30000000</TD>
+        <TD>143.97626837</TD>
+        <TD>2354.00000000000</TD>
+        <TD>42.92</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 3512 b]]></TD>
+        <TD><![CDATA[GJ 3512]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2019</TD>
+        <TD>9.48637000</TD>
+        <TD>14.30000000</TD>
+        <TD>146.51889563</TD>
+        <TD>203.10900000000</TD>
+        <TD>97.19</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[G 192-15 c]]></TD>
+        <TD><![CDATA[G 192-15]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2025</TD>
+        <TD>9.53114000</TD>
+        <TD>3.87000000</TD>
+        <TD>14.30000000</TD>
+        <TD>1219.00000000000</TD>
+        <TD>55.90</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[G 192-15 b]]></TD>
+        <TD><![CDATA[G 192-15]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2025</TD>
+        <TD>9.53114000</TD>
+        <TD>1.02000000</TD>
+        <TD>1.03000000</TD>
+        <TD>2.27476000000</TD>
+        <TD>453.60</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Wolf 1069 b]]></TD>
+        <TD><![CDATA[Wolf 1069]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2023</TD>
+        <TD>9.58341000</TD>
+        <TD>1.08000000</TD>
+        <TD>1.26000000</TD>
+        <TD>15.56400000000</TD>
+        <TD>250.10</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 680 b]]></TD>
+        <TD><![CDATA[GJ 680]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2022</TD>
+        <TD>9.67315000</TD>
+        <TD>12.00000000</TD>
+        <TD>7977.49301570</TD>
+        <TD>17281.66514000000</TD>
+        <TD>36.57</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[AU Mic d]]></TD>
+        <TD><![CDATA[AU Mic]]></TD>
+        <TD><![CDATA[Transit Timing Variations]]></TD>
+        <TD>2023</TD>
+        <TD>9.72210000</TD>
+        <TD>1.02000000</TD>
+        <TD>1.05300000</TD>
+        <TD>12.73596000000</TD>
+        <TD></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[AU Mic b]]></TD>
+        <TD><![CDATA[AU Mic]]></TD>
+        <TD><![CDATA[Transit]]></TD>
+        <TD>2020</TD>
+        <TD>9.72210000</TD>
+        <TD>4.79000000</TD>
+        <TD>8.99000000</TD>
+        <TD>8.46344600000</TD>
+        <TD>554.80</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[AU Mic e]]></TD>
+        <TD><![CDATA[AU Mic]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2025</TD>
+        <TD>9.72210000</TD>
+        <TD>4.87000000</TD>
+        <TD>21.10000000</TD>
+        <TD>33.11000000000</TD>
+        <TD></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[AU Mic c]]></TD>
+        <TD><![CDATA[AU Mic]]></TD>
+        <TD><![CDATA[Transit]]></TD>
+        <TD>2021</TD>
+        <TD>9.72210000</TD>
+        <TD>2.79000000</TD>
+        <TD>14.46000000</TD>
+        <TD>18.85902300000</TD>
+        <TD>424.70</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 436 b]]></TD>
+        <TD><![CDATA[GJ 436]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2004</TD>
+        <TD>9.75321000</TD>
+        <TD>4.17000000</TD>
+        <TD>22.10000000</TD>
+        <TD>2.64388312000</TD>
+        <TD>686.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Gl 49 b]]></TD>
+        <TD><![CDATA[Gl 49]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2019</TD>
+        <TD>9.85280000</TD>
+        <TD>2.24000000</TD>
+        <TD>5.63000000</TD>
+        <TD>13.85080000000</TD>
+        <TD>435.99</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 3988 b]]></TD>
+        <TD><![CDATA[GJ 3988]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2023</TD>
+        <TD>9.91050000</TD>
+        <TD>1.74000000</TD>
+        <TD>3.69000000</TD>
+        <TD>6.94420000000</TD>
+        <TD>348.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HD 260655 b]]></TD>
+        <TD><![CDATA[HD 260655]]></TD>
+        <TD><![CDATA[Transit]]></TD>
+        <TD>2022</TD>
+        <TD>10.00550000</TD>
+        <TD>1.24000000</TD>
+        <TD>2.14000000</TD>
+        <TD>2.76953000000</TD>
+        <TD>709.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HD 260655 c]]></TD>
+        <TD><![CDATA[HD 260655]]></TD>
+        <TD><![CDATA[Transit]]></TD>
+        <TD>2022</TD>
+        <TD>10.00550000</TD>
+        <TD>1.53300000</TD>
+        <TD>3.09000000</TD>
+        <TD>5.70588000000</TD>
+        <TD>557.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[WISEP J121756.91+162640.2 A b]]></TD>
+        <TD><![CDATA[WISEP J121756.91+162640.2 A]]></TD>
+        <TD><![CDATA[Imaging]]></TD>
+        <TD>2012</TD>
+        <TD>10.10000000</TD>
+        <TD>10.46800000</TD>
+        <TD>6992.00000000</TD>
+        <TD></TD>
+        <TD>450.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[L 363-38 b]]></TD>
+        <TD><![CDATA[L 363-38]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2023</TD>
+        <TD>10.22950000</TD>
+        <TD>2.00000000</TD>
+        <TD>4.67000000</TD>
+        <TD>8.78100000000</TD>
+        <TD>330.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 1265 b]]></TD>
+        <TD><![CDATA[GJ 1265]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2018</TD>
+        <TD>10.25250000</TD>
+        <TD>2.63000000</TD>
+        <TD>7.40000000</TD>
+        <TD>3.65110000000</TD>
+        <TD>424.04</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HD 62509 b]]></TD>
+        <TD><![CDATA[HD 62509]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2006</TD>
+        <TD>10.34000000</TD>
+        <TD>13.30000000</TD>
+        <TD>731.00000000</TD>
+        <TD>589.64000000000</TD>
+        <TD>549.60</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 649 b]]></TD>
+        <TD><![CDATA[GJ 649]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2009</TD>
+        <TD>10.37960000</TD>
+        <TD>10.80000000</TD>
+        <TD>81.99972901</TD>
+        <TD>600.10000000000</TD>
+        <TD>120.74</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 536 c]]></TD>
+        <TD><![CDATA[GJ 536]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2025</TD>
+        <TD>10.40920000</TD>
+        <TD>2.30000000</TD>
+        <TD>5.89000000</TD>
+        <TD>32.76100000000</TD>
+        <TD>290.50</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 536 b]]></TD>
+        <TD><![CDATA[GJ 536]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2016</TD>
+        <TD>10.40920000</TD>
+        <TD>2.41000000</TD>
+        <TD>6.37000000</TD>
+        <TD>8.70874000000</TD>
+        <TD>451.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 341 b]]></TD>
+        <TD><![CDATA[GJ 341]]></TD>
+        <TD><![CDATA[Transit]]></TD>
+        <TD>2025</TD>
+        <TD>10.45400000</TD>
+        <TD>0.88000000</TD>
+        <TD>4.00000000</TD>
+        <TD>7.57686000000</TD>
+        <TD>629.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HIP 48714 b]]></TD>
+        <TD><![CDATA[HIP 48714]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2020</TD>
+        <TD>10.52980000</TD>
+        <TD>5.11000000</TD>
+        <TD>22.90000000</TD>
+        <TD>17.81800000000</TD>
+        <TD>446.47</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[L 98-59 e]]></TD>
+        <TD><![CDATA[L 98-59]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2021</TD>
+        <TD>10.61940000</TD>
+        <TD>1.49000000</TD>
+        <TD>2.82000000</TD>
+        <TD>12.82780000000</TD>
+        <TD>347.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[L 98-59 f]]></TD>
+        <TD><![CDATA[L 98-59]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2025</TD>
+        <TD>10.61940000</TD>
+        <TD>1.48000000</TD>
+        <TD>2.80000000</TD>
+        <TD>23.06400000000</TD>
+        <TD>285.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[L 98-59 c]]></TD>
+        <TD><![CDATA[L 98-59]]></TD>
+        <TD><![CDATA[Transit]]></TD>
+        <TD>2019</TD>
+        <TD>10.61940000</TD>
+        <TD>1.32900000</TD>
+        <TD>2.00000000</TD>
+        <TD>3.69067640000</TD>
+        <TD>526.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[L 98-59 b]]></TD>
+        <TD><![CDATA[L 98-59]]></TD>
+        <TD><![CDATA[Transit]]></TD>
+        <TD>2019</TD>
+        <TD>10.61940000</TD>
+        <TD>0.83700000</TD>
+        <TD>0.46000000</TD>
+        <TD>2.25311400000</TD>
+        <TD>620.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[L 98-59 d]]></TD>
+        <TD><![CDATA[L 98-59]]></TD>
+        <TD><![CDATA[Transit]]></TD>
+        <TD>2019</TD>
+        <TD>10.61940000</TD>
+        <TD>1.62700000</TD>
+        <TD>1.64000000</TD>
+        <TD>7.45072900000</TD>
+        <TD>416.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[G 261-6 b]]></TD>
+        <TD><![CDATA[G 261-6]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2025</TD>
+        <TD>10.62670000</TD>
+        <TD>1.10000000</TD>
+        <TD>1.37000000</TD>
+        <TD>5.45360000000</TD>
+        <TD>322.30</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HD 147379 b]]></TD>
+        <TD><![CDATA[HD 147379]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2017</TD>
+        <TD>10.76430000</TD>
+        <TD>4.94000000</TD>
+        <TD>21.60000000</TD>
+        <TD>86.58000000000</TD>
+        <TD>276.66</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 86 b]]></TD>
+        <TD><![CDATA[GJ 86]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>1999</TD>
+        <TD>10.78360000</TD>
+        <TD>12.90000000</TD>
+        <TD>1404.80860000</TD>
+        <TD>15.76491000000</TD>
+        <TD>661.12</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[COCONUTS-2 b]]></TD>
+        <TD><![CDATA[COCONUTS-2 A]]></TD>
+        <TD><![CDATA[Imaging]]></TD>
+        <TD>2021</TD>
+        <TD>10.88640000</TD>
+        <TD>12.57647635</TD>
+        <TD>2383.71305250</TD>
+        <TD>402000000.00000000000</TD>
+        <TD>493.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HD 115404 A b]]></TD>
+        <TD><![CDATA[HD 115404 A]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2022</TD>
+        <TD>10.98160000</TD>
+        <TD>6.09000000</TD>
+        <TD>30.82935548</TD>
+        <TD>10.49488000000</TD>
+        <TD>695.65</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HD 115404 A c]]></TD>
+        <TD><![CDATA[HD 115404 A]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2022</TD>
+        <TD>10.98160000</TD>
+        <TD>12.50000000</TD>
+        <TD>3279.67133183</TD>
+        <TD>15319.22517000000</TD>
+        <TD>61.22</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 1148 b]]></TD>
+        <TD><![CDATA[GJ 1148]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2010</TD>
+        <TD>11.01430000</TD>
+        <TD>11.90000000</TD>
+        <TD>96.70000000</TD>
+        <TD>41.38000000000</TD>
+        <TD>232.94</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 1148 c]]></TD>
+        <TD><![CDATA[GJ 1148]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2017</TD>
+        <TD>11.01430000</TD>
+        <TD>9.71000000</TD>
+        <TD>68.06000000</TD>
+        <TD>532.58000000000</TD>
+        <TD>99.38</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 740 b]]></TD>
+        <TD><![CDATA[GJ 740]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2021</TD>
+        <TD>11.10170000</TD>
+        <TD>1.53000000</TD>
+        <TD>2.96000000</TD>
+        <TD>2.37756000000</TD>
+        <TD>829.00</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HD 3651 b]]></TD>
+        <TD><![CDATA[HD 3651]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2003</TD>
+        <TD>11.13360000</TD>
+        <TD>10.10000000</TD>
+        <TD>72.46524000</TD>
+        <TD>62.25000000000</TD>
+        <TD>432.84</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Ross 508 b]]></TD>
+        <TD><![CDATA[Ross 508]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2022</TD>
+        <TD>11.21030000</TD>
+        <TD>1.83000000</TD>
+        <TD>4.00000000</TD>
+        <TD>10.77000000000</TD>
+        <TD>293.86</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HD 222237 b]]></TD>
+        <TD><![CDATA[HD 222237]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2024</TD>
+        <TD>11.44690000</TD>
+        <TD>12.80000000</TD>
+        <TD>1649.52943233</TD>
+        <TD>14892.00000000000</TD>
+        <TD>58.74</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Ross 458 c]]></TD>
+        <TD><![CDATA[Ross 458]]></TD>
+        <TD><![CDATA[Imaging]]></TD>
+        <TD>2010</TD>
+        <TD>11.50940000</TD>
+        <TD>14.01125000</TD>
+        <TD>1906.98000000</TD>
+        <TD></TD>
+        <TD>4.32</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[HD 141004 b]]></TD>
+        <TD><![CDATA[HD 141004]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2021</TD>
+        <TD>11.81480000</TD>
+        <TD>3.77000000</TD>
+        <TD>13.63483866</TD>
+        <TD>15.50830000000</TD>
+        <TD>950.73</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 414 A b]]></TD>
+        <TD><![CDATA[GJ 414 A]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2021</TD>
+        <TD>11.88930000</TD>
+        <TD>2.63000000</TD>
+        <TD>7.60000000</TD>
+        <TD>50.80000000000</TD>
+        <TD>308.60</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 414 A c]]></TD>
+        <TD><![CDATA[GJ 414 A]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2021</TD>
+        <TD>11.88930000</TD>
+        <TD>8.40000000</TD>
+        <TD>53.83000000</TD>
+        <TD>749.83000000000</TD>
+        <TD>124.70</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 96 b]]></TD>
+        <TD><![CDATA[GJ 96]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2018</TD>
+        <TD>11.93150000</TD>
+        <TD>4.67000000</TD>
+        <TD>19.66000000</TD>
+        <TD>73.94000000000</TD>
+        <TD>257.81</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Gl 410 b]]></TD>
+        <TD><![CDATA[Gl 410]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2025</TD>
+        <TD>11.93240000</TD>
+        <TD>2.83000000</TD>
+        <TD>8.40000000</TD>
+        <TD>6.02000000000</TD>
+        <TD>592.44</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 180 b]]></TD>
+        <TD><![CDATA[GJ 180]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2014</TD>
+        <TD>11.94070000</TD>
+        <TD>2.43000000</TD>
+        <TD>6.49000000</TD>
+        <TD>17.13300000000</TD>
+        <TD>344.43</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 180 d]]></TD>
+        <TD><![CDATA[GJ 180]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2020</TD>
+        <TD>11.94070000</TD>
+        <TD>2.66000000</TD>
+        <TD>7.56000000</TD>
+        <TD>106.30000000000</TD>
+        <TD>187.94</TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[GJ 180 c]]></TD>
+        <TD><![CDATA[GJ 180]]></TD>
+        <TD><![CDATA[Radial Velocity]]></TD>
+        <TD>2014</TD>
+        <TD>11.94070000</TD>
+        <TD>2.41000000</TD>
+        <TD>6.40000000</TD>
+        <TD>24.32900000000</TD>
+        <TD>290.87</TD>
+        </TR>
+      </TABLEDATA>
+    </DATA>
+  </TABLE>
+  </RESOURCE>
+</VOTABLE>

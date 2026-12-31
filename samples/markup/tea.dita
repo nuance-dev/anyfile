@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="tea"><title>Make tea for the whole crew</title><shortdesc>One pot serves six people, or two on a night watch.</shortdesc>
+<taskbody><prereq><ul><li>A kettle that holds two litres</li><li>Dry matches</li></ul></prereq>
+<context><p>Do this before the watch changes, not after.</p><note type="caution">The handle is hotter than it looks.</note></context>
+<steps><step><cmd>Fill the kettle.</cmd><info>Cold water only.</info></step><step><cmd>Light the stove and wait for the whistle.</cmd></step><step><cmd>Put in one spoon a person, and <b>one for the pot</b>.</cmd></step><step><cmd>Wait four minutes.</cmd><stepresult><p>The crew arrives without being called.</p></stepresult></step></steps>
+<result><p>Morale goes up by <i>one full point</i>.</p></result></taskbody></task>

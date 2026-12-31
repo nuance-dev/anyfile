@@ -1,0 +1,19 @@
+[
+  {"file": "utility.d81", "url": "https://www.zimmers.net/anonftp/pub/cbm/c65/1581UtilityV01.d81.gz", "license": "not stated, fetched for tests only"},
+  {"file": "zelch.d71", "url": "https://www.zimmers.net/anonftp/pub/cbm/c128/comm/bbs/zelch10.d71.gz", "license": "not stated, fetched for tests only"},
+  {"file": "user-group.d80", "url": "https://www.zimmers.net/anonftp/pub/cbm/b/CBUG/cbug02.d80.gz", "license": "not stated, fetched for tests only"},
+  {"file": "p500-demo.d82", "url": "https://www.zimmers.net/anonftp/pub/cbm/demodisks/p500demo.d82.gz", "license": "not stated, fetched for tests only"},
+  {"file": "logo.g64", "url": "https://www.zimmers.net/anonftp/pub/cbm/c64/collections/cbm/c64105_logo_utillities.g64.gz", "license": "not stated, fetched for tests only"},
+  {"file": "installer.image", "url": "https://raw.githubusercontent.com/fadden/CiderPress2/main/TestData/diskcopy/Installer%20Disk%201.image", "license": "CC BY 4.0, CiderPress2 test data"},
+  {"file": "dos33-master.woz", "url": "https://raw.githubusercontent.com/fadden/CiderPress2/main/TestData/woz/dos33master_1.woz", "license": "CC BY 4.0, CiderPress2 test data"},
+  {"file": "prodos-flux.woz", "url": "https://raw.githubusercontent.com/fadden/CiderPress2/main/TestData/woz/prodos-flux.woz", "license": "CC BY 4.0, CiderPress2 test data"},
+  {"file": "gs-system.woz", "url": "https://raw.githubusercontent.com/fadden/CiderPress2/main/TestData/woz/iigs-system-35.woz", "license": "CC BY 4.0, CiderPress2 test data"},
+  {"file": "pascal.po", "url": "https://raw.githubusercontent.com/fadden/CiderPress2/main/TestData/pascal/Apple%20Pascal1.po", "license": "CC BY 4.0, CiderPress2 test data"},
+  {"file": "cpm.do", "url": "https://raw.githubusercontent.com/fadden/CiderPress2/main/TestData/cpm/CPAM51a.do", "license": "CC BY 4.0, CiderPress2 test data"},
+  {"file": "sector-test.scp", "url": "https://raw.githubusercontent.com/dbalsom/fluxfox/main/tests/images/sector_test/sector_test_360k.scp", "license": "MIT"},
+  {"file": "sector-test.hfe", "url": "https://raw.githubusercontent.com/dbalsom/fluxfox/main/tests/images/sector_test/sector_test_360k.hfe", "license": "MIT"},
+  {"file": "transylvania.hfe", "url": "https://raw.githubusercontent.com/dbalsom/fluxfox/main/tests/images/transylvania/Transylvania.hfe", "license": "may be copied free of charge, says its maker"},
+  {"file": "fish-857.adf", "url": "https://archive.org/download/amiga-floppy-fredfish-857/amiga-floppy-fredfish-857.adf", "license": "freely distributable collection"},
+  {"file": "atari-pd-118.atr", "url": "https://archive.org/download/mwpds-118/MWPDS118A.ATR", "license": "public domain mark"},
+  {"file": "labyrinth-ti99.dsk", "url": "https://archive.org/download/labyrin2.ti99/ti99.dsk", "license": "marked CC0 by the uploader, not confirmed, fetched for tests only"}
+]

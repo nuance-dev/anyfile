@@ -1,0 +1,30 @@
+GET "libhdr"
+
+// Halve it if it is even, else treble it and add one.
+// Everybody believes that this always ends at 1.
+
+MANIFEST { limit = 30 }
+
+LET next(n) = (n & 1) = 0 -> n / 2, 3 * n + 1
+
+LET steps(n) = VALOF
+{ LET count = 0
+  UNTIL n = 1 DO
+  { n := next(n)
+    count := count + 1
+  }
+  RESULTIS count
+}
+
+LET stars(k) BE
+  FOR i = 1 TO k DO wrch('**')
+
+LET start() = VALOF
+{ FOR n = 1 TO limit DO
+  { LET s = steps(n)
+    writef("%i3 takes %i3 steps ", n, s)
+    stars(s / 2)
+    newline()
+  }
+  RESULTIS 0
+}

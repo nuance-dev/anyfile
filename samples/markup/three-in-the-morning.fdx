@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<FinalDraft DocumentType="Script" Template="No" Version="5">
+  <Content>
+    <Paragraph Number="1" Type="Scene Heading">
+      <Text>INT. RADIO STUDIO - NIGHT</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>A small room full of clocks, no two of them right. MARA (40s) sits at the microphone with her shoes off.</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>MARA</Text>
+    </Paragraph>
+    <Paragraph Type="Parenthetical">
+      <Text>(into the microphone)</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>It is three in the morning somewhere. If it is three in the morning where you are, stay on the line.</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>A red light BLINKS. Line one. It has never blinked before.</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>MARA</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>You are on the air.</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>VOICE (V.O.)</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>Which clock do you use?</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>She looks at the clocks. All of them have stopped.</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>One of them starts again. </Text>
+      <Text Style="Italic">Backwards.</Text>
+    </Paragraph>
+    <Paragraph Type="Transition">
+      <Text>CUT TO:</Text>
+    </Paragraph>
+    <Paragraph Number="2" Type="Scene Heading">
+      <Text>EXT. RADIO TOWER - DAWN</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>The tower stands in a field of sheep. At the very top, a man in pyjamas is WINDING something.</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>MARA (O.S.)</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>Sir? Are you the one with the key?</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>THE WINDER</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>I am the one with the ladder. The key is a separate department.</Text>
+    </Paragraph>
+    <Paragraph Type="Transition">
+      <Text>FADE OUT.</Text>
+    </Paragraph>
+  </Content>
+  <TitlePage><Content><Paragraph Alignment="Center" Type="Action"><Text></Text></Paragraph><Paragraph Alignment="Center" Type="Action"><Text></Text></Paragraph><Paragraph Alignment="Center" Type="Action"><Text></Text></Paragraph><Paragraph Alignment="Center" Type="Action"><Text></Text></Paragraph><Paragraph Alignment="Center" Type="Action"><Text></Text></Paragraph><Paragraph Alignment="Center" Type="Action"><Text></Text></Paragraph><Paragraph Alignment="Center" Type="Action"><Text></Text></Paragraph><Paragraph Alignment="Center" Type="Action"><Text></Text></Paragraph><Paragraph Alignment="Center" Type="Action"><Text></Text></Paragraph><Paragraph Alignment="Center" Type="Action"><Text></Text></Paragraph><Paragraph Alignment="Center" Type="Action"><Text Style="Bold+Underline">THREE IN THE MORNING</Text></Paragraph><Paragraph Alignment="Center" Type="Action"><Text></Text></Paragraph><Paragraph Alignment="Center" Type="Action"><Text>Written by</Text></Paragraph><Paragraph Alignment="Center" Type="Action"><Text></Text></Paragraph><Paragraph Alignment="Center" Type="Action"><Text>The Night Shift</Text></Paragraph></Content></TitlePage>
+</FinalDraft>

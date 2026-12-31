@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pmd xmlns="http://pmd.sourceforge.net/report/2.0.0" version="7.0.0" timestamp="2026-12-01T10:31:02.114">
+<file name="/home/tide/src/main/java/tide/Height.java">
+<violation beginline="18" endline="20" begincolumn="9" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="tide" class="Height" method="read" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.0.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="41" endline="41" begincolumn="16" endcolumn="24" rule="UnusedLocalVariable" ruleset="Best Practices" package="tide" class="Height" method="table" variable="previous" priority="3">
+Avoid unused local variables such as 'previous'.
+</violation>
+</file>
+<file name="/home/tide/src/main/java/tide/Moon.java">
+<violation beginline="9" endline="9" begincolumn="1" endcolumn="42" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="tide" class="Moon" priority="1">
+Overridable method called during object construction: phase()
+</violation>
+</file>
+</pmd>

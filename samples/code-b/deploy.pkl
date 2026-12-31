@@ -1,0 +1,27 @@
+/// Where the site runs
+module deploy
+
+import "pkl:math"
+
+class Server {
+  host: String(!isEmpty)
+  port: UInt16 = 443
+  memory: DataSize = 512.mb
+}
+
+local region = "eu-west"
+
+servers: Listing<Server> = new {
+  for (i in IntSeq(1, 3)) {
+    new {
+      host = "web-\(i).\(region).example.org"
+    }
+  }
+  new {
+    host = "db.\(region).example.org"
+    port = 5432
+    memory = 8.gb
+  }
+}
+
+totalMemory = servers.toList().fold(0.mb, (sum, s) -> sum + s.memory)

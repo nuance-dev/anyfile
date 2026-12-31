@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<flight-plan xmlns="http://www8.garmin.com/xmlschemas/FlightPlan/v1">
+  <created>20260612T10:00:00Z</created>
+  <waypoint-table>
+    <waypoint><identifier>KSEA</identifier><type>AIRPORT</type><country-code>K1</country-code><lat>47.449</lat><lon>-122.3093</lon><comment/></waypoint>
+    <waypoint><identifier>BTG</identifier><type>VOR</type><country-code>K1</country-code><lat>45.7478</lat><lon>-122.5915</lon><comment/></waypoint>
+    <waypoint><identifier>EUG</identifier><type>VOR</type><country-code>K1</country-code><lat>44.1208</lat><lon>-123.2228</lon><comment/></waypoint>
+    <waypoint><identifier>FJS</identifier><type>VOR</type><country-code>K1</country-code><lat>41.775</lat><lon>-122.459</lon><comment/></waypoint>
+    <waypoint><identifier>RBL</identifier><type>VOR</type><country-code>K1</country-code><lat>40.0989</lat><lon>-122.2362</lon><comment/></waypoint>
+    <waypoint><identifier>KSFO</identifier><type>AIRPORT</type><country-code>K1</country-code><lat>37.6189</lat><lon>-122.375</lon><comment/></waypoint>
+  </waypoint-table>
+  <route>
+    <route-name>SEATTLE SAN FRANCISCO</route-name>
+    <flight-plan-index>1</flight-plan-index>
+    <route-point><waypoint-identifier>KSEA</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>K1</waypoint-country-code></route-point>
+    <route-point><waypoint-identifier>BTG</waypoint-identifier><waypoint-type>VOR</waypoint-type><waypoint-country-code>K1</waypoint-country-code></route-point>
+    <route-point><waypoint-identifier>EUG</waypoint-identifier><waypoint-type>VOR</waypoint-type><waypoint-country-code>K1</waypoint-country-code></route-point>
+    <route-point><waypoint-identifier>FJS</waypoint-identifier><waypoint-type>VOR</waypoint-type><waypoint-country-code>K1</waypoint-country-code></route-point>
+    <route-point><waypoint-identifier>RBL</waypoint-identifier><waypoint-type>VOR</waypoint-type><waypoint-country-code>K1</waypoint-country-code></route-point>
+    <route-point><waypoint-identifier>KSFO</waypoint-identifier><waypoint-type>AIRPORT</waypoint-type><waypoint-country-code>K1</waypoint-country-code></route-point>
+  </route>
+</flight-plan>

@@ -1,0 +1,132 @@
+
+x-dragon_tex.png
+size: 256,256
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+parts/tailTip
+  rotate: false
+  xy: 196, 174
+  size: 28, 52
+  orig: 28, 53
+  offset: 0, 1
+  index: -1
+parts/armUpperL
+  rotate: false
+  xy: 226, 174
+  size: 28, 22
+  orig: 28, 22
+  offset: 0, 0
+  index: -1
+parts/armL
+  rotate: false
+  xy: 90, 234
+  size: 12, 20
+  orig: 12, 20
+  offset: 0, 0
+  index: -1
+parts/handL
+  rotate: false
+  xy: 226, 198
+  size: 24, 20
+  orig: 24, 20
+  offset: 0, 0
+  index: -1
+parts/legL
+  rotate: false
+  xy: 1, 191
+  size: 51, 45
+  orig: 51, 45
+  offset: 0, 0
+  index: -1
+parts/body
+  rotate: false
+  xy: 1, 102
+  size: 59, 87
+  orig: 59, 87
+  offset: 0, 0
+  index: -1
+parts/tail
+  rotate: false
+  xy: 62, 102
+  size: 54, 70
+  orig: 54, 70
+  offset: 0, 0
+  index: -1
+parts/clothes1
+  rotate: false
+  xy: 109, 174
+  size: 52, 44
+  orig: 52, 44
+  offset: 0, 0
+  index: -1
+parts/hair
+  rotate: false
+  xy: 163, 174
+  size: 31, 71
+  orig: 31, 71
+  offset: 0, 0
+  index: -1
+parts/head
+  rotate: false
+  xy: 1, 1
+  size: 84, 99
+  orig: 85, 99
+  offset: 0, 0
+  index: -1
+parts/eyeL
+  rotate: false
+  xy: 238, 241
+  size: 7, 12
+  orig: 7, 12
+  offset: 0, 0
+  index: -1
+parts/eyeR
+  rotate: false
+  xy: 136, 220
+  size: 9, 15
+  orig: 10, 15
+  offset: 0, 0
+  index: -1
+parts/legR
+  rotate: false
+  xy: 62, 174
+  size: 45, 58
+  orig: 45, 58
+  offset: 0, 0
+  index: -1
+parts/armUpperR
+  rotate: false
+  xy: 196, 228
+  size: 40, 24
+  orig: 40, 24
+  offset: 0, 0
+  index: -1
+parts/armR
+  rotate: false
+  xy: 238, 220
+  size: 11, 19
+  orig: 12, 20
+  offset: 0, 1
+  index: -1
+parts/handR
+  rotate: false
+  xy: 109, 220
+  size: 25, 15
+  orig: 25, 15
+  offset: 0, 0
+  index: -1
+parts/beardL
+  rotate: false
+  xy: 54, 245
+  size: 30, 9
+  orig: 30, 9
+  offset: 0, 0
+  index: -1
+parts/beardR
+  rotate: false
+  xy: 54, 234
+  size: 34, 9
+  orig: 34, 9
+  offset: 0, 0
+  index: -1

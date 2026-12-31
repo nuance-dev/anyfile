@@ -1,0 +1,50 @@
+- id: "1764500000001"
+  alias: Porch light at dusk
+  description: Someone is always the last one home
+  triggers:
+    - trigger: sun
+      event: sunset
+      offset: "-00:20:00"
+    - trigger: state
+      entity_id: binary_sensor.front_door
+      to: "on"
+  conditions:
+    - condition: state
+      entity_id: group.family
+      state: not_home
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.porch
+      data:
+        brightness_pct: 60
+        color_temp_kelvin: 2700
+    - delay:
+        minutes: 15
+    - choose:
+        - conditions:
+            - condition: time
+              after: "23:00:00"
+          sequence:
+            - action: light.turn_off
+              target:
+                entity_id: light.porch
+      default:
+        - action: notify.mobile_app_phone
+          data:
+            message: The porch light is still on
+  mode: restart
+- id: "1764500000002"
+  alias: Washing is done
+  triggers:
+    - trigger: numeric_state
+      entity_id: sensor.washer_power
+      below: 5
+      for:
+        minutes: 3
+  actions:
+    - action: media_player.play_media
+      target:
+        entity_id: media_player.kitchen
+      data:
+        media_content_id: chime.mp3

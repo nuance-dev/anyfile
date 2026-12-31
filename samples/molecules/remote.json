@@ -1,0 +1,16 @@
+[
+  { "file": "nucleosome.cif", "url": "https://files.rcsb.org/download/1AOI.cif", "license": "CC0" },
+  { "file": "ribosome.bcif.gz", "url": "https://models.rcsb.org/7K00.bcif.gz", "license": "CC0" },
+  { "file": "hiv-capsid.bcif.gz", "url": "https://models.rcsb.org/3J3Q.bcif.gz", "license": "CC0" },
+  { "file": "zinc-finger.xml", "url": "https://files.rcsb.org/download/1ZNF.xml", "license": "CC0" },
+  { "file": "benzene-orbital.cube", "url": "https://raw.githubusercontent.com/3dmol/3Dmol.js/master/tests/test_structs/benzene-homo.cube", "license": "BSD-3-Clause" },
+  { "file": "divinylbenzene-gamess.out", "url": "https://raw.githubusercontent.com/cclib/cclib/master/data/GAMESS/basicGAMESS-US2018/dvb_ir.out", "license": "BSD-3-Clause" },
+  { "file": "optimisation-orca.out", "url": "https://raw.githubusercontent.com/cclib/cclib/master/data/ORCA/basicORCA5.0/dvb_gopt.out", "license": "BSD-3-Clause" },
+  { "file": "CHGCAR.nospin", "url": "https://raw.githubusercontent.com/materialsproject/pymatgen/v2022.0.17/test_files/CHGCAR.nospin", "license": "MIT" },
+  { "file": "rhodopsin.gro", "url": "https://raw.githubusercontent.com/nglviewer/ngl/master/data/md_1u19.gro", "license": "MIT" },
+  { "file": "kinase.maegz", "url": "https://raw.githubusercontent.com/rdkit/rdkit/master/Code/GraphMol/FileParsers/test_data/1kv1.maegz", "license": "BSD-3-Clause" },
+  { "file": "ala5.parm7", "url": "https://raw.githubusercontent.com/ParmEd/ParmEd/master/examples/amber/ala5_gas.parm7", "license": "LGPL-2.1" },
+  { "file": "ala5.rst7", "url": "https://raw.githubusercontent.com/ParmEd/ParmEd/master/examples/amber/ala5_gas.rst7", "license": "LGPL-2.1" },
+  { "file": "ala5.psf", "url": "https://raw.githubusercontent.com/ParmEd/ParmEd/master/examples/charmm/ala5_autopsf.psf", "license": "LGPL-2.1" },
+  { "file": "ala5.pdb", "url": "https://raw.githubusercontent.com/ParmEd/ParmEd/master/examples/charmm/ala5_autopsf.pdb", "license": "LGPL-2.1" }
+]

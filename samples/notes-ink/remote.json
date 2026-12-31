@@ -1,0 +1,8 @@
+[
+  { "file": "digital design cheat sheet.goodnotes", "url": "https://media.githubusercontent.com/media/dcamenisch/ethz-summaries/HEAD/summaries/ddca/cheatsheet/ddca.goodnotes", "license": "MIT" },
+  { "file": "cell structure.uim", "url": "https://raw.githubusercontent.com/Wacom-Developer/universal-ink-library/HEAD/ink/uim_3.1.0/5)%20Cell%20Structure%201%20(3.1%20delta).uim", "license": "Apache-2.0" },
+  { "file": "hello ink.paper", "url": "https://raw.githubusercontent.com/Wacom-Developer/universal-ink-library/HEAD/ink/iot/HelloInk.paper", "license": "Apache-2.0" },
+  { "file": "checklist.note", "url": "https://raw.githubusercontent.com/philips/supernote-typescript/HEAD/tests/input/color-n6-20230015-unknown-palette.note", "license": "Apache-2.0" },
+  { "file": "bear welcome notes.bear2bk", "url": "https://raw.githubusercontent.com/obsidianmd/obsidian-importer/HEAD/tests/bear/markdown-samples.bear2bk", "license": "MIT" },
+  { "file": "feature test.xopp", "url": "https://raw.githubusercontent.com/xournalpp/xournalpp/HEAD/test/files/packaged_xopp/suite.xopp", "license": "GPL-2.0-or-later" }
+]

@@ -1,0 +1,18 @@
+[
+  {"file": "northwind.mdb", "url": "https://media.githubusercontent.com/media/dolphinsmalltalk/Dolphin/master/Core/Object%20Arts/Dolphin/Database/Northwind.mdb", "license": "Microsoft sample database, kept in an MIT project"},
+  {"file": "access-2007.accdb", "url": "https://raw.githubusercontent.com/jahlborn/jackcess/master/src/test/data/V2007/testV2007.accdb", "license": "Apache-2.0"},
+  {"file": "biolife.db", "url": "https://raw.githubusercontent.com/celebithil/Rparadox/main/inst/extdata/biolife.db", "license": "GPL-2.0 project, Borland sample table"},
+  {"file": "biolife.mb", "url": "https://raw.githubusercontent.com/celebithil/Rparadox/main/inst/extdata/biolife.mb", "license": "GPL-2.0 project, Borland sample table"},
+  {"file": "mizu.fmp12", "url": "https://media.githubusercontent.com/media/proofsh/mizu/HEAD/proof_mizu_helper.fmp12", "license": "not stated, so only fetched"},
+  {"file": "adventure-works.mdf", "url": "https://media.githubusercontent.com/media/schrieveslaach/oxidized-mdf/1a3921a6b0/data/AWLT2005.mdf", "license": "GPL-3.0 project, Microsoft sample database"},
+  {"file": "images.mdb", "url": "https://media.githubusercontent.com/media/NVIDIA/DALI_extra/d978980e09/db/lmdb/data.mdb", "license": "Apache-2.0"},
+  {"file": "candidates.ldb", "url": "https://media.githubusercontent.com/media/ZwickyTransientFacility/alertbase/3fb5c15ca0/testdata/leveldbs/alerts.db.5k/candidates/000015.ldb", "license": "BSD-3-Clause"},
+  {"file": "autos.frm", "url": "https://media.githubusercontent.com/media/evamik/tasks-and-exercises/ddbcb48357/mysql/misc/autos.frm", "license": "not stated, so only fetched"},
+  {"file": "autos.ibd", "url": "https://media.githubusercontent.com/media/evamik/tasks-and-exercises/ddbcb48357/mysql/misc/autos.ibd", "license": "not stated, so only fetched"},
+  {"file": "help_topic.frm", "url": "https://media.githubusercontent.com/media/evamik/tasks-and-exercises/ddbcb48357/mysql/mysql/help_topic.frm", "license": "not stated, so only fetched"},
+  {"file": "help_topic.ibd", "url": "https://media.githubusercontent.com/media/evamik/tasks-and-exercises/ddbcb48357/mysql/mysql/help_topic.ibd", "license": "not stated, so only fetched"},
+  {"file": "help_category.frm", "url": "https://media.githubusercontent.com/media/evamik/tasks-and-exercises/ddbcb48357/mysql/mysql/help_category.frm", "license": "not stated, so only fetched"},
+  {"file": "help_category.ibd", "url": "https://media.githubusercontent.com/media/evamik/tasks-and-exercises/ddbcb48357/mysql/mysql/help_category.ibd", "license": "not stated, so only fetched"},
+  {"file": "proc.frm", "url": "https://media.githubusercontent.com/media/evamik/tasks-and-exercises/ddbcb48357/mysql/mysql/proc.frm", "license": "not stated, so only fetched"},
+  {"file": "proc.MYD", "url": "https://media.githubusercontent.com/media/evamik/tasks-and-exercises/ddbcb48357/mysql/mysql/proc.MYD", "license": "not stated, so only fetched"}
+]

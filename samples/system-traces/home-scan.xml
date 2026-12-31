@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<nmaprun scanner="nmap" args="nmap -sV -O 192.0.2.0/24" start="1767258000" version="7.94" xmloutputversion="1.05">
+<host starttime="1767258001" endtime="1767258040"><status state="up" reason="arp-response"/><address addr="192.0.2.1" addrtype="ipv4"/><address addr="02:00:5E:10:00:01" addrtype="mac" vendor="Example Networks"/><hostnames><hostname name="router.example.com" type="PTR"/></hostnames>
+<ports><extraports state="closed" count="997"/><port protocol="tcp" portid="53"><state state="open"/><service name="domain" product="dnsmasq" version="2.90"/></port><port protocol="tcp" portid="80"><state state="open"/><service name="http" product="lighttpd"/><script id="http-title" output="Router sign-in"/></port><port protocol="tcp" portid="443"><state state="open"/><service name="http" product="lighttpd" tunnel="ssl"/></port></ports><os><osmatch name="Linux 5.4" accuracy="97"/></os><uptime seconds="901220" lastboot="Mon Dec 22 03:12:11 2025"/></host>
+<host starttime="1767258001" endtime="1767258060"><status state="up" reason="arp-response"/><address addr="192.0.2.17" addrtype="ipv4"/><hostnames><hostname name="workbench.example.com" type="PTR"/></hostnames>
+<ports><extraports state="filtered" count="998"/><port protocol="tcp" portid="22"><state state="open"/><service name="ssh" product="OpenSSH" version="9.6" extrainfo="protocol 2.0"/></port><port protocol="tcp" portid="5432"><state state="closed"/><service name="postgresql"/></port></ports></host>
+<host starttime="1767258001" endtime="1767258055"><status state="up" reason="arp-response"/><address addr="192.0.2.60" addrtype="ipv4"/><address addr="02:00:5E:10:00:60" addrtype="mac" vendor="Example Printers"/><hostnames/>
+<ports><extraports state="closed" count="998"/><port protocol="tcp" portid="631"><state state="open"/><service name="ipp" product="CUPS" version="2.4"/></port><port protocol="tcp" portid="9100"><state state="open"/><service name="jetdirect"/></port></ports></host>
+<runstats><finished time="1767258063" elapsed="62.40" exit="success"/><hosts up="3" down="253" total="256"/></runstats>
+</nmaprun>

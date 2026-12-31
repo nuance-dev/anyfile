@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE article>
+<article
+  xmlns="http://docbook.org/ns/docbook" version="5.0"
+  xmlns:xlink="http://www.w3.org/1999/xlink" >
+  <info>
+    <title>A Field Guide to Clouds</title>
+    <authorgroup>
+      <author>
+        <personname>
+          <firstname>The Weather</firstname>
+          <surname>Hut</surname>
+        </personname>
+      </author>
+    </authorgroup>
+    <date>1 March 2024</date>
+  </info>
+  <section xml:id="low-clouds">
+    <title>Low clouds</title>
+    <para>
+      A cloud is water that has not decided yet. The low ones live
+      <emphasis role="strong">below two kilometres</emphasis> and do
+      most of the raining.
+    </para>
+    <section xml:id="cumulus">
+      <title>Cumulus</title>
+      <para>
+        The cloud that children draw. Flat underneath, busy on
+        top.<footnote>
+          <para>
+            The flat base marks the height at which the air is full.
+          </para>
+        </footnote>
+      </para>
+      <itemizedlist spacing="compact">
+        <listitem>
+          <para>
+            Small and scattered: fine weather
+          </para>
+        </listitem>
+        <listitem>
+          <para>
+            Tall before noon: take a coat
+          </para>
+          <itemizedlist spacing="compact">
+            <listitem>
+              <para>
+                taller than wide: take a roof
+              </para>
+            </listitem>
+          </itemizedlist>
+        </listitem>
+      </itemizedlist>
+    </section>
+    <section xml:id="stratus">
+      <title>Stratus</title>
+      <para>
+        A grey sheet. <emphasis>Fog</emphasis> is a stratus that came
+        down to see you.
+      </para>
+    </section>
+  </section>
+  <section xml:id="high-clouds">
+    <title>High clouds</title>
+    <informaltable>
+      <tgroup cols="3">
+        <colspec align="left" />
+        <colspec align="right" />
+        <colspec align="left" />
+        <thead>
+          <row>
+            <entry>
+              Name
+            </entry>
+            <entry>
+              Height (km)
+            </entry>
+            <entry>
+              What it says
+            </entry>
+          </row>
+        </thead>
+        <tbody>
+          <row>
+            <entry>
+              Cirrus
+            </entry>
+            <entry>
+              6 to 12
+            </entry>
+            <entry>
+              Change within a day
+            </entry>
+          </row>
+          <row>
+            <entry>
+              Cirrocumulus
+            </entry>
+            <entry>
+              6 to 12
+            </entry>
+            <entry>
+              Fish weather
+            </entry>
+          </row>
+          <row>
+            <entry>
+              Cumulonimbus
+            </entry>
+            <entry>
+              up to 16
+            </entry>
+            <entry>
+              Go inside
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+    <section xml:id="reading-the-sky">
+      <title>Reading the sky</title>
+      <orderedlist numeration="arabic" spacing="compact">
+        <listitem>
+          <para>
+            Look west.
+          </para>
+        </listitem>
+        <listitem>
+          <para>
+            Look again in twenty minutes.
+          </para>
+        </listitem>
+        <listitem>
+          <para>
+            Compare.
+          </para>
+        </listitem>
+      </orderedlist>
+      <blockquote>
+        <para>
+          Mackerel sky, not twenty-four hours dry.
+        </para>
+      </blockquote>
+      <para>
+        The base of a cumulus is easy to work out from the temperature
+        <emphasis>T</emphasis> and the dew point
+        <emphasis>T</emphasis><subscript><emphasis>d</emphasis></subscript>:
+      </para>
+      <para>
+        <emphasis>h</emphasis> = 125 (<emphasis>T</emphasis>−<emphasis>T</emphasis><subscript><emphasis>d</emphasis></subscript>)
+      </para>
+      <programlisting language="python">
+def cloud_base(temp, dew):
+    return 125 * (temp - dew)   # metres
+</programlisting>
+    </section>
+  </section>
+</article>

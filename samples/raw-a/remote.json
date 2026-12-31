@@ -1,0 +1,11 @@
+[
+  {"file": "space-station-aurora.NEF", "url": "https://raw.githubusercontent.com/letmaik/rawpy/main/test/iss042e297200.NEF", "license": "Public domain (NASA)"},
+  {"file": "grapes.CR2", "url": "https://raw.githubusercontent.com/letmaik/rawpy/main/test/RAW_CANON_40D_SRAW_V103.CR2", "license": "Creative Commons (rawsamples.ch)"},
+  {"file": "robot.cr3", "url": "https://raw.githubusercontent.com/drewnoakes/metadata-extractor-images/main/cr3/Canon%20EOS%20R3.cr3", "license": "Free for any use"},
+  {"file": "crown-imperial.ARW", "url": "https://archive.org/download/justin-hoot-kurdistan-landscape-raw-2024/DSC07001.ARW", "license": "CC0"},
+  {"file": "berries.raf", "url": "https://raw.githubusercontent.com/drewnoakes/metadata-extractor-images/main/raf/Fujifilm%20X-E1.raf", "license": "Free for any use"},
+  {"file": "desk.nrw", "url": "https://archive.org/download/sample-raw-files-2026-10/P330-7.6x5.7-12bit.nrw", "license": "Public domain"},
+  {"file": "tulips.dng", "url": "https://raw.githubusercontent.com/drewnoakes/metadata-extractor-images/main/dng/Ricoh%20GR.dng", "license": "Free for any use"},
+  {"file": "cybershot-r1.SR2", "url": "https://www.rawsamples.ch/raws/sony/r1/RAW_SONY_R1.SR2", "license": "Creative Commons (rawsamples.ch)"},
+  {"file": "cybershot-f828.SRF", "url": "https://www.rawsamples.ch/raws/sony/RAW_SONY_DSC-F828.SRF", "license": "Creative Commons (rawsamples.ch)"}
+]

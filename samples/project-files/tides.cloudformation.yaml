@@ -1,0 +1,59 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: The tide tables, worked out every night and served from the edge
+Parameters:
+  Domain:
+    Type: String
+    Default: tide.example
+    Description: Where people will find it
+Resources:
+  Tables:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "${AWS::StackName}-tables"
+  TablesPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Tables
+      PolicyDocument:
+        Statement:
+          - Effect: Allow
+            Action: s3:GetObject
+            Resource: !Sub "${Tables.Arn}/*"
+            Principal: { Service: cloudfront.amazonaws.com }
+  WorkerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Statement: [{ Effect: Allow, Action: "sts:AssumeRole", Principal: { Service: lambda.amazonaws.com } }]
+  Worker:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: nodejs22.x
+      Handler: tables.handler
+      Role: !GetAtt WorkerRole.Arn
+      Code: { S3Bucket: tide-code, S3Key: worker.zip }
+      Environment:
+        Variables: { BUCKET: !Ref Tables }
+  EveryNight:
+    Type: AWS::Events::Rule
+    Properties:
+      ScheduleExpression: cron(10 2 * * ? *)
+      Targets: [{ Id: worker, Arn: !GetAtt Worker.Arn }]
+  MayRun:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Worker
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt EveryNight.Arn
+  Site:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Aliases: [!Ref Domain]
+        Origins: [{ Id: tables, DomainName: !GetAtt Tables.RegionalDomainName }]
+Outputs:
+  Address:
+    Description: The address at the edge
+    Value: !GetAtt Site.DomainName

@@ -1,0 +1,23 @@
+#format wiki
+#language en
+= Birds seen from the lamp room =
+<<TableOfContents(2)>>
+
+== Regulars ==
+ * '''Storm petrel''', at night, ''against'' the glass
+ * '''Gannet''', by day, against the fish
+ 1. count them
+ 1. count them again
+
+== Counts ==
+||'''Bird'''||'''March'''||'''April'''||
+||Petrel||112||340||
+||Gannet||900||2100||
+||Puffin||4||{{{388}}}||
+
+{{{#!wiki caution
+'''Do not feed the gulls.''' They remember.
+}}}
+
+----
+Older counts: [[https://example.org/birds|the green notebook]].

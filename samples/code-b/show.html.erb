@@ -1,0 +1,25 @@
+<%# One article and what people said about it %>
+<% content_for :title, @article.title %>
+
+<article id="<%= dom_id(@article) %>">
+  <h1><%= @article.title %></h1>
+  <p class="meta">
+    <%= time_tag @article.published_at, format: :long %>
+    <% if policy(@article).edit? %>
+      | <%= link_to "Edit", edit_article_path(@article) %>
+    <% end %>
+  </p>
+
+  <%= @article.body %>
+</article>
+
+<section>
+  <h2><%= pluralize(@article.comments.size, "comment") %></h2>
+  <%= render partial: "comments/comment", collection: @article.comments, cached: true %>
+
+  <%= form_with model: [@article, Comment.new] do |form| %>
+    <%= form.label :text, "Say something kind" %>
+    <%= form.text_area :text, rows: 4, required: true %>
+    <%= form.submit "Send" %>
+  <% end %>
+</section>

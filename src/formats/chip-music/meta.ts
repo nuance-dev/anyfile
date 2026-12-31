@@ -1,0 +1,16 @@
+import type { Bytes, Meta } from '../../core/types.ts';
+
+const m = (id: string, name: string, ext: string[], magic?: string[], sniff?: Meta['sniff'], at?: number): Meta => ({ id, name, ext, group: 'music', ...(magic && { magic: magic.map(is => ({ is, at })) }), ...(sniff && { sniff }) });
+const is = (h: Bytes, p: number, s: string) => { for (let i = 0; i < s.length; i++) if (h[p + i] !== s.charCodeAt(i)) return false; return true; }, zip = (h: Bytes) => h[0] === 0x1f && h[1] === 0x8b;
+
+/** Register, value, wait: every fourth byte has to be a register the chip has, and the waits short. */
+const adlib = (h: Bytes) => { const one = h[0] | h[1] << 8, from = one && one % 4 === 0 ? 2 : 0, n = Math.min(200, h.length - from >> 2); let ok = 0; for (let i = 0; i < n; i++) { const r = h[from + i * 4]; if (h[from + i * 4 + 3] < 16 && (r < 9 || r >= 0x20 && r < 0xc9 || r >= 0xe0 && r < 0xf6 || r < 0xf6 && !h[from + i * 4 + 1])) ok++; } return n > 20 && ok >= n * .98; };
+export default [
+  m('nsf', 'NES music', ['nsf'], ["'NESM\x1a"]), m('nsfe', 'NES music (extended)', ['nsfe'], ["'NSFE"]), m('sid', 'Commodore 64 music', ['sid', 'psid', 'rsid'], ["'PSID", "'RSID"]), m('snes-spc', 'Super Nintendo music', ['spc', 'sp1', 'sp2'], ["'SNES-SPC700 Sound File Data"]),
+  m('vgm', 'Video game music log', ['vgm', 'vgz'], ["'Vgm "], (h, n) => is(h, 0, 'Vgm ') || zip(h) && /\.vg[mz](\.gz)?$/i.test(n)), m('gym', 'Mega Drive music log', ['gym'], ["'GYMX"], (h, n) => is(h, 0, 'GYMX') || /\.gym$/i.test(n) && h[0] < 4 && h.length > 64), m('s98', 'Japanese computer music log', ['s98'], ["'S98"]),
+  m('gbs', 'Game Boy music', ['gbs'], ["'GBS\x01"]), m('sgc', 'Master System music', ['sgc'], ["'SGC\x1a"]), m('zx-ay', 'ZX Spectrum music', ['ay'], ["'ZXAYEMUL"]), m('kss', 'MSX music', ['kss'], ["'KSCC", "'KSSX"]), m('sap', 'Atari 8-bit music', ['sap'], ["'SAP\r\n", "'SAP\n"]), m('hes', 'PC Engine music', ['hes'], ["'HESM"]),
+  m('ym', 'YM chip music', ['ym'], ["'YM2!", "'YM3!", "'YM3b", "'YM4!", "'YM5!LeOnArD!", "'YM6!LeOnArD!"], (h, n) => is(h, 2, '-lh5-') && /\.ym$/i.test(n)), m('vtx', 'Vortex chip music', ['vtx'], undefined, (h, n) => /\.vtx$/i.test(n) && /^(ay|ym)$/i.test(String.fromCharCode(h[0], h[1])) && h[2] < 8), m('zx-psg', 'Sound chip recording', ['psg'], ["'PSG\x1a"]),
+  m('zx-stc', 'Sound Tracker tune (ZX Spectrum)', ['stc']), m('pt1', 'Pro Tracker 1 tune (ZX Spectrum)', ['pt1']), m('pt2', 'Pro Tracker 2 tune (ZX Spectrum)', ['pt2']), m('pt3', 'Pro Tracker 3 tune (ZX Spectrum)', ['pt3'], ["'ProTracker 3.", "'Vortex Tracker II"]), m('zx-stp', 'Sound Tracker Pro tune (ZX Spectrum)', ['stp']),
+  m('sndh', 'Atari ST music', ['sndh', 'snd'], undefined, (h, n) => is(h, 12, 'SNDH') || /^ICE!$/i.test(String.fromCharCode(h[0], h[1], h[2], h[3])) && /\.sndh$/i.test(n)), m('sc68', 'Atari ST music (sc68)', ['sc68'], ["'SC68 Music-file /"]),
+  m('adlib-imf', 'id Software AdLib music', ['imf', 'wlf'], undefined, (h, n) => /\.(imf|wlf)$/i.test(n) && adlib(h)), m('dro', 'DOSBox AdLib recording', ['dro'], ["'DBRAWOPL"]), m('rdos', 'Raw AdLib recording', ['raw', 'rac'], ["'RAWADATA"]), m('cmf', 'Creative Music File', ['cmf'], ["'CTMF"]), m('hsc', 'HSC AdLib tune', ['hsc']), m('adlib-rad', 'Reality AdLib Tracker tune', ['rad'], ["'RAD by REALiTY!!"]), m('doom-mus', 'Doom music', ['mus', 'lmp'], ["'MUS\x1a"]),
+] satisfies Meta[];

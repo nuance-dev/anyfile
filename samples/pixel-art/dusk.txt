@@ -1,0 +1,19 @@
+; paint.net Palette File
+; Lines that start with a semicolon are comments
+; Palette Name: Dusk by the sea
+; Colors: 15
+FF1A1C3C
+FF3B2A5E
+FF6D3570
+FFA8456F
+FFDF5F61
+FFF58D5B
+FFFCBF6C
+FFFFE9A3
+FFFFFBE0
+FF16304F
+FF1F4E74
+FF2F7A93
+FF5FB3AB
+FF24182F
+FF0F0C1C

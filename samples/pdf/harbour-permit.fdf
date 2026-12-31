@@ -1,0 +1,13 @@
+%FDF-1.2
+%‚„œ”
+1 0 obj
+<< /FDF << /F (harbour-permit.pdf) /UF (harbour-permit.pdf) /ID [<7a1c4e0012ab><7a1c4e0012ab>] /Fields [
+<< /T (boat) /Kids [ << /T (name) /V (Patient Heron) >> << /T (length) /V (7.4 m) >> << /T (kind) /V /Sail >> << /T (colour) /V <FEFF007600650072006D0065006C0068006F> >> ] >>
+<< /T (berth) /Kids [ << /T (from) /V (1 May 2026) >> << /T (nights) /V (12) >> << /T (needs) /V [(Water) (Electricity)] >> ] >>
+<< /T (agree) /V /Yes >> << /T (newsletter) /V /Off >>
+<< /T (remarks) /V (Arriving after dark \(about ten\).\nPlease leave a light on at the caf\351.) >>
+] /Annots [ << /Type /Annot /Subtype /Text /Page 0 /Rect [420 610 438 628] /T (Harbour office) /Contents (Berth 14 is free that week.) >> ] >> >>
+endobj
+trailer
+<< /Root 1 0 R >>
+%%EOF

@@ -1,0 +1,1949 @@
+<?xml version="1.0" standalone="no" ?>
+<!DOCTYPE project PUBLIC "-//audacityproject-1.3.0//DTD//EN" "http://audacity.sourceforge.net/xml/audacityproject-1.3.0.dtd" >
+<project xmlns="http://audacity.sourceforge.net/xml/" projname="interview_data" version="1.3.0" audacityversion="2.4.2" sel0="0.0" sel1="0.0" vpos="0" h="0.0" zoom="60.0" rate="8000.0">
+	<tags/>
+	<wavetrack name="Interview" channel="2" linked="0" mute="0" solo="0" height="150" minimized="0" isSelected="0" rate="8000" gain="1.0" pan="0.0">
+		<waveclip offset="0">
+			<sequence maxsamples="524288" sampleformat="262159" numsamples="48000">
+				<waveblock start="0">
+					<simpleblockfile filename="e000b416.au" len="400" min="-0.141190" max="0.144337" rms="0.061199"/>
+				</waveblock>
+				<waveblock start="400">
+					<simpleblockfile filename="e006914e.au" len="400" min="-0.180492" max="0.181948" rms="0.100668"/>
+				</waveblock>
+				<waveblock start="800">
+					<simpleblockfile filename="e00743b6.au" len="400" min="-0.190008" max="0.188268" rms="0.110332"/>
+				</waveblock>
+				<waveblock start="1200">
+					<simpleblockfile filename="e008d070.au" len="400" min="-0.130685" max="0.118150" rms="0.048413"/>
+				</waveblock>
+				<waveblock start="1600">
+					<simpleblockfile filename="e00e74f3.au" len="400" min="-0.030516" max="0.027890" rms="0.011380"/>
+				</waveblock>
+				<waveblock start="2000">
+					<simpleblockfile filename="e005ba58.au" len="400" min="-0.293628" max="0.315310" rms="0.088806"/>
+				</waveblock>
+				<waveblock start="2400">
+					<simpleblockfile filename="e00cffbc.au" len="400" min="-0.537216" max="0.541116" rms="0.278382"/>
+				</waveblock>
+				<waveblock start="2800">
+					<simpleblockfile filename="e00b7302.au" len="400" min="-0.601265" max="0.596921" rms="0.353514"/>
+				</waveblock>
+				<waveblock start="3200">
+					<simpleblockfile filename="e00d47a8.au" len="400" min="-0.616782" max="0.617163" rms="0.368591"/>
+				</waveblock>
+				<waveblock start="3600">
+					<simpleblockfile filename="e0060244.au" len="400" min="-0.621655" max="0.621289" rms="0.378564"/>
+				</waveblock>
+				<waveblock start="4000">
+					<simpleblockfile filename="e0014320.au" len="400" min="-0.622701" max="0.622212" rms="0.380650"/>
+				</waveblock>
+				<waveblock start="4400">
+					<simpleblockfile filename="e00c91e4.au" len="400" min="-0.573323" max="0.534359" rms="0.257033"/>
+				</waveblock>
+				<waveblock start="4800">
+					<simpleblockfile filename="e00e1e9e.au" len="400" min="-0.286573" max="0.296980" rms="0.151380"/>
+				</waveblock>
+				<waveblock start="5200">
+					<simpleblockfile filename="e006d93a.au" len="400" min="-0.216421" max="0.219566" rms="0.120930"/>
+				</waveblock>
+				<waveblock start="5600">
+					<simpleblockfile filename="e0006c2a.au" len="400" min="-0.131245" max="0.141282" rms="0.050000"/>
+				</waveblock>
+				<waveblock start="6000">
+					<simpleblockfile filename="e007b18e.au" len="400" min="-0.031961" max="0.034804" rms="0.012334"/>
+				</waveblock>
+				<waveblock start="6400">
+					<simpleblockfile filename="e001091d.au" len="400" min="-0.306117" max="0.273207" rms="0.086470"/>
+				</waveblock>
+				<waveblock start="6800">
+					<simpleblockfile filename="e00295d7.au" len="400" min="-0.535351" max="0.542712" rms="0.278239"/>
+				</waveblock>
+				<waveblock start="7200">
+					<simpleblockfile filename="e00b5072.au" len="400" min="-0.598837" max="0.600191" rms="0.357894"/>
+				</waveblock>
+				<waveblock start="7600">
+					<simpleblockfile filename="e006da98.au" len="400" min="-0.608282" max="0.606312" rms="0.272266"/>
+				</waveblock>
+				<waveblock start="8000">
+					<simpleblockfile filename="e001e013.au" len="400" min="-0.185657" max="0.201757" rms="0.074493"/>
+				</waveblock>
+				<waveblock start="8400">
+					<simpleblockfile filename="e0036ccd.au" len="400" min="-0.045547" max="0.049516" rms="0.018356"/>
+				</waveblock>
+				<waveblock start="8800">
+					<simpleblockfile filename="e00c2768.au" len="400" min="-0.293431" max="0.285406" rms="0.123894"/>
+				</waveblock>
+				<waveblock start="9200">
+					<simpleblockfile filename="e00b1dfb.au" len="400" min="-0.365576" max="0.360043" rms="0.205566"/>
+				</waveblock>
+				<waveblock start="9600">
+					<simpleblockfile filename="e0026360.au" len="400" min="-0.376672" max="0.380327" rms="0.224020"/>
+				</waveblock>
+				<waveblock start="10000">
+					<simpleblockfile filename="e006574b.au" len="400" min="-0.310651" max="0.318166" rms="0.162030"/>
+				</waveblock>
+				<waveblock start="10400">
+					<simpleblockfile filename="e007e405.au" len="400" min="-0.223829" max="0.222452" rms="0.128457"/>
+				</waveblock>
+				<waveblock start="10800">
+					<simpleblockfile filename="e0009ea1.au" len="400" min="-0.201444" max="0.201593" rms="0.105911"/>
+				</waveblock>
+				<waveblock start="11200">
+					<simpleblockfile filename="e0018c6a.au" len="400" min="-0.089694" max="0.097288" rms="0.034381"/>
+				</waveblock>
+				<waveblock start="11600">
+					<simpleblockfile filename="e0072e41.au" len="400" min="-0.022065" max="0.023973" rms="0.008452"/>
+				</waveblock>
+				<waveblock start="12000">
+					<simpleblockfile filename="e00fe8dc.au" len="400" min="-0.005478" max="0.005846" rms="0.002094"/>
+				</waveblock>
+				<waveblock start="12400">
+					<simpleblockfile filename="e0017597.au" len="400" min="-0.001169" max="0.001341" rms="0.000514"/>
+				</waveblock>
+				<waveblock start="12800">
+					<simpleblockfile filename="e005cfcd.au" len="400" min="-0.000336" max="0.000300" rms="0.000126"/>
+				</waveblock>
+				<waveblock start="13200">
+					<simpleblockfile filename="e00d1531.au" len="400" min="-0.539618" max="0.552851" rms="0.233695"/>
+				</waveblock>
+				<waveblock start="13600">
+					<simpleblockfile filename="e0045a96.au" len="400" min="-0.686620" max="0.691257" rms="0.386027"/>
+				</waveblock>
+				<waveblock start="14000">
+					<simpleblockfile filename="e002cddc.au" len="400" min="-0.721214" max="0.719865" rms="0.431381"/>
+				</waveblock>
+				<waveblock start="14400">
+					<simpleblockfile filename="e004f8d7.au" len="400" min="-0.684150" max="0.688531" rms="0.399877"/>
+				</waveblock>
+				<waveblock start="14800">
+					<simpleblockfile filename="e00c3e3b.au" len="400" min="-0.637479" max="0.637949" rms="0.381547"/>
+				</waveblock>
+				<waveblock start="15200">
+					<simpleblockfile filename="e00c7c6f.au" len="400" min="-0.626279" max="0.625887" rms="0.379798"/>
+				</waveblock>
+				<waveblock start="15600">
+					<simpleblockfile filename="e005370b.au" len="400" min="-0.623714" max="0.624131" rms="0.379232"/>
+				</waveblock>
+				<waveblock start="16000">
+					<simpleblockfile filename="e006c3c5.au" len="400" min="-0.623195" max="0.623289" rms="0.376335"/>
+				</waveblock>
+				<waveblock start="16400">
+					<simpleblockfile filename="e00f7e60.au" len="400" min="-0.623144" max="0.620276" rms="0.367638"/>
+				</waveblock>
+				<waveblock start="16800">
+					<simpleblockfile filename="e007c703.au" len="400" min="-0.568331" max="0.565960" rms="0.334736"/>
+				</waveblock>
+				<waveblock start="17200">
+					<simpleblockfile filename="e00f0c67.au" len="400" min="-0.549639" max="0.551170" rms="0.331514"/>
+				</waveblock>
+				<waveblock start="17600">
+					<simpleblockfile filename="e0079abb.au" len="400" min="-0.600666" max="0.599882" rms="0.349894"/>
+				</waveblock>
+				<waveblock start="18000">
+					<simpleblockfile filename="e00faaa8.au" len="400" min="-0.616019" max="0.615349" rms="0.374603"/>
+				</waveblock>
+				<waveblock start="18400">
+					<simpleblockfile filename="e006f00d.au" len="400" min="-0.620614" max="0.620900" rms="0.376641"/>
+				</waveblock>
+				<waveblock start="18800">
+					<simpleblockfile filename="e00e3571.au" len="400" min="-0.592810" max="0.598539" rms="0.345049"/>
+				</waveblock>
+				<waveblock start="19200">
+					<simpleblockfile filename="e00a8539.au" len="400" min="-0.555528" max="0.557497" rms="0.333165"/>
+				</waveblock>
+				<waveblock start="19600">
+					<simpleblockfile filename="e00c11f3.au" len="400" min="-0.547158" max="0.548040" rms="0.306421"/>
+				</waveblock>
+				<waveblock start="20000">
+					<simpleblockfile filename="e004cc8f.au" len="400" min="-0.357375" max="0.345899" rms="0.174210"/>
+				</waveblock>
+				<waveblock start="20400">
+					<simpleblockfile filename="e00278d5.au" len="400" min="-0.232939" max="0.237390" rms="0.131227"/>
+				</waveblock>
+				<waveblock start="20800">
+					<simpleblockfile filename="e009be39.au" len="400" min="-0.468363" max="0.457552" rms="0.204119"/>
+				</waveblock>
+				<waveblock start="21200">
+					<simpleblockfile filename="e00416cb.au" len="400" min="-0.575458" max="0.577952" rms="0.333546"/>
+				</waveblock>
+				<waveblock start="21600">
+					<simpleblockfile filename="e005a385.au" len="400" min="-0.609100" max="0.609187" rms="0.361962"/>
+				</waveblock>
+				<waveblock start="22000">
+					<simpleblockfile filename="e001a1df.au" len="400" min="-0.583375" max="0.539508" rms="0.216171"/>
+				</waveblock>
+				<waveblock start="22400">
+					<simpleblockfile filename="e008e743.au" len="400" min="-0.133223" max="0.147352" rms="0.052771"/>
+				</waveblock>
+				<waveblock start="22800">
+					<simpleblockfile filename="e00fd367.au" len="400" min="-0.162116" max="0.132284" rms="0.035370"/>
+				</waveblock>
+				<waveblock start="23200">
+					<simpleblockfile filename="e0016022.au" len="400" min="-0.448537" max="0.442353" rms="0.213448"/>
+				</waveblock>
+				<waveblock start="23600">
+					<simpleblockfile filename="e00a1abd.au" len="400" min="-0.520292" max="0.515738" rms="0.300956"/>
+				</waveblock>
+				<waveblock start="24000">
+					<simpleblockfile filename="e00d2aa6.au" len="400" min="-0.531439" max="0.529086" rms="0.281845"/>
+				</waveblock>
+				<waveblock start="24400">
+					<simpleblockfile filename="e000aa5e.au" len="400" min="-0.244276" max="0.220611" rms="0.090631"/>
+				</waveblock>
+				<waveblock start="24800">
+					<simpleblockfile filename="e00964f9.au" len="400" min="-0.052745" max="0.059650" rms="0.022996"/>
+				</waveblock>
+				<waveblock start="25200">
+					<simpleblockfile filename="e00af1b3.au" len="400" min="-0.468101" max="0.472011" rms="0.170460"/>
+				</waveblock>
+				<waveblock start="25600">
+					<simpleblockfile filename="e00c53b0.au" len="400" min="-0.675129" max="0.669726" rms="0.365143"/>
+				</waveblock>
+				<waveblock start="26000">
+					<simpleblockfile filename="e0039915.au" len="400" min="-0.722996" max="0.720670" rms="0.427600"/>
+				</waveblock>
+				<waveblock start="26400">
+					<simpleblockfile filename="e0052196.au" len="400" min="-0.619859" max="0.679514" rms="0.254834"/>
+				</waveblock>
+				<waveblock start="26800">
+					<simpleblockfile filename="e00ddc31.au" len="400" min="-0.159224" max="0.172254" rms="0.062780"/>
+				</waveblock>
+				<waveblock start="27200">
+					<simpleblockfile filename="e00f68eb.au" len="400" min="-0.219230" max="0.192514" rms="0.043411"/>
+				</waveblock>
+				<waveblock start="27600">
+					<simpleblockfile filename="e007dc78.au" len="400" min="-0.604148" max="0.598319" rms="0.290417"/>
+				</waveblock>
+				<waveblock start="28000">
+					<simpleblockfile filename="e005f88c.au" len="400" min="-0.700906" max="0.701470" rms="0.407658"/>
+				</waveblock>
+				<waveblock start="28400">
+					<simpleblockfile filename="e00eb327.au" len="400" min="-0.721432" max="0.719133" rms="0.419816"/>
+				</waveblock>
+				<waveblock start="28800">
+					<simpleblockfile filename="e0003fe2.au" len="400" min="-0.625930" max="0.625144" rms="0.361974"/>
+				</waveblock>
+				<waveblock start="29200">
+					<simpleblockfile filename="e0070582.au" len="400" min="-0.562182" max="0.562645" rms="0.336929"/>
+				</waveblock>
+				<waveblock start="29600">
+					<simpleblockfile filename="e00e4ae6.au" len="400" min="-0.592706" max="0.595079" rms="0.342005"/>
+				</waveblock>
+				<waveblock start="30000">
+					<simpleblockfile filename="e005904b.au" len="400" min="-0.615540" max="0.616070" rms="0.369302"/>
+				</waveblock>
+				<waveblock start="30400">
+					<simpleblockfile filename="e0032a60.au" len="400" min="-0.621276" max="0.620867" rms="0.376727"/>
+				</waveblock>
+				<waveblock start="30800">
+					<simpleblockfile filename="e004b71a.au" len="400" min="-0.707846" max="0.702534" rms="0.415814"/>
+				</waveblock>
+				<waveblock start="31200">
+					<simpleblockfile filename="e00d73f0.au" len="400" min="-0.730898" max="0.731526" rms="0.429578"/>
+				</waveblock>
+				<waveblock start="31600">
+					<simpleblockfile filename="e00b46ba.au" len="400" min="-0.735813" max="0.737253" rms="0.440968"/>
+				</waveblock>
+				<waveblock start="32000">
+					<simpleblockfile filename="e0040156.au" len="400" min="-0.626848" max="0.610020" rms="0.319837"/>
+				</waveblock>
+				<waveblock start="32400">
+					<simpleblockfile filename="e00cbbf1.au" len="400" min="-0.442759" max="0.444753" rms="0.256009"/>
+				</waveblock>
+				<waveblock start="32800">
+					<simpleblockfile filename="e00e48ab.au" len="400" min="-0.496114" max="0.504339" rms="0.259891"/>
+				</waveblock>
+				<waveblock start="33200">
+					<simpleblockfile filename="e008fcb8.au" len="400" min="-0.592736" max="0.594769" rms="0.345550"/>
+				</waveblock>
+				<waveblock start="33600">
+					<simpleblockfile filename="e000421d.au" len="400" min="-0.615897" max="0.614541" rms="0.364799"/>
+				</waveblock>
+				<waveblock start="34000">
+					<simpleblockfile filename="e008788e.au" len="400" min="-0.617108" max="0.617328" rms="0.361739"/>
+				</waveblock>
+				<waveblock start="34400">
+					<simpleblockfile filename="e00a0548.au" len="400" min="-0.564667" max="0.566620" rms="0.337994"/>
+				</waveblock>
+				<waveblock start="34800">
+					<simpleblockfile filename="e00825c2.au" len="400" min="-0.550182" max="0.550279" rms="0.332919"/>
+				</waveblock>
+				<waveblock start="35200">
+					<simpleblockfile filename="e00f6b26.au" len="400" min="-0.475216" max="0.521477" rms="0.191968"/>
+				</waveblock>
+				<waveblock start="35600">
+					<simpleblockfile filename="e0094f84.au" len="400" min="-0.114881" max="0.126027" rms="0.046926"/>
+				</waveblock>
+				<waveblock start="36000">
+					<simpleblockfile filename="e0020a20.au" len="400" min="-0.200929" max="0.171075" rms="0.044338"/>
+				</waveblock>
+				<waveblock start="36400">
+					<simpleblockfile filename="e00396da.au" len="400" min="-0.593816" max="0.605859" rms="0.286715"/>
+				</waveblock>
+				<waveblock start="36800">
+					<simpleblockfile filename="e003ae8a.au" len="400" min="-0.707372" max="0.701599" rms="0.408792"/>
+				</waveblock>
+				<waveblock start="37200">
+					<simpleblockfile filename="e00af3ee.au" len="400" min="-0.722197" max="0.722756" rms="0.431346"/>
+				</waveblock>
+				<waveblock start="37600">
+					<simpleblockfile filename="e00dc6bc.au" len="400" min="-0.667239" max="0.664520" rms="0.390104"/>
+				</waveblock>
+				<waveblock start="38000">
+					<simpleblockfile filename="e0046dd0.au" len="400" min="-0.632302" max="0.634743" rms="0.382007"/>
+				</waveblock>
+				<waveblock start="38400">
+					<simpleblockfile filename="e002d794.au" len="400" min="-0.624042" max="0.625528" rms="0.341851"/>
+				</waveblock>
+				<waveblock start="38800">
+					<simpleblockfile filename="e00a1cf8.au" len="400" min="-0.464417" max="0.456710" rms="0.259256"/>
+				</waveblock>
+				<waveblock start="39200">
+					<simpleblockfile filename="e00e9db2.au" len="400" min="-0.406612" max="0.406688" rms="0.241273"/>
+				</waveblock>
+				<waveblock start="39600">
+					<simpleblockfile filename="e007584e.au" len="400" min="-0.647113" max="0.638035" rms="0.340104"/>
+				</waveblock>
+				<waveblock start="40000">
+					<simpleblockfile filename="e008e508.au" len="400" min="-0.716081" max="0.717147" rms="0.419648"/>
+				</waveblock>
+				<waveblock start="40400">
+					<simpleblockfile filename="e00e605b.au" len="400" min="-0.734061" max="0.734009" rms="0.444888"/>
+				</waveblock>
+				<waveblock start="40800">
+					<simpleblockfile filename="e005a5c0.au" len="400" min="-0.738635" max="0.738329" rms="0.440985"/>
+				</waveblock>
+				<waveblock start="41200">
+					<simpleblockfile filename="e00314eb.au" len="400" min="-0.739328" max="0.739037" rms="0.450997"/>
+				</waveblock>
+				<waveblock start="41600">
+					<simpleblockfile filename="e00f161f.au" len="400" min="-0.739659" max="0.739346" rms="0.440533"/>
+				</waveblock>
+				<waveblock start="42000">
+					<simpleblockfile filename="e00d8965.au" len="400" min="-0.676003" max="0.672343" rms="0.392368"/>
+				</waveblock>
+				<waveblock start="42400">
+					<simpleblockfile filename="e004ceca.au" len="400" min="-0.632604" max="0.636883" rms="0.382560"/>
+				</waveblock>
+				<waveblock start="42800">
+					<simpleblockfile filename="e003ebe1.au" len="400" min="-0.625410" max="0.625650" rms="0.284180"/>
+				</waveblock>
+				<waveblock start="43200">
+					<simpleblockfile filename="e00ca67c.au" len="400" min="-0.196303" max="0.212533" rms="0.076364"/>
+				</waveblock>
+				<waveblock start="43600">
+					<simpleblockfile filename="e00e3336.au" len="400" min="-0.051563" max="0.047848" rms="0.018872"/>
+				</waveblock>
+				<waveblock start="44000">
+					<simpleblockfile filename="e009122d.au" len="400" min="-0.393598" max="0.401927" rms="0.169597"/>
+				</waveblock>
+				<waveblock start="44400">
+					<simpleblockfile filename="e0005792.au" len="400" min="-0.508945" max="0.511999" rms="0.292216"/>
+				</waveblock>
+				<waveblock start="44800">
+					<simpleblockfile filename="e00d7d72.au" len="400" min="-0.529339" max="0.529400" rms="0.312453"/>
+				</waveblock>
+				<waveblock start="45200">
+					<simpleblockfile filename="e009c7f1.au" len="400" min="-0.487742" max="0.478524" rms="0.270306"/>
+				</waveblock>
+				<waveblock start="45600">
+					<simpleblockfile filename="e0083b37.au" len="400" min="-0.410994" max="0.411329" rms="0.244787"/>
+				</waveblock>
+				<waveblock start="46000">
+					<simpleblockfile filename="e00f809b.au" len="400" min="-0.394651" max="0.393376" rms="0.208745"/>
+				</waveblock>
+				<waveblock start="46400">
+					<simpleblockfile filename="e0093a0f.au" len="400" min="-0.179911" max="0.166582" rms="0.066611"/>
+				</waveblock>
+				<waveblock start="46800">
+					<simpleblockfile filename="e001f4ab.au" len="400" min="-0.043071" max="0.047718" rms="0.016476"/>
+				</waveblock>
+				<waveblock start="47200">
+					<simpleblockfile filename="e00aaf46.au" len="400" min="-0.253420" max="0.242407" rms="0.087994"/>
+				</waveblock>
+				<waveblock start="47600">
+					<simpleblockfile filename="e00c3c00.au" len="400" min="-0.354746" max="0.353208" rms="0.193200"/>
+				</waveblock>
+			</sequence>
+			<envelope numpoints="0"/>
+		</waveclip>
+		<waveclip offset="7">
+			<sequence maxsamples="524288" sampleformat="262159" numsamples="40000">
+				<waveblock start="0">
+					<simpleblockfile filename="e00ca20d.au" len="400" min="0.000000" max="0.000000" rms="0.000000"/>
+				</waveblock>
+				<waveblock start="400">
+					<simpleblockfile filename="e003e772.au" len="400" min="-0.000000" max="-0.000000" rms="0.000000"/>
+				</waveblock>
+				<waveblock start="800">
+					<simpleblockfile filename="e0025ab8.au" len="400" min="-0.112968" max="0.090504" rms="0.020802"/>
+				</waveblock>
+				<waveblock start="1200">
+					<simpleblockfile filename="e00485b3.au" len="400" min="-0.311282" max="0.317508" rms="0.151069"/>
+				</waveblock>
+				<waveblock start="1600">
+					<simpleblockfile filename="e00bcb17.au" len="400" min="-0.371609" max="0.368050" rms="0.214393"/>
+				</waveblock>
+				<waveblock start="2000">
+					<simpleblockfile filename="e00cef93.au" len="400" min="-0.561980" max="0.541592" rms="0.261062"/>
+				</waveblock>
+				<waveblock start="2400">
+					<simpleblockfile filename="e005aa2f.au" len="400" min="-0.691933" max="0.686012" rms="0.396033"/>
+				</waveblock>
+				<waveblock start="2800">
+					<simpleblockfile filename="e00736e9.au" len="400" min="-0.727392" max="0.724048" rms="0.430326"/>
+				</waveblock>
+				<waveblock start="3200">
+					<simpleblockfile filename="e00ff184.au" len="400" min="-0.731836" max="0.726043" rms="0.388430"/>
+				</waveblock>
+				<waveblock start="3600">
+					<simpleblockfile filename="e00753df.au" len="400" min="-0.498313" max="0.487435" rms="0.270678"/>
+				</waveblock>
+				<waveblock start="4000">
+					<simpleblockfile filename="e00e9943.au" len="400" min="-0.414292" max="0.415889" rms="0.245442"/>
+				</waveblock>
+				<waveblock start="4400">
+					<simpleblockfile filename="e00d0c89.au" len="400" min="-0.367835" max="0.383077" rms="0.186633"/>
+				</waveblock>
+				<waveblock start="4800">
+					<simpleblockfile filename="e00f3784.au" len="400" min="-0.241206" max="0.236439" rms="0.133205"/>
+				</waveblock>
+				<waveblock start="5200">
+					<simpleblockfile filename="e0067ce9.au" len="400" min="-0.270513" max="0.289498" rms="0.130687"/>
+				</waveblock>
+				<waveblock start="5600">
+					<simpleblockfile filename="e00dc24d.au" len="400" min="-0.477146" max="0.483328" rms="0.254206"/>
+				</waveblock>
+				<waveblock start="6000">
+					<simpleblockfile filename="e00af85d.au" len="400" min="-0.523390" max="0.528843" rms="0.312579"/>
+				</waveblock>
+				<waveblock start="6400">
+					<simpleblockfile filename="e00c8517.au" len="400" min="-0.578166" max="0.571258" rms="0.330108"/>
+				</waveblock>
+				<waveblock start="6800">
+					<simpleblockfile filename="e0053fb3.au" len="400" min="-0.611186" max="0.605094" rms="0.362904"/>
+				</waveblock>
+				<waveblock start="7200">
+					<simpleblockfile filename="e00205b1.au" len="400" min="-0.616311" max="0.616709" rms="0.373752"/>
+				</waveblock>
+				<waveblock start="7600">
+					<simpleblockfile filename="e0094b15.au" len="400" min="-0.693410" max="0.691257" rms="0.396746"/>
+				</waveblock>
+				<waveblock start="8000">
+					<simpleblockfile filename="e00489ef.au" len="400" min="-0.728256" max="0.728267" rms="0.435010"/>
+				</waveblock>
+				<waveblock start="8400">
+					<simpleblockfile filename="e00616a9.au" len="400" min="-0.736493" max="0.737315" rms="0.441675"/>
+				</waveblock>
+				<waveblock start="8800">
+					<simpleblockfile filename="e0012ebb.au" len="400" min="-0.730383" max="0.720081" rms="0.397276"/>
+				</waveblock>
+				<waveblock start="9200">
+					<simpleblockfile filename="e008741f.au" len="400" min="-0.586737" max="0.589756" rms="0.345692"/>
+				</waveblock>
+				<waveblock start="9600">
+					<simpleblockfile filename="e000468c.au" len="400" min="-0.548814" max="0.548608" rms="0.335369"/>
+				</waveblock>
+				<waveblock start="10000">
+					<simpleblockfile filename="e001d346.au" len="400" min="-0.547249" max="0.547248" rms="0.328467"/>
+				</waveblock>
+				<waveblock start="10400">
+					<simpleblockfile filename="e00a8de1.au" len="400" min="-0.545442" max="0.545675" rms="0.328899"/>
+				</waveblock>
+				<waveblock start="10800">
+					<simpleblockfile filename="e00cb782.au" len="400" min="-0.545264" max="0.545319" rms="0.336161"/>
+				</waveblock>
+				<waveblock start="11200">
+					<simpleblockfile filename="e0011d82.au" len="400" min="-0.545282" max="0.545262" rms="0.326607"/>
+				</waveblock>
+				<waveblock start="11600">
+					<simpleblockfile filename="e009d81d.au" len="400" min="-0.545124" max="0.544895" rms="0.331120"/>
+				</waveblock>
+				<waveblock start="12000">
+					<simpleblockfile filename="e00b64d7.au" len="400" min="-0.542240" max="0.544961" rms="0.245371"/>
+				</waveblock>
+				<waveblock start="12400">
+					<simpleblockfile filename="e00be08c.au" len="400" min="-0.170629" max="0.182925" rms="0.066945"/>
+				</waveblock>
+				<waveblock start="12800">
+					<simpleblockfile filename="e00325f1.au" len="400" min="-0.041234" max="0.044304" rms="0.016372"/>
+				</waveblock>
+				<waveblock start="13200">
+					<simpleblockfile filename="e00594ba.au" len="400" min="-0.281358" max="0.289687" rms="0.122098"/>
+				</waveblock>
+				<waveblock start="13600">
+					<simpleblockfile filename="e00e4f55.au" len="400" min="-0.362260" max="0.364780" rms="0.208094"/>
+				</waveblock>
+				<waveblock start="14000">
+					<simpleblockfile filename="e00fdc0f.au" len="400" min="-0.380899" max="0.383283" rms="0.226367"/>
+				</waveblock>
+				<waveblock start="14400">
+					<simpleblockfile filename="e0076954.au" len="400" min="-0.387810" max="0.386842" rms="0.234661"/>
+				</waveblock>
+				<waveblock start="14800">
+					<simpleblockfile filename="e0066bb0.au" len="400" min="-0.388753" max="0.389035" rms="0.235718"/>
+				</waveblock>
+				<waveblock start="15200">
+					<simpleblockfile filename="e00f264b.au" len="400" min="-0.503422" max="0.493988" rms="0.256777"/>
+				</waveblock>
+				<waveblock start="15600">
+					<simpleblockfile filename="e000b306.au" len="400" min="-0.594316" max="0.588092" rms="0.339313"/>
+				</waveblock>
+				<waveblock start="16000">
+					<simpleblockfile filename="e006925e.au" len="400" min="-0.612192" max="0.615581" rms="0.366844"/>
+				</waveblock>
+				<waveblock start="16400">
+					<simpleblockfile filename="e00dd7c2.au" len="400" min="-0.617522" max="0.615658" rms="0.362540"/>
+				</waveblock>
+				<waveblock start="16800">
+					<simpleblockfile filename="e00ae2e8.au" len="400" min="-0.563544" max="0.566008" rms="0.342645"/>
+				</waveblock>
+				<waveblock start="17200">
+					<simpleblockfile filename="e0039d84.au" len="400" min="-0.550693" max="0.548443" rms="0.324375"/>
+				</waveblock>
+				<waveblock start="17600">
+					<simpleblockfile filename="e0052a3e.au" len="400" min="-0.536043" max="0.505011" rms="0.242529"/>
+				</waveblock>
+				<waveblock start="18000">
+					<simpleblockfile filename="e00d00cc.au" len="400" min="-0.272382" max="0.266102" rms="0.144026"/>
+				</waveblock>
+				<waveblock start="18400">
+					<simpleblockfile filename="e00bb9de.au" len="400" min="-0.211390" max="0.214397" rms="0.120352"/>
+				</waveblock>
+				<waveblock start="18800">
+					<simpleblockfile filename="e004747a.au" len="400" min="-0.136627" max="0.123370" rms="0.050842"/>
+				</waveblock>
+				<waveblock start="19200">
+					<simpleblockfile filename="e0060134.au" len="400" min="-0.029429" max="0.032989" rms="0.012259"/>
+				</waveblock>
+				<waveblock start="19600">
+					<simpleblockfile filename="e00ebbcf.au" len="400" min="-0.079367" max="0.090887" rms="0.025991"/>
+				</waveblock>
+				<waveblock start="20000">
+					<simpleblockfile filename="e0088994.au" len="400" min="-0.171091" max="0.168049" rms="0.088381"/>
+				</waveblock>
+				<waveblock start="20400">
+					<simpleblockfile filename="e00fcef8.au" len="400" min="-0.188685" max="0.187661" rms="0.110370"/>
+				</waveblock>
+				<waveblock start="20800">
+					<simpleblockfile filename="e008ebb2.au" len="400" min="-0.412883" max="0.400631" rms="0.183246"/>
+				</waveblock>
+				<waveblock start="21200">
+					<simpleblockfile filename="e00a786c.au" len="400" min="-0.511285" max="0.512047" rms="0.294115"/>
+				</waveblock>
+				<waveblock start="21600">
+					<simpleblockfile filename="e007b29e.au" len="400" min="-0.534233" max="0.537151" rms="0.314288"/>
+				</waveblock>
+				<waveblock start="22000">
+					<simpleblockfile filename="e00ef802.au" len="400" min="-0.542115" max="0.540013" rms="0.329865"/>
+				</waveblock>
+				<waveblock start="22400">
+					<simpleblockfile filename="e009c2a8.au" len="400" min="-0.543891" max="0.544236" rms="0.331757"/>
+				</waveblock>
+				<waveblock start="22800">
+					<simpleblockfile filename="e0027d44.au" len="400" min="-0.544995" max="0.544838" rms="0.318536"/>
+				</waveblock>
+				<waveblock start="23200">
+					<simpleblockfile filename="e00409fe.au" len="400" min="-0.430243" max="0.422388" rms="0.203271"/>
+				</waveblock>
+				<waveblock start="23600">
+					<simpleblockfile filename="e0033b66.au" len="400" min="-0.246542" max="0.254581" rms="0.137201"/>
+				</waveblock>
+				<waveblock start="24000">
+					<simpleblockfile filename="e00a80ca.au" len="400" min="-0.385735" max="0.402258" rms="0.163996"/>
+				</waveblock>
+				<waveblock start="24400">
+					<simpleblockfile filename="e00e39e0.au" len="400" min="-0.562597" max="0.563556" rms="0.311198"/>
+				</waveblock>
+				<waveblock start="24800">
+					<simpleblockfile filename="e004e0f4.au" len="400" min="-0.608881" max="0.603968" rms="0.359949"/>
+				</waveblock>
+				<waveblock start="25200">
+					<simpleblockfile filename="e0026470.au" len="400" min="-0.693288" max="0.685839" rms="0.394269"/>
+				</waveblock>
+				<waveblock start="25600">
+					<simpleblockfile filename="e009a9d4.au" len="400" min="-0.723403" max="0.726833" rms="0.434945"/>
+				</waveblock>
+				<waveblock start="26000">
+					<simpleblockfile filename="e00f10d6.au" len="400" min="-0.736101" max="0.736960" rms="0.448826"/>
+				</waveblock>
+				<waveblock start="26400">
+					<simpleblockfile filename="e007cb72.au" len="400" min="-0.712026" max="0.687288" rms="0.344545"/>
+				</waveblock>
+				<waveblock start="26800">
+					<simpleblockfile filename="e009582c.au" len="400" min="-0.474012" max="0.466388" rms="0.267013"/>
+				</waveblock>
+				<waveblock start="27200">
+					<simpleblockfile filename="e00ded37.au" len="400" min="-0.405124" max="0.408330" rms="0.241498"/>
+				</waveblock>
+				<waveblock start="27600">
+					<simpleblockfile filename="e005329c.au" len="400" min="-0.392483" max="0.393893" rms="0.239199"/>
+				</waveblock>
+				<waveblock start="28000">
+					<simpleblockfile filename="e003880f.au" len="400" min="-0.390011" max="0.390545" rms="0.231948"/>
+				</waveblock>
+				<waveblock start="28400">
+					<simpleblockfile filename="e00ea2fb.au" len="400" min="-0.486380" max="0.497161" rms="0.258925"/>
+				</waveblock>
+				<waveblock start="28800">
+					<simpleblockfile filename="e00d1641.au" len="400" min="-0.594004" max="0.590645" rms="0.339409"/>
+				</waveblock>
+				<waveblock start="29200">
+					<simpleblockfile filename="e0045ba6.au" len="400" min="-0.614597" max="0.612760" rms="0.369252"/>
+				</waveblock>
+				<waveblock start="29600">
+					<simpleblockfile filename="e0045f05.au" len="400" min="-0.617325" max="0.621308" rms="0.373027"/>
+				</waveblock>
+				<waveblock start="30000">
+					<simpleblockfile filename="e00d19a0.au" len="400" min="-0.622242" max="0.621245" rms="0.375415"/>
+				</waveblock>
+				<waveblock start="30400">
+					<simpleblockfile filename="e00ea65a.au" len="400" min="-0.622984" max="0.622892" rms="0.375709"/>
+				</waveblock>
+				<waveblock start="30800">
+					<simpleblockfile filename="e0089f09.au" len="400" min="-0.623052" max="0.623110" rms="0.381762"/>
+				</waveblock>
+				<waveblock start="31200">
+					<simpleblockfile filename="e00fe46d.au" len="400" min="-0.623127" max="0.622949" rms="0.377854"/>
+				</waveblock>
+				<waveblock start="31600">
+					<simpleblockfile filename="e00df096.au" len="400" min="-0.623028" max="0.623111" rms="0.364873"/>
+				</waveblock>
+				<waveblock start="32000">
+					<simpleblockfile filename="e00954cd.au" len="400" min="-0.472597" max="0.472821" rms="0.220484"/>
+				</waveblock>
+				<waveblock start="32400">
+					<simpleblockfile filename="e007c813.au" len="400" min="-0.267077" max="0.260991" rms="0.143049"/>
+				</waveblock>
+				<waveblock start="32800">
+					<simpleblockfile filename="e00f0d77.au" len="400" min="-0.380456" max="0.399041" rms="0.163767"/>
+				</waveblock>
+				<waveblock start="33200">
+					<simpleblockfile filename="e009ad33.au" len="400" min="-0.562465" max="0.567867" rms="0.309170"/>
+				</waveblock>
+				<waveblock start="33600">
+					<simpleblockfile filename="e00267cf.au" len="400" min="-0.604332" max="0.607289" rms="0.360271"/>
+				</waveblock>
+				<waveblock start="34000">
+					<simpleblockfile filename="e00b226a.au" len="400" min="-0.610368" max="0.610396" rms="0.339959"/>
+				</waveblock>
+				<waveblock start="34400">
+					<simpleblockfile filename="e00caf24.au" len="400" min="-0.461564" max="0.456452" rms="0.258390"/>
+				</waveblock>
+				<waveblock start="34800">
+					<simpleblockfile filename="e00a8429.au" len="400" min="-0.404204" max="0.407741" rms="0.242428"/>
+				</waveblock>
+				<waveblock start="35200">
+					<simpleblockfile filename="e0033ec5.au" len="400" min="-0.558852" max="0.561406" rms="0.304418"/>
+				</waveblock>
+				<waveblock start="35600">
+					<simpleblockfile filename="e004069f.au" len="400" min="-0.603174" max="0.607622" rms="0.359120"/>
+				</waveblock>
+				<waveblock start="36000">
+					<simpleblockfile filename="e00d861a.au" len="400" min="-0.617715" max="0.618935" rms="0.373517"/>
+				</waveblock>
+				<waveblock start="36400">
+					<simpleblockfile filename="e009bf49.au" len="400" min="-0.620698" max="0.621976" rms="0.375885"/>
+				</waveblock>
+				<waveblock start="36800">
+					<simpleblockfile filename="e00104ae.au" len="400" min="-0.622488" max="0.622761" rms="0.371387"/>
+				</waveblock>
+				<waveblock start="37200">
+					<simpleblockfile filename="e007b5fd.au" len="400" min="-0.676653" max="0.678248" rms="0.395152"/>
+				</waveblock>
+				<waveblock start="37600">
+					<simpleblockfile filename="e0007099.au" len="400" min="-0.723791" max="0.723056" rms="0.427563"/>
+				</waveblock>
+				<waveblock start="38000">
+					<simpleblockfile filename="e001fd53.au" len="400" min="-0.735338" max="0.735114" rms="0.441440"/>
+				</waveblock>
+				<waveblock start="38400">
+					<simpleblockfile filename="e0002db8.au" len="400" min="-0.738947" max="0.738721" rms="0.449691"/>
+				</waveblock>
+				<waveblock start="38800">
+					<simpleblockfile filename="e0088cf3.au" len="400" min="-0.739548" max="0.739471" rms="0.442368"/>
+				</waveblock>
+				<waveblock start="39200">
+					<simpleblockfile filename="e001478f.au" len="400" min="-0.739916" max="0.739895" rms="0.452085"/>
+				</waveblock>
+				<waveblock start="39600">
+					<simpleblockfile filename="e002d449.au" len="400" min="-0.739832" max="0.739613" rms="0.448823"/>
+				</waveblock>
+			</sequence>
+			<envelope numpoints="0"/>
+		</waveclip>
+	</wavetrack>
+	<wavetrack name="Reply" channel="2" linked="0" mute="0" solo="0" height="150" minimized="0" isSelected="0" rate="8000" gain="1.0" pan="0.0">
+		<waveclip offset="5.2">
+			<sequence maxsamples="524288" sampleformat="262159" numsamples="19200">
+				<waveblock start="0">
+					<simpleblockfile filename="e00700f6.au" len="400" min="-0.140755" max="0.144935" rms="0.060357"/>
+				</waveblock>
+				<waveblock start="400">
+					<simpleblockfile filename="e006d40e.au" len="400" min="-0.181055" max="0.181330" rms="0.102633"/>
+				</waveblock>
+				<waveblock start="800">
+					<simpleblockfile filename="e00860c8.au" len="400" min="-0.190959" max="0.191224" rms="0.113780"/>
+				</waveblock>
+				<waveblock start="1200">
+					<simpleblockfile filename="e00ee49b.au" len="400" min="-0.193679" max="0.193794" rms="0.117189"/>
+				</waveblock>
+				<waveblock start="1600">
+					<simpleblockfile filename="e0062a00.au" len="400" min="-0.194350" max="0.194485" rms="0.117178"/>
+				</waveblock>
+				<waveblock start="2000">
+					<simpleblockfile filename="e00290ab.au" len="400" min="-0.349750" max="0.363315" rms="0.153967"/>
+				</waveblock>
+				<waveblock start="2400">
+					<simpleblockfile filename="e00b4b46.au" len="400" min="-0.494178" max="0.501987" rms="0.277609"/>
+				</waveblock>
+				<waveblock start="2800">
+					<simpleblockfile filename="e00cd800.au" len="400" min="-0.533920" max="0.531297" rms="0.313688"/>
+				</waveblock>
+				<waveblock start="3200">
+					<simpleblockfile filename="e00a6d63.au" len="400" min="-0.541826" max="0.541694" rms="0.325943"/>
+				</waveblock>
+				<waveblock start="3600">
+					<simpleblockfile filename="e001b2c8.au" len="400" min="-0.544315" max="0.543989" rms="0.333842"/>
+				</waveblock>
+				<waveblock start="4000">
+					<simpleblockfile filename="e00c223c.au" len="400" min="-0.544771" max="0.544981" rms="0.326282"/>
+				</waveblock>
+				<waveblock start="4400">
+					<simpleblockfile filename="e00b2327.au" len="400" min="-0.494650" max="0.539332" rms="0.190199"/>
+				</waveblock>
+				<waveblock start="4800">
+					<simpleblockfile filename="e009966d.au" len="400" min="-0.122962" max="0.132962" rms="0.046478"/>
+				</waveblock>
+				<waveblock start="5200">
+					<simpleblockfile filename="e000dbd2.au" len="400" min="-0.124614" max="0.170055" rms="0.037786"/>
+				</waveblock>
+				<waveblock start="5600">
+					<simpleblockfile filename="e007ded9.au" len="400" min="-0.503371" max="0.513910" rms="0.248867"/>
+				</waveblock>
+				<waveblock start="6000">
+					<simpleblockfile filename="e0009975.au" len="400" min="-0.593447" max="0.590648" rms="0.338995"/>
+				</waveblock>
+				<waveblock start="6400">
+					<simpleblockfile filename="e002262f.au" len="400" min="-0.607984" max="0.609353" rms="0.332928"/>
+				</waveblock>
+				<waveblock start="6800">
+					<simpleblockfile filename="e00ae0ca.au" len="400" min="-0.395661" max="0.378167" rms="0.191205"/>
+				</waveblock>
+				<waveblock start="7200">
+					<simpleblockfile filename="e008b5cf.au" len="400" min="-0.239097" max="0.243954" rms="0.133268"/>
+				</waveblock>
+				<waveblock start="7600">
+					<simpleblockfile filename="e001706b.au" len="400" min="-0.539155" max="0.520176" rms="0.230091"/>
+				</waveblock>
+				<waveblock start="8000">
+					<simpleblockfile filename="e005d4f9.au" len="400" min="-0.691345" max="0.682497" rms="0.388418"/>
+				</waveblock>
+				<waveblock start="8400">
+					<simpleblockfile filename="e004483f.au" len="400" min="-0.724103" max="0.727377" rms="0.431857"/>
+				</waveblock>
+				<waveblock start="8800">
+					<simpleblockfile filename="e00b8da3.au" len="400" min="-0.699606" max="0.715192" rms="0.387797"/>
+				</waveblock>
+				<waveblock start="9200">
+					<simpleblockfile filename="e002d308.au" len="400" min="-0.586086" max="0.585936" rms="0.347241"/>
+				</waveblock>
+				<waveblock start="9600">
+					<simpleblockfile filename="e005e7a3.au" len="400" min="-0.600280" max="0.590265" rms="0.341010"/>
+				</waveblock>
+				<waveblock start="10000">
+					<simpleblockfile filename="e00ea23e.au" len="400" min="-0.701669" max="0.702503" rms="0.401594"/>
+				</waveblock>
+				<waveblock start="10400">
+					<simpleblockfile filename="e00ab6ad.au" len="400" min="-0.730155" max="0.730023" rms="0.438449"/>
+				</waveblock>
+				<waveblock start="10800">
+					<simpleblockfile filename="e00e03fd.au" len="400" min="-0.734723" max="0.734899" rms="0.403557"/>
+				</waveblock>
+				<waveblock start="11200">
+					<simpleblockfile filename="e006be99.au" len="400" min="-0.423567" max="0.444870" rms="0.209327"/>
+				</waveblock>
+				<waveblock start="11600">
+					<simpleblockfile filename="e00f7934.au" len="400" min="-0.256923" max="0.253037" rms="0.139563"/>
+				</waveblock>
+				<waveblock start="12000">
+					<simpleblockfile filename="e00105ef.au" len="400" min="-0.423788" max="0.410803" rms="0.190130"/>
+				</waveblock>
+				<waveblock start="12400">
+					<simpleblockfile filename="e0063f75.au" len="400" min="-0.511936" max="0.512829" rms="0.294762"/>
+				</waveblock>
+				<waveblock start="12800">
+					<simpleblockfile filename="e00d84d9.au" len="400" min="-0.535938" max="0.534717" rms="0.317059"/>
+				</waveblock>
+				<waveblock start="13200">
+					<simpleblockfile filename="e00b35d1.au" len="400" min="-0.459859" max="0.497878" rms="0.189460"/>
+				</waveblock>
+				<waveblock start="13600">
+					<simpleblockfile filename="e003f06d.au" len="400" min="-0.130046" max="0.120811" rms="0.047475"/>
+				</waveblock>
+				<waveblock start="14000">
+					<simpleblockfile filename="e005687f.au" len="400" min="-0.030917" max="0.028889" rms="0.011400"/>
+				</waveblock>
+				<waveblock start="14400">
+					<simpleblockfile filename="e00cade3.au" len="400" min="-0.007922" max="0.007151" rms="0.002902"/>
+				</waveblock>
+				<waveblock start="14800">
+					<simpleblockfile filename="e00c0cc7.au" len="400" min="-0.001671" max="0.001882" rms="0.000696"/>
+				</waveblock>
+				<waveblock start="15200">
+					<simpleblockfile filename="e004c763.au" len="400" min="-0.234838" max="0.268201" rms="0.078817"/>
+				</waveblock>
+				<waveblock start="15600">
+					<simpleblockfile filename="e0027e01.au" len="400" min="-0.473329" max="0.463981" rms="0.242517"/>
+				</waveblock>
+				<waveblock start="16000">
+					<simpleblockfile filename="e000f147.au" len="400" min="-0.523605" max="0.526504" rms="0.306111"/>
+				</waveblock>
+				<waveblock start="16400">
+					<simpleblockfile filename="e00836ab.au" len="400" min="-0.531722" max="0.530547" rms="0.246898"/>
+				</waveblock>
+				<waveblock start="16800">
+					<simpleblockfile filename="e0008400.au" len="400" min="-0.175754" max="0.163017" rms="0.064356"/>
+				</waveblock>
+				<waveblock start="17200">
+					<simpleblockfile filename="e001a70b.au" len="400" min="-0.041019" max="0.044390" rms="0.016096"/>
+				</waveblock>
+				<waveblock start="17600">
+					<simpleblockfile filename="e0001a51.au" len="400" min="-0.283195" max="0.290420" rms="0.122906"/>
+				</waveblock>
+				<waveblock start="18000">
+					<simpleblockfile filename="e0075fb5.au" len="400" min="-0.363183" max="0.364926" rms="0.207833"/>
+				</waveblock>
+				<waveblock start="18400">
+					<simpleblockfile filename="e0015af6.au" len="400" min="-0.483740" max="0.467240" rms="0.235469"/>
+				</waveblock>
+				<waveblock start="18800">
+					<simpleblockfile filename="e00a1591.au" len="400" min="-0.672537" max="0.671911" rms="0.368352"/>
+				</waveblock>
+			</sequence>
+			<envelope numpoints="0"/>
+		</waveclip>
+		<waveclip offset="11.5">
+			<sequence maxsamples="524288" sampleformat="262159" numsamples="27200">
+				<waveblock start="0">
+					<simpleblockfile filename="e006f739.au" len="400" min="-0.144349" max="0.138407" rms="0.059976"/>
+				</waveblock>
+				<waveblock start="400">
+					<simpleblockfile filename="e00e3c9d.au" len="400" min="-0.182287" max="0.180407" rms="0.102411"/>
+				</waveblock>
+				<waveblock start="800">
+					<simpleblockfile filename="e00a7e0d.au" len="400" min="-0.323015" max="0.278930" rms="0.131217"/>
+				</waveblock>
+				<waveblock start="1200">
+					<simpleblockfile filename="e00338a9.au" len="400" min="-0.627521" max="0.636587" rms="0.321372"/>
+				</waveblock>
+				<waveblock start="1600">
+					<simpleblockfile filename="e0040cbb.au" len="400" min="-0.714672" max="0.711677" rms="0.421159"/>
+				</waveblock>
+				<waveblock start="2000">
+					<simpleblockfile filename="e0029a68.au" len="400" min="-0.727048" max="0.726828" rms="0.397315"/>
+				</waveblock>
+				<waveblock start="2400">
+					<simpleblockfile filename="e00b5503.au" len="400" min="-0.406660" max="0.435927" rms="0.206832"/>
+				</waveblock>
+				<waveblock start="2800">
+					<simpleblockfile filename="e0040f9f.au" len="400" min="-0.245778" max="0.252094" rms="0.138864"/>
+				</waveblock>
+				<waveblock start="3200">
+					<simpleblockfile filename="e00335c5.au" len="400" min="-0.210387" max="0.208909" rms="0.096277"/>
+				</waveblock>
+				<waveblock start="3600">
+					<simpleblockfile filename="e001a90b.au" len="400" min="-0.060527" max="0.066906" rms="0.025269"/>
+				</waveblock>
+				<waveblock start="4000">
+					<simpleblockfile filename="e008ee6f.au" len="400" min="-0.016392" max="0.015063" rms="0.006049"/>
+				</waveblock>
+				<waveblock start="4400">
+					<simpleblockfile filename="e00fcc3b.au" len="400" min="-0.284168" max="0.291858" rms="0.122734"/>
+				</waveblock>
+				<waveblock start="4800">
+					<simpleblockfile filename="e00886d7.au" len="400" min="-0.364371" max="0.360966" rms="0.204683"/>
+				</waveblock>
+				<waveblock start="5200">
+					<simpleblockfile filename="e00ebe8c.au" len="400" min="-0.380900" max="0.378474" rms="0.218349"/>
+				</waveblock>
+				<waveblock start="5600">
+					<simpleblockfile filename="e0081779.au" len="400" min="-0.260739" max="0.236553" rms="0.097336"/>
+				</waveblock>
+				<waveblock start="6000">
+					<simpleblockfile filename="e000a332.au" len="400" min="-0.059418" max="0.053866" rms="0.022212"/>
+				</waveblock>
+				<waveblock start="6400">
+					<simpleblockfile filename="e0095dcd.au" len="400" min="-0.273871" max="0.246069" rms="0.075899"/>
+				</waveblock>
+				<waveblock start="6800">
+					<simpleblockfile filename="e00de796.au" len="400" min="-0.474601" max="0.464640" rms="0.246490"/>
+				</waveblock>
+				<waveblock start="7200">
+					<simpleblockfile filename="e0052cfb.au" len="400" min="-0.524697" max="0.526774" rms="0.309839"/>
+				</waveblock>
+				<waveblock start="7600">
+					<simpleblockfile filename="e003a041.au" len="400" min="-0.532650" max="0.532616" rms="0.267978"/>
+				</waveblock>
+				<waveblock start="8000">
+					<simpleblockfile filename="e0051a6a.au" len="400" min="-0.305879" max="0.300468" rms="0.157217"/>
+				</waveblock>
+				<waveblock start="8400">
+					<simpleblockfile filename="e00dd505.au" len="400" min="-0.220753" max="0.220542" rms="0.126740"/>
+				</waveblock>
+				<waveblock start="8800">
+					<simpleblockfile filename="e0045605.au" len="400" min="-0.337324" max="0.342337" rms="0.180025"/>
+				</waveblock>
+				<waveblock start="9200">
+					<simpleblockfile filename="e002c94b.au" len="400" min="-0.377720" max="0.375924" rms="0.218940"/>
+				</waveblock>
+				<waveblock start="9600">
+					<simpleblockfile filename="e005f160.au" len="400" min="-0.384836" max="0.382702" rms="0.224120"/>
+				</waveblock>
+				<waveblock start="10000">
+					<simpleblockfile filename="e00eabfb.au" len="400" min="-0.251049" max="0.236123" rms="0.092870"/>
+				</waveblock>
+				<waveblock start="10400">
+					<simpleblockfile filename="e0089968.au" len="400" min="-0.058137" max="0.063243" rms="0.023347"/>
+				</waveblock>
+				<waveblock start="10800">
+					<simpleblockfile filename="e00fdecc.au" len="400" min="-0.190657" max="0.173538" rms="0.055268"/>
+				</waveblock>
+				<waveblock start="11200">
+					<simpleblockfile filename="e00e5212.au" len="400" min="-0.335545" max="0.339466" rms="0.174674"/>
+				</waveblock>
+				<waveblock start="11600">
+					<simpleblockfile filename="e00a6898.au" len="400" min="-0.375416" max="0.376348" rms="0.221963"/>
+				</waveblock>
+				<waveblock start="12000">
+					<simpleblockfile filename="e0032334.au" len="400" min="-0.380185" max="0.378573" rms="0.200829"/>
+				</waveblock>
+				<waveblock start="12400">
+					<simpleblockfile filename="e00f07d6.au" len="400" min="-0.252239" max="0.255864" rms="0.137276"/>
+				</waveblock>
+				<waveblock start="12800">
+					<simpleblockfile filename="e009b2d4.au" len="400" min="-0.209655" max="0.208525" rms="0.123702"/>
+				</waveblock>
+				<waveblock start="13200">
+					<simpleblockfile filename="e00b3f8e.au" len="400" min="-0.334635" max="0.340267" rms="0.175260"/>
+				</waveblock>
+				<waveblock start="13600">
+					<simpleblockfile filename="e003fa2a.au" len="400" min="-0.374065" max="0.373983" rms="0.221190"/>
+				</waveblock>
+				<waveblock start="14000">
+					<simpleblockfile filename="e0034b3a.au" len="400" min="-0.470941" max="0.447958" rms="0.242019"/>
+				</waveblock>
+				<waveblock start="14400">
+					<simpleblockfile filename="e00a909e.au" len="400" min="-0.662831" max="0.666383" rms="0.367182"/>
+				</waveblock>
+				<waveblock start="14800">
+					<simpleblockfile filename="e00903e4.au" len="400" min="-0.719410" max="0.720020" rms="0.427754"/>
+				</waveblock>
+				<waveblock start="15200">
+					<simpleblockfile filename="e0004949.au" len="400" min="-0.729843" max="0.730245" rms="0.415685"/>
+				</waveblock>
+				<waveblock start="15600">
+					<simpleblockfile filename="e0027444.au" len="400" min="-0.528367" max="0.545366" rms="0.290992"/>
+				</waveblock>
+				<waveblock start="16000">
+					<simpleblockfile filename="e009b9a8.au" len="400" min="-0.422463" max="0.427766" rms="0.248600"/>
+				</waveblock>
+				<waveblock start="16400">
+					<simpleblockfile filename="e00f0102.au" len="400" min="-0.483419" max="0.487892" rms="0.264855"/>
+				</waveblock>
+				<waveblock start="16800">
+					<simpleblockfile filename="e0008dbd.au" len="400" min="-0.531041" max="0.528749" rms="0.316351"/>
+				</waveblock>
+				<waveblock start="17200">
+					<simpleblockfile filename="e0094858.au" len="400" min="-0.541573" max="0.541516" rms="0.325585"/>
+				</waveblock>
+				<waveblock start="17600">
+					<simpleblockfile filename="e00202f4.au" len="400" min="-0.602093" max="0.599182" rms="0.351301"/>
+				</waveblock>
+				<waveblock start="18000">
+					<simpleblockfile filename="e0054270.au" len="400" min="-0.615219" max="0.616056" rms="0.371267"/>
+				</waveblock>
+				<waveblock start="18400">
+					<simpleblockfile filename="e00c87d4.au" len="400" min="-0.619914" max="0.620272" rms="0.365453"/>
+				</waveblock>
+				<waveblock start="18800">
+					<simpleblockfile filename="e00afb1a.au" len="400" min="-0.440638" max="0.469477" rms="0.219954"/>
+				</waveblock>
+				<waveblock start="19200">
+					<simpleblockfile filename="e002d9ea.au" len="400" min="-0.264272" max="0.258568" rms="0.144396"/>
+				</waveblock>
+				<waveblock start="19600">
+					<simpleblockfile filename="e0046b7a.au" len="400" min="-0.276125" max="0.288113" rms="0.138039"/>
+				</waveblock>
+				<waveblock start="20000">
+					<simpleblockfile filename="e00bb0de.au" len="400" min="-0.361739" max="0.364092" rms="0.206466"/>
+				</waveblock>
+				<waveblock start="20400">
+					<simpleblockfile filename="e00a2424.au" len="400" min="-0.382445" max="0.383424" rms="0.229306"/>
+				</waveblock>
+				<waveblock start="20800">
+					<simpleblockfile filename="e00e9686.au" len="400" min="-0.485184" max="0.489000" rms="0.265426"/>
+				</waveblock>
+				<waveblock start="21200">
+					<simpleblockfile filename="e0075122.au" len="400" min="-0.529069" max="0.529673" rms="0.309718"/>
+				</waveblock>
+				<waveblock start="21600">
+					<simpleblockfile filename="e00ff441.au" len="400" min="-0.540641" max="0.540466" rms="0.322653"/>
+				</waveblock>
+				<waveblock start="22000">
+					<simpleblockfile filename="e00739a6.au" len="400" min="-0.530478" max="0.500658" rms="0.194115"/>
+				</waveblock>
+				<waveblock start="22400">
+					<simpleblockfile filename="e00f6d7c.au" len="400" min="-0.131316" max="0.124242" rms="0.047654"/>
+				</waveblock>
+				<waveblock start="22800">
+					<simpleblockfile filename="e0082818.au" len="400" min="-0.120132" max="0.148020" rms="0.032669"/>
+				</waveblock>
+				<waveblock start="23200">
+					<simpleblockfile filename="e00f1d4b.au" len="400" min="-0.439271" max="0.445663" rms="0.212117"/>
+				</waveblock>
+				<waveblock start="23600">
+					<simpleblockfile filename="e00662b0.au" len="400" min="-0.516933" max="0.520104" rms="0.299546"/>
+				</waveblock>
+				<waveblock start="24000">
+					<simpleblockfile filename="e00257fb.au" len="400" min="-0.531317" max="0.529362" rms="0.311728"/>
+				</waveblock>
+				<waveblock start="24400">
+					<simpleblockfile filename="e003e4b5.au" len="400" min="-0.453038" max="0.457487" rms="0.257636"/>
+				</waveblock>
+				<waveblock start="24800">
+					<simpleblockfile filename="e00c9f50.au" len="400" min="-0.401563" max="0.401044" rms="0.243640"/>
+				</waveblock>
+				<waveblock start="25200">
+					<simpleblockfile filename="e00aa613.au" len="400" min="-0.491213" max="0.485341" rms="0.262337"/>
+				</waveblock>
+				<waveblock start="25600">
+					<simpleblockfile filename="e001eb78.au" len="400" min="-0.530406" max="0.529665" rms="0.318535"/>
+				</waveblock>
+				<waveblock start="26000">
+					<simpleblockfile filename="e004bbab.au" len="400" min="-0.539081" max="0.541633" rms="0.318195"/>
+				</waveblock>
+				<waveblock start="26400">
+					<simpleblockfile filename="e00d7646.au" len="400" min="-0.600750" max="0.599263" rms="0.356134"/>
+				</waveblock>
+				<waveblock start="26800">
+					<simpleblockfile filename="e009cf1d.au" len="400" min="-0.617095" max="0.614817" rms="0.365085"/>
+				</waveblock>
+			</sequence>
+			<envelope numpoints="0"/>
+		</waveclip>
+	</wavetrack>
+	<wavetrack name="Bed" channel="2" linked="0" mute="0" solo="0" height="150" minimized="0" isSelected="0" rate="8000" gain="1.0" pan="0.0">
+		<waveclip offset="0">
+			<sequence maxsamples="524288" sampleformat="262159" numsamples="120000">
+				<waveblock start="0">
+					<simpleblockfile filename="e0091b71.au" len="400" min="-0.011808" max="0.012732" rms="0.003913"/>
+				</waveblock>
+				<waveblock start="400">
+					<simpleblockfile filename="e0078eb7.au" len="400" min="-0.026658" max="0.027821" rms="0.011998"/>
+				</waveblock>
+				<waveblock start="800">
+					<simpleblockfile filename="e0012bf4.au" len="400" min="-0.044547" max="0.046799" rms="0.019593"/>
+				</waveblock>
+				<waveblock start="1200">
+					<simpleblockfile filename="e009e68f.au" len="400" min="-0.072272" max="0.078650" rms="0.030010"/>
+				</waveblock>
+				<waveblock start="1600">
+					<simpleblockfile filename="e00d5ed4.au" len="400" min="-0.089819" max="0.101629" rms="0.040667"/>
+				</waveblock>
+				<waveblock start="2000">
+					<simpleblockfile filename="e00bd21a.au" len="400" min="-0.095199" max="0.107296" rms="0.047112"/>
+				</waveblock>
+				<waveblock start="2400">
+					<simpleblockfile filename="e00202ea.au" len="400" min="-0.120187" max="0.137282" rms="0.061780"/>
+				</waveblock>
+				<waveblock start="2800">
+					<simpleblockfile filename="e00abd85.au" len="400" min="-0.154804" max="0.170272" rms="0.066850"/>
+				</waveblock>
+				<waveblock start="3200">
+					<simpleblockfile filename="e00c87de.au" len="400" min="-0.185687" max="0.198742" rms="0.079938"/>
+				</waveblock>
+				<waveblock start="3600">
+					<simpleblockfile filename="e003cd43.au" len="400" min="-0.191243" max="0.200397" rms="0.091921"/>
+				</waveblock>
+				<waveblock start="4000">
+					<simpleblockfile filename="e0024089.au" len="400" min="-0.189367" max="0.203042" rms="0.099501"/>
+				</waveblock>
+				<waveblock start="4400">
+					<simpleblockfile filename="e0067a22.au" len="400" min="-0.255968" max="0.261503" rms="0.111158"/>
+				</waveblock>
+				<waveblock start="4800">
+					<simpleblockfile filename="e00f34bd.au" len="400" min="-0.283406" max="0.278737" rms="0.119035"/>
+				</waveblock>
+				<waveblock start="5200">
+					<simpleblockfile filename="e00810a6.au" len="400" min="-0.283368" max="0.273298" rms="0.118434"/>
+				</waveblock>
+				<waveblock start="5600">
+					<simpleblockfile filename="e00683ec.au" len="400" min="-0.265208" max="0.255010" rms="0.135622"/>
+				</waveblock>
+				<waveblock start="6000">
+					<simpleblockfile filename="e0075118.au" len="400" min="-0.311989" max="0.295937" rms="0.128668"/>
+				</waveblock>
+				<waveblock start="6400">
+					<simpleblockfile filename="e0000bb4.au" len="400" min="-0.343062" max="0.314040" rms="0.143561"/>
+				</waveblock>
+				<waveblock start="6800">
+					<simpleblockfile filename="e00739b0.au" len="400" min="-0.341272" max="0.306837" rms="0.146063"/>
+				</waveblock>
+				<waveblock start="7200">
+					<simpleblockfile filename="e00e7f14.au" len="400" min="-0.300302" max="0.265629" rms="0.143033"/>
+				</waveblock>
+				<waveblock start="7600">
+					<simpleblockfile filename="e00cf25a.au" len="400" min="-0.337693" max="0.296906" rms="0.149475"/>
+				</waveblock>
+				<waveblock start="8000">
+					<simpleblockfile filename="e00bc850.au" len="400" min="-0.354522" max="0.321538" rms="0.143784"/>
+				</waveblock>
+				<waveblock start="8400">
+					<simpleblockfile filename="e00482ec.au" len="400" min="-0.346103" max="0.325551" rms="0.139813"/>
+				</waveblock>
+				<waveblock start="8800">
+					<simpleblockfile filename="e00d3d87.au" len="400" min="-0.315025" max="0.301937" rms="0.147914"/>
+				</waveblock>
+				<waveblock start="9200">
+					<simpleblockfile filename="e00b128c.au" len="400" min="-0.292721" max="0.278102" rms="0.131278"/>
+				</waveblock>
+				<waveblock start="9600">
+					<simpleblockfile filename="e00c9f46.au" len="400" min="-0.304364" max="0.298057" rms="0.133427"/>
+				</waveblock>
+				<waveblock start="10000">
+					<simpleblockfile filename="e00559e2.au" len="400" min="-0.293197" max="0.295517" rms="0.126475"/>
+				</waveblock>
+				<waveblock start="10400">
+					<simpleblockfile filename="e001eb82.au" len="400" min="-0.245772" max="0.257819" rms="0.113057"/>
+				</waveblock>
+				<waveblock start="10800">
+					<simpleblockfile filename="e00930e6.au" len="400" min="-0.233778" max="0.243580" rms="0.117020"/>
+				</waveblock>
+				<waveblock start="11200">
+					<simpleblockfile filename="e007a42c.au" len="400" min="-0.244707" max="0.261116" rms="0.105966"/>
+				</waveblock>
+				<waveblock start="11600">
+					<simpleblockfile filename="e00ee990.au" len="400" min="-0.238632" max="0.263576" rms="0.106632"/>
+				</waveblock>
+				<waveblock start="12000">
+					<simpleblockfile filename="e009d11a.au" len="400" min="-0.218384" max="0.248332" rms="0.109718"/>
+				</waveblock>
+				<waveblock start="12400">
+					<simpleblockfile filename="e0028bb6.au" len="400" min="-0.198137" max="0.224189" rms="0.106413"/>
+				</waveblock>
+				<waveblock start="12800">
+					<simpleblockfile filename="e00060bb.au" len="400" min="-0.238205" max="0.264492" rms="0.111717"/>
+				</waveblock>
+				<waveblock start="13200">
+					<simpleblockfile filename="e00e129a.au" len="400" min="-0.253941" max="0.272832" rms="0.115093"/>
+				</waveblock>
+				<waveblock start="13600">
+					<simpleblockfile filename="e00aa810.au" len="400" min="-0.249991" max="0.262899" rms="0.110614"/>
+				</waveblock>
+				<waveblock start="14000">
+					<simpleblockfile filename="e00362ac.au" len="400" min="-0.241449" max="0.256604" rms="0.126024"/>
+				</waveblock>
+				<waveblock start="14400">
+					<simpleblockfile filename="e003e2b8.au" len="400" min="-0.285932" max="0.295347" rms="0.120926"/>
+				</waveblock>
+				<waveblock start="14800">
+					<simpleblockfile filename="e00b281c.au" len="400" min="-0.323861" max="0.319667" rms="0.136141"/>
+				</waveblock>
+				<waveblock start="15200">
+					<simpleblockfile filename="e0099b62.au" len="400" min="-0.325141" max="0.316828" rms="0.144378"/>
+				</waveblock>
+				<waveblock start="15600">
+					<simpleblockfile filename="e00f1f48.au" len="400" min="-0.292923" max="0.279417" rms="0.149030"/>
+				</waveblock>
+				<waveblock start="16000">
+					<simpleblockfile filename="e0030bc2.au" len="400" min="-0.373323" max="0.352165" rms="0.161373"/>
+				</waveblock>
+				<waveblock start="16400">
+					<simpleblockfile filename="e00a5126.au" len="400" min="-0.413307" max="0.373603" rms="0.166429"/>
+				</waveblock>
+				<waveblock start="16800">
+					<simpleblockfile filename="e008c46c.au" len="400" min="-0.411316" max="0.366364" rms="0.166463"/>
+				</waveblock>
+				<waveblock start="17200">
+					<simpleblockfile filename="e00ff63e.au" len="400" min="-0.383325" max="0.337857" rms="0.188519"/>
+				</waveblock>
+				<waveblock start="17600">
+					<simpleblockfile filename="e008b0da.au" len="400" min="-0.429263" max="0.374933" rms="0.179868"/>
+				</waveblock>
+				<waveblock start="18000">
+					<simpleblockfile filename="e00e9489.au" len="400" min="-0.482605" max="0.442749" rms="0.201665"/>
+				</waveblock>
+				<waveblock start="18400">
+					<simpleblockfile filename="e005d9ee.au" len="400" min="-0.483258" max="0.449158" rms="0.206959"/>
+				</waveblock>
+				<waveblock start="18800">
+					<simpleblockfile filename="e0044d34.au" len="400" min="-0.430421" max="0.415914" rms="0.201246"/>
+				</waveblock>
+				<waveblock start="19200">
+					<simpleblockfile filename="e0046d77.au" len="400" min="-0.469595" max="0.451085" rms="0.216490"/>
+				</waveblock>
+				<waveblock start="19600">
+					<simpleblockfile filename="e00dbd93.au" len="400" min="-0.506729" max="0.497586" rms="0.207286"/>
+				</waveblock>
+				<waveblock start="20000">
+					<simpleblockfile filename="e00502f8.au" len="400" min="-0.499722" max="0.506839" rms="0.208413"/>
+				</waveblock>
+				<waveblock start="20400">
+					<simpleblockfile filename="e003b7b3.au" len="400" min="-0.457114" max="0.476092" rms="0.220306"/>
+				</waveblock>
+				<waveblock start="20800">
+					<simpleblockfile filename="e005446d.au" len="400" min="-0.430071" max="0.445260" rms="0.207774"/>
+				</waveblock>
+				<waveblock start="21200">
+					<simpleblockfile filename="e00dff08.au" len="400" min="-0.470557" max="0.506491" rms="0.215976"/>
+				</waveblock>
+				<waveblock start="21600">
+					<simpleblockfile filename="e009465b.au" len="400" min="-0.465824" max="0.507965" rms="0.212701"/>
+				</waveblock>
+				<waveblock start="22000">
+					<simpleblockfile filename="e0008bc0.au" len="400" min="-0.399419" max="0.457489" rms="0.192607"/>
+				</waveblock>
+				<waveblock start="22400">
+					<simpleblockfile filename="e00eff05.au" len="400" min="-0.366294" max="0.415725" rms="0.203433"/>
+				</waveblock>
+				<waveblock start="22800">
+					<simpleblockfile filename="e00ed5fe.au" len="400" min="-0.400259" max="0.449224" rms="0.181294"/>
+				</waveblock>
+				<waveblock start="23200">
+					<simpleblockfile filename="e0086f65.au" len="400" min="-0.410507" max="0.452887" rms="0.183391"/>
+				</waveblock>
+				<waveblock start="23600">
+					<simpleblockfile filename="e00fb4c9.au" len="400" min="-0.389438" max="0.412721" rms="0.178530"/>
+				</waveblock>
+				<waveblock start="24000">
+					<simpleblockfile filename="e00905e1.au" len="400" min="-0.311148" max="0.327012" rms="0.166301"/>
+				</waveblock>
+				<waveblock start="24400">
+					<simpleblockfile filename="e00a929b.au" len="400" min="-0.354868" max="0.364159" rms="0.161777"/>
+				</waveblock>
+				<waveblock start="24800">
+					<simpleblockfile filename="e0034d37.au" len="400" min="-0.358171" max="0.362864" rms="0.152094"/>
+				</waveblock>
+				<waveblock start="25200">
+					<simpleblockfile filename="e00c07d2.au" len="400" min="-0.330463" max="0.319962" rms="0.135627"/>
+				</waveblock>
+				<waveblock start="25600">
+					<simpleblockfile filename="e00b3d91.au" len="400" min="-0.286205" max="0.269355" rms="0.140194"/>
+				</waveblock>
+				<waveblock start="26000">
+					<simpleblockfile filename="e00b6991.au" len="400" min="-0.288960" max="0.274889" rms="0.121517"/>
+				</waveblock>
+				<waveblock start="26400">
+					<simpleblockfile filename="e004242d.au" len="400" min="-0.296921" max="0.277939" rms="0.125574"/>
+				</waveblock>
+				<waveblock start="26800">
+					<simpleblockfile filename="e0032137.au" len="400" min="-0.284406" max="0.256311" rms="0.119319"/>
+				</waveblock>
+				<waveblock start="27200">
+					<simpleblockfile filename="e00a669b.au" len="400" min="-0.235954" max="0.208379" rms="0.111169"/>
+				</waveblock>
+				<waveblock start="27600">
+					<simpleblockfile filename="e001ac00.au" len="400" min="-0.251584" max="0.221055" rms="0.112355"/>
+				</waveblock>
+				<waveblock start="28000">
+					<simpleblockfile filename="e0001f46.au" len="400" min="-0.261688" max="0.237288" rms="0.106263"/>
+				</waveblock>
+				<waveblock start="28400">
+					<simpleblockfile filename="e0089b65.au" len="400" min="-0.255306" max="0.239964" rms="0.103276"/>
+				</waveblock>
+				<waveblock start="28800">
+					<simpleblockfile filename="e0015601.au" len="400" min="-0.234151" max="0.224549" rms="0.111472"/>
+				</waveblock>
+				<waveblock start="29200">
+					<simpleblockfile filename="e005ef63.au" len="400" min="-0.239641" max="0.228302" rms="0.105516"/>
+				</waveblock>
+				<waveblock start="29600">
+					<simpleblockfile filename="e007e5a1.au" len="400" min="-0.270031" max="0.267784" rms="0.116193"/>
+				</waveblock>
+				<waveblock start="30000">
+					<simpleblockfile filename="e009725b.au" len="400" min="-0.271079" max="0.275577" rms="0.120777"/>
+				</waveblock>
+				<waveblock start="30400">
+					<simpleblockfile filename="e0022cf7.au" len="400" min="-0.250223" max="0.263307" rms="0.117917"/>
+				</waveblock>
+				<waveblock start="30800">
+					<simpleblockfile filename="e005186d.au" len="400" min="-0.274447" max="0.286781" rms="0.133043"/>
+				</waveblock>
+				<waveblock start="31200">
+					<simpleblockfile filename="e00c5dd1.au" len="400" min="-0.311205" max="0.325659" rms="0.130774"/>
+				</waveblock>
+				<waveblock start="31600">
+					<simpleblockfile filename="e00ad117.au" len="400" min="-0.313036" max="0.347340" rms="0.140897"/>
+				</waveblock>
+				<waveblock start="32000">
+					<simpleblockfile filename="e00de993.au" len="400" min="-0.300315" max="0.342223" rms="0.154418"/>
+				</waveblock>
+				<waveblock start="32400">
+					<simpleblockfile filename="e006a42f.au" len="400" min="-0.295722" max="0.335051" rms="0.157293"/>
+				</waveblock>
+				<waveblock start="32800">
+					<simpleblockfile filename="e00b86db.au" len="400" min="-0.368229" max="0.408522" rms="0.170984"/>
+				</waveblock>
+				<waveblock start="33200">
+					<simpleblockfile filename="e00d33cf.au" len="400" min="-0.398939" max="0.426873" rms="0.179931"/>
+				</waveblock>
+				<waveblock start="33600">
+					<simpleblockfile filename="e00ec089.au" len="400" min="-0.393505" max="0.413775" rms="0.174110"/>
+				</waveblock>
+				<waveblock start="34000">
+					<simpleblockfile filename="e0077b25.au" len="400" min="-0.376169" max="0.399987" rms="0.197397"/>
+				</waveblock>
+				<waveblock start="34400">
+					<simpleblockfile filename="e00fca3e.au" len="400" min="-0.439580" max="0.454396" rms="0.186629"/>
+				</waveblock>
+				<waveblock start="34800">
+					<simpleblockfile filename="e0070fa3.au" len="400" min="-0.483996" max="0.478337" rms="0.205353"/>
+				</waveblock>
+				<waveblock start="35200">
+					<simpleblockfile filename="e001ab08.au" len="400" min="-0.480438" max="0.468685" rms="0.210833"/>
+				</waveblock>
+				<waveblock start="35600">
+					<simpleblockfile filename="e00337c2.au" len="400" min="-0.416348" max="0.389015" rms="0.209596"/>
+				</waveblock>
+				<waveblock start="36000">
+					<simpleblockfile filename="e00bf25d.au" len="400" min="-0.495094" max="0.467826" rms="0.217511"/>
+				</waveblock>
+				<waveblock start="36400">
+					<simpleblockfile filename="e00638ad.au" len="400" min="-0.522352" max="0.479571" rms="0.214047"/>
+				</waveblock>
+				<waveblock start="36800">
+					<simpleblockfile filename="e00281fe.au" len="400" min="-0.509347" max="0.454459" rms="0.204560"/>
+				</waveblock>
+				<waveblock start="37200">
+					<simpleblockfile filename="e0040eb8.au" len="400" min="-0.457816" max="0.402851" rms="0.220321"/>
+				</waveblock>
+				<waveblock start="37600">
+					<simpleblockfile filename="e00cc953.au" len="400" min="-0.471123" max="0.411211" rms="0.199818"/>
+				</waveblock>
+				<waveblock start="38000">
+					<simpleblockfile filename="e00a7c10.au" len="400" min="-0.500130" max="0.457979" rms="0.212766"/>
+				</waveblock>
+				<waveblock start="38400">
+					<simpleblockfile filename="e001c175.au" len="400" min="-0.491291" max="0.455779" rms="0.206443"/>
+				</waveblock>
+				<waveblock start="38800">
+					<simpleblockfile filename="e006f936.au" len="400" min="-0.413038" max="0.398380" rms="0.190409"/>
+				</waveblock>
+				<waveblock start="39200">
+					<simpleblockfile filename="e0077a1f.au" len="400" min="-0.413480" max="0.396412" rms="0.194381"/>
+				</waveblock>
+				<waveblock start="39600">
+					<simpleblockfile filename="e009a51a.au" len="400" min="-0.427342" max="0.421337" rms="0.176643"/>
+				</waveblock>
+				<waveblock start="40000">
+					<simpleblockfile filename="e000ea7f.au" len="400" min="-0.408749" max="0.421395" rms="0.169495"/>
+				</waveblock>
+				<waveblock start="40400">
+					<simpleblockfile filename="e007d02c.au" len="400" min="-0.360899" max="0.375208" rms="0.170646"/>
+				</waveblock>
+				<waveblock start="40800">
+					<simpleblockfile filename="e0008ac8.au" len="400" min="-0.314991" max="0.325628" rms="0.153787"/>
+				</waveblock>
+				<waveblock start="41200">
+					<simpleblockfile filename="e0021782.au" len="400" min="-0.331001" max="0.354442" rms="0.153321"/>
+				</waveblock>
+				<waveblock start="41600">
+					<simpleblockfile filename="e00ad21d.au" len="400" min="-0.322057" max="0.350749" rms="0.145212"/>
+				</waveblock>
+				<waveblock start="42000">
+					<simpleblockfile filename="e00c7346.au" len="400" min="-0.266456" max="0.304861" rms="0.127563"/>
+				</waveblock>
+				<waveblock start="42400">
+					<simpleblockfile filename="e003b8ab.au" len="400" min="-0.235345" max="0.266970" rms="0.131678"/>
+				</waveblock>
+				<waveblock start="42800">
+					<simpleblockfile filename="e0022bf1.au" len="400" min="-0.254804" max="0.286052" rms="0.115648"/>
+				</waveblock>
+				<waveblock start="43200">
+					<simpleblockfile filename="e00456ec.au" len="400" min="-0.260693" max="0.287776" rms="0.116524"/>
+				</waveblock>
+				<waveblock start="43600">
+					<simpleblockfile filename="e00b9c50.au" len="400" min="-0.248276" max="0.263024" rms="0.114331"/>
+				</waveblock>
+				<waveblock start="44000">
+					<simpleblockfile filename="e002e1b5.au" len="400" min="-0.202105" max="0.215550" rms="0.108799"/>
+				</waveblock>
+				<waveblock start="44400">
+					<simpleblockfile filename="e005d8f6.au" len="400" min="-0.244620" max="0.250609" rms="0.109690"/>
+				</waveblock>
+				<waveblock start="44800">
+					<simpleblockfile filename="e00765b0.au" len="400" min="-0.253900" max="0.254253" rms="0.108572"/>
+				</waveblock>
+				<waveblock start="45200">
+					<simpleblockfile filename="e000204c.au" len="400" min="-0.247554" max="0.239134" rms="0.102782"/>
+				</waveblock>
+				<waveblock start="45600">
+					<simpleblockfile filename="e0072518.au" len="400" min="-0.225626" max="0.213265" rms="0.114278"/>
+				</waveblock>
+				<waveblock start="46000">
+					<simpleblockfile filename="e00e6a7c.au" len="400" min="-0.260268" max="0.246847" rms="0.107362"/>
+				</waveblock>
+				<waveblock start="46400">
+					<simpleblockfile filename="e00f6a87.au" len="400" min="-0.290196" max="0.265083" rms="0.120758"/>
+				</waveblock>
+				<waveblock start="46800">
+					<simpleblockfile filename="e000f742.au" len="400" min="-0.291218" max="0.261576" rms="0.125981"/>
+				</waveblock>
+				<waveblock start="47200">
+					<simpleblockfile filename="e0064e22.au" len="400" min="-0.265748" max="0.235394" rms="0.128042"/>
+				</waveblock>
+				<waveblock start="47600">
+					<simpleblockfile filename="e00d9386.au" len="400" min="-0.323063" max="0.284579" rms="0.140319"/>
+				</waveblock>
+				<waveblock start="48000">
+					<simpleblockfile filename="e00b2724.au" len="400" min="-0.358878" max="0.320952" rms="0.142679"/>
+				</waveblock>
+				<waveblock start="48400">
+					<simpleblockfile filename="e00cb3de.au" len="400" min="-0.359884" max="0.337634" rms="0.146597"/>
+				</waveblock>
+				<waveblock start="48800">
+					<simpleblockfile filename="e0056e7a.au" len="400" min="-0.342325" max="0.328806" rms="0.165798"/>
+				</waveblock>
+				<waveblock start="49200">
+					<simpleblockfile filename="e001d6ea.au" len="400" min="-0.370382" max="0.353130" rms="0.162097"/>
+				</waveblock>
+				<waveblock start="49600">
+					<simpleblockfile filename="e0091c4e.au" len="400" min="-0.424189" max="0.420771" rms="0.181835"/>
+				</waveblock>
+				<waveblock start="50000">
+					<simpleblockfile filename="e004b8b6.au" len="400" min="-0.426692" max="0.433915" rms="0.190081"/>
+				</waveblock>
+				<waveblock start="50400">
+					<simpleblockfile filename="e0064570.au" len="400" min="-0.392516" max="0.412903" rms="0.184357"/>
+				</waveblock>
+				<waveblock start="50800">
+					<simpleblockfile filename="e000fff4.au" len="400" min="-0.418460" max="0.436888" rms="0.204527"/>
+				</waveblock>
+				<waveblock start="51200">
+					<simpleblockfile filename="e0084558.au" len="400" min="-0.459969" max="0.486291" rms="0.195977"/>
+				</waveblock>
+				<waveblock start="51600">
+					<simpleblockfile filename="e0007553.au" len="400" min="-0.457051" max="0.504223" rms="0.204847"/>
+				</waveblock>
+				<waveblock start="52000">
+					<simpleblockfile filename="e002020d.au" len="400" min="-0.426990" max="0.485917" rms="0.215980"/>
+				</waveblock>
+				<waveblock start="52400">
+					<simpleblockfile filename="e00abca8.au" len="400" min="-0.392327" max="0.443800" rms="0.210793"/>
+				</waveblock>
+				<waveblock start="52800">
+					<simpleblockfile filename="e00c88bb.au" len="400" min="-0.462664" max="0.514220" rms="0.218758"/>
+				</waveblock>
+				<waveblock start="53200">
+					<simpleblockfile filename="e0014c49.au" len="400" min="-0.480396" max="0.520576" rms="0.218746"/>
+				</waveblock>
+				<waveblock start="53600">
+					<simpleblockfile filename="e00a06e4.au" len="400" min="-0.459970" max="0.484527" rms="0.201551"/>
+				</waveblock>
+				<waveblock start="54000">
+					<simpleblockfile filename="e00b939e.au" len="400" min="-0.403710" max="0.430062" rms="0.217121"/>
+				</waveblock>
+				<waveblock start="54400">
+					<simpleblockfile filename="e00bb1c5.au" len="400" min="-0.454057" max="0.470230" rms="0.194895"/>
+				</waveblock>
+				<waveblock start="54800">
+					<simpleblockfile filename="e002f72a.au" len="400" min="-0.475122" max="0.476300" rms="0.203852"/>
+				</waveblock>
+				<waveblock start="55200">
+					<simpleblockfile filename="e005c381.au" len="400" min="-0.459533" max="0.449121" rms="0.198101"/>
+				</waveblock>
+				<waveblock start="55600">
+					<simpleblockfile filename="e00e7e1c.au" len="400" min="-0.376062" max="0.350039" rms="0.186799"/>
+				</waveblock>
+				<waveblock start="56000">
+					<simpleblockfile filename="e0000ad7.au" len="400" min="-0.411026" max="0.389120" rms="0.184039"/>
+				</waveblock>
+				<waveblock start="56400">
+					<simpleblockfile filename="e0022034.au" len="400" min="-0.418810" max="0.390247" rms="0.172063"/>
+				</waveblock>
+				<waveblock start="56800">
+					<simpleblockfile filename="e0069a77.au" len="400" min="-0.394076" max="0.352188" rms="0.157196"/>
+				</waveblock>
+				<waveblock start="57200">
+					<simpleblockfile filename="e00f5512.au" len="400" min="-0.342596" max="0.301028" rms="0.161905"/>
+				</waveblock>
+				<waveblock start="57600">
+					<simpleblockfile filename="e000e1cd.au" len="400" min="-0.329358" max="0.287854" rms="0.141000"/>
+				</waveblock>
+				<waveblock start="58000">
+					<simpleblockfile filename="e0099c68.au" len="400" min="-0.340088" max="0.307960" rms="0.144889"/>
+				</waveblock>
+				<waveblock start="58400">
+					<simpleblockfile filename="e00da8fb.au" len="400" min="-0.327132" max="0.303181" rms="0.136182"/>
+				</waveblock>
+				<waveblock start="58800">
+					<simpleblockfile filename="e004ee60.au" len="400" min="-0.267733" max="0.258051" rms="0.122852"/>
+				</waveblock>
+				<waveblock start="59200">
+					<simpleblockfile filename="e003cc4b.au" len="400" min="-0.262710" max="0.251835" rms="0.123829"/>
+				</waveblock>
+				<waveblock start="59600">
+					<simpleblockfile filename="e0055905.au" len="400" min="-0.271677" max="0.267910" rms="0.112304"/>
+				</waveblock>
+				<waveblock start="60000">
+					<simpleblockfile filename="e00cd205.au" len="400" min="-0.261721" max="0.268722" rms="0.108776"/>
+				</waveblock>
+				<waveblock start="60400">
+					<simpleblockfile filename="e004176a.au" len="400" min="-0.234373" max="0.243892" rms="0.112118"/>
+				</waveblock>
+				<waveblock start="60800">
+					<simpleblockfile filename="e004a341.au" len="400" min="-0.217048" max="0.224752" rms="0.104864"/>
+				</waveblock>
+				<waveblock start="61200">
+					<simpleblockfile filename="e00d5ddc.au" len="400" min="-0.241203" max="0.259842" rms="0.110039"/>
+				</waveblock>
+				<waveblock start="61600">
+					<simpleblockfile filename="e00eea96.au" len="400" min="-0.241126" max="0.263220" rms="0.111563"/>
+				</waveblock>
+				<waveblock start="62000">
+					<simpleblockfile filename="e0085acd.au" len="400" min="-0.216178" max="0.247605" rms="0.105533"/>
+				</waveblock>
+				<waveblock start="62400">
+					<simpleblockfile filename="e00fa031.au" len="400" min="-0.218663" max="0.248755" rms="0.118260"/>
+				</waveblock>
+				<waveblock start="62800">
+					<simpleblockfile filename="e0091a79.au" len="400" min="-0.254016" max="0.284280" rms="0.113365"/>
+				</waveblock>
+				<waveblock start="63200">
+					<simpleblockfile filename="e00fc18c.au" len="400" min="-0.281385" max="0.301937" rms="0.124218"/>
+				</waveblock>
+				<waveblock start="63600">
+					<simpleblockfile filename="e00783d7.au" len="400" min="-0.281164" max="0.296915" rms="0.133141"/>
+				</waveblock>
+				<waveblock start="64000">
+					<simpleblockfile filename="e00ec93b.au" len="400" min="-0.258309" max="0.277328" rms="0.137274"/>
+				</waveblock>
+				<waveblock start="64400">
+					<simpleblockfile filename="e009f16f.au" len="400" min="-0.338946" max="0.346523" rms="0.148483"/>
+				</waveblock>
+				<waveblock start="64800">
+					<simpleblockfile filename="e002ac0b.au" len="400" min="-0.369504" max="0.364705" rms="0.155956"/>
+				</waveblock>
+				<waveblock start="65200">
+					<simpleblockfile filename="e00438c5.au" len="400" min="-0.368524" max="0.355496" rms="0.153946"/>
+				</waveblock>
+				<waveblock start="65600">
+					<simpleblockfile filename="e0030c9f.au" len="400" min="-0.344328" max="0.332143" rms="0.176306"/>
+				</waveblock>
+				<waveblock start="66000">
+					<simpleblockfile filename="e00a5203.au" len="400" min="-0.409046" max="0.387857" rms="0.168349"/>
+				</waveblock>
+				<waveblock start="66400">
+					<simpleblockfile filename="e00e68a7.au" len="400" min="-0.456264" max="0.416864" rms="0.190025"/>
+				</waveblock>
+				<waveblock start="66800">
+					<simpleblockfile filename="e003c263.au" len="400" min="-0.456541" max="0.410221" rms="0.196599"/>
+				</waveblock>
+				<waveblock start="67200">
+					<simpleblockfile filename="e00235a9.au" len="400" min="-0.409723" max="0.362663" rms="0.196193"/>
+				</waveblock>
+				<waveblock start="67600">
+					<simpleblockfile filename="e0097b0d.au" len="400" min="-0.476496" max="0.419252" rms="0.209295"/>
+				</waveblock>
+				<waveblock start="68000">
+					<simpleblockfile filename="e00f3f9d.au" len="400" min="-0.509036" max="0.460943" rms="0.205654"/>
+				</waveblock>
+				<waveblock start="68400">
+					<simpleblockfile filename="e007fa39.au" len="400" min="-0.503120" max="0.471344" rms="0.203755"/>
+				</waveblock>
+				<waveblock start="68800">
+					<simpleblockfile filename="e00986f3.au" len="400" min="-0.464199" max="0.445189" rms="0.220646"/>
+				</waveblock>
+				<waveblock start="69200">
+					<simpleblockfile filename="e00dbe70.au" len="400" min="-0.465553" max="0.443116" rms="0.206045"/>
+				</waveblock>
+				<waveblock start="69600">
+					<simpleblockfile filename="e00503d5.au" len="400" min="-0.505253" max="0.500297" rms="0.220172"/>
+				</waveblock>
+				<waveblock start="70000">
+					<simpleblockfile filename="e008d12f.au" len="400" min="-0.498908" max="0.503553" rms="0.218073"/>
+				</waveblock>
+				<waveblock start="70400">
+					<simpleblockfile filename="e00e7434.au" len="400" min="-0.433875" max="0.455577" rms="0.200884"/>
+				</waveblock>
+				<waveblock start="70800">
+					<simpleblockfile filename="e00ce77a.au" len="400" min="-0.424154" max="0.442013" rms="0.211527"/>
+				</waveblock>
+				<waveblock start="71200">
+					<simpleblockfile filename="e0042cdf.au" len="400" min="-0.443809" max="0.473462" rms="0.192177"/>
+				</waveblock>
+				<waveblock start="71600">
+					<simpleblockfile filename="e0048dcc.au" len="400" min="-0.429011" max="0.476236" rms="0.191196"/>
+				</waveblock>
+				<waveblock start="72000">
+					<simpleblockfile filename="e00d4867.au" len="400" min="-0.385839" max="0.438286" rms="0.191136"/>
+				</waveblock>
+				<waveblock start="72400">
+					<simpleblockfile filename="e00ed521.au" len="400" min="-0.325843" max="0.367948" rms="0.177169"/>
+				</waveblock>
+				<waveblock start="72800">
+					<simpleblockfile filename="e0078fbd.au" len="400" min="-0.363041" max="0.404219" rms="0.174909"/>
+				</waveblock>
+				<waveblock start="73200">
+					<simpleblockfile filename="e00fb5a6.au" len="400" min="-0.367330" max="0.402211" rms="0.166439"/>
+				</waveblock>
+				<waveblock start="73600">
+					<simpleblockfile filename="e00e1f5d.au" len="400" min="-0.337853" max="0.356430" rms="0.146910"/>
+				</waveblock>
+				<waveblock start="74000">
+					<simpleblockfile filename="e0092606.au" len="400" min="-0.287514" max="0.296362" rms="0.152120"/>
+				</waveblock>
+				<waveblock start="74400">
+					<simpleblockfile filename="e007994c.au" len="400" min="-0.305070" max="0.316280" rms="0.131859"/>
+				</waveblock>
+				<waveblock start="74800">
+					<simpleblockfile filename="e00edeb0.au" len="400" min="-0.312704" max="0.316888" rms="0.134155"/>
+				</waveblock>
+				<waveblock start="75200">
+					<simpleblockfile filename="e0062415.au" len="400" min="-0.297505" max="0.290965" rms="0.127535"/>
+				</waveblock>
+				<waveblock start="75600">
+					<simpleblockfile filename="e0029696.au" len="400" min="-0.239668" max="0.223160" rms="0.118874"/>
+				</waveblock>
+				<waveblock start="76000">
+					<simpleblockfile filename="e00b5131.au" len="400" min="-0.262190" max="0.248119" rms="0.117094"/>
+				</waveblock>
+				<waveblock start="76400">
+					<simpleblockfile filename="e00cddeb.au" len="400" min="-0.269901" max="0.249982" rms="0.110895"/>
+				</waveblock>
+				<waveblock start="76800">
+					<simpleblockfile filename="e00ab2f0.au" len="400" min="-0.258935" max="0.231168" rms="0.103820"/>
+				</waveblock>
+				<waveblock start="77200">
+					<simpleblockfile filename="e0036d8c.au" len="400" min="-0.231012" max="0.203253" rms="0.111254"/>
+				</waveblock>
+				<waveblock start="77600">
+					<simpleblockfile filename="e00c2827.au" len="400" min="-0.241857" max="0.211032" rms="0.102089"/>
+				</waveblock>
+				<waveblock start="78000">
+					<simpleblockfile filename="e00db4e1.au" len="400" min="-0.266523" max="0.244434" rms="0.111909"/>
+				</waveblock>
+				<waveblock start="78400">
+					<simpleblockfile filename="e0099082.au" len="400" min="-0.266249" max="0.247432" rms="0.114063"/>
+				</waveblock>
+				<waveblock start="78800">
+					<simpleblockfile filename="e000d5e7.au" len="400" min="-0.238336" max="0.230407" rms="0.111937"/>
+				</waveblock>
+				<waveblock start="79200">
+					<simpleblockfile filename="e007e4c4.au" len="400" min="-0.270286" max="0.259962" rms="0.123235"/>
+				</waveblock>
+				<waveblock start="79600">
+					<simpleblockfile filename="e0009f60.au" len="400" min="-0.304468" max="0.294765" rms="0.122253"/>
+				</waveblock>
+				<waveblock start="80000">
+					<simpleblockfile filename="e008b98c.au" len="400" min="-0.305360" max="0.309819" rms="0.128174"/>
+				</waveblock>
+				<waveblock start="80400">
+					<simpleblockfile filename="e00ffef0.au" len="400" min="-0.289853" max="0.302500" rms="0.142978"/>
+				</waveblock>
+				<waveblock start="80800">
+					<simpleblockfile filename="e008bbba.au" len="400" min="-0.300595" max="0.311909" rms="0.143137"/>
+				</waveblock>
+				<waveblock start="81200">
+					<simpleblockfile filename="e0017656.au" len="400" min="-0.353525" max="0.381435" rms="0.158802"/>
+				</waveblock>
+				<waveblock start="81600">
+					<simpleblockfile filename="e005cf0e.au" len="400" min="-0.358839" max="0.395743" rms="0.168258"/>
+				</waveblock>
+				<waveblock start="82000">
+					<simpleblockfile filename="e0044254.au" len="400" min="-0.333613" max="0.381800" rms="0.163505"/>
+				</waveblock>
+				<waveblock start="82400">
+					<simpleblockfile filename="e00b87b8.au" len="400" min="-0.344243" max="0.391646" rms="0.185713"/>
+				</waveblock>
+				<waveblock start="82800">
+					<simpleblockfile filename="e00d32f2.au" len="400" min="-0.399217" max="0.446882" rms="0.178280"/>
+				</waveblock>
+				<waveblock start="83200">
+					<simpleblockfile filename="e005ed8e.au" len="400" min="-0.436329" max="0.470245" rms="0.193552"/>
+				</waveblock>
+				<waveblock start="83600">
+					<simpleblockfile filename="e0036b5e.au" len="400" min="-0.432915" max="0.457524" rms="0.203372"/>
+				</waveblock>
+				<waveblock start="84000">
+					<simpleblockfile filename="e00ab0c2.au" len="400" min="-0.380182" max="0.408679" rms="0.203913"/>
+				</waveblock>
+				<waveblock start="84400">
+					<simpleblockfile filename="e00e09e8.au" len="400" min="-0.479560" max="0.490952" rms="0.213020"/>
+				</waveblock>
+				<waveblock start="84800">
+					<simpleblockfile filename="e006c484.au" len="400" min="-0.502670" max="0.501713" rms="0.214691"/>
+				</waveblock>
+				<waveblock start="85200">
+					<simpleblockfile filename="e00080e0.au" len="400" min="-0.490378" max="0.473785" rms="0.203231"/>
+				</waveblock>
+				<waveblock start="85600">
+					<simpleblockfile filename="e00ef425.au" len="400" min="-0.443121" max="0.416211" rms="0.222150"/>
+				</waveblock>
+				<waveblock start="86000">
+					<simpleblockfile filename="e006398a.au" len="400" min="-0.485637" max="0.461295" rms="0.202119"/>
+				</waveblock>
+				<waveblock start="86400">
+					<simpleblockfile filename="e00d7eee.au" len="400" min="-0.513352" max="0.475931" rms="0.217126"/>
+				</waveblock>
+				<waveblock start="86800">
+					<simpleblockfile filename="e00fa9e9.au" len="400" min="-0.502954" max="0.452811" rms="0.212669"/>
+				</waveblock>
+				<waveblock start="87200">
+					<simpleblockfile filename="e006ef4e.au" len="400" min="-0.426281" max="0.376621" rms="0.201270"/>
+				</waveblock>
+				<waveblock start="87600">
+					<simpleblockfile filename="e0056294.au" len="400" min="-0.454413" max="0.399084" rms="0.203559"/>
+				</waveblock>
+				<waveblock start="88000">
+					<simpleblockfile filename="e0035817.au" len="400" min="-0.466192" max="0.422348" rms="0.189540"/>
+				</waveblock>
+				<waveblock start="88400">
+					<simpleblockfile filename="e00c12b2.au" len="400" min="-0.444655" max="0.422670" rms="0.178865"/>
+				</waveblock>
+				<waveblock start="88800">
+					<simpleblockfile filename="e004cd4e.au" len="400" min="-0.395262" max="0.378400" rms="0.184019"/>
+				</waveblock>
+				<waveblock start="89200">
+					<simpleblockfile filename="e0065a08.au" len="400" min="-0.365452" max="0.347259" rms="0.163642"/>
+				</waveblock>
+				<waveblock start="89600">
+					<simpleblockfile filename="e000eb5c.au" len="400" min="-0.380826" max="0.372912" rms="0.166907"/>
+				</waveblock>
+				<waveblock start="90000">
+					<simpleblockfile filename="e00830c0.au" len="400" min="-0.366544" max="0.369399" rms="0.157808"/>
+				</waveblock>
+				<waveblock start="90400">
+					<simpleblockfile filename="e00a5bbb.au" len="400" min="-0.304897" max="0.319719" rms="0.139778"/>
+				</waveblock>
+				<waveblock start="90800">
+					<simpleblockfile filename="e001a120.au" len="400" min="-0.281975" max="0.293556" rms="0.142304"/>
+				</waveblock>
+				<waveblock start="91200">
+					<simpleblockfile filename="e0001466.au" len="400" min="-0.289596" max="0.308699" rms="0.125748"/>
+				</waveblock>
+				<waveblock start="91600">
+					<simpleblockfile filename="e00759ca.au" len="400" min="-0.275969" max="0.308143" rms="0.122839"/>
+				</waveblock>
+				<waveblock start="92000">
+					<simpleblockfile filename="e00160e1.au" len="400" min="-0.245917" max="0.279258" rms="0.121551"/>
+				</waveblock>
+				<waveblock start="92400">
+					<simpleblockfile filename="e00a1b7c.au" len="400" min="-0.207835" max="0.234779" rms="0.112818"/>
+				</waveblock>
+				<waveblock start="92800">
+					<simpleblockfile filename="e00ba836.au" len="400" min="-0.236534" max="0.263107" rms="0.112982"/>
+				</waveblock>
+				<waveblock start="93200">
+					<simpleblockfile filename="e00b9d2d.au" len="400" min="-0.242885" max="0.264518" rms="0.110744"/>
+				</waveblock>
+				<waveblock start="93600">
+					<simpleblockfile filename="e00237d7.au" len="400" min="-0.232074" max="0.244438" rms="0.101850"/>
+				</waveblock>
+				<waveblock start="94000">
+					<simpleblockfile filename="e00af272.au" len="400" min="-0.209798" max="0.223243" rms="0.111432"/>
+				</waveblock>
+				<waveblock start="94400">
+					<simpleblockfile filename="e00c52f1.au" len="400" min="-0.242628" max="0.250882" rms="0.103282"/>
+				</waveblock>
+				<waveblock start="94800">
+					<simpleblockfile filename="e00ac637.au" len="400" min="-0.267157" max="0.263899" rms="0.113204"/>
+				</waveblock>
+				<waveblock start="95200">
+					<simpleblockfile filename="e0020b9c.au" len="400" min="-0.266247" max="0.259613" rms="0.117547"/>
+				</waveblock>
+				<waveblock start="95600">
+					<simpleblockfile filename="e006af0f.au" len="400" min="-0.236043" max="0.224128" rms="0.119813"/>
+				</waveblock>
+				<waveblock start="96000">
+					<simpleblockfile filename="e00f69aa.au" len="400" min="-0.298342" max="0.281432" rms="0.129038"/>
+				</waveblock>
+				<waveblock start="96400">
+					<simpleblockfile filename="e007dbb9.au" len="400" min="-0.331461" max="0.299557" rms="0.133218"/>
+				</waveblock>
+				<waveblock start="96800">
+					<simpleblockfile filename="e0064eff.au" len="400" min="-0.330698" max="0.294477" rms="0.134031"/>
+				</waveblock>
+				<waveblock start="97200">
+					<simpleblockfile filename="e0078605.au" len="400" min="-0.310308" max="0.273598" rms="0.153412"/>
+				</waveblock>
+				<waveblock start="97600">
+					<simpleblockfile filename="e00040a1.au" len="400" min="-0.355453" max="0.310655" rms="0.148411"/>
+				</waveblock>
+				<waveblock start="98000">
+					<simpleblockfile filename="e00704c3.au" len="400" min="-0.407397" max="0.374000" rms="0.169205"/>
+				</waveblock>
+				<waveblock start="98400">
+					<simpleblockfile filename="e0057809.au" len="400" min="-0.410808" max="0.382574" rms="0.177229"/>
+				</waveblock>
+				<waveblock start="98800">
+					<simpleblockfile filename="e00cbd6d.au" len="400" min="-0.374177" max="0.361837" rms="0.175992"/>
+				</waveblock>
+				<waveblock start="99200">
+					<simpleblockfile filename="e00bfd3d.au" len="400" min="-0.423495" max="0.407155" rms="0.193596"/>
+				</waveblock>
+				<waveblock start="99600">
+					<simpleblockfile filename="e004b7d9.au" len="400" min="-0.468876" max="0.456837" rms="0.189783"/>
+				</waveblock>
+				<waveblock start="100000">
+					<simpleblockfile filename="e0028d8b.au" len="400" min="-0.466437" max="0.472850" rms="0.195116"/>
+				</waveblock>
+				<waveblock start="100400">
+					<simpleblockfile filename="e00be677.au" len="400" min="-0.434241" max="0.452685" rms="0.211403"/>
+				</waveblock>
+				<waveblock start="100800">
+					<simpleblockfile filename="e00cd433.au" len="400" min="-0.425436" max="0.440844" rms="0.204347"/>
+				</waveblock>
+				<waveblock start="101200">
+					<simpleblockfile filename="e0058ecf.au" len="400" min="-0.478216" max="0.515181" rms="0.217739"/>
+				</waveblock>
+				<waveblock start="101600">
+					<simpleblockfile filename="e001b695.au" len="400" min="-0.477666" max="0.521328" rms="0.220117"/>
+				</waveblock>
+				<waveblock start="102000">
+					<simpleblockfile filename="e008fbf9.au" len="400" min="-0.420683" max="0.482259" rms="0.204174"/>
+				</waveblock>
+				<waveblock start="102400">
+					<simpleblockfile filename="e0076f3f.au" len="400" min="-0.401353" max="0.455863" rms="0.220820"/>
+				</waveblock>
+				<waveblock start="102800">
+					<simpleblockfile filename="e0014b6c.au" len="400" min="-0.446751" max="0.501002" rms="0.201450"/>
+				</waveblock>
+				<waveblock start="103200">
+					<simpleblockfile filename="e00a0607.au" len="400" min="-0.465746" max="0.509275" rms="0.208179"/>
+				</waveblock>
+				<waveblock start="103600">
+					<simpleblockfile filename="e002c0a3.au" len="400" min="-0.448881" max="0.475339" rms="0.207185"/>
+				</waveblock>
+				<waveblock start="104000">
+					<simpleblockfile filename="e0069849.au" len="400" min="-0.366682" max="0.389189" rms="0.196912"/>
+				</waveblock>
+				<waveblock start="104400">
+					<simpleblockfile filename="e0022262.au" len="400" min="-0.430504" max="0.441535" rms="0.195034"/>
+				</waveblock>
+				<waveblock start="104800">
+					<simpleblockfile filename="e00adcfd.au" len="400" min="-0.436879" max="0.442379" rms="0.186252"/>
+				</waveblock>
+				<waveblock start="105200">
+					<simpleblockfile filename="e00c6866.au" len="400" min="-0.408637" max="0.395506" rms="0.167963"/>
+				</waveblock>
+				<waveblock start="105600">
+					<simpleblockfile filename="e003adcb.au" len="400" min="-0.356225" max="0.335165" rms="0.174923"/>
+				</waveblock>
+				<waveblock start="106000">
+					<simpleblockfile filename="e0022111.au" len="400" min="-0.361516" max="0.343928" rms="0.152027"/>
+				</waveblock>
+				<waveblock start="106400">
+					<simpleblockfile filename="e0096675.au" len="400" min="-0.370442" max="0.347437" rms="0.156609"/>
+				</waveblock>
+				<waveblock start="106800">
+					<simpleblockfile filename="e00f5435.au" len="400" min="-0.352573" max="0.317878" rms="0.147241"/>
+				</waveblock>
+				<waveblock start="107200">
+					<simpleblockfile filename="e002d6d5.au" len="400" min="-0.287636" max="0.253846" rms="0.134758"/>
+				</waveblock>
+				<waveblock start="107600">
+					<simpleblockfile filename="e005e3d6.au" len="400" min="-0.293872" max="0.257919" rms="0.132732"/>
+				</waveblock>
+				<waveblock start="108000">
+					<simpleblockfile filename="e0088f7f.au" len="400" min="-0.298756" max="0.269932" rms="0.121362"/>
+				</waveblock>
+				<waveblock start="108400">
+					<simpleblockfile filename="e0002b2c.au" len="400" min="-0.282597" max="0.269165" rms="0.113674"/>
+				</waveblock>
+				<waveblock start="108800">
+					<simpleblockfile filename="e008e5c7.au" len="400" min="-0.251193" max="0.240516" rms="0.117345"/>
+				</waveblock>
+				<waveblock start="109200">
+					<simpleblockfile filename="e00e5f9c.au" len="400" min="-0.238054" max="0.226412" rms="0.106014"/>
+				</waveblock>
+				<waveblock start="109600">
+					<simpleblockfile filename="e00cd2e2.au" len="400" min="-0.254901" max="0.252376" rms="0.111381"/>
+				</waveblock>
+				<waveblock start="110000">
+					<simpleblockfile filename="e0041847.au" len="400" min="-0.251715" max="0.254092" rms="0.110376"/>
+				</waveblock>
+				<waveblock start="110400">
+					<simpleblockfile filename="e009bcbd.au" len="400" min="-0.222015" max="0.233307" rms="0.103554"/>
+				</waveblock>
+				<waveblock start="110800">
+					<simpleblockfile filename="e00d88a6.au" len="400" min="-0.226435" max="0.236011" rms="0.112282"/>
+				</waveblock>
+				<waveblock start="111200">
+					<simpleblockfile filename="e004ce0b.au" len="400" min="-0.238602" max="0.254673" rms="0.103221"/>
+				</waveblock>
+				<waveblock start="111600">
+					<simpleblockfile filename="e0034151.au" len="400" min="-0.233793" max="0.257756" rms="0.104494"/>
+				</waveblock>
+				<waveblock start="112000">
+					<simpleblockfile filename="e005795a.au" len="400" min="-0.214323" max="0.243711" rms="0.107555"/>
+				</waveblock>
+				<waveblock start="112400">
+					<simpleblockfile filename="e00e33f5.au" len="400" min="-0.192002" max="0.217123" rms="0.103430"/>
+				</waveblock>
+				<waveblock start="112800">
+					<simpleblockfile filename="e009116e.au" len="400" min="-0.224789" max="0.249873" rms="0.106485"/>
+				</waveblock>
+				<waveblock start="113200">
+					<simpleblockfile filename="e00056d3.au" len="400" min="-0.232991" max="0.252673" rms="0.106112"/>
+				</waveblock>
+				<waveblock start="113600">
+					<simpleblockfile filename="e00eca18.au" len="400" min="-0.222957" max="0.234863" rms="0.097694"/>
+				</waveblock>
+				<waveblock start="114000">
+					<simpleblockfile filename="e00f0aeb.au" len="400" min="-0.195565" max="0.208340" rms="0.105214"/>
+				</waveblock>
+				<waveblock start="114400">
+					<simpleblockfile filename="e0083a78.au" len="400" min="-0.219605" max="0.227453" rms="0.094309"/>
+				</waveblock>
+				<waveblock start="114800">
+					<simpleblockfile filename="e00f7fdc.au" len="400" min="-0.229018" max="0.230060" rms="0.098229"/>
+				</waveblock>
+				<waveblock start="115200">
+					<simpleblockfile filename="e00df322.au" len="400" min="-0.220212" max="0.215298" rms="0.094553"/>
+				</waveblock>
+				<waveblock start="115600">
+					<simpleblockfile filename="e00ac788.au" len="400" min="-0.177508" max="0.165336" rms="0.087716"/>
+				</waveblock>
+				<waveblock start="116000">
+					<simpleblockfile filename="e0038224.au" len="400" min="-0.185821" max="0.176151" rms="0.084223"/>
+				</waveblock>
+				<waveblock start="116400">
+					<simpleblockfile filename="e003c340.au" len="400" min="-0.186739" max="0.174250" rms="0.075746"/>
+				</waveblock>
+				<waveblock start="116800">
+					<simpleblockfile filename="e00b08a4.au" len="400" min="-0.166512" max="0.149569" rms="0.065814"/>
+				</waveblock>
+				<waveblock start="117200">
+					<simpleblockfile filename="e00b9e7e.au" len="400" min="-0.137905" max="0.120877" rms="0.063013"/>
+				</waveblock>
+				<waveblock start="117600">
+					<simpleblockfile filename="e004591a.au" len="400" min="-0.112986" max="0.100119" rms="0.049712"/>
+				</waveblock>
+				<waveblock start="118000">
+					<simpleblockfile filename="e002ec4a.au" len="400" min="-0.109900" max="0.097253" rms="0.044628"/>
+				</waveblock>
+				<waveblock start="118400">
+					<simpleblockfile filename="e00a31ae.au" len="400" min="-0.088445" max="0.081373" rms="0.034113"/>
+				</waveblock>
+				<waveblock start="118800">
+					<simpleblockfile filename="e008a4f4.au" len="400" min="-0.054671" max="0.052103" rms="0.023032"/>
+				</waveblock>
+				<waveblock start="119200">
+					<simpleblockfile filename="e00015b7.au" len="400" min="-0.033518" max="0.031951" rms="0.014592"/>
+				</waveblock>
+				<waveblock start="119600">
+					<simpleblockfile filename="e008d052.au" len="400" min="-0.015880" max="0.014743" rms="0.004892"/>
+				</waveblock>
+			</sequence>
+			<envelope numpoints="0"/>
+		</waveclip>
+	</wavetrack>
+	<labeltrack name="Notes" numlabels="3" height="73">
+		<label t="0" t1="6" title="Question"/>
+		<label t="7" t1="12" title="The good part"/>
+		<label t="13" t1="13" title="Cut here"/>
+	</labeltrack>
+</project>

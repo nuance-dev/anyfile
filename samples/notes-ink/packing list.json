@@ -1,0 +1,32 @@
+{
+  "color": "DEFAULT",
+  "isTrashed": false,
+  "isPinned": true,
+  "isArchived": false,
+  "title": "Packing",
+  "userEditedTimestampUsec": 1779088200000000,
+  "createdTimestampUsec": 1779088200000000,
+  "listContent": [
+    {
+      "text": "Oil for the lamp",
+      "isChecked": true
+    },
+    {
+      "text": "Charts, 1:25 000",
+      "isChecked": true
+    },
+    {
+      "text": "A new wick, two if they have them",
+      "isChecked": false
+    },
+    {
+      "text": "Oranges",
+      "isChecked": false
+    }
+  ],
+  "labels": [
+    {
+      "name": "lighthouse"
+    }
+  ]
+}

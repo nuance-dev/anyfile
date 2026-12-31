@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MapData xmlns="urn:semi-org:xsd.E142-1.V1005.SubstrateMap">
+  <Layouts><Layout LayoutId="WaferLayout" DefaultUnits="mm"><Dimension X="1" Y="1"/><DeviceSize X="200" Y="200"/></Layout>
+  <Layout LayoutId="Devices"><Dimension X="21" Y="21"/><DeviceSize X="9.2" Y="9.2"/></Layout></Layouts>
+  <Substrates><Substrate SubstrateType="Wafer" SubstrateId="09"><LotId>TEST-LOT-1</LotId></Substrate></Substrates>
+  <SubstrateMaps><SubstrateMap SubstrateType="Wafer" SubstrateId="09" LayoutSpecifier="WaferLayout/Devices" Orientation="0" OriginLocation="UpperLeft" AxisDirection="DownRight">
+    <Overlay MapName="SortGrade" MapVersion="1"><BinCodeMap BinType="HexaDecimal" NullBin="FF">
+      <BinDefinitions>
+        <BinDefinition BinCode="01" BinQuality="Pass" BinDescription="Good"/>
+        <BinDefinition BinCode="02" BinQuality="Fail" BinDescription="Leaks current"/>
+        <BinDefinition BinCode="03" BinQuality="Fail" BinDescription="Too slow"/>
+        <BinDefinition BinCode="04" BinQuality="Fail" BinDescription="No contact"/>
+        <BinDefinition BinCode="05" BinQuality="Fail" BinDescription="Memory error"/>
+      </BinDefinitions>
+      <BinCode>FFFFFFFFFFFFFFFFFF050101FFFFFFFFFFFFFFFFFF</BinCode>
+      <BinCode>FFFFFFFFFFFF010101010102010302FFFFFFFFFFFF</BinCode>
+      <BinCode>FFFFFFFF01010301030101010101010101FFFFFFFF</BinCode>
+      <BinCode>FFFFFF010101010101010101010101050101FFFFFF</BinCode>
+      <BinCode>FFFF0103010101010101010101010101010101FFFF</BinCode>
+      <BinCode>FFFF0102010101010101010101010401040101FFFF</BinCode>
+      <BinCode>FF05010101010101010101010104040403010105FF</BinCode>
+      <BinCode>FF01010101010101010101010104040404010101FF</BinCode>
+      <BinCode>FF01010101010101010101010101010101010103FF</BinCode>
+      <BinCode>010101010101010101010101010101010101020101</BinCode>
+      <BinCode>030301010101010101010101010101010101010101</BinCode>
+      <BinCode>010201010501010101010101010101010101010101</BinCode>
+      <BinCode>FF01020101010101010101010101010101010101FF</BinCode>
+      <BinCode>FF01020101010201010101010101010101050502FF</BinCode>
+      <BinCode>FF01010101020101030101010101010101030101FF</BinCode>
+      <BinCode>FFFF0101010101010101010101010101010101FFFF</BinCode>
+      <BinCode>FFFF0101010101010101010101010101010101FFFF</BinCode>
+      <BinCode>FFFFFF010101010101010101010101010102FFFFFF</BinCode>
+      <BinCode>FFFFFFFF01010101010101010103010101FFFFFFFF</BinCode>
+      <BinCode>FFFFFFFFFFFF010101010201050101FFFFFFFFFFFF</BinCode>
+      <BinCode>FFFFFFFFFFFFFFFFFF030101FFFFFFFFFFFFFFFFFF</BinCode>
+    </BinCodeMap></Overlay>
+  </SubstrateMap></SubstrateMaps>
+</MapData>

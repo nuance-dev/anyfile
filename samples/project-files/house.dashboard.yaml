@@ -1,0 +1,37 @@
+title: Home
+views:
+  - title: Downstairs
+    path: downstairs
+    badges:
+      - sensor.outside_temperature
+      - binary_sensor.front_door
+    cards:
+      - type: thermostat
+        entity: climate.living_room
+      - type: entities
+        title: Lights
+        entities:
+          - light.porch
+          - light.kitchen
+          - entity: light.hall
+            name: Hallway
+      - type: horizontal-stack
+        cards:
+          - type: button
+            entity: scene.evening
+          - type: button
+            entity: scene.film
+            name: Film
+      - type: markdown
+        title: Bins
+        content: "**Paper** on Tuesday, glass on Friday."
+      - type: history-graph
+        title: Power today
+        entities: [sensor.washer_power, sensor.house_power]
+  - title: Upstairs
+    path: upstairs
+    cards:
+      - type: weather-forecast
+        entity: weather.home
+      - type: tile
+        entity: cover.bedroom_blind

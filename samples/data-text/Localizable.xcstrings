@@ -1,0 +1,36 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Add a plant" : {
+      "comment" : "Button at the top of the list",
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Pflanze hinzufügen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Añadir una planta" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "植物を追加" } }
+      }
+    },
+    "Water today" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Heute gießen" } },
+        "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Regar hoy" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "今日の水やり" } }
+      }
+    },
+    "%lld plants" : {
+      "comment" : "Number of plants in a room",
+      "localizations" : {
+        "en" : { "variations" : { "plural" : { "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld plant" } }, "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld plants" } } } } },
+        "de" : { "variations" : { "plural" : { "one" : { "stringUnit" : { "state" : "translated", "value" : "%lld Pflanze" } }, "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld Pflanzen" } } } } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "植物 %lld 点" } }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Einstellungen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ajustes" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "設定" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -1,0 +1,117 @@
+[
+ {
+  "title": "Sourdough at altitude",
+  "create_time": 1.0,
+  "update_time": 2.0,
+  "mapping": {
+   "r": {
+    "id": "r",
+    "message": null,
+    "parent": null,
+    "children": [
+     "a"
+    ]
+   },
+   "a": {
+    "id": "a",
+    "message": {
+     "id": "a",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791032400.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "My bread rises too fast in the mountains. What should I change?"
+      ]
+     },
+     "status": "finished_successfully",
+     "metadata": {},
+     "recipient": "all"
+    },
+    "parent": "r",
+    "children": [
+     "b"
+    ]
+   },
+   "b": {
+    "id": "b",
+    "message": {
+     "id": "b",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791032460.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "At altitude the air pushes back less, so gas expands more. Three changes help:\n\n1. Use **a quarter less starter**\n2. Shorten the first rise, and judge it by size and not by the clock\n3. Add a little more water, since flour dries out up there\n\n| Height | Starter | Water |\n|---|---|---|\n| 500 m | 100 g | 350 g |\n| 1500 m | 80 g | 365 g |\n| 2500 m | 70 g | 380 g |"
+      ]
+     },
+     "status": "finished_successfully",
+     "metadata": {},
+     "recipient": "all"
+    },
+    "parent": "a",
+    "children": [
+     "c"
+    ]
+   },
+   "c": {
+    "id": "c",
+    "message": {
+     "id": "c",
+     "author": {
+      "role": "user",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791032520.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "And the oven?"
+      ]
+     },
+     "status": "finished_successfully",
+     "metadata": {},
+     "recipient": "all"
+    },
+    "parent": "b",
+    "children": [
+     "d"
+    ]
+   },
+   "d": {
+    "id": "d",
+    "message": {
+     "id": "d",
+     "author": {
+      "role": "assistant",
+      "name": null,
+      "metadata": {}
+     },
+     "create_time": 1791032580.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "About 10 degrees hotter, for a few minutes less. A small function, if you like to be exact:\n\n```python\ndef oven(height_m):\n    return 230 + 6 * height_m / 1000\n```"
+      ]
+     },
+     "status": "finished_successfully",
+     "metadata": {},
+     "recipient": "all"
+    },
+    "parent": "c",
+    "children": []
+   }
+  },
+  "current_node": "d",
+  "conversation_id": "x"
+ }
+]

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<application xmlns="http://wadl.dev.java.net/2009/02" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <doc title="Tides">High and low water for every harbour on the coast.</doc>
+  <resources base="https://api.tide.example/v2/">
+    <resource path="harbours">
+      <method name="GET" id="listHarbours">
+        <doc>Every harbour, nearest first when a place is given.</doc>
+        <request>
+          <param name="near" style="query" type="xs:string"><doc>A place, as latitude and longitude</doc></param>
+          <param name="limit" style="query" type="xs:int" default="20"/>
+        </request>
+        <response status="200"><representation mediaType="application/json"/></response>
+      </method>
+      <resource path="{id}">
+        <param name="id" style="template" type="xs:string" required="true"/>
+        <method name="GET" id="oneHarbour">
+          <response status="200"><representation mediaType="application/json"/></response>
+          <response status="404"><doc>Nobody has heard of it</doc></response>
+        </method>
+        <resource path="marks">
+          <method name="POST" id="addMark">
+            <request><representation mediaType="application/json"/></request>
+            <response status="201"><representation mediaType="application/json"/></response>
+          </method>
+        </resource>
+      </resource>
+    </resource>
+  </resources>
+</application>

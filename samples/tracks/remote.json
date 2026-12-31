@@ -1,0 +1,18 @@
+[
+  {"file": "sample.ulg", "url": "https://raw.githubusercontent.com/PX4/pyulog/main/test/sample.ulg", "license": "BSD-3-Clause"},
+  {"file": "sample_appended.ulg", "url": "https://raw.githubusercontent.com/PX4/pyulog/main/test/sample_appended.ulg", "license": "BSD-3-Clause"},
+  {"file": "sample_params.ulg", "url": "https://raw.githubusercontent.com/PX4/pyulog/main/test/sample_logging_tagged_and_default_params.ulg", "license": "BSD-3-Clause"},
+  {"file": "triathlon.fit", "url": "https://raw.githubusercontent.com/dtcooper/python-fitparse/master/tests/files/activity-large-fenxi2-multisport.fit", "license": "MIT"},
+  {"file": "edge-500.fit", "url": "https://raw.githubusercontent.com/dtcooper/python-fitparse/master/tests/files/garmin-edge-500-activity.fit", "license": "MIT"},
+  {"file": "aat.igc", "url": "https://raw.githubusercontent.com/glidergeek/opensoar/master/tests/igc_files/aat_completed.igc", "license": "MIT"},
+  {"file": "aat-with-task.igc", "url": "https://raw.githubusercontent.com/glidergeek/opensoar/master/tests/igc_files/aat_strepla.igc", "license": "MIT"},
+  {"file": "aerofiles.cup", "url": "https://raw.githubusercontent.com/Turbo87/aerofiles/master/tests/seeyou/data/simple.cup", "license": "MIT"},
+  {"file": "winpilot-openair.txt", "url": "https://raw.githubusercontent.com/Turbo87/aerofiles/master/tests/openair/data/sample.txt", "license": "not stated for the text itself"},
+  {"file": "ships.nmea", "url": "https://raw.githubusercontent.com/M0r13n/pyais/master/tests/nmea-sample", "license": "MIT"},
+  {"file": "SampleDivesV2.ssrf", "url": "https://raw.githubusercontent.com/subsurface/subsurface/master/dives/SampleDivesV2.ssrf", "license": "GPL-2.0 project, only fetched for tests"},
+  {"file": "abitofeverything.ssrf", "url": "https://raw.githubusercontent.com/subsurface/subsurface/master/dives/abitofeverything.ssrf", "license": "GPL-2.0 project, only fetched for tests"},
+  {"file": "DL7.zxu", "url": "https://raw.githubusercontent.com/subsurface/subsurface/master/dives/DL7.zxu", "license": "GPL-2.0 project, only fetched for tests"},
+  {"file": "boston.gtfs.zip", "url": "https://cdn.mbta.com/MBTA_GTFS.zip", "license": "MassDOT developers licence, only fetched for tests"},
+  {"file": "boston-now.pb", "url": "https://cdn.mbta.com/realtime/VehiclePositions.pb", "license": "MassDOT developers licence, only fetched for tests"},
+  {"file": "new-york-bikes.json", "url": "https://gbfs.citibikenyc.com/gbfs/en/station_information.json", "license": "Citi Bike data licence, only fetched for tests"}
+]

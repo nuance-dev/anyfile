@@ -1,0 +1,23 @@
+-- A table of temperatures
+include std/console.e
+
+constant LOW = -20, HIGH = 40, STEP = 10
+
+function to_fahrenheit(atom c)
+    return c * 9 / 5 + 32
+end function
+
+procedure table()
+    puts(1, "Celsius  Fahrenheit\n")
+    for c = LOW to HIGH by STEP do
+        printf(1, "%7d  %10.1f\n", {c, to_fahrenheit(c)})
+    end for
+end procedure
+
+sequence name = prompt_string("Your name? ")
+if length(name) = 0 then
+    name = "stranger"
+end if
+
+printf(1, "Hello, %s.\n\n", {name})
+table()

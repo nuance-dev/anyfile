@@ -1,0 +1,17 @@
+include_rules
+
+CFLAGS += -std=c17 -Wall -O2
+CFLAGS += -I$(TOP)/include
+
+ifeq (@(TUP_PLATFORM),macosx)
+LDFLAGS += -framework CoreGraphics
+else
+LDFLAGS += -lcairo -lm
+endif
+
+!cc = |> ^ CC %f^ gcc $(CFLAGS) -c %f -o %o |> %B.o
+!ld = |> ^ LINK %o^ gcc %f $(LDFLAGS) -o %o |>
+
+: colours.txt |> python3 tools/colours.py %f > %o |> colours.h
+: foreach src/*.c | colours.h |> !cc |> {objs}
+: {objs} |> !ld |> orrery

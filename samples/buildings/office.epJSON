@@ -1,0 +1,1681 @@
+{
+ "Version": {
+  "Version 1": {
+   "version_identifier": "27.1"
+  }
+ },
+ "Building": {
+  "Ref Bldg Medium Office New2004_v1.3_5.0": {
+   "north_axis": 0.0,
+   "terrain": "City"
+  }
+ },
+ "Construction": {
+  "Steel Frame Non-res Ext Wall": {
+   "outside_layer": "Wood Siding",
+   "layer_2": "Steel Frame NonRes Wall Insulation",
+   "layer_3": "1/2IN Gypsum"
+  },
+  "IEAD Non-res Roof": {
+   "outside_layer": "Roof Membrane",
+   "layer_2": "IEAD NonRes Roof Insulation",
+   "layer_3": "Metal Decking"
+  },
+  "ext-slab": {
+   "outside_layer": "HW CONCRETE",
+   "layer_2": "CP02 CARPET PAD"
+  },
+  "int-walls": {
+   "outside_layer": "1/2IN Gypsum",
+   "layer_2": "1/2IN Gypsum"
+  },
+  "INT-FLOOR-TOPSIDE": {
+   "outside_layer": "MAT-CC05 4 HW CONCRETE",
+   "layer_2": "CP02 CARPET PAD"
+  },
+  "INT-FLOOR-UNDERSIDE": {
+   "outside_layer": "CP02 CARPET PAD",
+   "layer_2": "MAT-CC05 4 HW CONCRETE"
+  },
+  "Window Non-res Fixed": {
+   "outside_layer": "NonRes Fixed Assembly Window"
+  },
+  "DropCeiling": {
+   "outside_layer": "Std AC02"
+  },
+  "InteriorFurnishings": {
+   "outside_layer": "Std Wood 6inch"
+  }
+ },
+ "Material": {
+  "Steel Frame NonRes Wall Insulation": {
+   "roughness": "MediumRough",
+   "thickness": 0.0870564552646045,
+   "conductivity": 0.049,
+   "density": 265.0,
+   "specific_heat": 836.8,
+   "thermal_absorptance": 0.9,
+   "solar_absorptance": 0.7,
+   "visible_absorptance": 0.7
+  },
+  "IEAD NonRes Roof Insulation": {
+   "roughness": "MediumRough",
+   "thickness": 0.127338688569477,
+   "conductivity": 0.049,
+   "density": 265.0,
+   "specific_heat": 836.8,
+   "thermal_absorptance": 0.9,
+   "solar_absorptance": 0.7,
+   "visible_absorptance": 0.7
+  },
+  "Std Wood 6inch": {
+   "roughness": "MediumSmooth",
+   "thickness": 0.15,
+   "conductivity": 0.12,
+   "density": 540.0,
+   "specific_heat": 1210.0,
+   "thermal_absorptance": 0.9,
+   "solar_absorptance": 0.7,
+   "visible_absorptance": 0.7
+  },
+  "Wood Siding": {
+   "roughness": "MediumSmooth",
+   "thickness": 0.01,
+   "conductivity": 0.11,
+   "density": 544.62,
+   "specific_heat": 1210.0,
+   "thermal_absorptance": 0.9,
+   "solar_absorptance": 0.78,
+   "visible_absorptance": 0.78
+  },
+  "1/2IN Gypsum": {
+   "roughness": "Smooth",
+   "thickness": 0.0127,
+   "conductivity": 0.16,
+   "density": 784.9,
+   "specific_heat": 830.0,
+   "thermal_absorptance": 0.9,
+   "solar_absorptance": 0.92,
+   "visible_absorptance": 0.92
+  },
+  "1IN Stucco": {
+   "roughness": "Smooth",
+   "thickness": 0.0253,
+   "conductivity": 0.6918,
+   "density": 1858.0,
+   "specific_heat": 837.0,
+   "thermal_absorptance": 0.9,
+   "solar_absorptance": 0.92,
+   "visible_absorptance": 0.92
+  },
+  "8IN CONCRETE HW": {
+   "roughness": "Rough",
+   "thickness": 0.2032,
+   "conductivity": 1.311,
+   "density": 2240.0,
+   "specific_heat": 836.8,
+   "thermal_absorptance": 0.9,
+   "solar_absorptance": 0.7,
+   "visible_absorptance": 0.7
+  },
+  "Metal Siding": {
+   "roughness": "Smooth",
+   "thickness": 0.0015,
+   "conductivity": 44.96,
+   "density": 7688.86,
+   "specific_heat": 410.0,
+   "thermal_absorptance": 0.9,
+   "solar_absorptance": 0.2,
+   "visible_absorptance": 0.2
+  },
+  "HW CONCRETE": {
+   "roughness": "Rough",
+   "thickness": 0.1016,
+   "conductivity": 1.311,
+   "density": 2240.0,
+   "specific_heat": 836.8,
+   "thermal_absorptance": 0.9,
+   "solar_absorptance": 0.7,
+   "visible_absorptance": 0.7
+  },
+  "Roof Membrane": {
+   "roughness": "VeryRough",
+   "thickness": 0.0095,
+   "conductivity": 0.16,
+   "density": 1121.29,
+   "specific_heat": 1460.0,
+   "thermal_absorptance": 0.9,
+   "solar_absorptance": 0.7,
+   "visible_absorptance": 0.7
+  },
+  "Metal Decking": {
+   "roughness": "MediumSmooth",
+   "thickness": 0.0015,
+   "conductivity": 45.006,
+   "density": 7680.0,
+   "specific_heat": 418.4,
+   "thermal_absorptance": 0.9,
+   "solar_absorptance": 0.7,
+   "visible_absorptance": 0.3
+  },
+  "Metal Roofing": {
+   "roughness": "MediumSmooth",
+   "thickness": 0.0015,
+   "conductivity": 45.006,
+   "density": 7680.0,
+   "specific_heat": 418.4,
+   "thermal_absorptance": 0.9,
+   "solar_absorptance": 0.7,
+   "visible_absorptance": 0.3
+  },
+  "MAT-CC05 4 HW CONCRETE": {
+   "roughness": "Rough",
+   "thickness": 0.1016,
+   "conductivity": 1.311,
+   "density": 2240.0,
+   "specific_heat": 836.8,
+   "thermal_absorptance": 0.9,
+   "solar_absorptance": 0.7,
+   "visible_absorptance": 0.7
+  },
+  "Std AC02": {
+   "roughness": "MediumSmooth",
+   "thickness": 0.0127,
+   "conductivity": 0.057,
+   "density": 288.0,
+   "specific_heat": 1339.0,
+   "thermal_absorptance": 0.9,
+   "solar_absorptance": 0.7,
+   "visible_absorptance": 0.2
+  }
+ },
+ "Zone": {
+  "Core_bottom": {
+   "direction_of_relative_north": 0.0,
+   "x_origin": 0.0,
+   "y_origin": 0.0,
+   "z_origin": 0.0
+  },
+  "Core_mid": {
+   "direction_of_relative_north": 0.0,
+   "x_origin": 0.0,
+   "y_origin": 0.0,
+   "z_origin": 0.0
+  },
+  "Core_top": {
+   "direction_of_relative_north": 0.0,
+   "x_origin": 0.0,
+   "y_origin": 0.0,
+   "z_origin": 0.0
+  },
+  "FirstFloor_Plenum": {
+   "direction_of_relative_north": 0.0,
+   "x_origin": 0.0,
+   "y_origin": 0.0,
+   "z_origin": 0.0
+  },
+  "MidFloor_Plenum": {
+   "direction_of_relative_north": 0.0,
+   "x_origin": 0.0,
+   "y_origin": 0.0,
+   "z_origin": 0.0
+  },
+  "Perimeter_bot_ZN_1": {
+   "direction_of_relative_north": 0.0,
+   "x_origin": 0.0,
+   "y_origin": 0.0,
+   "z_origin": 0.0
+  },
+  "Perimeter_bot_ZN_2": {
+   "direction_of_relative_north": 0.0,
+   "x_origin": 0.0,
+   "y_origin": 0.0,
+   "z_origin": 0.0
+  },
+  "Perimeter_bot_ZN_3": {
+   "direction_of_relative_north": 0.0,
+   "x_origin": 0.0,
+   "y_origin": 0.0,
+   "z_origin": 0.0
+  },
+  "Perimeter_bot_ZN_4": {
+   "direction_of_relative_north": 0.0,
+   "x_origin": 0.0,
+   "y_origin": 0.0,
+   "z_origin": 0.0
+  },
+  "Perimeter_mid_ZN_1": {
+   "direction_of_relative_north": 0.0,
+   "x_origin": 0.0,
+   "y_origin": 0.0,
+   "z_origin": 0.0
+  },
+  "Perimeter_mid_ZN_2": {
+   "direction_of_relative_north": 0.0,
+   "x_origin": 0.0,
+   "y_origin": 0.0,
+   "z_origin": 0.0
+  },
+  "Perimeter_mid_ZN_3": {
+   "direction_of_relative_north": 0.0,
+   "x_origin": 0.0,
+   "y_origin": 0.0,
+   "z_origin": 0.0
+  },
+  "Perimeter_mid_ZN_4": {
+   "direction_of_relative_north": 0.0,
+   "x_origin": 0.0,
+   "y_origin": 0.0,
+   "z_origin": 0.0
+  },
+  "Perimeter_top_ZN_1": {
+   "direction_of_relative_north": 0.0,
+   "x_origin": 0.0,
+   "y_origin": 0.0,
+   "z_origin": 0.0
+  },
+  "Perimeter_top_ZN_2": {
+   "direction_of_relative_north": 0.0,
+   "x_origin": 0.0,
+   "y_origin": 0.0,
+   "z_origin": 0.0
+  },
+  "Perimeter_top_ZN_3": {
+   "direction_of_relative_north": 0.0,
+   "x_origin": 0.0,
+   "y_origin": 0.0,
+   "z_origin": 0.0
+  },
+  "Perimeter_top_ZN_4": {
+   "direction_of_relative_north": 0.0,
+   "x_origin": 0.0,
+   "y_origin": 0.0,
+   "z_origin": 0.0
+  },
+  "TopFloor_Plenum": {
+   "direction_of_relative_north": 0.0,
+   "x_origin": 0.0,
+   "y_origin": 0.0,
+   "z_origin": 0.0
+  }
+ },
+ "BuildingSurface:Detailed": {
+  "Building_Roof": {
+   "surface_type": "Roof",
+   "construction_name": "IEAD Non-res Roof",
+   "zone_name": "TopFloor_Plenum",
+   "outside_boundary_condition": "Outdoors",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 11.8872 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 11.8872 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 11.8872 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 11.8872 }
+   ]
+  },
+  "Core_bot_ZN_5_Floor": {
+   "surface_type": "Floor",
+   "construction_name": "ext-slab",
+   "zone_name": "Core_bottom",
+   "outside_boundary_condition": "Ground",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 0.0 }
+   ]
+  },
+  "Core_bot_ZN_5_Wall_East": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Core_bottom",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "Core_bot_ZN_5_Wall_North": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Core_bottom",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "Core_bot_ZN_5_Wall_South": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Core_bottom",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "Core_bot_ZN_5_Wall_West": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Core_bottom",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "Core_bottom_ceiling": {
+   "surface_type": "Ceiling",
+   "construction_name": "DropCeiling",
+   "zone_name": "Core_bottom",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "Core_mid_ZN_5_Floor": {
+   "surface_type": "Floor",
+   "construction_name": "INT-FLOOR-TOPSIDE",
+   "zone_name": "Core_mid",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 3.9624 }
+   ]
+  },
+  "Core_mid_ZN_5_Wall_East": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Core_mid",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Core_mid_ZN_5_Wall_North": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Core_mid",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Core_mid_ZN_5_Wall_South": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Core_mid",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Core_mid_ZN_5_Wall_West": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Core_mid",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Core_mid_ceiling": {
+   "surface_type": "Ceiling",
+   "construction_name": "DropCeiling",
+   "zone_name": "Core_mid",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Core_top_ZN_5_Ceiling": {
+   "surface_type": "Ceiling",
+   "construction_name": "DropCeiling",
+   "zone_name": "Core_top",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "Core_top_ZN_5_Floor": {
+   "surface_type": "Floor",
+   "construction_name": "INT-FLOOR-TOPSIDE",
+   "zone_name": "Core_top",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 7.9248 }
+   ]
+  },
+  "Core_top_ZN_5_Wall_East": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Core_top",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "Core_top_ZN_5_Wall_North": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Core_top",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "Core_top_ZN_5_Wall_South": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Core_top",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "Core_top_ZN_5_Wall_West": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Core_top",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "FirstFloor_Plenum_Ceiling_1": {
+   "surface_type": "Ceiling",
+   "construction_name": "INT-FLOOR-UNDERSIDE",
+   "zone_name": "FirstFloor_Plenum",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 3.9624 }
+   ]
+  },
+  "FirstFloor_Plenum_Ceiling_2": {
+   "surface_type": "Ceiling",
+   "construction_name": "INT-FLOOR-UNDERSIDE",
+   "zone_name": "FirstFloor_Plenum",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 3.9624 }
+   ]
+  },
+  "FirstFloor_Plenum_Ceiling_3": {
+   "surface_type": "Ceiling",
+   "construction_name": "INT-FLOOR-UNDERSIDE",
+   "zone_name": "FirstFloor_Plenum",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 3.9624 }
+   ]
+  },
+  "FirstFloor_Plenum_Ceiling_4": {
+   "surface_type": "Ceiling",
+   "construction_name": "INT-FLOOR-UNDERSIDE",
+   "zone_name": "FirstFloor_Plenum",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 3.9624 }
+   ]
+  },
+  "FirstFloor_Plenum_Ceiling_5": {
+   "surface_type": "Ceiling",
+   "construction_name": "INT-FLOOR-UNDERSIDE",
+   "zone_name": "FirstFloor_Plenum",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 3.9624 }
+   ]
+  },
+  "FirstFloor_Plenum_Floor_1": {
+   "surface_type": "Floor",
+   "construction_name": "DropCeiling",
+   "zone_name": "FirstFloor_Plenum",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "FirstFloor_Plenum_Floor_2": {
+   "surface_type": "Floor",
+   "construction_name": "DropCeiling",
+   "zone_name": "FirstFloor_Plenum",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "FirstFloor_Plenum_Floor_3": {
+   "surface_type": "Floor",
+   "construction_name": "DropCeiling",
+   "zone_name": "FirstFloor_Plenum",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "FirstFloor_Plenum_Floor_4": {
+   "surface_type": "Floor",
+   "construction_name": "DropCeiling",
+   "zone_name": "FirstFloor_Plenum",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "FirstFloor_Plenum_Floor_5": {
+   "surface_type": "Floor",
+   "construction_name": "DropCeiling",
+   "zone_name": "FirstFloor_Plenum",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "MidFloor_Plenum_Ceiling_1": {
+   "surface_type": "Ceiling",
+   "construction_name": "INT-FLOOR-UNDERSIDE",
+   "zone_name": "MidFloor_Plenum",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 7.9248 }
+   ]
+  },
+  "MidFloor_Plenum_Ceiling_2": {
+   "surface_type": "Ceiling",
+   "construction_name": "INT-FLOOR-UNDERSIDE",
+   "zone_name": "MidFloor_Plenum",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 7.9248 }
+   ]
+  },
+  "MidFloor_Plenum_Ceiling_3": {
+   "surface_type": "Ceiling",
+   "construction_name": "INT-FLOOR-UNDERSIDE",
+   "zone_name": "MidFloor_Plenum",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 7.9248 }
+   ]
+  },
+  "MidFloor_Plenum_Ceiling_4": {
+   "surface_type": "Ceiling",
+   "construction_name": "INT-FLOOR-UNDERSIDE",
+   "zone_name": "MidFloor_Plenum",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 7.9248 }
+   ]
+  },
+  "MidFloor_Plenum_Ceiling_5": {
+   "surface_type": "Ceiling",
+   "construction_name": "INT-FLOOR-UNDERSIDE",
+   "zone_name": "MidFloor_Plenum",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 7.9248 }
+   ]
+  },
+  "MidFloor_Plenum_Floor_1": {
+   "surface_type": "Floor",
+   "construction_name": "DropCeiling",
+   "zone_name": "MidFloor_Plenum",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "MidFloor_Plenum_Floor_2": {
+   "surface_type": "Floor",
+   "construction_name": "DropCeiling",
+   "zone_name": "MidFloor_Plenum",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "MidFloor_Plenum_Floor_3": {
+   "surface_type": "Floor",
+   "construction_name": "DropCeiling",
+   "zone_name": "MidFloor_Plenum",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "MidFloor_Plenum_Floor_4": {
+   "surface_type": "Floor",
+   "construction_name": "DropCeiling",
+   "zone_name": "MidFloor_Plenum",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "MidFloor_Plenum_Floor_5": {
+   "surface_type": "Floor",
+   "construction_name": "DropCeiling",
+   "zone_name": "MidFloor_Plenum",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Perimeter_bot_Plenum_Wall_East": {
+   "surface_type": "Wall",
+   "construction_name": "Steel Frame Non-res Ext Wall",
+   "zone_name": "FirstFloor_Plenum",
+   "outside_boundary_condition": "Outdoors",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 3.9624 }
+   ]
+  },
+  "Perimeter_bot_Plenum_Wall_North": {
+   "surface_type": "Wall",
+   "construction_name": "Steel Frame Non-res Ext Wall",
+   "zone_name": "FirstFloor_Plenum",
+   "outside_boundary_condition": "Outdoors",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 3.9624 }
+   ]
+  },
+  "Perimeter_bot_Plenum_Wall_South": {
+   "surface_type": "Wall",
+   "construction_name": "Steel Frame Non-res Ext Wall",
+   "zone_name": "FirstFloor_Plenum",
+   "outside_boundary_condition": "Outdoors",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 3.9624 }
+   ]
+  },
+  "Perimeter_bot_Plenum_Wall_West": {
+   "surface_type": "Wall",
+   "construction_name": "Steel Frame Non-res Ext Wall",
+   "zone_name": "FirstFloor_Plenum",
+   "outside_boundary_condition": "Outdoors",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 3.9624 }
+   ]
+  },
+  "Perimeter_bot_ZN_1_Ceiling": {
+   "surface_type": "Ceiling",
+   "construction_name": "DropCeiling",
+   "zone_name": "Perimeter_bot_ZN_1",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "Perimeter_bot_ZN_1_Floor": {
+   "surface_type": "Floor",
+   "construction_name": "ext-slab",
+   "zone_name": "Perimeter_bot_ZN_1",
+   "outside_boundary_condition": "Ground",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 0.0 }
+   ]
+  },
+  "Perimeter_bot_ZN_1_Wall_East": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_bot_ZN_1",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "Perimeter_bot_ZN_1_Wall_North": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_bot_ZN_1",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "Perimeter_bot_ZN_1_Wall_South": {
+   "surface_type": "Wall",
+   "construction_name": "Steel Frame Non-res Ext Wall",
+   "zone_name": "Perimeter_bot_ZN_1",
+   "outside_boundary_condition": "Outdoors",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "Perimeter_bot_ZN_1_Wall_West": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_bot_ZN_1",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "Perimeter_bot_ZN_2_Ceiling": {
+   "surface_type": "Ceiling",
+   "construction_name": "DropCeiling",
+   "zone_name": "Perimeter_bot_ZN_2",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "Perimeter_bot_ZN_2_Floor": {
+   "surface_type": "Floor",
+   "construction_name": "ext-slab",
+   "zone_name": "Perimeter_bot_ZN_2",
+   "outside_boundary_condition": "Ground",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 0.0 }
+   ]
+  },
+  "Perimeter_bot_ZN_2_Wall_East": {
+   "surface_type": "Wall",
+   "construction_name": "Steel Frame Non-res Ext Wall",
+   "zone_name": "Perimeter_bot_ZN_2",
+   "outside_boundary_condition": "Outdoors",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "Perimeter_bot_ZN_2_Wall_North": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_bot_ZN_2",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "Perimeter_bot_ZN_2_Wall_South": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_bot_ZN_2",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "Perimeter_bot_ZN_2_Wall_West": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_bot_ZN_2",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "Perimeter_bot_ZN_3_Ceililng": {
+   "surface_type": "Ceiling",
+   "construction_name": "DropCeiling",
+   "zone_name": "Perimeter_bot_ZN_3",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "Perimeter_bot_ZN_3_Floor": {
+   "surface_type": "Floor",
+   "construction_name": "ext-slab",
+   "zone_name": "Perimeter_bot_ZN_3",
+   "outside_boundary_condition": "Ground",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 0.0 }
+   ]
+  },
+  "Perimeter_bot_ZN_3_Wall_East": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_bot_ZN_3",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "Perimeter_bot_ZN_3_Wall_North": {
+   "surface_type": "Wall",
+   "construction_name": "Steel Frame Non-res Ext Wall",
+   "zone_name": "Perimeter_bot_ZN_3",
+   "outside_boundary_condition": "Outdoors",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "Perimeter_bot_ZN_3_Wall_South": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_bot_ZN_3",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "Perimeter_bot_ZN_3_Wall_West": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_bot_ZN_3",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "Perimeter_bot_ZN_4_Ceiling": {
+   "surface_type": "Ceiling",
+   "construction_name": "DropCeiling",
+   "zone_name": "Perimeter_bot_ZN_4",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "Perimeter_bot_ZN_4_Floor": {
+   "surface_type": "Floor",
+   "construction_name": "ext-slab",
+   "zone_name": "Perimeter_bot_ZN_4",
+   "outside_boundary_condition": "Ground",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 0.0 }
+   ]
+  },
+  "Perimeter_bot_ZN_4_Wall_East": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_bot_ZN_4",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "Perimeter_bot_ZN_4_Wall_North": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_bot_ZN_4",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "Perimeter_bot_ZN_4_Wall_South": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_bot_ZN_4",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "Perimeter_bot_ZN_4_Wall_West": {
+   "surface_type": "Wall",
+   "construction_name": "Steel Frame Non-res Ext Wall",
+   "zone_name": "Perimeter_bot_ZN_4",
+   "outside_boundary_condition": "Outdoors",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 2.7432 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 0.0 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 2.7432 }
+   ]
+  },
+  "Perimeter_mid_Plenum_Wall_East": {
+   "surface_type": "Wall",
+   "construction_name": "Steel Frame Non-res Ext Wall",
+   "zone_name": "MidFloor_Plenum",
+   "outside_boundary_condition": "Outdoors",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 7.9248 }
+   ]
+  },
+  "Perimeter_mid_Plenum_Wall_North": {
+   "surface_type": "Wall",
+   "construction_name": "Steel Frame Non-res Ext Wall",
+   "zone_name": "MidFloor_Plenum",
+   "outside_boundary_condition": "Outdoors",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 7.9248 }
+   ]
+  },
+  "Perimeter_mid_Plenum_Wall_South": {
+   "surface_type": "Wall",
+   "construction_name": "Steel Frame Non-res Ext Wall",
+   "zone_name": "MidFloor_Plenum",
+   "outside_boundary_condition": "Outdoors",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 7.9248 }
+   ]
+  },
+  "Perimeter_mid_Plenum_Wall_West": {
+   "surface_type": "Wall",
+   "construction_name": "Steel Frame Non-res Ext Wall",
+   "zone_name": "MidFloor_Plenum",
+   "outside_boundary_condition": "Outdoors",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 7.9248 }
+   ]
+  },
+  "Perimeter_mid_ZN_1_Ceiling": {
+   "surface_type": "Ceiling",
+   "construction_name": "DropCeiling",
+   "zone_name": "Perimeter_mid_ZN_1",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Perimeter_mid_ZN_1_Floor": {
+   "surface_type": "Floor",
+   "construction_name": "INT-FLOOR-TOPSIDE",
+   "zone_name": "Perimeter_mid_ZN_1",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 3.9624 }
+   ]
+  },
+  "Perimeter_mid_ZN_1_Wall_East": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_mid_ZN_1",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Perimeter_mid_ZN_1_Wall_North": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_mid_ZN_1",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Perimeter_mid_ZN_1_Wall_South": {
+   "surface_type": "Wall",
+   "construction_name": "Steel Frame Non-res Ext Wall",
+   "zone_name": "Perimeter_mid_ZN_1",
+   "outside_boundary_condition": "Outdoors",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Perimeter_mid_ZN_1_Wall_West": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_mid_ZN_1",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Perimeter_mid_ZN_2_Ceiling": {
+   "surface_type": "Ceiling",
+   "construction_name": "DropCeiling",
+   "zone_name": "Perimeter_mid_ZN_2",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Perimeter_mid_ZN_2_Floor": {
+   "surface_type": "Floor",
+   "construction_name": "INT-FLOOR-TOPSIDE",
+   "zone_name": "Perimeter_mid_ZN_2",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 3.9624 }
+   ]
+  },
+  "Perimeter_mid_ZN_2_Wall_East": {
+   "surface_type": "Wall",
+   "construction_name": "Steel Frame Non-res Ext Wall",
+   "zone_name": "Perimeter_mid_ZN_2",
+   "outside_boundary_condition": "Outdoors",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Perimeter_mid_ZN_2_Wall_North": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_mid_ZN_2",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Perimeter_mid_ZN_2_Wall_South": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_mid_ZN_2",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Perimeter_mid_ZN_2_Wall_West": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_mid_ZN_2",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Perimeter_mid_ZN_3_Ceiling": {
+   "surface_type": "Ceiling",
+   "construction_name": "DropCeiling",
+   "zone_name": "Perimeter_mid_ZN_3",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Perimeter_mid_ZN_3_Floor": {
+   "surface_type": "Floor",
+   "construction_name": "INT-FLOOR-TOPSIDE",
+   "zone_name": "Perimeter_mid_ZN_3",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 3.9624 }
+   ]
+  },
+  "Perimeter_mid_ZN_3_Wall_East": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_mid_ZN_3",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Perimeter_mid_ZN_3_Wall_North": {
+   "surface_type": "Wall",
+   "construction_name": "Steel Frame Non-res Ext Wall",
+   "zone_name": "Perimeter_mid_ZN_3",
+   "outside_boundary_condition": "Outdoors",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Perimeter_mid_ZN_3_Wall_South": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_mid_ZN_3",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Perimeter_mid_ZN_3_Wall_West": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_mid_ZN_3",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Perimeter_mid_ZN_4_Ceiling": {
+   "surface_type": "Ceiling",
+   "construction_name": "DropCeiling",
+   "zone_name": "Perimeter_mid_ZN_4",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Perimeter_mid_ZN_4_Floor": {
+   "surface_type": "Floor",
+   "construction_name": "INT-FLOOR-TOPSIDE",
+   "zone_name": "Perimeter_mid_ZN_4",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 3.9624 }
+   ]
+  },
+  "Perimeter_mid_ZN_4_Wall_East": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_mid_ZN_4",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Perimeter_mid_ZN_4_Wall_North": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_mid_ZN_4",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Perimeter_mid_ZN_4_Wall_South": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_mid_ZN_4",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Perimeter_mid_ZN_4_Wall_West": {
+   "surface_type": "Wall",
+   "construction_name": "Steel Frame Non-res Ext Wall",
+   "zone_name": "Perimeter_mid_ZN_4",
+   "outside_boundary_condition": "Outdoors",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 6.7056 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 3.9624 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 6.7056 }
+   ]
+  },
+  "Perimeter_top_Plenum_Wall_East": {
+   "surface_type": "Wall",
+   "construction_name": "Steel Frame Non-res Ext Wall",
+   "zone_name": "TopFloor_Plenum",
+   "outside_boundary_condition": "Outdoors",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 11.8872 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 11.8872 }
+   ]
+  },
+  "Perimeter_top_Plenum_Wall_North": {
+   "surface_type": "Wall",
+   "construction_name": "Steel Frame Non-res Ext Wall",
+   "zone_name": "TopFloor_Plenum",
+   "outside_boundary_condition": "Outdoors",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 11.8872 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 11.8872 }
+   ]
+  },
+  "Perimeter_top_Plenum_Wall_South": {
+   "surface_type": "Wall",
+   "construction_name": "Steel Frame Non-res Ext Wall",
+   "zone_name": "TopFloor_Plenum",
+   "outside_boundary_condition": "Outdoors",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 11.8872 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 11.8872 }
+   ]
+  },
+  "Perimeter_top_Plenum_Wall_West": {
+   "surface_type": "Wall",
+   "construction_name": "Steel Frame Non-res Ext Wall",
+   "zone_name": "TopFloor_Plenum",
+   "outside_boundary_condition": "Outdoors",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 11.8872 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 11.8872 }
+   ]
+  },
+  "Perimeter_top_ZN_1_Ceiling": {
+   "surface_type": "Ceiling",
+   "construction_name": "DropCeiling",
+   "zone_name": "Perimeter_top_ZN_1",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "Perimeter_top_ZN_1_Floor": {
+   "surface_type": "Floor",
+   "construction_name": "INT-FLOOR-TOPSIDE",
+   "zone_name": "Perimeter_top_ZN_1",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 7.9248 }
+   ]
+  },
+  "Perimeter_top_ZN_1_Wall_East": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_top_ZN_1",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "Perimeter_top_ZN_1_Wall_North": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_top_ZN_1",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "Perimeter_top_ZN_1_Wall_South": {
+   "surface_type": "Wall",
+   "construction_name": "Steel Frame Non-res Ext Wall",
+   "zone_name": "Perimeter_top_ZN_1",
+   "outside_boundary_condition": "Outdoors",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "Perimeter_top_ZN_1_Wall_West": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_top_ZN_1",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "Perimeter_top_ZN_2_Ceiling": {
+   "surface_type": "Ceiling",
+   "construction_name": "DropCeiling",
+   "zone_name": "Perimeter_top_ZN_2",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "Perimeter_top_ZN_2_Floor": {
+   "surface_type": "Floor",
+   "construction_name": "INT-FLOOR-TOPSIDE",
+   "zone_name": "Perimeter_top_ZN_2",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 7.9248 }
+   ]
+  },
+  "Perimeter_top_ZN_2_Wall_East": {
+   "surface_type": "Wall",
+   "construction_name": "Steel Frame Non-res Ext Wall",
+   "zone_name": "Perimeter_top_ZN_2",
+   "outside_boundary_condition": "Outdoors",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "Perimeter_top_ZN_2_Wall_North": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_top_ZN_2",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "Perimeter_top_ZN_2_Wall_South": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_top_ZN_2",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "Perimeter_top_ZN_2_Wall_West": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_top_ZN_2",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "Perimeter_top_ZN_3_Ceiling": {
+   "surface_type": "Ceiling",
+   "construction_name": "DropCeiling",
+   "zone_name": "Perimeter_top_ZN_3",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "Perimeter_top_ZN_3_Floor": {
+   "surface_type": "Floor",
+   "construction_name": "INT-FLOOR-TOPSIDE",
+   "zone_name": "Perimeter_top_ZN_3",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 7.9248 }
+   ]
+  },
+  "Perimeter_top_ZN_3_Wall_East": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_top_ZN_3",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "Perimeter_top_ZN_3_Wall_North": {
+   "surface_type": "Wall",
+   "construction_name": "Steel Frame Non-res Ext Wall",
+   "zone_name": "Perimeter_top_ZN_3",
+   "outside_boundary_condition": "Outdoors",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "Perimeter_top_ZN_3_Wall_South": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_top_ZN_3",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "Perimeter_top_ZN_3_Wall_West": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_top_ZN_3",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "Perimeter_top_ZN_4_Ceiling": {
+   "surface_type": "Ceiling",
+   "construction_name": "DropCeiling",
+   "zone_name": "Perimeter_top_ZN_4",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "Perimeter_top_ZN_4_Floor": {
+   "surface_type": "Floor",
+   "construction_name": "INT-FLOOR-TOPSIDE",
+   "zone_name": "Perimeter_top_ZN_4",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 7.9248 }
+   ]
+  },
+  "Perimeter_top_ZN_4_Wall_East": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_top_ZN_4",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "Perimeter_top_ZN_4_Wall_North": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_top_ZN_4",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "Perimeter_top_ZN_4_Wall_South": {
+   "surface_type": "Wall",
+   "construction_name": "int-walls",
+   "zone_name": "Perimeter_top_ZN_4",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "Perimeter_top_ZN_4_Wall_West": {
+   "surface_type": "Wall",
+   "construction_name": "Steel Frame Non-res Ext Wall",
+   "zone_name": "Perimeter_top_ZN_4",
+   "outside_boundary_condition": "Outdoors",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 7.9248 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "TopFloor_Plenum_Floor_1": {
+   "surface_type": "Floor",
+   "construction_name": "DropCeiling",
+   "zone_name": "TopFloor_Plenum",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "TopFloor_Plenum_Floor_2": {
+   "surface_type": "Floor",
+   "construction_name": "DropCeiling",
+   "zone_name": "TopFloor_Plenum",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "TopFloor_Plenum_Floor_3": {
+   "surface_type": "Floor",
+   "construction_name": "DropCeiling",
+   "zone_name": "TopFloor_Plenum",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 49.911, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "TopFloor_Plenum_Floor_4": {
+   "surface_type": "Floor",
+   "construction_name": "DropCeiling",
+   "zone_name": "TopFloor_Plenum",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 0.0, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 0.0, "vertex_y_coordinate": 33.2738, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 10.668 }
+   ]
+  },
+  "TopFloor_Plenum_Floor_5": {
+   "surface_type": "Floor",
+   "construction_name": "DropCeiling",
+   "zone_name": "TopFloor_Plenum",
+   "outside_boundary_condition": "Surface",
+   "number_of_vertices": 4,
+   "vertices": [ { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 28.7006, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 45.3375, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 10.668 }, { "vertex_x_coordinate": 4.5732, "vertex_y_coordinate": 4.5732, "vertex_z_coordinate": 10.668 }
+   ]
+  }
+ },
+ "FenestrationSurface:Detailed": {
+  "Perimeter_bot_ZN_1_Wall_South_Window": {
+   "surface_type": "Window",
+   "construction_name": "Window Non-res Fixed",
+   "building_surface_name": "Perimeter_bot_ZN_1_Wall_South",
+   "number_of_vertices": 4,
+   "vertex_1_x_coordinate": 0.0,
+   "vertex_1_y_coordinate": 0.0,
+   "vertex_1_z_coordinate": 2.3293,
+   "vertex_2_x_coordinate": 0.0,
+   "vertex_2_y_coordinate": 0.0,
+   "vertex_2_z_coordinate": 1.0213,
+   "vertex_3_x_coordinate": 49.91,
+   "vertex_3_y_coordinate": 0.0,
+   "vertex_3_z_coordinate": 1.0213,
+   "vertex_4_x_coordinate": 49.91,
+   "vertex_4_y_coordinate": 0.0,
+   "vertex_4_z_coordinate": 2.3293
+  },
+  "Perimeter_bot_ZN_2_Wall_East_Window": {
+   "surface_type": "Window",
+   "construction_name": "Window Non-res Fixed",
+   "building_surface_name": "Perimeter_bot_ZN_2_Wall_East",
+   "number_of_vertices": 4,
+   "vertex_1_x_coordinate": 49.911,
+   "vertex_1_y_coordinate": 0.0,
+   "vertex_1_z_coordinate": 2.3293,
+   "vertex_2_x_coordinate": 49.911,
+   "vertex_2_y_coordinate": 0.0,
+   "vertex_2_z_coordinate": 1.0213,
+   "vertex_3_x_coordinate": 49.911,
+   "vertex_3_y_coordinate": 33.2737,
+   "vertex_3_z_coordinate": 1.0213,
+   "vertex_4_x_coordinate": 49.911,
+   "vertex_4_y_coordinate": 33.2737,
+   "vertex_4_z_coordinate": 2.3293
+  },
+  "Perimeter_bot_ZN_3_Wall_North_Window": {
+   "surface_type": "Window",
+   "construction_name": "Window Non-res Fixed",
+   "building_surface_name": "Perimeter_bot_ZN_3_Wall_North",
+   "number_of_vertices": 4,
+   "vertex_1_x_coordinate": 49.91,
+   "vertex_1_y_coordinate": 33.2738,
+   "vertex_1_z_coordinate": 2.3293,
+   "vertex_2_x_coordinate": 49.91,
+   "vertex_2_y_coordinate": 33.2738,
+   "vertex_2_z_coordinate": 1.0213,
+   "vertex_3_x_coordinate": 0.0,
+   "vertex_3_y_coordinate": 33.2738,
+   "vertex_3_z_coordinate": 1.0213,
+   "vertex_4_x_coordinate": 0.0,
+   "vertex_4_y_coordinate": 33.2738,
+   "vertex_4_z_coordinate": 2.3293
+  },
+  "Perimeter_bot_ZN_4_Wall_West_Window": {
+   "surface_type": "Window",
+   "construction_name": "Window Non-res Fixed",
+   "building_surface_name": "Perimeter_bot_ZN_4_Wall_West",
+   "number_of_vertices": 4,
+   "vertex_1_x_coordinate": 0.0,
+   "vertex_1_y_coordinate": 33.2737,
+   "vertex_1_z_coordinate": 2.3293,
+   "vertex_2_x_coordinate": 0.0,
+   "vertex_2_y_coordinate": 33.2737,
+   "vertex_2_z_coordinate": 1.0213,
+   "vertex_3_x_coordinate": 0.0,
+   "vertex_3_y_coordinate": 0.0,
+   "vertex_3_z_coordinate": 1.0213,
+   "vertex_4_x_coordinate": 0.0,
+   "vertex_4_y_coordinate": 0.0,
+   "vertex_4_z_coordinate": 2.3293
+  },
+  "Perimeter_mid_ZN_1_Wall_South_Window": {
+   "surface_type": "Window",
+   "construction_name": "Window Non-res Fixed",
+   "building_surface_name": "Perimeter_mid_ZN_1_Wall_South",
+   "number_of_vertices": 4,
+   "vertex_1_x_coordinate": 0.0,
+   "vertex_1_y_coordinate": 0.0,
+   "vertex_1_z_coordinate": 6.2917,
+   "vertex_2_x_coordinate": 0.0,
+   "vertex_2_y_coordinate": 0.0,
+   "vertex_2_z_coordinate": 4.9837,
+   "vertex_3_x_coordinate": 49.91,
+   "vertex_3_y_coordinate": 0.0,
+   "vertex_3_z_coordinate": 4.9837,
+   "vertex_4_x_coordinate": 49.91,
+   "vertex_4_y_coordinate": 0.0,
+   "vertex_4_z_coordinate": 6.2917
+  },
+  "Perimeter_mid_ZN_2_Wall_East_Window": {
+   "surface_type": "Window",
+   "construction_name": "Window Non-res Fixed",
+   "building_surface_name": "Perimeter_mid_ZN_2_Wall_East",
+   "number_of_vertices": 4,
+   "vertex_1_x_coordinate": 49.911,
+   "vertex_1_y_coordinate": 0.0,
+   "vertex_1_z_coordinate": 6.2917,
+   "vertex_2_x_coordinate": 49.911,
+   "vertex_2_y_coordinate": 0.0,
+   "vertex_2_z_coordinate": 4.9837,
+   "vertex_3_x_coordinate": 49.911,
+   "vertex_3_y_coordinate": 33.2737,
+   "vertex_3_z_coordinate": 4.9837,
+   "vertex_4_x_coordinate": 49.911,
+   "vertex_4_y_coordinate": 33.2737,
+   "vertex_4_z_coordinate": 6.2917
+  },
+  "Perimeter_mid_ZN_3_Wall_North_Window": {
+   "surface_type": "Window",
+   "construction_name": "Window Non-res Fixed",
+   "building_surface_name": "Perimeter_mid_ZN_3_Wall_North",
+   "number_of_vertices": 4,
+   "vertex_1_x_coordinate": 49.91,
+   "vertex_1_y_coordinate": 33.2738,
+   "vertex_1_z_coordinate": 6.2917,
+   "vertex_2_x_coordinate": 49.91,
+   "vertex_2_y_coordinate": 33.2738,
+   "vertex_2_z_coordinate": 4.9837,
+   "vertex_3_x_coordinate": 0.0,
+   "vertex_3_y_coordinate": 33.2738,
+   "vertex_3_z_coordinate": 4.9837,
+   "vertex_4_x_coordinate": 0.0,
+   "vertex_4_y_coordinate": 33.2738,
+   "vertex_4_z_coordinate": 6.2917
+  },
+  "Perimeter_mid_ZN_4_Wall_West_Window": {
+   "surface_type": "Window",
+   "construction_name": "Window Non-res Fixed",
+   "building_surface_name": "Perimeter_mid_ZN_4_Wall_West",
+   "number_of_vertices": 4,
+   "vertex_1_x_coordinate": 0.0,
+   "vertex_1_y_coordinate": 33.2737,
+   "vertex_1_z_coordinate": 6.2917,
+   "vertex_2_x_coordinate": 0.0,
+   "vertex_2_y_coordinate": 33.2737,
+   "vertex_2_z_coordinate": 4.9837,
+   "vertex_3_x_coordinate": 0.0,
+   "vertex_3_y_coordinate": 0.0,
+   "vertex_3_z_coordinate": 4.9837,
+   "vertex_4_x_coordinate": 0.0,
+   "vertex_4_y_coordinate": 0.0,
+   "vertex_4_z_coordinate": 6.2917
+  },
+  "Perimeter_top_ZN_1_Wall_South_Window": {
+   "surface_type": "Window",
+   "construction_name": "Window Non-res Fixed",
+   "building_surface_name": "Perimeter_top_ZN_1_Wall_South",
+   "number_of_vertices": 4,
+   "vertex_1_x_coordinate": 0.0,
+   "vertex_1_y_coordinate": 0.0,
+   "vertex_1_z_coordinate": 10.2541,
+   "vertex_2_x_coordinate": 0.0,
+   "vertex_2_y_coordinate": 0.0,
+   "vertex_2_z_coordinate": 8.9461,
+   "vertex_3_x_coordinate": 49.91,
+   "vertex_3_y_coordinate": 0.0,
+   "vertex_3_z_coordinate": 8.9461,
+   "vertex_4_x_coordinate": 49.91,
+   "vertex_4_y_coordinate": 0.0,
+   "vertex_4_z_coordinate": 10.2541
+  },
+  "Perimeter_top_ZN_2_Wall_East_Window": {
+   "surface_type": "Window",
+   "construction_name": "Window Non-res Fixed",
+   "building_surface_name": "Perimeter_top_ZN_2_Wall_East",
+   "number_of_vertices": 4,
+   "vertex_1_x_coordinate": 49.911,
+   "vertex_1_y_coordinate": 0.0,
+   "vertex_1_z_coordinate": 10.2541,
+   "vertex_2_x_coordinate": 49.911,
+   "vertex_2_y_coordinate": 0.0,
+   "vertex_2_z_coordinate": 8.9461,
+   "vertex_3_x_coordinate": 49.911,
+   "vertex_3_y_coordinate": 33.2737,
+   "vertex_3_z_coordinate": 8.9461,
+   "vertex_4_x_coordinate": 49.911,
+   "vertex_4_y_coordinate": 33.2737,
+   "vertex_4_z_coordinate": 10.2541
+  },
+  "Perimeter_top_ZN_3_Wall_North_Window": {
+   "surface_type": "Window",
+   "construction_name": "Window Non-res Fixed",
+   "building_surface_name": "Perimeter_top_ZN_3_Wall_North",
+   "number_of_vertices": 4,
+   "vertex_1_x_coordinate": 49.91,
+   "vertex_1_y_coordinate": 33.2738,
+   "vertex_1_z_coordinate": 10.2541,
+   "vertex_2_x_coordinate": 49.91,
+   "vertex_2_y_coordinate": 33.2738,
+   "vertex_2_z_coordinate": 8.9461,
+   "vertex_3_x_coordinate": 0.0,
+   "vertex_3_y_coordinate": 33.2738,
+   "vertex_3_z_coordinate": 8.9461,
+   "vertex_4_x_coordinate": 0.0,
+   "vertex_4_y_coordinate": 33.2738,
+   "vertex_4_z_coordinate": 10.2541
+  },
+  "Perimeter_top_ZN_4_Wall_West_Window": {
+   "surface_type": "Window",
+   "construction_name": "Window Non-res Fixed",
+   "building_surface_name": "Perimeter_top_ZN_4_Wall_West",
+   "number_of_vertices": 4,
+   "vertex_1_x_coordinate": 0.0,
+   "vertex_1_y_coordinate": 33.2737,
+   "vertex_1_z_coordinate": 10.2541,
+   "vertex_2_x_coordinate": 0.0,
+   "vertex_2_y_coordinate": 33.2737,
+   "vertex_2_z_coordinate": 8.9461,
+   "vertex_3_x_coordinate": 0.0,
+   "vertex_3_y_coordinate": 0.0,
+   "vertex_3_z_coordinate": 8.9461,
+   "vertex_4_x_coordinate": 0.0,
+   "vertex_4_y_coordinate": 0.0,
+   "vertex_4_z_coordinate": 10.2541
+  }
+ },
+ "GlobalGeometryRules": {
+  "GlobalGeometryRules 1": {
+   "starting_vertex_position": "UpperLeftCorner",
+   "vertex_entry_direction": "Counterclockwise",
+   "coordinate_system": "Relative"
+  }
+ }
+}

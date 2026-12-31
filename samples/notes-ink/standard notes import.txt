@@ -1,0 +1,76 @@
+{
+  "version": "004",
+  "items": [
+    {
+      "content_type": "Note",
+      "uuid": "626f3059b059811d7abb3da86f465dfa",
+      "created_at": "2026-05-18T07:10:00.000Z",
+      "updated_at": "2026-05-18T07:10:00.000Z",
+      "content": {
+        "title": "The boat",
+        "text": "The boat leaves at six and does not wait. Three crates of books, one of oranges, and the good lamp.\n\n- [x] Oil for the lamp\n- [x] Charts, 1:25 000\n- [ ] A new wick, **two** if they have them\n\n> The sea is never the same colour twice before breakfast.",
+        "noteType": "markdown",
+        "references": []
+      }
+    },
+    {
+      "content_type": "Note",
+      "uuid": "f7d6d4d2129c3b2f5a671b56432f7e3b",
+      "created_at": "2026-05-19T14:00:00.000Z",
+      "updated_at": "2026-05-19T14:00:00.000Z",
+      "content": {
+        "title": "Forty-one ships",
+        "text": "Counted *forty-one* ships between noon and four. The keeper says that is nothing, and that in June they pass like cows.\n\n## What the flags said\n\n1. Pilot on board\n2. Require assistance, then never mind\n3. Something in yellow nobody could read",
+        "noteType": "markdown",
+        "references": []
+      }
+    },
+    {
+      "content_type": "Note",
+      "uuid": "cd56a9c68c3b6503ccfb283c81775b07",
+      "created_at": "2026-05-20T10:00:00.000Z",
+      "updated_at": "2026-05-20T10:00:00.000Z",
+      "content": {
+        "title": "Fog",
+        "text": "Fog until ten. We sounded the horn every ninety seconds, and I learned to sleep between two of them.\n\nThe recipe for the soup:\n\n- One onion, sliced thin\n- Four potatoes\n- Whatever the net brought in",
+        "noteType": "markdown",
+        "references": []
+      }
+    },
+    {
+      "content_type": "Note",
+      "uuid": "3311842a74c4736836a29eefbc1ea464",
+      "created_at": "2026-05-20T10:00:00.000Z",
+      "updated_at": "2026-05-20T10:00:00.000Z",
+      "content": {
+        "title": "Signals",
+        "text": "{\"root\": {\"type\": \"root\", \"version\": 1, \"children\": [{\"type\": \"heading\", \"tag\": \"h2\", \"children\": [{\"type\": \"text\", \"text\": \"Signals of the day\", \"format\": 0, \"mode\": \"normal\", \"style\": \"\", \"detail\": 0, \"version\": 1}], \"version\": 1}, {\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"One long, two short: \", \"format\": 0, \"mode\": \"normal\", \"style\": \"\", \"detail\": 0, \"version\": 1}, {\"type\": \"text\", \"text\": \"all well\", \"format\": 1, \"mode\": \"normal\", \"style\": \"\", \"detail\": 0, \"version\": 1}, {\"type\": \"text\", \"text\": \". The rest is \", \"format\": 0, \"mode\": \"normal\", \"style\": \"\", \"detail\": 0, \"version\": 1}, {\"type\": \"text\", \"text\": \"conversation\", \"format\": 2, \"mode\": \"normal\", \"style\": \"\", \"detail\": 0, \"version\": 1}, {\"type\": \"text\", \"text\": \".\", \"format\": 0, \"mode\": \"normal\", \"style\": \"\", \"detail\": 0, \"version\": 1}], \"direction\": \"ltr\", \"format\": \"\", \"indent\": 0, \"version\": 1}, {\"type\": \"list\", \"listType\": \"check\", \"tag\": \"ul\", \"version\": 1, \"children\": [{\"type\": \"listitem\", \"checked\": true, \"children\": [{\"type\": \"text\", \"text\": \"Polish the lens\", \"format\": 0, \"mode\": \"normal\", \"style\": \"\", \"detail\": 0, \"version\": 1}]}, {\"type\": \"listitem\", \"checked\": false, \"children\": [{\"type\": \"text\", \"text\": \"Wind the clockwork\", \"format\": 0, \"mode\": \"normal\", \"style\": \"\", \"detail\": 0, \"version\": 1}]}]}, {\"type\": \"quote\", \"children\": [{\"type\": \"text\", \"text\": \"A light that turns is a light that says something.\", \"format\": 0, \"mode\": \"normal\", \"style\": \"\", \"detail\": 0, \"version\": 1}], \"version\": 1}]}}",
+        "noteType": "super",
+        "references": []
+      }
+    },
+    {
+      "content_type": "Tag",
+      "uuid": "1f0eb0985870635e62fa2f68a223b173",
+      "created_at": "2026-05-18T07:10:00.000Z",
+      "updated_at": "2026-05-18T07:10:00.000Z",
+      "content": {
+        "title": "lighthouse",
+        "references": [
+          {
+            "uuid": "626f3059b059811d7abb3da86f465dfa",
+            "content_type": "Note"
+          },
+          {
+            "uuid": "f7d6d4d2129c3b2f5a671b56432f7e3b",
+            "content_type": "Note"
+          },
+          {
+            "uuid": "cd56a9c68c3b6503ccfb283c81775b07",
+            "content_type": "Note"
+          }
+        ]
+      }
+    }
+  ]
+}

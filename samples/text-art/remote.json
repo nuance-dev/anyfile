@@ -1,0 +1,22 @@
+[
+  {"file": "xz-lahabana.ans", "url": "https://raw.githubusercontent.com/ansilove/textmode-corpus/master/ans/xz-lahabana.ans", "license": "not stated"},
+  {"file": "tk-machine.ans", "url": "https://raw.githubusercontent.com/ansilove/textmode-corpus/master/ans/tk-machine.ans", "license": "not stated"},
+  {"file": "iks-oowop.xb", "url": "https://raw.githubusercontent.com/ansilove/textmode-corpus/master/xb/iks-oowop.xb", "license": "not stated"},
+  {"file": "out-ny.rip", "url": "https://raw.githubusercontent.com/ansilove/textmode-corpus/master/rip/out-ny.rip", "license": "not stated"},
+  {"file": "nm-bttl.rip", "url": "https://raw.githubusercontent.com/ansilove/textmode-corpus/master/rip/nm-bttl.rip", "license": "not stated"},
+  {"file": "shark.nap", "url": "https://raw.githubusercontent.com/FoxCouncil/NAPLPS/main/Examples/shark.nap", "license": "MIT repository, art by others"},
+  {"file": "dragon.nap", "url": "https://raw.githubusercontent.com/FoxCouncil/NAPLPS/main/Examples/dragon.nap", "license": "MIT repository, art by others"},
+  {"file": "lily.nap", "url": "https://raw.githubusercontent.com/FoxCouncil/NAPLPS/main/Examples/lily.nap", "license": "MIT repository, art by others"},
+  {"file": "efini.nap", "url": "https://raw.githubusercontent.com/FoxCouncil/NAPLPS/main/Examples/efini.nap", "license": "MIT repository, art by others"},
+  {"file": "eagle1.nap", "url": "https://raw.githubusercontent.com/FoxCouncil/NAPLPS/main/Examples/eagle1.nap", "license": "MIT repository, art by others"},
+  {"file": "owl.pcl", "url": "https://raw.githubusercontent.com/ArtifexSoftware/ghostpdl/master/pcl/examples/owl.pcl", "license": "AGPL-3.0 repository"},
+  {"file": "ups.zpl", "url": "https://raw.githubusercontent.com/GOODBOY008/labelize/main/testdata/labels/ups.zpl", "license": "MIT, carrier layout"},
+  {"file": "dpduk.epl", "url": "https://raw.githubusercontent.com/GOODBOY008/labelize/main/testdata/labels/dpduk.epl", "license": "MIT, carrier layout"},
+  {"file": "acidtron.tdf", "url": "https://raw.githubusercontent.com/SynchronetBBS/sbbs/master/ctrl/tdfonts/acidtron.tdf", "license": "not stated"},
+  {"file": "3d-fade.tdf", "url": "https://raw.githubusercontent.com/SynchronetBBS/sbbs/master/ctrl/tdfonts/3d-fade.tdf", "license": "not stated"},
+  {"file": "alphax.tdf", "url": "https://raw.githubusercontent.com/SynchronetBBS/sbbs/master/ctrl/tdfonts/alphax.tdf", "license": "not stated"},
+  {"file": "castle.vt", "url": "http://artscene.textfiles.com/vt100/castle.vt", "license": "not stated"},
+  {"file": "fireworks.vt", "url": "http://artscene.textfiles.com/vt100/fireworks.vt", "license": "not stated"},
+  {"file": "globe.vt", "url": "http://artscene.textfiles.com/vt100/globe.vt", "license": "not stated"},
+  {"file": "beer.vt", "url": "http://artscene.textfiles.com/vt100/beer.vt", "license": "not stated"}
+]

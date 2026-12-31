@@ -1,0 +1,6 @@
+[
+  { "file": "simple-design-system.fig", "url": "https://media.githubusercontent.com/media/gridaco/grida/main/fixtures/test-fig/community/1380235722331273046-figma-simple-design-system.fig", "license": "CC BY 4.0" },
+  { "file": "auto-layout-playground.fig", "url": "https://media.githubusercontent.com/media/gridaco/grida/main/fixtures/test-fig/community/784448220678228461-figma-auto-layout-playground.fig", "license": "CC BY 4.0" },
+  { "file": "slides-template.deck", "url": "https://media.githubusercontent.com/media/gridaco/grida/main/fixtures/test-fig/deck/light.deck", "license": "not ours to share, fetched for testing only" },
+  { "file": "ui-kit-cover.fig", "url": "https://media.githubusercontent.com/media/open-pencil/open-pencil/master/tests/fixtures/gold-preview.fig", "license": "not ours to share, fetched for testing only" }
+]

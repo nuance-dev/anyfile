@@ -1,0 +1,42 @@
+FUNCTION_BLOCK "TankLevel"
+TITLE = Keep the level of a tank between two marks
+VERSION : 1.0
+AUTHOR : Example
+{ S7_Optimized_Access := 'FALSE' }
+
+   VAR_INPUT
+      Level : REAL;        // metres
+      Low : REAL := 0.8;
+      High : REAL := 2.4;
+      Stop : BOOL;
+   END_VAR
+   VAR_OUTPUT
+      Pump : BOOL;
+      Alarm : BOOL;
+   END_VAR
+
+BEGIN
+NETWORK
+TITLE = Start the pump when the level is low
+      L     #Level;
+      L     #Low;
+      <R;
+      S     #Pump;
+
+NETWORK
+TITLE = Stop it when the tank is full, or somebody says so
+      O(    ;
+      L     #Level;
+      L     #High;
+      >R;
+      )     ;
+      O     #Stop;
+      R     #Pump;
+
+NETWORK
+TITLE = Tell someone when the level runs away
+      L     #Level;
+      L     2.700000e+000;
+      >R;
+      =     #Alarm;
+END_FUNCTION_BLOCK

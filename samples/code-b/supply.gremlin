@@ -1,0 +1,19 @@
+// Suppliers that a product depends on, through any number of parts
+g.V().has('product', 'name', 'bicycle').
+  repeat(out('made_of').simplePath()).
+  emit().
+  in('supplies').
+  dedup().
+  project('supplier', 'country', 'parts').
+    by('name').
+    by(out('based_in').values('name')).
+    by(out('supplies').values('name').fold()).
+  order().by(select('parts').count(local), desc).
+  limit(10)
+
+// The most travelled road between two places
+g.V().has('city', 'name', 'Oslo').
+  shortestPath().
+    with(ShortestPath.target, has('name', 'Lisbon')).
+    with(ShortestPath.distance, 'km').
+  path().by('name').by('km')

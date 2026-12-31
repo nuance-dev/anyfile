@@ -1,0 +1,35 @@
+﻿#Version 3
+#Begin-Config 
+FontSize:12
+Paper/Height:279.40
+Paper/Width:215.90
+#End-Config 
+#Title-Page 
+#Title-String 0.000000,105.833333,24,cb,Courier,,THREE IN THE MORNING
+#Title-String 0.000000,120.000000,12,c,Courier,,Written by\n\nThe Night Shift
+#Start-Script 
+.\INT. RADIO STUDIO - NIGHT
+>.A small room full of clocks, no two of them right. MARA
+..(40s) sits at the microphone with her shoes off.
+._MARA
+.((into the microphone)
+>:It is three in the morning
+>:somewhere. If it is three in the
+>:morning where you are, stay on the
+.:line.
+..A red light BLINKS. Line one. It has never blinked before.
+._MARA
+.:You are on the air.
+._VOICE (V.O.)
+.:Which clock do you use?
+..She looks at the clocks. All of them have stopped.
+./CUT TO:
+.\EXT. RADIO TOWER - DAWN
+>.The tower stands in a field of sheep. At the very top, a man
+..in pyjamas is WINDING something.
+._MARA (O.S.)
+.:Sir? Are you the one with the key?
+._THE WINDER
+>:I am the one with the ladder. The
+.:key is a separate department.
+./FADE OUT.

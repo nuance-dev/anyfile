@@ -1,0 +1,13 @@
+Sunday:
+	- Bread @done(2025-03-02)
+		- Feed the starter the night before @done(2025-03-01)
+		- Fold it four times
+	- Long walk with the dog @today
+		Take the path behind the mill, the bridge is closed.
+Garden:
+	- Order compost @due(2025-03-08)
+	- Prune the roses @done(2025-02-23)
+	- Paint the bench @flag @color(green)
+Letters:
+	- Thank Aunt Rosa for the marmalade
+	- Ask the archive about the old map @waiting

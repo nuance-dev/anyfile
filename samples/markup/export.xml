@@ -1,0 +1,24 @@
+<mediawiki xmlns="http://www.mediawiki.org/xml/export-0.11/" version="0.11" xml:lang="en">
+  <siteinfo><sitename>Island Wiki</sitename><base>https://example.org/wiki/Main_Page</base><generator>MediaWiki 1.41.0</generator></siteinfo>
+  <page><title>Fog</title><ns>0</ns><id>1</id><revision><id>11</id><timestamp>2024-03-01T08:00:00Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text xml:space="preserve">'''Fog''' is a cloud that has given up.
+
+== Kinds ==
+* ''Sea fog'': warm air over cold water
+* ''Valley fog'': cold air with nowhere to go
+
+See also [[Foghorn]].</text></revision></page>
+  <page><title>Foghorn</title><ns>0</ns><id>2</id><revision><id>12</id><timestamp>2024-03-02T08:00:00Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text xml:space="preserve">A '''foghorn''' says one thing, very loudly, about [[Fog|fog]].
+
+{| class="wikitable"
+! Place !! Blasts a minute
+|-
+| Point Farewell || 2
+|-
+| The Skerries || 3
+|}</text></revision></page>
+  <page><title>Kettle</title><ns>0</ns><id>3</id><revision><id>13</id><timestamp>2024-03-03T08:00:00Z</timestamp><model>wikitext</model><format>text/x-wiki</format><text xml:space="preserve">The '''kettle''' is the most important instrument in the station.
+# Fill
+# Boil
+# Forget
+# Boil again</text></revision></page>
+</mediawiki>

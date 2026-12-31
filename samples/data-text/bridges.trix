@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TriX xmlns="http://www.w3.org/2004/03/trix/trix-1/">
+  <graph>
+    <uri>http://example.org/bridges</uri>
+    <triple><uri>http://example.org/bridge/stone</uri><uri>http://example.org/length</uri><typedLiteral datatype="http://www.w3.org/2001/XMLSchema#integer">142</typedLiteral></triple>
+    <triple><uri>http://example.org/bridge/stone</uri><uri>http://example.org/name</uri><plainLiteral xml:lang="en">Old Stone Bridge</plainLiteral></triple>
+    <triple><uri>http://example.org/bridge/iron</uri><uri>http://example.org/length</uri><typedLiteral datatype="http://www.w3.org/2001/XMLSchema#integer">310</typedLiteral></triple>
+    <triple><uri>http://example.org/bridge/iron</uri><uri>http://example.org/name</uri><plainLiteral xml:lang="en">Iron Bridge</plainLiteral></triple>
+    <triple><uri>http://example.org/bridge/iron</uri><uri>http://example.org/replaces</uri><uri>http://example.org/bridge/stone</uri></triple>
+  </graph>
+</TriX>

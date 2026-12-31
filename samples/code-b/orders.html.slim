@@ -1,0 +1,30 @@
+doctype html
+html
+  head
+    title Orders
+    = csrf_meta_tags
+  body
+    h1 = t('.title', count: @orders.size)
+
+    table#orders.striped
+      thead: tr
+        th Number
+        th Customer
+        th.right Total
+      tbody
+        - @orders.each do |order|
+          tr class=('late' if order.late?)
+            td = link_to order.number, order_path(order)
+            td = order.customer.name
+            td.right == number_to_currency(order.total)
+
+    - if @orders.empty?
+      p
+        | Nothing to pack today.
+        '  Time for tea.
+
+    / not shown in the page
+    javascript:
+      document.querySelector('#orders').addEventListener('click', (e) => {
+        e.target.closest('tr')?.classList.toggle('picked')
+      })

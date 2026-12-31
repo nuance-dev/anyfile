@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project id="b1a7" activeEnvironment="Default" name="Tides" soapui-version="5.7.2" xmlns:con="http://eviware.com/soapui/config">
+  <con:interface xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="con:WsdlInterface" name="TideSoap" type="wsdl" soapVersion="1_1">
+    <con:endpoints><con:endpoint>http://localhost:8080/tide</con:endpoint></con:endpoints>
+    <con:operation name="GetTurns" action="http://tide.example/GetTurns">
+      <con:call name="Request 1"><con:endpoint>http://localhost:8080/tide</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+  <soapenv:Body>
+    <GetTurns><harbour>coruna</harbour><day>2026-12-01</day></GetTurns>
+  </soapenv:Body>
+</soapenv:Envelope>]]></con:request></con:call>
+    </con:operation>
+  </con:interface>
+  <con:testSuite name="A day at sea">
+    <con:testCase name="Four turns">
+      <con:testStep type="request" name="Ask for the day"><con:config><con:operation>GetTurns</con:operation><con:request name="Ask for the day"><con:endpoint>http://localhost:8080/tide</con:endpoint><con:request><![CDATA[<GetTurns/>]]></con:request><con:assertion type="SOAP Response"/><con:assertion type="Simple Contains" name="Has a high water"/></con:request></con:config></con:testStep>
+      <con:testStep type="delay" name="Wait"><con:config><con:delay>500</con:delay></con:config></con:testStep>
+      <con:testStep type="groovy" name="Count them"><con:config><script>assert context.turns == 4</script></con:config></con:testStep>
+    </con:testCase>
+  </con:testSuite>
+</con:soapui-project>

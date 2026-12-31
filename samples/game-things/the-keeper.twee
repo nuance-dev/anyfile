@@ -1,0 +1,55 @@
+:: StoryTitle
+The Keeper
+
+:: StoryData
+{
+ "ifid": "B1F0E9A4-2C6D-4E9B-9E0B-0C1D2E3F4A5B",
+ "format": "Harlowe",
+ "start": "Start"
+}
+
+:: Start {"position":"600,100","size":"100,100"}
+The ferry leaves you on a dark pier. One lantern is lit at the end of it, and the keeper is nowhere to be seen.
+
+[[Walk to the lantern->Lantern]]
+[[Call out for the keeper->Echo]]
+
+:: Lantern {"position":"450,275","size":"100,100"}
+The glass is warm. Someone was here a minute ago. Behind it, a stair goes down to the water and a path climbs to the house.
+
+[[Take the stair->Stair]]
+[[Take the path->House]]
+
+:: Echo {"position":"750,275","size":"100,100"}
+Your voice comes back from the cliff, a little later than it should.
+
+[[Try the lantern after all->Lantern]]
+[[Follow the echo->Cliff]]
+
+:: Stair {"position":"300,450","size":"100,100"}
+Forty steps, each one wetter than the last. A small boat is tied at the bottom.
+
+[[Untie the boat->Boat]]
+[[Climb back up->Lantern]]
+
+:: House {"position":"525,450","size":"100,100"}
+The door is open. Two cups on the table, one still steaming.
+
+[[Sit and wait->Keeper]]
+[[Look for the back door->Cliff]]
+
+:: Cliff {"position":"750,450","size":"100,100"}
+From here you can see it all: the pier, the lantern, and a figure in a boat, rowing away.
+
+[[Wave->Keeper]]
+[[Run down to the water->Stair]]
+
+:: Boat {"position":"300,625","size":"100,100"}
+The rope slips. The current knows where it is going, and for once so do you.
+
+
+
+:: Keeper {"position":"640,625","size":"100,100"}
+"You are early," says the keeper, and pours the second cup.
+
+

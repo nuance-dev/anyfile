@@ -1,0 +1,39 @@
+! One room, one lamp, one ship.
+Constant Story "THE LAMP";
+Constant Headline "^A very short night.^";
+Constant MAX_SCORE 1;
+
+Include "Parser";
+Include "VerbLib";
+
+Object LampRoom "Lamp Room"
+  with description
+           "Glass on every side, and the sea on the other side of the glass.
+            The stairs go down, but not tonight.",
+       d_to "Not while there is a ship out there.",
+  has  light;
+
+Object -> lamp "great lamp"
+  with name 'great' 'lamp' 'light',
+       description [;
+           if (self has on) "It turns, and the dark steps back.";
+           "Cold. It has not been cold for ninety years.";
+       ],
+       after [;
+           SwitchOn:
+               score = 1;
+               deadflag = 2;
+               "Far away, a ship turns its head.";
+       ],
+  has  static switchable;
+
+Object -> matches "box of matches"
+  with name 'box' 'match' 'matches',
+       description "Damp. Luckily the lamp is electric these days.";
+
+[ Initialise;
+  location = LampRoom;
+  "^^^The storm has put out the lamp, and somebody is still at sea.^";
+];
+
+Include "Grammar";

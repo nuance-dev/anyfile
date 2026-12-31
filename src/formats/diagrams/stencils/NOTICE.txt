@@ -1,0 +1,4 @@
+The shapes in this folder are packed from the stencil files of draw.io 20.0.0 (AWS: 24.4.0) by JGraph (github.com/jgraph/drawio).
+The source is under the Apache License 2.0; the icons are under CC BY 4.0. They were converted to a compact form, not redrawn.
+Product icons and names belong to their owners and are used here only to show diagrams that already contain them.
+https://www.apache.org/licenses/LICENSE-2.0  https://creativecommons.org/licenses/by/4.0/

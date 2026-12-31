@@ -1,0 +1,22 @@
+( A CMOS inverter, drawn for the test );
+DS 1 50 1;
+9 contact;
+L CCC; B 2 2 0 0;
+L CMF; B 4 4 0 0;
+DF;
+DS 2 50 1;
+9 inverter;
+L CWN; B 24 22 12 37;
+L CWP; B 24 22 12 9;
+L CAA; B 14 8 12 36; B 14 5 12 10;
+L CPG; W 2 12 2 12 44; B 6 6 5 23; W 2 5 23 12 23;
+L CMF; W 4 0 50 24 50; W 4 0 0 24 0; W 3 7 36 7 50; W 3 7 10 7 0; W 3 17 36 17 10; W 3 17 23 24 23;
+C 1 T 7 36; C 1 T 17 36; C 1 T 7 10; C 1 T 17 10; C 1 T 5 23;
+94 in 5 23; 94 out 22 23; 94 vdd 12 50; 94 gnd 12 0;
+DF;
+DS 3 50 1;
+9 ring;
+C 2 T 0 0; C 2 T 24 0; C 2 T 48 0;
+DF;
+C 3;
+E

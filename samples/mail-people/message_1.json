@@ -1,0 +1,81 @@
+{
+  "participants": [
+    {
+      "name": "Mei Tanaka"
+    },
+    {
+      "name": "Clara Winter"
+    }
+  ],
+  "messages": [
+    {
+      "sender_name": "Clara Winter",
+      "timestamp_ms": 1791567660008,
+      "content": "No promises \u00f0\u009f\u0098\u0084 https://example.org/hut",
+      "is_geoblocked_for_viewer": false
+    },
+    {
+      "sender_name": "Mei Tanaka",
+      "timestamp_ms": 1791567600007,
+      "content": "I am ten minutes behind you, save me some soup",
+      "is_geoblocked_for_viewer": false
+    },
+    {
+      "sender_name": "Clara Winter",
+      "timestamp_ms": 1791567060006,
+      "content": "We made it. Look at this light",
+      "is_geoblocked_for_viewer": false
+    },
+    {
+      "sender_name": "Clara Winter",
+      "timestamp_ms": 1791567060005,
+      "photos": [
+        {
+          "uri": "messages/inbox/mei/photos/1.jpg",
+          "creation_timestamp": 1
+        }
+      ],
+      "is_geoblocked_for_viewer": false
+    },
+    {
+      "sender_name": "Clara Winter",
+      "timestamp_ms": 1791493560004,
+      "content": "\u00e2\u009d\u00a4\u00ef\u00b8\u008f",
+      "is_geoblocked_for_viewer": false
+    },
+    {
+      "sender_name": "Mei Tanaka",
+      "timestamp_ms": 1791493500003,
+      "content": "I am bringing bread. Two rye, one with walnuts.",
+      "reactions": [
+        {
+          "reaction": "\u00e2\u009d\u00a4",
+          "actor": "Clara Winter"
+        }
+      ],
+      "is_geoblocked_for_viewer": false
+    },
+    {
+      "sender_name": "Clara Winter",
+      "timestamp_ms": 1791493380002,
+      "content": "I have the tickets \u00f0\u009f\u008e\u009f\u00ef\u00b8\u008f",
+      "is_geoblocked_for_viewer": false
+    },
+    {
+      "sender_name": "Clara Winter",
+      "timestamp_ms": 1791493380001,
+      "content": "Yes! Train at 7:40",
+      "is_geoblocked_for_viewer": false
+    },
+    {
+      "sender_name": "Mei Tanaka",
+      "timestamp_ms": 1791493320000,
+      "content": "Are we still on for the hut tomorrow?",
+      "is_geoblocked_for_viewer": false
+    }
+  ],
+  "title": "Mei Tanaka",
+  "is_still_participant": true,
+  "thread_path": "inbox/mei_1",
+  "magic_words": []
+}

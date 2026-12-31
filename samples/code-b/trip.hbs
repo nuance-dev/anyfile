@@ -1,0 +1,25 @@
+{{!-- One trip, with its days --}}
+{{#> layout title=trip.name}}
+  <article class="trip {{#if trip.past}}trip--past{{/if}}">
+    <h1>{{trip.name}}</h1>
+    <p>{{formatDate trip.start "d MMMM"}} to {{formatDate trip.end "d MMMM yyyy"}}</p>
+
+    {{#each trip.days as |day index|}}
+      <section id="day-{{index}}">
+        <h2>Day {{add index 1}}: {{day.place}}</h2>
+        {{#with day.weather}}
+          <span title="{{summary}}">{{high}}° / {{low}}°</span>
+        {{/with}}
+        <ul>
+          {{#each day.plans}}
+            <li>{{time}} {{{title}}}</li>
+          {{else}}
+            <li>Nothing planned. Lovely.</li>
+          {{/each}}
+        </ul>
+      </section>
+    {{/each}}
+
+    {{> map points=trip.route zoom=6}}
+  </article>
+{{/layout}}

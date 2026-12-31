@@ -1,0 +1,32 @@
+#!/usr/bin/env rc
+# Prints the headlines of a few feeds, in the shell of Plan 9
+feeds=(https://example.org/news.xml https://example.org/weather.xml)
+width=60
+tmp=/tmp/news.$pid
+
+fn sigexit { rm -f $tmp }
+
+fn headlines {
+	curl -s $1 | sed -n 's/.*<title>\([^<]*\)<\/title>.*/\1/p' | sed 1d
+}
+
+fn line {
+	for(i in `{seq $width}) echo -n '-'
+	echo
+}
+
+if(! ~ $#* 0)
+	feeds=($*)
+
+for(feed in $feeds) {
+	headlines $feed > $tmp
+	n=`{wc -l < $tmp}
+	switch($n) {
+	case 0
+		echo 'nothing from '^$feed >[1=2]
+	case *
+		echo $feed^' ('^$n^')'
+		line
+		sed 10q $tmp
+	}
+}

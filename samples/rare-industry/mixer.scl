@@ -1,0 +1,38 @@
+FUNCTION_BLOCK "Mixer"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      Start : Bool;
+      Seconds : Time := T#45s;
+   END_VAR
+   VAR_OUTPUT
+      Motor : Bool;
+      Done : Bool;
+   END_VAR
+   VAR
+      Step : Int;
+      Clock {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;
+   END_VAR
+
+BEGIN
+   #Clock(IN := #Step = 1, PT := #Seconds);
+
+   CASE #Step OF
+      0:  // wait for the button
+         #Done := FALSE;
+         IF #Start THEN
+            #Step := 1;
+         END_IF;
+      1:  // mix
+         IF #Clock.Q THEN
+            #Step := 2;
+         END_IF;
+      2:  // let the operator empty it
+         #Done := TRUE;
+         IF NOT #Start THEN
+            #Step := 0;
+         END_IF;
+   END_CASE;
+
+   #Motor := #Step = 1;
+END_FUNCTION_BLOCK

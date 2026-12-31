@@ -1,0 +1,24 @@
+// Kalimba, made for the test
+<control>
+default_path=x-
+
+<global>
+ampeg_release=0.6
+
+<group> lovel=0 hivel=80
+<region> sample=kalimba-c3-soft.wav lokey=36 hikey=51 pitch_keycenter=48
+<region> sample=kalimba-g3-soft.wav lokey=52 hikey=57 pitch_keycenter=55
+<region> sample=kalimba-c4-soft.wav lokey=58 hikey=62 pitch_keycenter=60
+<region> sample=kalimba-e4-soft.wav lokey=63 hikey=65 pitch_keycenter=64
+<region> sample=kalimba-g4-soft.wav lokey=66 hikey=69 pitch_keycenter=67
+<region> sample=kalimba-c5-soft.wav lokey=70 hikey=75 pitch_keycenter=72
+<region> sample=kalimba-g5-soft.wav lokey=76 hikey=96 pitch_keycenter=79
+
+<group> lovel=81 hivel=127
+<region> sample=kalimba-c3-hard.wav lokey=36 hikey=51 pitch_keycenter=48
+<region> sample=kalimba-g3-hard.wav lokey=52 hikey=57 pitch_keycenter=55
+<region> sample=kalimba-c4-hard.wav lokey=58 hikey=62 pitch_keycenter=60
+<region> sample=kalimba-e4-hard.wav lokey=63 hikey=65 pitch_keycenter=64
+<region> sample=kalimba-g4-hard.wav lokey=66 hikey=69 pitch_keycenter=67
+<region> sample=kalimba-c5-hard.wav lokey=70 hikey=75 pitch_keycenter=72
+<region> sample=kalimba-g5-hard.wav lokey=76 hikey=96 pitch_keycenter=79

@@ -1,0 +1,12 @@
+# People and a rule about them
+@prefix : <http://example.org/family#> .
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:Ada a :Person ; :parent :Ben , :Cleo ; :born 1931 ; :likes ( :chess :swimming "crossword puzzles" ) .
+:Ben a :Person ; :parent :Dora ; :born 1958 .
+:Cleo a :Person ; :born 1961 ; :address [ :city "Lisbon" ; :country "Portugal" ] .
+:Dora a :Person ; :born "1990-02-11"^^xsd:date .
+
+{ ?a :parent ?b . ?b :parent ?c } => { ?a :grandparent ?c } .
+:Ada is :mentor of :Dora .

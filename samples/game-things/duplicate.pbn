@@ -1,0 +1,50 @@
+% PBN 2.1
+% EXPORT
+[Event "Duplicate evening"]
+[Site "Made for the test"]
+[Date "2026.12.31"]
+[Board "1"]
+[West "Wren"]
+[North "Nora"]
+[East "Ezra"]
+[South "Sol"]
+[Dealer "S"]
+[Vulnerable "NS"]
+[Deal "N:AJ87.AJT.K9853.8 K964.963.76.T965 QT532.K82.JT.AK3 .Q754.AQ42.QJ742"]
+[Scoring "MP"]
+[Declarer "S"]
+[Contract "4S"]
+[Result "9"]
+[Auction "S"]
+1S Pass 2C Pass
+2D Pass 4S Pass
+Pass Pass
+[Play "W"]
+HQ HT H3 HK
+D2 SA S4 SQ
+C2 SJ S6 S2
+H4 S8 S9 ST
+D4 S7 SK S5
+H5 HJ H9 H2
+H7 HA H6 H8
+DA DK D6 DT
+DQ D3 D7 DJ
+CQ C8 C5 CK
+C4 D5 C6 S3
+C7 D8 C9 CA
+CJ D9 CT C3
+
+[Event "Duplicate evening"]
+[Site "Made for the test"]
+[Date "2026.12.31"]
+[Board "2"]
+[West "Wren"]
+[North "Nora"]
+[East "Ezra"]
+[South "Sol"]
+[Dealer "E"]
+[Vulnerable "None"]
+[Deal "N:A643.KJT8.92.AK3 2.653.QJT7.T9842 KQ97.Q9.AK54.J75 JT85.A742.863.Q6"]
+[Declarer "?"]
+[Contract "?"]
+[Result "?"]

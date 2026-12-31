@@ -1,0 +1,14 @@
+.i 1
+.o 1
+.s 4
+.p 8
+.r idle
+0 idle idle 0
+1 idle one 0
+1 one two 0
+0 one idle 0
+1 two three 0
+0 two idle 0
+1 three three 1
+0 three idle 0
+.e

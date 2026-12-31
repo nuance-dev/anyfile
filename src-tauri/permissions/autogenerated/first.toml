@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-first"
+description = "Enables the first command without any pre-configured scope."
+commands.allow = ["first"]
+
+[[permission]]
+identifier = "deny-first"
+description = "Denies the first command without any pre-configured scope."
+commands.deny = ["first"]

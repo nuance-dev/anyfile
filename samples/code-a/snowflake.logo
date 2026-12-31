@@ -1,0 +1,30 @@
+; A snowflake out of one short rule
+to koch :size :level
+  if :level = 0 [forward :size stop]
+  koch :size / 3 :level - 1
+  left 60
+  koch :size / 3 :level - 1
+  right 120
+  koch :size / 3 :level - 1
+  left 60
+  koch :size / 3 :level - 1
+end
+
+to snowflake :size :level
+  repeat 3 [koch :size :level right 120]
+end
+
+to starfield :count
+  repeat :count [
+    penup setxy (random 600) - 300 (random 400) - 200 pendown
+    setpencolor list random 255 random 255
+    repeat 5 [forward 8 right 144]
+  ]
+end
+
+clearscreen
+hideturtle
+make "size 240
+penup setxy -:size / 2 :size / 3 right 90 pendown
+snowflake :size 4
+starfield 40

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Envelope xmlns="http://schemas.dmtf.org/ovf/envelope/1" xmlns:ovf="http://schemas.dmtf.org/ovf/envelope/1" xmlns:rasd="http://schemas.dmtf.org/wbem/wscim/1/cim-schema/2/CIM_ResourceAllocationSettingData" xmlns:vssd="http://schemas.dmtf.org/wbem/wscim/1/cim-schema/2/CIM_VirtualSystemSettingData">
+  <References><File ovf:href="tide-disk1.vmdk" ovf:id="file1" ovf:size="512"/></References>
+  <DiskSection><Info>Virtual disks</Info><Disk ovf:capacity="8" ovf:capacityAllocationUnits="byte * 2^30" ovf:diskId="disk1" ovf:fileRef="file1" ovf:format="http://www.vmware.com/interfaces/specifications/vmdk.html#streamOptimized"/></DiskSection>
+  <NetworkSection><Info>Networks</Info><Network ovf:name="Harbour LAN"/></NetworkSection>
+  <VirtualSystem ovf:id="tide-server">
+    <Info>A virtual machine</Info><Name>Tide Server</Name>
+    <AnnotationSection><Info>Notes</Info><Annotation>Serves tide tables to every screen in the harbour office. Sign in from the console on first start.</Annotation></AnnotationSection>
+    <OperatingSystemSection ovf:id="96"><Info>Guest</Info><Description>Debian GNU/Linux 12 (64-bit)</Description></OperatingSystemSection>
+    <ProductSection><Info>Product</Info><Product>Tide Server</Product><Vendor>Harbour Works</Vendor><Version>2.1.0</Version><ProductUrl>https://example.org/tide</ProductUrl></ProductSection>
+    <VirtualHardwareSection><Info>Hardware</Info>
+      <Item><rasd:ElementName>2 virtual CPUs</rasd:ElementName><rasd:InstanceID>1</rasd:InstanceID><rasd:ResourceType>3</rasd:ResourceType><rasd:VirtualQuantity>2</rasd:VirtualQuantity></Item>
+      <Item><rasd:AllocationUnits>byte * 2^20</rasd:AllocationUnits><rasd:ElementName>2048 MB of memory</rasd:ElementName><rasd:InstanceID>2</rasd:InstanceID><rasd:ResourceType>4</rasd:ResourceType><rasd:VirtualQuantity>2048</rasd:VirtualQuantity></Item>
+      <Item><rasd:ElementName>Disk 1</rasd:ElementName><rasd:HostResource>ovf:/disk/disk1</rasd:HostResource><rasd:InstanceID>3</rasd:InstanceID><rasd:ResourceType>17</rasd:ResourceType></Item>
+      <Item><rasd:Connection>Harbour LAN</rasd:Connection><rasd:ElementName>Network adapter 1</rasd:ElementName><rasd:InstanceID>4</rasd:InstanceID><rasd:ResourceType>10</rasd:ResourceType></Item>
+    </VirtualHardwareSection>
+  </VirtualSystem>
+</Envelope>

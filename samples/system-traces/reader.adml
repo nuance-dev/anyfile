@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<policyDefinitionResources xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions" revision="1.0" schemaVersion="1.0">
+  <displayName>Example Reader</displayName><description>Texts for the example reader</description>
+  <resources><stringTable>
+    <string id="Reader">Example Reader</string><string id="Privacy">Privacy</string>
+    <string id="HomePage">Set the home page</string><string id="HomePage_Help">The page that opens when the reader starts. People cannot change it while this policy is on.</string>
+    <string id="Updates">Choose how updates are installed</string><string id="Updates_Help">Updates can install by themselves, wait for an answer, or never install.</string>
+    <string id="Auto">By themselves</string><string id="Ask">Ask first</string><string id="Never">Never</string>
+    <string id="History">Limit the reading history</string><string id="History_Help">How many days of history are kept before they are deleted.</string>
+    <string id="Reports">Send crash reports</string><string id="Reports_Help">When this policy is on, crash reports are sent without asking.</string>
+  </stringTable></resources>
+</policyDefinitionResources>

@@ -1,0 +1,15 @@
+Filter Settings file
+
+Room EQ V5.31
+Dated: 20 Oct 2026 19:30:00
+
+Notes: Living room, left speaker
+
+Equaliser: Generic
+Preamp: -4.5 dB
+Filter  1: ON  PK       Fc    47.2 Hz  Gain  -7.0 dB  Q  6.80
+Filter  2: ON  PK       Fc     128 Hz  Gain  -4.0 dB  Q  4.20
+Filter  3: ON  LSC      Fc     105 Hz  Gain   4.5 dB  Q  0.71
+Filter  4: ON  PK       Fc    2900 Hz  Gain   2.5 dB  Q  1.40
+Filter  5: ON  HSC      Fc    9000 Hz  Gain  -2.0 dB  Q  0.71
+Filter  6: OFF PK       Fc     430 Hz  Gain   1.5 dB  Q  2.00

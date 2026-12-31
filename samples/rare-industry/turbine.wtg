@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<WindTurbineGenerator FormatVersion="1.00" Description="Example 136 m, 3.45 MW" ManufacturerName="Example Wind" RotorDiameter="136">
+  <SuggestedHeights><Height>112</Height><Height>132</Height></SuggestedHeights>
+  <PerformanceTable AirDensity="1.225" ControlSystem="Pitch">
+    <StartStopStrategy LowSpeedCutIn="3" HighSpeedCutOut="25"/>
+    <DataTable>
+      <DataPoint WindSpeed="0" PowerOutput="0" ThrustCoEfficient="0.000"/>
+      <DataPoint WindSpeed="1" PowerOutput="0" ThrustCoEfficient="0.000"/>
+      <DataPoint WindSpeed="2" PowerOutput="0" ThrustCoEfficient="0.000"/>
+      <DataPoint WindSpeed="3" PowerOutput="105703" ThrustCoEfficient="0.820"/>
+      <DataPoint WindSpeed="4" PowerOutput="250556" ThrustCoEfficient="0.820"/>
+      <DataPoint WindSpeed="5" PowerOutput="489369" ThrustCoEfficient="0.820"/>
+      <DataPoint WindSpeed="6" PowerOutput="845629" ThrustCoEfficient="0.820"/>
+      <DataPoint WindSpeed="7" PowerOutput="1342828" ThrustCoEfficient="0.820"/>
+      <DataPoint WindSpeed="8" PowerOutput="2004455" ThrustCoEfficient="0.820"/>
+      <DataPoint WindSpeed="9" PowerOutput="2854000" ThrustCoEfficient="0.820"/>
+      <DataPoint WindSpeed="10" PowerOutput="3450000" ThrustCoEfficient="0.820"/>
+      <DataPoint WindSpeed="11" PowerOutput="3450000" ThrustCoEfficient="0.652"/>
+      <DataPoint WindSpeed="12" PowerOutput="3450000" ThrustCoEfficient="0.529"/>
+      <DataPoint WindSpeed="13" PowerOutput="3450000" ThrustCoEfficient="0.437"/>
+      <DataPoint WindSpeed="14" PowerOutput="3450000" ThrustCoEfficient="0.366"/>
+      <DataPoint WindSpeed="15" PowerOutput="3450000" ThrustCoEfficient="0.310"/>
+      <DataPoint WindSpeed="16" PowerOutput="3450000" ThrustCoEfficient="0.265"/>
+      <DataPoint WindSpeed="17" PowerOutput="3450000" ThrustCoEfficient="0.229"/>
+      <DataPoint WindSpeed="18" PowerOutput="3450000" ThrustCoEfficient="0.200"/>
+      <DataPoint WindSpeed="19" PowerOutput="3450000" ThrustCoEfficient="0.176"/>
+      <DataPoint WindSpeed="20" PowerOutput="3450000" ThrustCoEfficient="0.155"/>
+      <DataPoint WindSpeed="21" PowerOutput="3450000" ThrustCoEfficient="0.138"/>
+      <DataPoint WindSpeed="22" PowerOutput="3450000" ThrustCoEfficient="0.124"/>
+      <DataPoint WindSpeed="23" PowerOutput="3450000" ThrustCoEfficient="0.111"/>
+      <DataPoint WindSpeed="24" PowerOutput="3450000" ThrustCoEfficient="0.100"/>
+      <DataPoint WindSpeed="25" PowerOutput="3450000" ThrustCoEfficient="0.091"/>
+    </DataTable>
+  </PerformanceTable>
+</WindTurbineGenerator>

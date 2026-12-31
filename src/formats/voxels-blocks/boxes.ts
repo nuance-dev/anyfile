@@ -1,0 +1,68 @@
+import { decodeText, Reader } from '../../core/bytes.ts';
+import type { Bitmap, Bytes, Input, Mesh, Opened } from '../../core/types.ts';
+import { Blocks, grain } from './blocks.ts';
+
+type V3 = [number, number, number]; type M = number[]; type J = Record<string, any>;   // eslint-disable-line -- files written by many programs, read one field at a time
+const v3 = (a: unknown, or: V3 = [0, 0, 0]): V3 => Array.isArray(a) ? [0, 1, 2].map(i => Number(a[i]) || 0) as V3 : or, arr = (a: unknown): J[] => Array.isArray(a) ? a : [];
+const ONE: M = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0];   // three columns, then a shift
+const mul = (a: M, b: M): M => { const o: M = []; for (let c = 0; c < 4; c++) for (let r = 0; r < 3; r++) o.push(a[r] * b[c * 3] + a[3 + r] * b[c * 3 + 1] + a[6 + r] * b[c * 3 + 2] + (c === 3 ? a[9 + r] : 0)); return o; };
+const to = (m: M, [x, y, z]: V3): V3 => [m[0] * x + m[3] * y + m[6] * z + m[9], m[1] * x + m[4] * y + m[7] * z + m[10], m[2] * x + m[5] * y + m[8] * z + m[11]];
+/** Turns about a point, x first, then y, then z. */
+const about = (o: V3, r: V3): M => { if (!r.some(Boolean)) return ONE; const [a, b, c] = r.map(d => d * Math.PI / 180), X = Math.cos(a), x = Math.sin(a), Y = Math.cos(b), y = Math.sin(b), Z = Math.cos(c), z = Math.sin(c), m = [Y * Z, Y * z, -y, x * y * Z - X * z, x * y * z + X * Z, x * Y, X * y * Z + x * z, X * y * z - x * Z, X * Y, 0, 0, 0], p = to(m, o); m[9] = o[0] - p[0]; m[10] = o[1] - p[1]; m[11] = o[2] - p[2]; return m; };
+
+interface Pic { image?: Bitmap; w: number; h: number; tint?: [number, number, number] }
+/** Gathers faces by the picture on them. */
+class Kit {
+  private by = new Map<Pic, { p: number[]; uv: number[] }>(); count = 0;
+  face(pic: Pic, m: M, c: V3[], uv: number[][]) { let g = this.by.get(pic); if (!g) this.by.set(pic, g = { p: [], uv: [] }); if (this.count++ > 500000) throw new Error('This model is too large to draw.'); const t = c.map(q => to(m, q)); for (const i of c.length === 3 ? [0, 2, 1] : [0, 2, 1, 0, 3, 2]) { g.p.push(-t[i][0], t[i][1], -t[i][2]); g.uv.push(uv[i][0] / pic.w, uv[i][1] / pic.h); } }
+  box(m: M, a: V3, b: V3, pics: Record<string, { pic: Pic; uv: number[]; turn?: number } | undefined>) {
+    const [x, y, z] = a, [X, Y, Z] = b, F: Record<string, V3[]> = { north: [[X, Y, z], [x, Y, z], [x, y, z], [X, y, z]], south: [[x, Y, Z], [X, Y, Z], [X, y, Z], [x, y, Z]], east: [[X, Y, Z], [X, Y, z], [X, y, z], [X, y, Z]], west: [[x, Y, z], [x, Y, Z], [x, y, Z], [x, y, z]], up: [[x, Y, z], [X, Y, z], [X, Y, Z], [x, Y, Z]], down: [[x, y, Z], [X, y, Z], [X, y, z], [x, y, z]] };
+    for (const k in F) { const f = pics[k]; if (!f) continue; const ax = k === 'east' || k === 'west' ? 0 : k === 'up' || k === 'down' ? 1 : 2, thin = Math.abs(b[ax] - a[ax]) < 1e-4; if (thin && (k === 'north' && pics.south || k === 'west' && pics.east || k === 'down' && pics.up)) continue; if ([0, 1, 2].some(i => i !== ax && a[i] === b[i])) continue; const [u, v, U, V] = f.uv, c = [[u, v], [U, v], [U, V], [u, V]], r = ((f.turn ?? 0) / 90 % 4 + 4) % 4; this.face(f.pic, m, F[k], c.map((_, i) => c[(i + 4 - r) % 4])); }
+  }
+  get meshes(): Mesh[] { return [...this.by].map(([pic, g]) => ({ positions: Float32Array.from(g.p), rough: .85, ...(pic.image ? { uvs: Float32Array.from(g.uv), texture: pic.image } : {}), ...(pic.tint ? { color: pic.tint } : {}) })); }
+}
+const pngSize = (b: Bytes) => { if (b.length < 33 || b[1] !== 0x50 || b[2] !== 0x4e) return null; const r = new Reader(b, false, 16), w = r.u32(), h = r.u32(); return w > 0 && h > 0 && w <= 16384 && h <= 16384 ? { w, h } : null; };
+const picture = (b: Bytes): Bitmap | undefined => { const s = pngSize(b); return s ? { ...s, blob: { type: 'image/png', data: b } } : undefined; };
+const from64 = (s: string) => { const m = /^data:image\/[\w+.-]+;base64,/.exec(s); if (!m) return; try { return Uint8Array.from(atob(s.slice(m[0].length)), c => c.charCodeAt(0)); } catch { return; } };
+const MARK: [number, number, number][] = ['a2ebff', 'fff899', 'f7b689', 'ff9b9e', 'bd9bff', '86b4ff', '74ffa7', 'ffa5d5', 'c7d5f6', 'ffffff'].map(h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255) as [number, number, number]);
+const parse = (b: Bytes): J => { const t = decodeText(b).replace(/^\uFEFF/, ''); try { return JSON.parse(t); } catch { return JSON.parse(t.replace(/("(?:[^"\\]|\\.)*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (_, s) => s ?? '').replace(/,(\s*[}\]])/g, '$1')); } };
+const done = (k: Kit, facts: Opened['facts'], pics: { name: string; image: Bitmap }[] = []): Opened => { const meshes = k.meshes; if (!meshes.length) throw new Error('This model has nothing to show.'); return { view: { kind: 'mesh', up: 'y', meshes }, facts, also: pics.slice(0, 2).map((p, i) => ({ name: i ? `Picture ${i + 1}` : 'Picture', view: { kind: 'image', w: p.image.w, h: p.image.h, blob: p.image.blob, pixelated: true } })) }; };
+
+export function blockbench({ bytes }: Input): Opened {
+  const j = parse(bytes), res = j.resolution ?? {}, rw = +res.width || 16, rh = +res.height || 16, k = new Kit(), shown: { name: string; image: Bitmap }[] = [];
+  const pics: Pic[] = arr(j.textures).map(t => { const b = from64(String(t.source ?? '')), image = b && picture(b), w = +t.uv_width || rw, h = +t.uv_height || rh; if (image) shown.push({ name: String(t.name ?? ''), image }); const film = image ? image.h / image.w / (h / w) : 1; return { image, w, h: film > 1.5 && Math.abs(film - Math.round(film)) < .01 ? h * Math.round(film) : h }; }), ids = arr(j.textures).map(t => t.uuid), blank = MARK.map((tint): Pic => ({ w: 1, h: 1, tint })), pic = (t: unknown, c: unknown) => { const i = typeof t === 'number' ? t : typeof t === 'string' ? ids.indexOf(t) : -1; return pics[i]?.image ? pics[i] : blank[(Number(c) || 0) % blank.length]; };
+  const parts = new Map(arr(j.elements).map(e => [String(e.uuid), e])), groups = new Map(arr(j.groups).map(g => [String(g.uuid), g])), used = new Set<string>();
+  const draw = (e: J, m: M) => {
+    if (e.visibility === false) return; const t = mul(m, about(v3(e.origin), v3(e.rotation)));
+    if (e.type === 'mesh') {
+      const o = v3(e.origin), vs = e.vertices ?? {}; for (const f of Object.values(e.faces ?? {}) as J[]) { let c = (Array.isArray(f.vertices) ? f.vertices as string[] : []).filter(q => vs[q]); if (c.length < 3 || f.texture === null && f.uv === undefined) continue; const at = (q: string) => { const p = v3(vs[q]); return [p[0] + o[0], p[1] + o[1], p[2] + o[2]] as V3; }; if (c.length === 4) c = ring(c, at); k.face(pic(f.texture, e.color), t, c.slice(0, 4).map(at), c.slice(0, 4).map(q => { const u = f.uv?.[q]; return [Number(u?.[0]) || 0, Number(u?.[1]) || 0]; })); } return;
+    }
+    if (e.type && e.type !== 'cube' || !e.from || !e.to) return; const g = +e.inflate || 0, a = v3(e.from).map(v => v - g) as V3, b = v3(e.to).map(v => v + g) as V3, on: Parameters<Kit['box']>[3] = {};
+    for (const d in e.faces ?? {}) { const f = e.faces[d]; if (!f || f.texture === null) continue; on[d] = { pic: pic(f.texture, e.color), uv: [0, 1, 2, 3].map(i => Number(f.uv?.[i]) || 0), turn: +f.rotation || 0 }; } k.box(t, a, b, on);
+  };
+  const walk = (n: unknown, m: M, d: number) => { if (d > 200) return; if (typeof n === 'string') { const e = parts.get(n); if (e && !used.has(n)) { used.add(n); draw(e, m); } return; } const o = n as J, g = { ...o, ...(groups.get(String(o?.uuid)) ?? {}) }; if (!o || g.visibility === false) { for (const c of arr(o?.children)) if (typeof c === 'string') used.add(c); return; } const t = mul(m, about(v3(g.origin), v3(g.rotation))); for (const c of arr(o.children)) walk(c, t, d + 1); };
+  for (const n of arr(j.outliner)) walk(n, ONE, 0); for (const [id, e] of parts) if (!used.has(id)) draw(e, ONE);
+  return done(k, { Name: String(j.name ?? '') || undefined, Parts: parts.size, Animations: arr(j.animations).length || undefined }, shown);
+}
+/** Four corners are saved in any order; this puts them around the edge. */
+function ring(c: string[], at: (q: string) => V3) { const p = c.map(at), sub = (a: V3, b: V3) => a.map((v, i) => v - b[i]) as V3, x = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], ok = (i: number[]) => { const n = [0, 1, 2, 3].map(q => x(sub(p[i[(q + 1) % 4]], p[i[q]]), sub(p[i[(q + 2) % 4]], p[i[(q + 1) % 4]]))); return n.every(v => dot(v, n[0]) >= -1e-9); }; for (const i of [[0, 1, 2, 3], [0, 2, 1, 3], [0, 1, 3, 2]]) if (ok(i)) return i.map(q => c[q]); return c; }
+
+/** The six faces of a box unfolded on one picture, as mobs have them. */
+const unfold = ([u, v]: number[], [w, h, d]: V3, flip: boolean) => { const f: Record<string, number[]> = { east: [0, d, d, h], north: [d, d, w, h], west: [d + w, d, d, h], south: [d * 2 + w, d, w, h], up: [d + w, d, -w, -d], down: [d + w * 2, 0, -w, d] }; const o = Object.fromEntries(Object.entries(f).map(([k, [a, b, c, e]]) => [k, [u + a, v + b, u + a + c, v + b + e]])); if (flip) { [o.east, o.west] = [o.west, o.east]; for (const k in o) o[k] = [o[k][2], o[k][1], o[k][0], o[k][3]]; } return o; };
+
+export async function bedrock(i: Input): Promise<Opened> {
+  const j = parse(i.bytes), all = Array.isArray(j['minecraft:geometry']) ? j['minecraft:geometry'] as J[] : Object.entries(j).filter(([k, v]) => k.startsWith('geometry.') && v && typeof v === 'object').map(([k, v]) => ({ description: { identifier: k, texture_width: (v as J).texturewidth, texture_height: (v as J).textureheight }, bones: (v as J).bones })), g = all.find(q => arr(q.bones).some(b => arr(b.cubes).length)); if (!g) throw new Error('This model has nothing to show.');
+  const d = g.description ?? {}, id = String(d.identifier ?? '').replace(/^geometry\./, ''), stem = i.name.replace(/(\.geo)?\.json$/i, ''); let image: Bitmap | undefined; for (const n of new Set([stem, id, id.split('.').pop()!])) { const b = n && await i.sibling(`${n}.png`).catch(() => null); if (b && (image = picture(b))) break; }
+  const pic: Pic = { image, w: +d.texture_width || 64, h: +d.texture_height || 64 }, k = new Kit(), bones = new Map(arr(g.bones).map(b => [String(b.name).toLowerCase(), b])), pose = new Map<J, M>(), X = (a: unknown): V3 => { const v = v3(a); return [-v[0], v[1], v[2]]; }, R = (a: unknown): V3 => { const v = v3(a); return [-v[0], -v[1], v[2]]; };
+  const place = (b: J, n = 0): M => { const old = pose.get(b); if (old) return old; const up = b.parent && n < 200 ? bones.get(String(b.parent).toLowerCase()) : undefined, m = mul(up ? place(up, n + 1) : ONE, about(X(b.pivot), R(b.rotation ?? b.bind_pose_rotation))); pose.set(b, m); return m; };
+  for (const b of bones.values()) { if (b.neverRender) continue; const m = place(b); for (const c of arr(b.cubes)) { const o = v3(c.origin), s = v3(c.size), e = +(c.inflate ?? b.inflate) || 0, lo: V3 = [-o[0] - s[0], o[1], o[2]], uv = c.uv, map = Array.isArray(uv) ? unfold(uv, s.map(Math.floor) as V3, !!(c.mirror ?? b.mirror)) : {}, on: Parameters<Kit['box']>[3] = {}; if (Array.isArray(uv)) for (const f in map) on[f] = { pic, uv: map[f] }; else for (const f in uv ?? {}) { const q = uv[f], z = q.uv_size ?? [0, 0]; if (q?.uv) on[f] = f === 'up' || f === 'down' ? { pic, uv: [q.uv[0] + z[0], q.uv[1] + z[1], q.uv[0], q.uv[1]], turn: +q.uv_rotation || 0 } : { pic, uv: [q.uv[0], q.uv[1], q.uv[0] + z[0], q.uv[1] + z[1]], turn: +q.uv_rotation || 0 }; } k.box(c.rotation ? mul(m, about(X(c.pivot), R(c.rotation))) : m, [lo[0] - e, lo[1] - e, lo[2] - e], [lo[0] + s[0] + e, lo[1] + s[1] + e, lo[2] + s[2] + e], on); } }
+  return done(k, { Name: id || undefined, Parts: bones.size, Picture: image ? undefined : 'in another file' }, image ? [{ name: 'Picture', image }] : []);
+}
+
+export async function block(i: Input): Promise<Opened> {
+  const j = parse(i.bytes), k = new Kit(), named = j.textures ?? {}, made = new Map<string, Pic>(), books = new Blocks(); let missing = 0;
+  const find = async (ref: string): Promise<Pic> => { let r = ref; for (let n = 0; n < 9 && r.startsWith('#'); n++) { const t = named[r.slice(1)]; r = String((typeof t === 'object' && t ? t.sprite : t) ?? ''); } const old = made.get(r); if (old) return old; const base = r.split(/[/:]/).pop() ?? '', b = base ? await i.sibling(`${base}.png`).catch(() => null) : null, image = b ? picture(b) : undefined; let p: Pic = { image, w: 16, h: image ? 16 * Math.max(1, Math.round(image.h / image.w)) : 16 };
+    if (!image && base) { const l = books.of(books.id(base.replace(/_(top|side|bottom|front|end)$/, ''))); if (l?.known) { const [g, c] = base.endsWith('_top') ? l.top : l.side; p = { image: grain(g), w: 16, h: 16, tint: [c >> 16 & 255, c >> 8 & 255, c & 255].map(v => v / 255) as [number, number, number] }; } else missing++; } made.set(r, p); return p; };
+  for (const e of arr(j.elements)) { const a = v3(e.from), b = v3(e.to), t = e.rotation ?? {}, r: V3 = [0, 0, 0]; if (t.axis) r['xyz'.indexOf(t.axis)] = +t.angle || 0; else if (t.x || t.y || t.z) r.splice(0, 3, +t.x || 0, +t.y || 0, +t.z || 0); const own: Record<string, number[]> = { north: [16 - b[0], 16 - b[1], 16 - a[0], 16 - a[1]], south: [a[0], 16 - b[1], b[0], 16 - a[1]], east: [16 - b[2], 16 - b[1], 16 - a[2], 16 - a[1]], west: [a[2], 16 - b[1], b[2], 16 - a[1]], up: [a[0], a[2], b[0], b[2]], down: [a[0], 16 - b[2], b[0], 16 - a[2]] }, on: Parameters<Kit['box']>[3] = {}; for (const f in e.faces ?? {}) if (own[f]) on[f] = { pic: await find(String(e.faces[f].texture ?? '')), uv: Array.isArray(e.faces[f].uv) ? e.faces[f].uv.map(Number) : own[f], turn: +e.faces[f].rotation || 0 }; k.box(about(v3(t.origin, [8, 8, 8]), r), a, b, on); }
+  return done(k, { Parts: arr(j.elements).length, Pictures: missing ? 'in other files' : undefined });
+}

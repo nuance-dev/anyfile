@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!DOCTYPE pbn SYSTEM "https://webpbn.com/pbn-0.3.dtd">
+<puzzleset>
+<puzzle type="grid" defaultcolor="black">
+<source>made for the test</source>
+<title>Flower pot</title>
+<author>Made for the test</author>
+<color name="white" char=".">fff</color><color name="black" char="X">000</color><color name="red" char="r">d8453c</color><color name="yellow" char="y">f2b41f</color><color name="green" char="g">3f8f4a</color><color name="brown" char="b">9a6238</color>
+<clues type="columns"><line></line><line><count color="green">1</count><count color="brown">1</count></line><line><count color="red">1</count><count color="green">2</count><count color="brown">2</count></line><line><count color="red">3</count><count color="green">2</count><count color="brown">3</count></line><line><count color="red">2</count><count color="yellow">1</count><count color="red">2</count><count color="green">1</count><count color="brown">3</count></line><line><count color="red">1</count><count color="yellow">3</count><count color="red">1</count><count color="green">6</count><count color="brown">3</count></line><line><count color="red">2</count><count color="yellow">1</count><count color="red">2</count><count color="green">2</count><count color="brown">3</count></line><line><count color="red">3</count><count color="green">2</count><count color="brown">3</count></line><line><count color="red">1</count><count color="green">2</count><count color="brown">3</count></line><line><count color="green">2</count><count color="brown">2</count></line><line><count color="brown">1</count></line><line></line></clues>
+<clues type="rows"><line><count color="red">3</count></line><line><count color="red">2</count><count color="yellow">1</count><count color="red">2</count></line><line><count color="red">2</count><count color="yellow">3</count><count color="red">2</count></line><line><count color="red">2</count><count color="yellow">1</count><count color="red">2</count></line><line><count color="red">3</count><count color="green">1</count></line><line><count color="green">1</count><count color="green">2</count></line><line><count color="green">2</count><count color="green">1</count><count color="green">2</count></line><line><count color="green">2</count><count color="green">3</count></line><line><count color="green">4</count></line><line><count color="green">1</count></line><line><count color="green">1</count></line><line><count color="brown">10</count></line><line><count color="brown">8</count></line><line><count color="brown">6</count></line></clues>
+<solution type="goal"><image>
+|....rrr.....|
+|...rryrr....|
+|..rryyyrr...|
+|...rryrr....|
+|....rrr..g..|
+|.....g..gg..|
+|.gg..g.gg...|
+|..gg.ggg....|
+|...gggg.....|
+|.....g......|
+|.....g......|
+|.bbbbbbbbbb.|
+|..bbbbbbbb..|
+|...bbbbbb...|
+</image></solution>
+</puzzle>
+</puzzleset>

@@ -1,0 +1,30 @@
+// A whole wiki in one file: a sorted list of addresses, and clusters where the articles are packed together.
+import { Reader } from '../../core/bytes.ts';
+import type { Bytes, Entry, Opened } from '../../core/types.ts';
+import { htmlText } from './html.ts';
+import { page, relink, shown } from './page.ts';
+import { isHtml, tidy } from './store.ts';
+
+interface Doc { ns: string; url: string; title: string; type: string; cluster: number; blob: number; to: number }
+const latin = new TextDecoder('latin1'), key = (s: string) => latin.decode(new TextEncoder().encode(s));
+const tongue = (c: string) => { try { return new Intl.DisplayNames(['en'], { type: 'language' }).of(c.trim()) ?? c; } catch { return c; } };
+export async function zim(b: Bytes): Promise<Opened> {
+  const r = new Reader(b); if (r.u32() !== 0x044d495a) throw new Error('not a ZIM file'); const major = r.u16(), minor = r.u16(); r.skip(16); const count = r.u32(), clusters = r.u32(), urls = r.u64(); r.u64(); const places = r.u64(), mimes = r.u64(), front = r.u32(), fresh = major > 6 || (major === 6 && minor >= 1);
+  if (urls + count * 8 > b.length || places + clusters * 8 > b.length) throw new Error('This file is cut short.'); const types: string[] = []; r.seek(mimes); for (let t = r.cstr(); t && types.length < 5000; t = r.cstr()) types.push(t);
+  const doc = (i: number): Doc => { if (i >= count) throw new Error('no such page'); r.seek(urls + i * 8); r.seek(r.u64()); const m = r.u16(); r.skip(1); const ns = r.str(1); r.skip(4); let cluster = 0, blob = 0, to = -1; if (m === 0xffff) to = r.u32(); else if (m < 0xfffd) { cluster = r.u32(); blob = r.u32(); } const url = r.cstr(), title = r.cstr(); return { ns, url, title: title || url, type: types[m] ?? '', cluster, blob, to }; };
+  const settle = (d: Doc) => { for (let i = 0; d.to >= 0 && i < 20; i++) d = doc(d.to); return d; };
+  const find = (ns: string, url: string): Doc | null => { const k = ns + key(url); let lo = 0, hi = count - 1; while (lo <= hi) { const m = lo + hi >> 1, d = doc(m), c = d.ns + key(d.url); if (c === k) return d; if (c < k) lo = m + 1; else hi = m - 1; } return null; };
+  const open = new Map<number, Promise<{ d: Bytes; wide: number }>>();
+  const cluster = (i: number) => { let c = open.get(i); if (c) return c; if (i >= clusters) throw new Error('no such page'); r.seek(places + i * 8); const at = r.u64(), end = i + 1 < clusters ? r.u64() : b.length, info = b[at], raw = b.subarray(at + 1, end > at ? end : b.length), how = info & 15; c = (async () => ({ wide: info & 16 ? 8 : 4, d: how < 2 ? raw : how === 5 ? (await import('fzstd')).decompress(raw as Uint8Array) : how === 4 ? (await import('./xz.ts')).unxz(raw) : (() => { throw new Error('This page is packed in a way that is no longer used.'); })() }))(); open.set(i, c); if (open.size > 24) open.delete(open.keys().next().value!); return c; };
+  const body = async (d: Doc): Promise<Bytes> => { const { d: c, wide } = await cluster(d.cluster), q = new Reader(c), off = (i: number) => { q.seek(i * wide); return wide === 8 ? q.u64() : q.u32(); }, n = off(0) / wide; if (d.blob + 1 >= n) throw new Error('no such page'); return c.subarray(off(d.blob), off(d.blob + 1)); };
+  const pathOf = (d: Doc) => fresh ? d.url : `${d.ns}/${d.url}`, lookup = (p: string): Doc | null => { p = p.replace(/^\//, ''); const d = fresh ? find('C', p) : p[1] === '/' ? find(p[0], p.slice(2)) ?? (p[0] === 'A' ? null : find('A', p.slice(2))) : find('A', p); return d && settle(d); };
+  const lost = (p: string) => { try { return lookup(p) ?? lookup(decodeURIComponent(p)); } catch { return null; } }, file = (p: string) => `file:///${p.split('/').map(encodeURIComponent).join('/')}`, unfile = (u: string) => decodeURIComponent(u.replace(/^file:\/\/\/?/, '').replace(/[?#].*$/, ''));
+  const get = async (u: string) => { if (!u.startsWith('file:')) return null; const d = lost(unfile(u)); return d && { data: await body(d), type: d.type }; }, moved = (text: string, d: Doc, from: string) => { const dir = from.split('/').slice(0, -1); return relink(text, false, file(pathOf(d)), (u, kind, hash) => { if (!u.startsWith('file:')) return kind === 'link' ? u : null; let p = ''; try { p = unfile(u); } catch { return null; } if (p === pathOf(d) && hash) return hash; const to = p.split('/'); let i = 0; while (i < dir.length && i < to.length - 1 && dir[i] === to[i]) i++; return [...dir.slice(i).map(() => '..'), ...to.slice(i)].map(encodeURIComponent).join('/') + hash; }); };
+  const read = async (path: string) => { const p = tidy(path), d = lost(p); if (!d) throw new Error('This page is not in the file.'); const x = await body(d); return isHtml(d.type) ? new TextEncoder().encode(`\ufeff${moved(htmlText(x, d.type), d, p)}`) : x.slice(); };
+  const meta = async (k: string) => { try { const d = find('M', k); return d ? new TextDecoder().decode(await body(settle(d))).slice(0, 300) : undefined; } catch { return undefined; } };
+  const articles: Entry[] = []; let pages = 0, main: Doc | null = front < count ? settle(doc(front)) : null; const most = Math.min(count, 300000), home = fresh ? 'C' : 'A';
+  for (let i = 0; i < most && articles.length < 50000; i++) { const d = doc(i); if (d.to >= 0 || d.ns !== home || !isHtml(d.type)) continue; pages++; articles.push({ path: pathOf(d) }); main ??= d; }
+  const said = await meta('Counter'), total = said ? [...said.matchAll(/text\/html[^=;]*(?:;[^=;]*)?=(\d+)/g)].reduce((a, m) => a + +m[1], 0) : 0, facts = { Title: await meta('Title'), About: await meta('Description'), By: await meta('Creator') ?? await meta('Publisher'), Language: (await meta('Language'))?.split(',').slice(0, 4).map(tongue).join(', '), Date: await meta('Date'), Pages: Math.max(total, pages) || undefined };
+  const all = { kind: 'files' as const, entries: articles }; if (!main || !isHtml(main.type)) { if (!articles.length) throw new Error('There are no pages in this file.'); return { view: all, read, facts }; }
+  const text = moved(htmlText(await body(main), main.type), main, ''), m = await page(text, 'file:///', get); return { ...shown(m, text, [{ name: 'Pages', view: all }]), read, facts };
+}

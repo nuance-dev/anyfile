@@ -1,0 +1,1746 @@
+desc: --massif-out-file=m.out
+cmd: demo
+a=[]
+for i in range(60): a.append(bytes(40000*(i%20+1))); a=a[-25:]
+time_unit: i
+#-----------
+snapshot=0
+#-----------
+time=0
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=1
+#-----------
+time=1252536
+mem_heap_B=2
+mem_heap_extra_B=22
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=2
+#-----------
+time=1891368
+mem_heap_B=34505
+mem_heap_extra_B=4463
+mem_stacks_B=0
+heap_tree=detailed
+n10: 34505 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 14464 0x167F58E: _Py_hashtable_set (in /usr/local/bin/python3.13)
+  n0: 14464 in 452 places, all below massif's threshold (1.00%)
+ n2: 8192 0x167F625: _Py_hashtable_set (in /usr/local/bin/python3.13)
+  n1: 8192 0x1750A7A: _PyUnicode_InitStaticStrings (in /usr/local/bin/python3.13)
+   n1: 8192 0x17454FF: pycore_interp_init (in /usr/local/bin/python3.13)
+    n1: 8192 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+     n1: 8192 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+      n0: 8192 0x177DAB7: main (in /usr/local/bin/python3.13)
+  n0: 0 in 5 places, all below massif's threshold (1.00%)
+ n0: 2577 in 35 places, all below massif's threshold (1.00%)
+ n1: 2048 0x49AE372: read_alias_file (localealias.c:329)
+  n1: 2048 0x49AE679: _nl_expand_alias (localealias.c:194)
+   n1: 2048 0x49A5647: _nl_find_locale (findlocale.c:158)
+    n1: 2048 0x49A8B85: setlocale (setlocale.c:414)
+     n1: 2048 0x177984D: _Py_CoerceLegacyLocale (in /usr/local/bin/python3.13)
+      n1: 2048 0x177A3FB: _Py_PreInitializeFromPyArgv (in /usr/local/bin/python3.13)
+       n1: 2048 0x177DB27: pymain_main (in /usr/local/bin/python3.13)
+        n0: 2048 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n1: 1784 0x49B8B7F: __add_to_environ (setenv.c:156)
+  n1: 1784 0x17798F7: _coerce_default_locale_settings (in /usr/local/bin/python3.13)
+   n1: 1784 0x1779882: _Py_CoerceLegacyLocale (in /usr/local/bin/python3.13)
+    n1: 1784 0x177A3FB: _Py_PreInitializeFromPyArgv (in /usr/local/bin/python3.13)
+     n1: 1784 0x177DB27: pymain_main (in /usr/local/bin/python3.13)
+      n0: 1784 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n1: 1600 0x49AE482: extend_alias_table (localealias.c:397)
+  n1: 1600 0x49AE482: read_alias_file (localealias.c:309)
+   n1: 1600 0x49AE679: _nl_expand_alias (localealias.c:194)
+    n1: 1600 0x49A5647: _nl_find_locale (findlocale.c:158)
+     n1: 1600 0x49A8B85: setlocale (setlocale.c:414)
+      n1: 1600 0x177984D: _Py_CoerceLegacyLocale (in /usr/local/bin/python3.13)
+       n1: 1600 0x177A3FB: _Py_PreInitializeFromPyArgv (in /usr/local/bin/python3.13)
+        n1: 1600 0x177DB27: pymain_main (in /usr/local/bin/python3.13)
+         n0: 1600 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n1: 1552 0x17801E7: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+  n1: 1552 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+   n0: 1552 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n1: 1008 0x16EB799: _PyWideStringList_Copy (in /usr/local/bin/python3.13)
+  n0: 1008 in 5 places, all below massif's threshold (1.00%)
+ n1: 792 0x49A663F: _nl_intern_locale_data (loadlocale.c:156)
+  n1: 792 0x49A6F56: _nl_load_locale (loadlocale.c:332)
+   n1: 792 0x49A592E: _nl_find_locale (findlocale.c:237)
+    n1: 792 0x49A8B85: setlocale (setlocale.c:414)
+     n1: 792 0x177984D: _Py_CoerceLegacyLocale (in /usr/local/bin/python3.13)
+      n1: 792 0x177A3FB: _Py_PreInitializeFromPyArgv (in /usr/local/bin/python3.13)
+       n1: 792 0x177DB27: pymain_main (in /usr/local/bin/python3.13)
+        n0: 792 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n1: 488 0x16EB9B4: _PyConfig_Copy (in /usr/local/bin/python3.13)
+  n1: 488 0x17802F1: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+   n1: 488 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+    n0: 488 0x177DAB7: main (in /usr/local/bin/python3.13)
+#-----------
+snapshot=3
+#-----------
+time=2344927
+mem_heap_B=461506
+mem_heap_extra_B=8902
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=4
+#-----------
+time=2769572
+mem_heap_B=467128
+mem_heap_extra_B=8968
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=5
+#-----------
+time=3237562
+mem_heap_B=476725
+mem_heap_extra_B=9043
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=6
+#-----------
+time=3656278
+mem_heap_B=482673
+mem_heap_extra_B=9095
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=7
+#-----------
+time=4066742
+mem_heap_B=485865
+mem_heap_extra_B=9095
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=8
+#-----------
+time=4462671
+mem_heap_B=515082
+mem_heap_extra_B=9342
+mem_stacks_B=0
+heap_tree=detailed
+n6: 515082 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 262144 0x189D746: _PyObject_Malloc.warm (in /usr/local/bin/python3.13)
+  n1: 262144 0x16848E3: PyDict_New (in /usr/local/bin/python3.13)
+   n1: 262144 0x1745546: pycore_interp_init (in /usr/local/bin/python3.13)
+    n1: 262144 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+     n1: 262144 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+      n0: 262144 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n1: 131072 0x189D701: _PyObject_Malloc.warm (in /usr/local/bin/python3.13)
+  n1: 131072 0x16848E3: PyDict_New (in /usr/local/bin/python3.13)
+   n1: 131072 0x1745546: pycore_interp_init (in /usr/local/bin/python3.13)
+    n1: 131072 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+     n1: 131072 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+      n0: 131072 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n4: 60993 0x1601B8C: _PyObject_Malloc (in /usr/local/bin/python3.13)
+  n2: 38848 0x1656274: dictresize (in /usr/local/bin/python3.13)
+   n3: 25824 0x1688F6F: PyDict_SetDefaultRef (in /usr/local/bin/python3.13)
+    n1: 12976 0x1688322: type_add_method (in /usr/local/bin/python3.13)
+     n1: 12976 0x168CC2F: type_ready (in /usr/local/bin/python3.13)
+      n1: 12976 0x168B8CD: _PyStaticType_InitBuiltin (in /usr/local/bin/python3.13)
+       n1: 12976 0x17457A1: pycore_interp_init (in /usr/local/bin/python3.13)
+        n1: 12976 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+         n1: 12976 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+          n0: 12976 0x177DAB7: main (in /usr/local/bin/python3.13)
+    n2: 9776 0x1605D55: PyUnicode_InternFromString (in /usr/local/bin/python3.13)
+     n1: 6512 0x168DB52: PyDescr_NewMember (in /usr/local/bin/python3.13)
+      n1: 6512 0x168CCB5: type_ready (in /usr/local/bin/python3.13)
+       n1: 6512 0x168B8CD: _PyStaticType_InitBuiltin (in /usr/local/bin/python3.13)
+        n1: 6512 0x17911AF: _PyStructSequence_InitBuiltinWithFlags (in /usr/local/bin/python3.13)
+         n1: 6512 0x1745969: pycore_interp_init (in /usr/local/bin/python3.13)
+          n1: 6512 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+           n1: 6512 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+            n0: 6512 0x177DAB7: main (in /usr/local/bin/python3.13)
+     n0: 3264 in 2 places, all below massif's threshold (1.00%)
+    n0: 3072 in 1 place, below massif's threshold (1.00%)
+   n2: 13024 0x1655B3D: PyDict_SetItem (in /usr/local/bin/python3.13)
+    n0: 6928 in 3 places, all below massif's threshold (1.00%)
+    n1: 6096 0x168BC50: type_ready (in /usr/local/bin/python3.13)
+     n1: 6096 0x168B8CD: _PyStaticType_InitBuiltin (in /usr/local/bin/python3.13)
+      n1: 6096 0x17457A1: pycore_interp_init (in /usr/local/bin/python3.13)
+       n1: 6096 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+        n1: 6096 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+         n0: 6096 0x177DAB7: main (in /usr/local/bin/python3.13)
+  n1: 8389 0x1605EB9: PyUnicode_FromString (in /usr/local/bin/python3.13)
+   n0: 8389 in 2 places, all below massif's threshold (1.00%)
+  n0: 7372 in 2 places, all below massif's threshold (1.00%)
+  n1: 6384 0x16031EF: PyType_GenericAlloc (in /usr/local/bin/python3.13)
+   n1: 6384 0x1691462: _PyType_FromMetaclass_impl (in /usr/local/bin/python3.13)
+    n0: 6384 in 6 places, all below massif's threshold (1.00%)
+ n2: 31872 0x167F58E: _Py_hashtable_set (in /usr/local/bin/python3.13)
+  n0: 23680 in 740 places, all below massif's threshold (1.00%)
+  n1: 8192 0x1747C98: pycore_interp_init (in /usr/local/bin/python3.13)
+   n1: 8192 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+    n1: 8192 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+     n0: 8192 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n2: 16384 0x167F625: _Py_hashtable_set (in /usr/local/bin/python3.13)
+  n1: 16384 0x175477A: _PyUnicode_InitStaticStrings (in /usr/local/bin/python3.13)
+   n1: 16384 0x17454FF: pycore_interp_init (in /usr/local/bin/python3.13)
+    n1: 16384 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+     n1: 16384 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+      n0: 16384 0x177DAB7: main (in /usr/local/bin/python3.13)
+  n0: 0 in 6 places, all below massif's threshold (1.00%)
+ n0: 12617 in 43 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=9
+#-----------
+time=4826007
+mem_heap_B=512954
+mem_heap_extra_B=9366
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=10
+#-----------
+time=5285445
+mem_heap_B=522413
+mem_heap_extra_B=9451
+mem_stacks_B=0
+heap_tree=detailed
+n6: 522413 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 262144 0x189D746: _PyObject_Malloc.warm (in /usr/local/bin/python3.13)
+  n1: 262144 0x16848E3: PyDict_New (in /usr/local/bin/python3.13)
+   n1: 262144 0x1745546: pycore_interp_init (in /usr/local/bin/python3.13)
+    n1: 262144 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+     n1: 262144 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+      n0: 262144 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n1: 131072 0x189D701: _PyObject_Malloc.warm (in /usr/local/bin/python3.13)
+  n1: 131072 0x16848E3: PyDict_New (in /usr/local/bin/python3.13)
+   n1: 131072 0x1745546: pycore_interp_init (in /usr/local/bin/python3.13)
+    n1: 131072 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+     n1: 131072 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+      n0: 131072 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n4: 67460 0x1601B8C: _PyObject_Malloc (in /usr/local/bin/python3.13)
+  n3: 39376 0x1656274: dictresize (in /usr/local/bin/python3.13)
+   n3: 22560 0x1688F6F: PyDict_SetDefaultRef (in /usr/local/bin/python3.13)
+    n1: 12976 0x1688322: type_add_method (in /usr/local/bin/python3.13)
+     n1: 12976 0x168CC2F: type_ready (in /usr/local/bin/python3.13)
+      n1: 12976 0x168B8CD: _PyStaticType_InitBuiltin (in /usr/local/bin/python3.13)
+       n1: 12976 0x17457A1: pycore_interp_init (in /usr/local/bin/python3.13)
+        n1: 12976 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+         n1: 12976 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+          n0: 12976 0x177DAB7: main (in /usr/local/bin/python3.13)
+    n2: 6512 0x1605D55: PyUnicode_InternFromString (in /usr/local/bin/python3.13)
+     n1: 6512 0x168DB52: PyDescr_NewMember (in /usr/local/bin/python3.13)
+      n1: 6512 0x168CCB5: type_ready (in /usr/local/bin/python3.13)
+       n1: 6512 0x168B8CD: _PyStaticType_InitBuiltin (in /usr/local/bin/python3.13)
+        n1: 6512 0x17911AF: _PyStructSequence_InitBuiltinWithFlags (in /usr/local/bin/python3.13)
+         n1: 6512 0x1745969: pycore_interp_init (in /usr/local/bin/python3.13)
+          n1: 6512 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+           n1: 6512 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+            n0: 6512 0x177DAB7: main (in /usr/local/bin/python3.13)
+     n0: 0 in 2 places, all below massif's threshold (1.00%)
+    n0: 3072 in 1 place, below massif's threshold (1.00%)
+   n3: 15296 0x1655B3D: PyDict_SetItem (in /usr/local/bin/python3.13)
+    n1: 6328 0x16386E5: add_subclass (in /usr/local/bin/python3.13)
+     n1: 6328 0x168C895: type_ready (in /usr/local/bin/python3.13)
+      n1: 6328 0x168B8CD: _PyStaticType_InitBuiltin (in /usr/local/bin/python3.13)
+       n0: 6328 in 2 places, all below massif's threshold (1.00%)
+    n1: 6096 0x168BC50: type_ready (in /usr/local/bin/python3.13)
+     n1: 6096 0x168B8CD: _PyStaticType_InitBuiltin (in /usr/local/bin/python3.13)
+      n1: 6096 0x17457A1: pycore_interp_init (in /usr/local/bin/python3.13)
+       n1: 6096 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+        n1: 6096 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+         n0: 6096 0x177DAB7: main (in /usr/local/bin/python3.13)
+    n0: 2872 in 3 places, all below massif's threshold (1.00%)
+   n0: 1520 in 1 place, below massif's threshold (1.00%)
+  n1: 12000 0x1605EB9: PyUnicode_FromString (in /usr/local/bin/python3.13)
+   n0: 12000 in 3 places, all below massif's threshold (1.00%)
+  n0: 9700 in 4 places, all below massif's threshold (1.00%)
+  n1: 6384 0x16031EF: PyType_GenericAlloc (in /usr/local/bin/python3.13)
+   n1: 6384 0x1691462: _PyType_FromMetaclass_impl (in /usr/local/bin/python3.13)
+    n0: 6384 in 6 places, all below massif's threshold (1.00%)
+ n2: 31872 0x167F58E: _Py_hashtable_set (in /usr/local/bin/python3.13)
+  n0: 23680 in 740 places, all below massif's threshold (1.00%)
+  n1: 8192 0x1747C98: pycore_interp_init (in /usr/local/bin/python3.13)
+   n1: 8192 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+    n1: 8192 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+     n0: 8192 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n2: 16384 0x167F625: _Py_hashtable_set (in /usr/local/bin/python3.13)
+  n1: 16384 0x175477A: _PyUnicode_InitStaticStrings (in /usr/local/bin/python3.13)
+   n1: 16384 0x17454FF: pycore_interp_init (in /usr/local/bin/python3.13)
+    n1: 16384 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+     n1: 16384 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+      n0: 16384 0x177DAB7: main (in /usr/local/bin/python3.13)
+  n0: 0 in 6 places, all below massif's threshold (1.00%)
+ n0: 13481 in 45 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=11
+#-----------
+time=5681084
+mem_heap_B=542893
+mem_heap_extra_B=9547
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=12
+#-----------
+time=6202071
+mem_heap_B=556891
+mem_heap_extra_B=9813
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=13
+#-----------
+time=6659723
+mem_heap_B=587683
+mem_heap_extra_B=10285
+mem_stacks_B=0
+heap_tree=detailed
+n6: 587683 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 262144 0x189D746: _PyObject_Malloc.warm (in /usr/local/bin/python3.13)
+  n1: 262144 0x16848E3: PyDict_New (in /usr/local/bin/python3.13)
+   n1: 262144 0x1745546: pycore_interp_init (in /usr/local/bin/python3.13)
+    n1: 262144 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+     n1: 262144 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+      n0: 262144 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n1: 131072 0x189D701: _PyObject_Malloc.warm (in /usr/local/bin/python3.13)
+  n1: 131072 0x16848E3: PyDict_New (in /usr/local/bin/python3.13)
+   n1: 131072 0x1745546: pycore_interp_init (in /usr/local/bin/python3.13)
+    n1: 131072 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+     n1: 131072 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+      n0: 131072 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n7: 128688 0x1601B8C: _PyObject_Malloc (in /usr/local/bin/python3.13)
+  n3: 52400 0x1656274: dictresize (in /usr/local/bin/python3.13)
+   n3: 29808 0x1688F6F: PyDict_SetDefaultRef (in /usr/local/bin/python3.13)
+    n2: 12992 0x1605D55: PyUnicode_InternFromString (in /usr/local/bin/python3.13)
+     n1: 12992 0x179685D: _PySys_Create (in /usr/local/bin/python3.13)
+      n1: 12992 0x1746A63: pycore_interp_init (in /usr/local/bin/python3.13)
+       n1: 12992 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+        n1: 12992 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+         n0: 12992 0x177DAB7: main (in /usr/local/bin/python3.13)
+     n0: 0 in 3 places, all below massif's threshold (1.00%)
+    n1: 12976 0x1688322: type_add_method (in /usr/local/bin/python3.13)
+     n1: 12976 0x168CC2F: type_ready (in /usr/local/bin/python3.13)
+      n1: 12976 0x168B8CD: _PyStaticType_InitBuiltin (in /usr/local/bin/python3.13)
+       n1: 12976 0x17457A1: pycore_interp_init (in /usr/local/bin/python3.13)
+        n1: 12976 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+         n1: 12976 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+          n0: 12976 0x177DAB7: main (in /usr/local/bin/python3.13)
+    n0: 3840 in 1 place, below massif's threshold (1.00%)
+   n3: 21824 0x1655B3D: PyDict_SetItem (in /usr/local/bin/python3.13)
+    n0: 9400 in 5 places, all below massif's threshold (1.00%)
+    n1: 6328 0x16386E5: add_subclass (in /usr/local/bin/python3.13)
+     n1: 6328 0x168C895: type_ready (in /usr/local/bin/python3.13)
+      n1: 6328 0x168B8CD: _PyStaticType_InitBuiltin (in /usr/local/bin/python3.13)
+       n0: 6328 in 2 places, all below massif's threshold (1.00%)
+    n1: 6096 0x168BC50: type_ready (in /usr/local/bin/python3.13)
+     n1: 6096 0x168B8CD: _PyStaticType_InitBuiltin (in /usr/local/bin/python3.13)
+      n1: 6096 0x17457A1: pycore_interp_init (in /usr/local/bin/python3.13)
+       n1: 6096 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+        n1: 6096 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+         n0: 6096 0x177DAB7: main (in /usr/local/bin/python3.13)
+   n0: 768 in 1 place, below massif's threshold (1.00%)
+  n1: 18224 0x18AD766: _PyCode_New.warm (in /usr/local/bin/python3.13)
+   n2: 18224 0x1625ABD: r_object (in /usr/local/bin/python3.13)
+    n1: 17496 0x16251CC: r_object (in /usr/local/bin/python3.13)
+     n2: 17496 0x16258DB: r_object (in /usr/local/bin/python3.13)
+      n1: 12208 0x1697732: read_object (in /usr/local/bin/python3.13)
+       n1: 12208 0x174A7A0: PyMarshal_ReadObjectFromString (in /usr/local/bin/python3.13)
+        n1: 12208 0x174A8D6: PyImport_ImportFrozenModuleObject (in /usr/local/bin/python3.13)
+         n1: 12208 0x17479AB: pycore_interp_init (in /usr/local/bin/python3.13)
+          n1: 12208 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+           n1: 12208 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+            n0: 12208 0x177DAB7: main (in /usr/local/bin/python3.13)
+      n0: 5288 in 1 place, below massif's threshold (1.00%)
+    n0: 728 in 1 place, below massif's threshold (1.00%)
+  n0: 16536 in 8 places, all below massif's threshold (1.00%)
+  n2: 12984 0x1625507: r_object (in /usr/local/bin/python3.13)
+   n2: 11126 0x16258C6: r_object (in /usr/local/bin/python3.13)
+    n1: 10565 0x16251CC: r_object (in /usr/local/bin/python3.13)
+     n2: 10565 0x16258DB: r_object (in /usr/local/bin/python3.13)
+      n1: 7588 0x1697732: read_object (in /usr/local/bin/python3.13)
+       n1: 7588 0x174A7A0: PyMarshal_ReadObjectFromString (in /usr/local/bin/python3.13)
+        n1: 7588 0x174A8D6: PyImport_ImportFrozenModuleObject (in /usr/local/bin/python3.13)
+         n1: 7588 0x17479AB: pycore_interp_init (in /usr/local/bin/python3.13)
+          n1: 7588 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+           n1: 7588 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+            n0: 7588 0x177DAB7: main (in /usr/local/bin/python3.13)
+      n0: 2977 in 1 place, below massif's threshold (1.00%)
+    n0: 561 in 1 place, below massif's threshold (1.00%)
+   n0: 1858 in 1 place, below massif's threshold (1.00%)
+  n1: 12000 0x1605EB9: PyUnicode_FromString (in /usr/local/bin/python3.13)
+   n0: 12000 in 3 places, all below massif's threshold (1.00%)
+  n2: 8352 0x16031EF: PyType_GenericAlloc (in /usr/local/bin/python3.13)
+   n1: 6384 0x1691462: _PyType_FromMetaclass_impl (in /usr/local/bin/python3.13)
+    n0: 6384 in 6 places, all below massif's threshold (1.00%)
+   n0: 1968 in 1 place, below massif's threshold (1.00%)
+  n1: 8192 0x1605145: make_new_frozenset (in /usr/local/bin/python3.13)
+   n1: 8192 0x165DFC8: _PyObject_VectorcallTstate.794 (in /usr/local/bin/python3.13)
+    n1: 8192 0x18B8507: _PyObject_CallFunctionVa.warm (in /usr/local/bin/python3.13)
+     n1: 8192 0x16338EA: PyObject_CallFunction (in /usr/local/bin/python3.13)
+      n1: 8192 0x1795C30: _PySys_Create (in /usr/local/bin/python3.13)
+       n1: 8192 0x1746A63: pycore_interp_init (in /usr/local/bin/python3.13)
+        n1: 8192 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+         n1: 8192 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+          n0: 8192 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n2: 31936 0x167F58E: _Py_hashtable_set (in /usr/local/bin/python3.13)
+  n0: 23744 in 741 places, all below massif's threshold (1.00%)
+  n1: 8192 0x1747C98: pycore_interp_init (in /usr/local/bin/python3.13)
+   n1: 8192 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+    n1: 8192 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+     n0: 8192 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n0: 17459 in 59 places, all below massif's threshold (1.00%)
+ n2: 16384 0x167F625: _Py_hashtable_set (in /usr/local/bin/python3.13)
+  n1: 16384 0x175477A: _PyUnicode_InitStaticStrings (in /usr/local/bin/python3.13)
+   n1: 16384 0x17454FF: pycore_interp_init (in /usr/local/bin/python3.13)
+    n1: 16384 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+     n1: 16384 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+      n0: 16384 0x177DAB7: main (in /usr/local/bin/python3.13)
+  n0: 0 in 6 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=14
+#-----------
+time=7348885
+mem_heap_B=573381
+mem_heap_extra_B=10059
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=15
+#-----------
+time=7960565
+mem_heap_B=589774
+mem_heap_extra_B=10290
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=16
+#-----------
+time=8397689
+mem_heap_B=605487
+mem_heap_extra_B=10353
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=17
+#-----------
+time=8729079
+mem_heap_B=613437
+mem_heap_extra_B=10467
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=18
+#-----------
+time=9260776
+mem_heap_B=628100
+mem_heap_extra_B=10428
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=19
+#-----------
+time=9847013
+mem_heap_B=634062
+mem_heap_extra_B=10970
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=20
+#-----------
+time=10213369
+mem_heap_B=642217
+mem_heap_extra_B=11071
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=21
+#-----------
+time=10665483
+mem_heap_B=646465
+mem_heap_extra_B=11183
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=22
+#-----------
+time=11248871
+mem_heap_B=672894
+mem_heap_extra_B=11554
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=23
+#-----------
+time=11922588
+mem_heap_B=725898
+mem_heap_extra_B=11630
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=24
+#-----------
+time=12407553
+mem_heap_B=751938
+mem_heap_extra_B=11806
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=25
+#-----------
+time=12904204
+mem_heap_B=765954
+mem_heap_extra_B=11998
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=26
+#-----------
+time=13281471
+mem_heap_B=770714
+mem_heap_extra_B=12094
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=27
+#-----------
+time=13660375
+mem_heap_B=779462
+mem_heap_extra_B=12554
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=28
+#-----------
+time=14083711
+mem_heap_B=819080
+mem_heap_extra_B=12720
+mem_stacks_B=0
+heap_tree=detailed
+n7: 819080 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n8: 329559 0x1601B8C: _PyObject_Malloc (in /usr/local/bin/python3.13)
+  n4: 136480 0x1656274: dictresize (in /usr/local/bin/python3.13)
+   n1: 51904 0x18ADD40: _PyUnicode_InternImmortal.warm (in /usr/local/bin/python3.13)
+    n1: 51904 0x16555A3: PyModule_AddObjectRef (in /usr/local/bin/python3.13)
+     n1: 51904 0x1792D20: posixmodule_exec (in /usr/local/bin/python3.13)
+      n1: 51904 0x17C9C5E: PyModule_ExecDef (in /usr/local/bin/python3.13)
+       n1: 51904 0x17C9B43: _imp_exec_builtin (in /usr/local/bin/python3.13)
+        n1: 51904 0x16046AD: cfunction_vectorcall_O (in /usr/local/bin/python3.13)
+         n1: 51904 0x161ACEC: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+          n1: 51904 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+           n1: 51904 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+            n1: 51904 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+             n1: 51904 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+              n1: 51904 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+               n1: 51904 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+                n1: 51904 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+                 n1: 51904 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                  n1: 51904 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+                   n1: 51904 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+                    n1: 51904 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                     n1: 51904 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                      n1: 51904 0x165DFC8: _PyObject_VectorcallTstate.794 (in /usr/local/bin/python3.13)
+                       n1: 51904 0x16333A8: PyObject_CallMethod (in /usr/local/bin/python3.13)
+                        n1: 51904 0x1720C92: init_interp_main (in /usr/local/bin/python3.13)
+                         n1: 51904 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                          n1: 51904 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                           n0: 51904 0x177DAB7: main (in /usr/local/bin/python3.13)
+   n2: 50840 0x1655B3D: PyDict_SetItem (in /usr/local/bin/python3.13)
+    n0: 35560 in 12 places, all below massif's threshold (1.00%)
+    n2: 15280 0x16555B5: PyModule_AddObjectRef (in /usr/local/bin/python3.13)
+     n1: 12992 0x17944B7: posixmodule_exec (in /usr/local/bin/python3.13)
+      n1: 12992 0x17C9C5E: PyModule_ExecDef (in /usr/local/bin/python3.13)
+       n1: 12992 0x17C9B43: _imp_exec_builtin (in /usr/local/bin/python3.13)
+        n1: 12992 0x16046AD: cfunction_vectorcall_O (in /usr/local/bin/python3.13)
+         n1: 12992 0x161ACEC: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+          n1: 12992 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+           n1: 12992 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+            n1: 12992 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+             n1: 12992 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+              n1: 12992 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+               n1: 12992 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+                n1: 12992 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+                 n1: 12992 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                  n1: 12992 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+                   n1: 12992 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+                    n1: 12992 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                     n1: 12992 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                      n1: 12992 0x165DFC8: _PyObject_VectorcallTstate.794 (in /usr/local/bin/python3.13)
+                       n1: 12992 0x16333A8: PyObject_CallMethod (in /usr/local/bin/python3.13)
+                        n1: 12992 0x1720C92: init_interp_main (in /usr/local/bin/python3.13)
+                         n1: 12992 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                          n1: 12992 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                           n0: 12992 0x177DAB7: main (in /usr/local/bin/python3.13)
+     n0: 2288 in 2 places, all below massif's threshold (1.00%)
+   n3: 31432 0x1688F6F: PyDict_SetDefaultRef (in /usr/local/bin/python3.13)
+    n1: 16048 0x1688322: type_add_method (in /usr/local/bin/python3.13)
+     n2: 16048 0x168CC2F: type_ready (in /usr/local/bin/python3.13)
+      n1: 12976 0x168B8CD: _PyStaticType_InitBuiltin (in /usr/local/bin/python3.13)
+       n1: 12976 0x17457A1: pycore_interp_init (in /usr/local/bin/python3.13)
+        n1: 12976 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+         n1: 12976 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+          n0: 12976 0x177DAB7: main (in /usr/local/bin/python3.13)
+      n0: 3072 in 1 place, below massif's threshold (1.00%)
+    n1: 9240 0x17924D0: posixmodule_exec (in /usr/local/bin/python3.13)
+     n1: 9240 0x17C9C5E: PyModule_ExecDef (in /usr/local/bin/python3.13)
+      n1: 9240 0x17C9B43: _imp_exec_builtin (in /usr/local/bin/python3.13)
+       n1: 9240 0x16046AD: cfunction_vectorcall_O (in /usr/local/bin/python3.13)
+        n1: 9240 0x161ACEC: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+         n1: 9240 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+          n1: 9240 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+           n1: 9240 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+            n1: 9240 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+             n1: 9240 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+              n1: 9240 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+               n1: 9240 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+                n1: 9240 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                 n1: 9240 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+                  n1: 9240 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+                   n1: 9240 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                    n1: 9240 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                     n1: 9240 0x165DFC8: _PyObject_VectorcallTstate.794 (in /usr/local/bin/python3.13)
+                      n1: 9240 0x16333A8: PyObject_CallMethod (in /usr/local/bin/python3.13)
+                       n1: 9240 0x1720C92: init_interp_main (in /usr/local/bin/python3.13)
+                        n1: 9240 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                         n1: 9240 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                          n0: 9240 0x177DAB7: main (in /usr/local/bin/python3.13)
+    n0: 6144 in 3 places, all below massif's threshold (1.00%)
+   n0: 2304 in 1 place, below massif's threshold (1.00%)
+  n2: 68320 0x16031EF: PyType_GenericAlloc (in /usr/local/bin/python3.13)
+   n2: 39744 0x1691462: _PyType_FromMetaclass_impl (in /usr/local/bin/python3.13)
+    n0: 28488 in 27 places, all below massif's threshold (1.00%)
+    n1: 11256 0x179177D: _PyStructSequence_NewType (in /usr/local/bin/python3.13)
+     n0: 11256 in 9 places, all below massif's threshold (1.00%)
+   n1: 28576 0x168E1BD: type_new (in /usr/local/bin/python3.13)
+    n1: 28576 0x1602FDF: type_call (in /usr/local/bin/python3.13)
+     n2: 28576 0x165F51E: _PyObject_MakeTpCall (in /usr/local/bin/python3.13)
+      n1: 25624 0x1690817: _PyObject_VectorcallDictTstate (in /usr/local/bin/python3.13)
+       n1: 25624 0x1690BD8: builtin___build_class__ (in /usr/local/bin/python3.13)
+        n1: 25624 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+         n2: 25624 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+          n2: 24600 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+           n2: 13776 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+            n1: 11808 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+             n1: 11808 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+              n1: 11808 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+               n1: 11808 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+                n1: 11808 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                 n1: 11808 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                  n1: 11808 0x165DFC8: _PyObject_VectorcallTstate.794 (in /usr/local/bin/python3.13)
+                   n1: 11808 0x16333A8: PyObject_CallMethod (in /usr/local/bin/python3.13)
+                    n1: 11808 0x1720C92: init_interp_main (in /usr/local/bin/python3.13)
+                     n1: 11808 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                      n1: 11808 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                       n0: 11808 0x177DAB7: main (in /usr/local/bin/python3.13)
+            n0: 1968 in 1 place, below massif's threshold (1.00%)
+           n1: 10824 0x174AA3A: exec_code_in_module (in /usr/local/bin/python3.13)
+            n1: 10824 0x174A922: PyImport_ImportFrozenModuleObject (in /usr/local/bin/python3.13)
+             n1: 10824 0x17479AB: pycore_interp_init (in /usr/local/bin/python3.13)
+              n1: 10824 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+               n1: 10824 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                n0: 10824 0x177DAB7: main (in /usr/local/bin/python3.13)
+          n0: 1024 in 1 place, below massif's threshold (1.00%)
+      n0: 2952 in 1 place, below massif's threshold (1.00%)
+  n1: 40232 0x18AD766: _PyCode_New.warm (in /usr/local/bin/python3.13)
+   n2: 40232 0x1625ABD: r_object (in /usr/local/bin/python3.13)
+    n1: 40232 0x16251CC: r_object (in /usr/local/bin/python3.13)
+     n2: 40232 0x16258DB: r_object (in /usr/local/bin/python3.13)
+      n1: 24464 0x1697732: read_object (in /usr/local/bin/python3.13)
+       n2: 24464 0x174A7A0: PyMarshal_ReadObjectFromString (in /usr/local/bin/python3.13)
+        n1: 12256 0x174A717: _imp_get_frozen_object (in /usr/local/bin/python3.13)
+         n1: 12256 0x160F1F5: cfunction_vectorcall_FASTCALL (in /usr/local/bin/python3.13)
+          n1: 12256 0x161AE5B: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+           n1: 12256 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+            n1: 12256 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+             n1: 12256 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+              n0: 12256 in 2 places, all below massif's threshold (1.00%)
+        n1: 12208 0x174A8D6: PyImport_ImportFrozenModuleObject (in /usr/local/bin/python3.13)
+         n1: 12208 0x17479AB: pycore_interp_init (in /usr/local/bin/python3.13)
+          n1: 12208 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+           n1: 12208 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+            n0: 12208 0x177DAB7: main (in /usr/local/bin/python3.13)
+      n1: 15768 0x16251CC: r_object (in /usr/local/bin/python3.13)
+       n1: 15768 0x16258DB: r_object (in /usr/local/bin/python3.13)
+        n1: 15768 0x1697732: read_object (in /usr/local/bin/python3.13)
+         n2: 15768 0x174A7A0: PyMarshal_ReadObjectFromString (in /usr/local/bin/python3.13)
+          n1: 10480 0x174A717: _imp_get_frozen_object (in /usr/local/bin/python3.13)
+           n1: 10480 0x160F1F5: cfunction_vectorcall_FASTCALL (in /usr/local/bin/python3.13)
+            n1: 10480 0x161AE5B: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+             n1: 10480 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+              n1: 10480 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+               n1: 10480 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                n0: 10480 in 2 places, all below massif's threshold (1.00%)
+          n0: 5288 in 1 place, below massif's threshold (1.00%)
+    n0: 0 in 1 place, below massif's threshold (1.00%)
+  n0: 25711 in 12 places, all below massif's threshold (1.00%)
+  n2: 19702 0x1605EB9: PyUnicode_FromString (in /usr/local/bin/python3.13)
+   n0: 10466 in 3 places, all below massif's threshold (1.00%)
+   n1: 9236 0x16917FB: _PyType_FromMetaclass_impl (in /usr/local/bin/python3.13)
+    n0: 9236 in 8 places, all below massif's threshold (1.00%)
+  n2: 19200 0x168C8E5: type_ready (in /usr/local/bin/python3.13)
+   n1: 16896 0x168E5F3: type_new (in /usr/local/bin/python3.13)
+    n1: 16896 0x1602FDF: type_call (in /usr/local/bin/python3.13)
+     n1: 16896 0x165F51E: _PyObject_MakeTpCall (in /usr/local/bin/python3.13)
+      n1: 16896 0x1690817: _PyObject_VectorcallDictTstate (in /usr/local/bin/python3.13)
+       n1: 16896 0x1690BD8: builtin___build_class__ (in /usr/local/bin/python3.13)
+        n1: 16896 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+         n1: 16896 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+          n2: 16896 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+           n2: 9984 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+            n1: 9216 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+             n1: 9216 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+              n1: 9216 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+               n1: 9216 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+                n1: 9216 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                 n1: 9216 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                  n1: 9216 0x165DFC8: _PyObject_VectorcallTstate.794 (in /usr/local/bin/python3.13)
+                   n1: 9216 0x16333A8: PyObject_CallMethod (in /usr/local/bin/python3.13)
+                    n1: 9216 0x1720C92: init_interp_main (in /usr/local/bin/python3.13)
+                     n1: 9216 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                      n1: 9216 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                       n0: 9216 0x177DAB7: main (in /usr/local/bin/python3.13)
+            n0: 768 in 1 place, below massif's threshold (1.00%)
+           n0: 6912 in 1 place, below massif's threshold (1.00%)
+   n0: 2304 in 1 place, below massif's threshold (1.00%)
+  n1: 11316 0x179245C: posixmodule_exec (in /usr/local/bin/python3.13)
+   n1: 11316 0x17C9C5E: PyModule_ExecDef (in /usr/local/bin/python3.13)
+    n1: 11316 0x17C9B43: _imp_exec_builtin (in /usr/local/bin/python3.13)
+     n1: 11316 0x16046AD: cfunction_vectorcall_O (in /usr/local/bin/python3.13)
+      n1: 11316 0x161ACEC: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+       n1: 11316 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+        n1: 11316 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+         n1: 11316 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+          n1: 11316 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+           n1: 11316 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+            n1: 11316 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+             n1: 11316 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+              n1: 11316 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+               n1: 11316 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+                n1: 11316 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+                 n1: 11316 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                  n1: 11316 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                   n1: 11316 0x165DFC8: _PyObject_VectorcallTstate.794 (in /usr/local/bin/python3.13)
+                    n1: 11316 0x16333A8: PyObject_CallMethod (in /usr/local/bin/python3.13)
+                     n1: 11316 0x1720C92: init_interp_main (in /usr/local/bin/python3.13)
+                      n1: 11316 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                       n1: 11316 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                        n0: 11316 0x177DAB7: main (in /usr/local/bin/python3.13)
+  n1: 8598 0x169118A: _PyType_FromMetaclass_impl (in /usr/local/bin/python3.13)
+   n0: 8598 in 7 places, all below massif's threshold (1.00%)
+ n1: 262144 0x189D746: _PyObject_Malloc.warm (in /usr/local/bin/python3.13)
+  n1: 262144 0x16848E3: PyDict_New (in /usr/local/bin/python3.13)
+   n1: 262144 0x1745546: pycore_interp_init (in /usr/local/bin/python3.13)
+    n1: 262144 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+     n1: 262144 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+      n0: 262144 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n1: 131072 0x189D701: _PyObject_Malloc.warm (in /usr/local/bin/python3.13)
+  n1: 131072 0x16848E3: PyDict_New (in /usr/local/bin/python3.13)
+   n1: 131072 0x1745546: pycore_interp_init (in /usr/local/bin/python3.13)
+    n1: 131072 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+     n1: 131072 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+      n0: 131072 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n1: 32816 0x4A5B40B: __alloc_dir (opendir.c:115)
+  n1: 32816 0x4A5B40B: opendir_tail (opendir.c:63)
+   n1: 32816 0x4A5B40B: opendir (opendir.c:86)
+    n1: 32816 0x16E6EDA: os_listdir (in /usr/local/bin/python3.13)
+     n1: 32816 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+      n1: 32816 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+       n1: 32816 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+        n1: 32816 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+         n1: 32816 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+          n1: 32816 0x1608225: builtin___import__ (in /usr/local/bin/python3.13)
+           n1: 32816 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+            n1: 32816 0x1633A30: _PyObject_CallFunctionVa (in /usr/local/bin/python3.13)
+             n1: 32816 0x16338EA: PyObject_CallFunction (in /usr/local/bin/python3.13)
+              n1: 32816 0x1632B39: PyImport_Import (in /usr/local/bin/python3.13)
+               n1: 32816 0x1721393: init_interp_main (in /usr/local/bin/python3.13)
+                n1: 32816 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                 n1: 32816 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                  n0: 32816 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n1: 31936 0x167F58E: _Py_hashtable_set (in /usr/local/bin/python3.13)
+  n0: 31936 in 742 places, all below massif's threshold (1.00%)
+ n2: 16384 0x167F625: _Py_hashtable_set (in /usr/local/bin/python3.13)
+  n1: 16384 0x175477A: _PyUnicode_InitStaticStrings (in /usr/local/bin/python3.13)
+   n1: 16384 0x17454FF: pycore_interp_init (in /usr/local/bin/python3.13)
+    n1: 16384 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+     n1: 16384 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+      n0: 16384 0x177DAB7: main (in /usr/local/bin/python3.13)
+  n0: 0 in 6 places, all below massif's threshold (1.00%)
+ n0: 15169 in 79 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=29
+#-----------
+time=14660750
+mem_heap_B=808426
+mem_heap_extra_B=12774
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=30
+#-----------
+time=15367040
+mem_heap_B=815597
+mem_heap_extra_B=13043
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=31
+#-----------
+time=16063645
+mem_heap_B=808811
+mem_heap_extra_B=12981
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=32
+#-----------
+time=16729535
+mem_heap_B=829353
+mem_heap_extra_B=13303
+mem_stacks_B=0
+heap_tree=detailed
+n6: 829353 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n9: 372656 0x1601B8C: _PyObject_Malloc (in /usr/local/bin/python3.13)
+  n4: 138016 0x1656274: dictresize (in /usr/local/bin/python3.13)
+   n1: 51904 0x18ADD40: _PyUnicode_InternImmortal.warm (in /usr/local/bin/python3.13)
+    n1: 51904 0x16555A3: PyModule_AddObjectRef (in /usr/local/bin/python3.13)
+     n1: 51904 0x1792D20: posixmodule_exec (in /usr/local/bin/python3.13)
+      n1: 51904 0x17C9C5E: PyModule_ExecDef (in /usr/local/bin/python3.13)
+       n1: 51904 0x17C9B43: _imp_exec_builtin (in /usr/local/bin/python3.13)
+        n1: 51904 0x16046AD: cfunction_vectorcall_O (in /usr/local/bin/python3.13)
+         n1: 51904 0x161ACEC: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+          n1: 51904 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+           n1: 51904 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+            n1: 51904 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+             n1: 51904 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+              n1: 51904 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+               n1: 51904 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+                n1: 51904 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+                 n1: 51904 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                  n1: 51904 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+                   n1: 51904 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+                    n1: 51904 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                     n1: 51904 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                      n1: 51904 0x165DFC8: _PyObject_VectorcallTstate.794 (in /usr/local/bin/python3.13)
+                       n1: 51904 0x16333A8: PyObject_CallMethod (in /usr/local/bin/python3.13)
+                        n1: 51904 0x1720C92: init_interp_main (in /usr/local/bin/python3.13)
+                         n1: 51904 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                          n1: 51904 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                           n0: 51904 0x177DAB7: main (in /usr/local/bin/python3.13)
+   n2: 49320 0x1655B3D: PyDict_SetItem (in /usr/local/bin/python3.13)
+    n0: 34040 in 13 places, all below massif's threshold (1.00%)
+    n2: 15280 0x16555B5: PyModule_AddObjectRef (in /usr/local/bin/python3.13)
+     n1: 12992 0x17944B7: posixmodule_exec (in /usr/local/bin/python3.13)
+      n1: 12992 0x17C9C5E: PyModule_ExecDef (in /usr/local/bin/python3.13)
+       n1: 12992 0x17C9B43: _imp_exec_builtin (in /usr/local/bin/python3.13)
+        n1: 12992 0x16046AD: cfunction_vectorcall_O (in /usr/local/bin/python3.13)
+         n1: 12992 0x161ACEC: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+          n1: 12992 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+           n1: 12992 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+            n1: 12992 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+             n1: 12992 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+              n1: 12992 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+               n1: 12992 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+                n1: 12992 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+                 n1: 12992 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                  n1: 12992 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+                   n1: 12992 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+                    n1: 12992 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                     n1: 12992 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                      n1: 12992 0x165DFC8: _PyObject_VectorcallTstate.794 (in /usr/local/bin/python3.13)
+                       n1: 12992 0x16333A8: PyObject_CallMethod (in /usr/local/bin/python3.13)
+                        n1: 12992 0x1720C92: init_interp_main (in /usr/local/bin/python3.13)
+                         n1: 12992 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                          n1: 12992 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                           n0: 12992 0x177DAB7: main (in /usr/local/bin/python3.13)
+     n0: 2288 in 2 places, all below massif's threshold (1.00%)
+   n3: 32200 0x1688F6F: PyDict_SetDefaultRef (in /usr/local/bin/python3.13)
+    n1: 16048 0x1688322: type_add_method (in /usr/local/bin/python3.13)
+     n2: 16048 0x168CC2F: type_ready (in /usr/local/bin/python3.13)
+      n1: 12976 0x168B8CD: _PyStaticType_InitBuiltin (in /usr/local/bin/python3.13)
+       n1: 12976 0x17457A1: pycore_interp_init (in /usr/local/bin/python3.13)
+        n1: 12976 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+         n1: 12976 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+          n0: 12976 0x177DAB7: main (in /usr/local/bin/python3.13)
+      n0: 3072 in 1 place, below massif's threshold (1.00%)
+    n1: 9240 0x17924D0: posixmodule_exec (in /usr/local/bin/python3.13)
+     n1: 9240 0x17C9C5E: PyModule_ExecDef (in /usr/local/bin/python3.13)
+      n1: 9240 0x17C9B43: _imp_exec_builtin (in /usr/local/bin/python3.13)
+       n1: 9240 0x16046AD: cfunction_vectorcall_O (in /usr/local/bin/python3.13)
+        n1: 9240 0x161ACEC: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+         n1: 9240 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+          n1: 9240 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+           n1: 9240 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+            n1: 9240 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+             n1: 9240 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+              n1: 9240 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+               n1: 9240 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+                n1: 9240 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                 n1: 9240 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+                  n1: 9240 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+                   n1: 9240 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                    n1: 9240 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                     n1: 9240 0x165DFC8: _PyObject_VectorcallTstate.794 (in /usr/local/bin/python3.13)
+                      n1: 9240 0x16333A8: PyObject_CallMethod (in /usr/local/bin/python3.13)
+                       n1: 9240 0x1720C92: init_interp_main (in /usr/local/bin/python3.13)
+                        n1: 9240 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                         n1: 9240 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                          n0: 9240 0x177DAB7: main (in /usr/local/bin/python3.13)
+    n0: 6912 in 3 places, all below massif's threshold (1.00%)
+   n0: 4592 in 2 places, all below massif's threshold (1.00%)
+  n2: 77176 0x16031EF: PyType_GenericAlloc (in /usr/local/bin/python3.13)
+   n2: 39744 0x1691462: _PyType_FromMetaclass_impl (in /usr/local/bin/python3.13)
+    n0: 28488 in 27 places, all below massif's threshold (1.00%)
+    n1: 11256 0x179177D: _PyStructSequence_NewType (in /usr/local/bin/python3.13)
+     n0: 11256 in 9 places, all below massif's threshold (1.00%)
+   n1: 37432 0x168E1BD: type_new (in /usr/local/bin/python3.13)
+    n1: 37432 0x1602FDF: type_call (in /usr/local/bin/python3.13)
+     n2: 37432 0x165F51E: _PyObject_MakeTpCall (in /usr/local/bin/python3.13)
+      n1: 34480 0x1690817: _PyObject_VectorcallDictTstate (in /usr/local/bin/python3.13)
+       n1: 34480 0x1690BD8: builtin___build_class__ (in /usr/local/bin/python3.13)
+        n1: 34480 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+         n2: 34480 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+          n2: 33456 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+           n2: 22632 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+            n1: 11808 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+             n1: 11808 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+              n1: 11808 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+               n1: 11808 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+                n1: 11808 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                 n1: 11808 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                  n1: 11808 0x165DFC8: _PyObject_VectorcallTstate.794 (in /usr/local/bin/python3.13)
+                   n1: 11808 0x16333A8: PyObject_CallMethod (in /usr/local/bin/python3.13)
+                    n1: 11808 0x1720C92: init_interp_main (in /usr/local/bin/python3.13)
+                     n1: 11808 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                      n1: 11808 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                       n0: 11808 0x177DAB7: main (in /usr/local/bin/python3.13)
+            n1: 10824 0x1619F45: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+             n1: 10824 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+              n1: 10824 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+               n2: 10824 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                n1: 8856 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                 n1: 8856 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+                  n1: 8856 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+                   n1: 8856 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+                    n1: 8856 0x161ACEC: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                     n1: 8856 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+                      n1: 8856 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+                       n1: 8856 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                        n1: 8856 0x1608225: builtin___import__ (in /usr/local/bin/python3.13)
+                         n1: 8856 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+                          n1: 8856 0x1633A30: _PyObject_CallFunctionVa (in /usr/local/bin/python3.13)
+                           n1: 8856 0x16338EA: PyObject_CallFunction (in /usr/local/bin/python3.13)
+                            n1: 8856 0x1632B39: PyImport_Import (in /usr/local/bin/python3.13)
+                             n1: 8856 0x1721393: init_interp_main (in /usr/local/bin/python3.13)
+                              n0: 8856 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                n0: 1968 in 1 place, below massif's threshold (1.00%)
+           n1: 10824 0x174AA3A: exec_code_in_module (in /usr/local/bin/python3.13)
+            n1: 10824 0x174A922: PyImport_ImportFrozenModuleObject (in /usr/local/bin/python3.13)
+             n1: 10824 0x17479AB: pycore_interp_init (in /usr/local/bin/python3.13)
+              n1: 10824 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+               n1: 10824 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                n0: 10824 0x177DAB7: main (in /usr/local/bin/python3.13)
+          n0: 1024 in 1 place, below massif's threshold (1.00%)
+      n0: 2952 in 1 place, below massif's threshold (1.00%)
+  n1: 45888 0x18AD766: _PyCode_New.warm (in /usr/local/bin/python3.13)
+   n2: 45888 0x1625ABD: r_object (in /usr/local/bin/python3.13)
+    n1: 45016 0x16251CC: r_object (in /usr/local/bin/python3.13)
+     n2: 45016 0x16258DB: r_object (in /usr/local/bin/python3.13)
+      n2: 26800 0x1697732: read_object (in /usr/local/bin/python3.13)
+       n2: 24464 0x174A7A0: PyMarshal_ReadObjectFromString (in /usr/local/bin/python3.13)
+        n1: 12256 0x174A717: _imp_get_frozen_object (in /usr/local/bin/python3.13)
+         n1: 12256 0x160F1F5: cfunction_vectorcall_FASTCALL (in /usr/local/bin/python3.13)
+          n1: 12256 0x161AE5B: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+           n1: 12256 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+            n1: 12256 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+             n1: 12256 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+              n0: 12256 in 2 places, all below massif's threshold (1.00%)
+        n1: 12208 0x174A8D6: PyImport_ImportFrozenModuleObject (in /usr/local/bin/python3.13)
+         n1: 12208 0x17479AB: pycore_interp_init (in /usr/local/bin/python3.13)
+          n1: 12208 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+           n1: 12208 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+            n0: 12208 0x177DAB7: main (in /usr/local/bin/python3.13)
+       n0: 2336 in 1 place, below massif's threshold (1.00%)
+      n1: 18216 0x16251CC: r_object (in /usr/local/bin/python3.13)
+       n1: 18216 0x16258DB: r_object (in /usr/local/bin/python3.13)
+        n1: 18216 0x1697732: read_object (in /usr/local/bin/python3.13)
+         n2: 18216 0x174A7A0: PyMarshal_ReadObjectFromString (in /usr/local/bin/python3.13)
+          n1: 12928 0x174A717: _imp_get_frozen_object (in /usr/local/bin/python3.13)
+           n1: 12928 0x160F1F5: cfunction_vectorcall_FASTCALL (in /usr/local/bin/python3.13)
+            n1: 12928 0x161AE5B: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+             n1: 12928 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+              n1: 12928 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+               n2: 12928 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                n1: 10520 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                 n0: 10520 in 2 places, all below massif's threshold (1.00%)
+                n0: 2408 in 1 place, below massif's threshold (1.00%)
+          n0: 5288 in 1 place, below massif's threshold (1.00%)
+    n0: 872 in 1 place, below massif's threshold (1.00%)
+  n0: 32472 in 14 places, all below massif's threshold (1.00%)
+  n2: 26112 0x168C8E5: type_ready (in /usr/local/bin/python3.13)
+   n1: 23808 0x168E5F3: type_new (in /usr/local/bin/python3.13)
+    n1: 23808 0x1602FDF: type_call (in /usr/local/bin/python3.13)
+     n1: 23808 0x165F51E: _PyObject_MakeTpCall (in /usr/local/bin/python3.13)
+      n1: 23808 0x1690817: _PyObject_VectorcallDictTstate (in /usr/local/bin/python3.13)
+       n1: 23808 0x1690BD8: builtin___build_class__ (in /usr/local/bin/python3.13)
+        n1: 23808 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+         n1: 23808 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+          n2: 23808 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+           n2: 16896 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+            n1: 9216 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+             n1: 9216 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+              n1: 9216 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+               n1: 9216 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+                n1: 9216 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                 n1: 9216 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                  n1: 9216 0x165DFC8: _PyObject_VectorcallTstate.794 (in /usr/local/bin/python3.13)
+                   n1: 9216 0x16333A8: PyObject_CallMethod (in /usr/local/bin/python3.13)
+                    n1: 9216 0x1720C92: init_interp_main (in /usr/local/bin/python3.13)
+                     n1: 9216 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                      n1: 9216 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                       n0: 9216 0x177DAB7: main (in /usr/local/bin/python3.13)
+            n0: 7680 in 1 place, below massif's threshold (1.00%)
+           n0: 6912 in 1 place, below massif's threshold (1.00%)
+   n0: 2304 in 1 place, below massif's threshold (1.00%)
+  n2: 19702 0x1605EB9: PyUnicode_FromString (in /usr/local/bin/python3.13)
+   n0: 10466 in 3 places, all below massif's threshold (1.00%)
+   n1: 9236 0x16917FB: _PyType_FromMetaclass_impl (in /usr/local/bin/python3.13)
+    n0: 9236 in 8 places, all below massif's threshold (1.00%)
+  n1: 13376 0x1625371: r_object (in /usr/local/bin/python3.13)
+   n1: 13376 0x16251CC: r_object (in /usr/local/bin/python3.13)
+    n2: 13376 0x16258DB: r_object (in /usr/local/bin/python3.13)
+     n1: 11747 0x16251CC: r_object (in /usr/local/bin/python3.13)
+      n1: 11747 0x16258DB: r_object (in /usr/local/bin/python3.13)
+       n0: 11747 in 2 places, all below massif's threshold (1.00%)
+     n0: 1629 in 1 place, below massif's threshold (1.00%)
+  n1: 11316 0x179245C: posixmodule_exec (in /usr/local/bin/python3.13)
+   n1: 11316 0x17C9C5E: PyModule_ExecDef (in /usr/local/bin/python3.13)
+    n1: 11316 0x17C9B43: _imp_exec_builtin (in /usr/local/bin/python3.13)
+     n1: 11316 0x16046AD: cfunction_vectorcall_O (in /usr/local/bin/python3.13)
+      n1: 11316 0x161ACEC: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+       n1: 11316 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+        n1: 11316 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+         n1: 11316 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+          n1: 11316 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+           n1: 11316 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+            n1: 11316 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+             n1: 11316 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+              n1: 11316 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+               n1: 11316 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+                n1: 11316 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+                 n1: 11316 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                  n1: 11316 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                   n1: 11316 0x165DFC8: _PyObject_VectorcallTstate.794 (in /usr/local/bin/python3.13)
+                    n1: 11316 0x16333A8: PyObject_CallMethod (in /usr/local/bin/python3.13)
+                     n1: 11316 0x1720C92: init_interp_main (in /usr/local/bin/python3.13)
+                      n1: 11316 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                       n1: 11316 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                        n0: 11316 0x177DAB7: main (in /usr/local/bin/python3.13)
+  n1: 8598 0x169118A: _PyType_FromMetaclass_impl (in /usr/local/bin/python3.13)
+   n0: 8598 in 7 places, all below massif's threshold (1.00%)
+ n1: 262144 0x189D746: _PyObject_Malloc.warm (in /usr/local/bin/python3.13)
+  n1: 262144 0x16848E3: PyDict_New (in /usr/local/bin/python3.13)
+   n1: 262144 0x1745546: pycore_interp_init (in /usr/local/bin/python3.13)
+    n1: 262144 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+     n1: 262144 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+      n0: 262144 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n1: 131072 0x189D701: _PyObject_Malloc.warm (in /usr/local/bin/python3.13)
+  n1: 131072 0x16848E3: PyDict_New (in /usr/local/bin/python3.13)
+   n1: 131072 0x1745546: pycore_interp_init (in /usr/local/bin/python3.13)
+    n1: 131072 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+     n1: 131072 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+      n0: 131072 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n1: 31936 0x167F58E: _Py_hashtable_set (in /usr/local/bin/python3.13)
+  n0: 31936 in 742 places, all below massif's threshold (1.00%)
+ n2: 16384 0x167F625: _Py_hashtable_set (in /usr/local/bin/python3.13)
+  n1: 16384 0x175477A: _PyUnicode_InitStaticStrings (in /usr/local/bin/python3.13)
+   n1: 16384 0x17454FF: pycore_interp_init (in /usr/local/bin/python3.13)
+    n1: 16384 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+     n1: 16384 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+      n0: 16384 0x177DAB7: main (in /usr/local/bin/python3.13)
+  n0: 0 in 6 places, all below massif's threshold (1.00%)
+ n0: 15161 in 82 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=33
+#-----------
+time=17193835
+mem_heap_B=840627
+mem_heap_extra_B=13309
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=34
+#-----------
+time=17628726
+mem_heap_B=877657
+mem_heap_extra_B=13391
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=35
+#-----------
+time=17990400
+mem_heap_B=854383
+mem_heap_extra_B=13353
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=36
+#-----------
+time=18411473
+mem_heap_B=849968
+mem_heap_extra_B=13384
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=37
+#-----------
+time=18868507
+mem_heap_B=859465
+mem_heap_extra_B=13567
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=38
+#-----------
+time=19259824
+mem_heap_B=865762
+mem_heap_extra_B=13686
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=39
+#-----------
+time=19936182
+mem_heap_B=878663
+mem_heap_extra_B=13897
+mem_stacks_B=0
+heap_tree=detailed
+n6: 878663 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n9: 421954 0x1601B8C: _PyObject_Malloc (in /usr/local/bin/python3.13)
+  n4: 150096 0x1656274: dictresize (in /usr/local/bin/python3.13)
+   n3: 54120 0x1655B3D: PyDict_SetItem (in /usr/local/bin/python3.13)
+    n0: 27960 in 12 places, all below massif's threshold (1.00%)
+    n2: 16800 0x16555B5: PyModule_AddObjectRef (in /usr/local/bin/python3.13)
+     n1: 12992 0x17944B7: posixmodule_exec (in /usr/local/bin/python3.13)
+      n1: 12992 0x17C9C5E: PyModule_ExecDef (in /usr/local/bin/python3.13)
+       n1: 12992 0x17C9B43: _imp_exec_builtin (in /usr/local/bin/python3.13)
+        n1: 12992 0x16046AD: cfunction_vectorcall_O (in /usr/local/bin/python3.13)
+         n1: 12992 0x161ACEC: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+          n1: 12992 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+           n1: 12992 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+            n1: 12992 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+             n1: 12992 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+              n1: 12992 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+               n1: 12992 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+                n1: 12992 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+                 n1: 12992 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                  n1: 12992 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+                   n1: 12992 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+                    n1: 12992 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                     n1: 12992 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                      n1: 12992 0x165DFC8: _PyObject_VectorcallTstate.794 (in /usr/local/bin/python3.13)
+                       n1: 12992 0x16333A8: PyObject_CallMethod (in /usr/local/bin/python3.13)
+                        n1: 12992 0x1720C92: init_interp_main (in /usr/local/bin/python3.13)
+                         n1: 12992 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                          n1: 12992 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                           n0: 12992 0x177DAB7: main (in /usr/local/bin/python3.13)
+     n0: 3808 in 3 places, all below massif's threshold (1.00%)
+    n1: 9360 0x161CF5E: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+     n1: 9360 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+      n0: 9360 in 3 places, all below massif's threshold (1.00%)
+   n1: 51904 0x18ADD40: _PyUnicode_InternImmortal.warm (in /usr/local/bin/python3.13)
+    n1: 51904 0x16555A3: PyModule_AddObjectRef (in /usr/local/bin/python3.13)
+     n1: 51904 0x1792D20: posixmodule_exec (in /usr/local/bin/python3.13)
+      n1: 51904 0x17C9C5E: PyModule_ExecDef (in /usr/local/bin/python3.13)
+       n1: 51904 0x17C9B43: _imp_exec_builtin (in /usr/local/bin/python3.13)
+        n1: 51904 0x16046AD: cfunction_vectorcall_O (in /usr/local/bin/python3.13)
+         n1: 51904 0x161ACEC: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+          n1: 51904 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+           n1: 51904 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+            n1: 51904 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+             n1: 51904 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+              n1: 51904 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+               n1: 51904 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+                n1: 51904 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+                 n1: 51904 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                  n1: 51904 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+                   n1: 51904 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+                    n1: 51904 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                     n1: 51904 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                      n1: 51904 0x165DFC8: _PyObject_VectorcallTstate.794 (in /usr/local/bin/python3.13)
+                       n1: 51904 0x16333A8: PyObject_CallMethod (in /usr/local/bin/python3.13)
+                        n1: 51904 0x1720C92: init_interp_main (in /usr/local/bin/python3.13)
+                         n1: 51904 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                          n1: 51904 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                           n0: 51904 0x177DAB7: main (in /usr/local/bin/python3.13)
+   n3: 32968 0x1688F6F: PyDict_SetDefaultRef (in /usr/local/bin/python3.13)
+    n1: 16048 0x1688322: type_add_method (in /usr/local/bin/python3.13)
+     n2: 16048 0x168CC2F: type_ready (in /usr/local/bin/python3.13)
+      n1: 12976 0x168B8CD: _PyStaticType_InitBuiltin (in /usr/local/bin/python3.13)
+       n1: 12976 0x17457A1: pycore_interp_init (in /usr/local/bin/python3.13)
+        n1: 12976 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+         n1: 12976 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+          n0: 12976 0x177DAB7: main (in /usr/local/bin/python3.13)
+      n0: 3072 in 1 place, below massif's threshold (1.00%)
+    n1: 9240 0x17924D0: posixmodule_exec (in /usr/local/bin/python3.13)
+     n1: 9240 0x17C9C5E: PyModule_ExecDef (in /usr/local/bin/python3.13)
+      n1: 9240 0x17C9B43: _imp_exec_builtin (in /usr/local/bin/python3.13)
+       n1: 9240 0x16046AD: cfunction_vectorcall_O (in /usr/local/bin/python3.13)
+        n1: 9240 0x161ACEC: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+         n1: 9240 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+          n1: 9240 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+           n1: 9240 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+            n1: 9240 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+             n1: 9240 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+              n1: 9240 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+               n1: 9240 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+                n1: 9240 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                 n1: 9240 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+                  n1: 9240 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+                   n1: 9240 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                    n1: 9240 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                     n1: 9240 0x165DFC8: _PyObject_VectorcallTstate.794 (in /usr/local/bin/python3.13)
+                      n1: 9240 0x16333A8: PyObject_CallMethod (in /usr/local/bin/python3.13)
+                       n1: 9240 0x1720C92: init_interp_main (in /usr/local/bin/python3.13)
+                        n1: 9240 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                         n1: 9240 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                          n0: 9240 0x177DAB7: main (in /usr/local/bin/python3.13)
+    n0: 7680 in 3 places, all below massif's threshold (1.00%)
+   n0: 11104 in 3 places, all below massif's threshold (1.00%)
+  n2: 95168 0x16031EF: PyType_GenericAlloc (in /usr/local/bin/python3.13)
+   n2: 53176 0x168E1BD: type_new (in /usr/local/bin/python3.13)
+    n1: 48256 0x1602FDF: type_call (in /usr/local/bin/python3.13)
+     n2: 48256 0x165F51E: _PyObject_MakeTpCall (in /usr/local/bin/python3.13)
+      n1: 44320 0x1690817: _PyObject_VectorcallDictTstate (in /usr/local/bin/python3.13)
+       n1: 44320 0x1690BD8: builtin___build_class__ (in /usr/local/bin/python3.13)
+        n1: 44320 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+         n2: 44320 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+          n2: 43296 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+           n2: 32472 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+            n2: 16728 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+             n1: 11808 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+              n1: 11808 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+               n1: 11808 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+                n1: 11808 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                 n1: 11808 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                  n1: 11808 0x165DFC8: _PyObject_VectorcallTstate.794 (in /usr/local/bin/python3.13)
+                   n1: 11808 0x16333A8: PyObject_CallMethod (in /usr/local/bin/python3.13)
+                    n1: 11808 0x1720C92: init_interp_main (in /usr/local/bin/python3.13)
+                     n1: 11808 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                      n1: 11808 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                       n0: 11808 0x177DAB7: main (in /usr/local/bin/python3.13)
+             n0: 4920 in 1 place, below massif's threshold (1.00%)
+            n1: 15744 0x1619F45: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+             n1: 15744 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+              n1: 15744 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+               n2: 15744 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                n1: 13776 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                 n1: 13776 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+                  n2: 13776 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+                   n1: 9840 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+                    n1: 9840 0x161ACEC: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                     n1: 9840 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+                      n1: 9840 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+                       n1: 9840 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                        n1: 9840 0x1608225: builtin___import__ (in /usr/local/bin/python3.13)
+                         n1: 9840 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+                          n1: 9840 0x1633A30: _PyObject_CallFunctionVa (in /usr/local/bin/python3.13)
+                           n1: 9840 0x16338EA: PyObject_CallFunction (in /usr/local/bin/python3.13)
+                            n1: 9840 0x1632B39: PyImport_Import (in /usr/local/bin/python3.13)
+                             n1: 9840 0x1721393: init_interp_main (in /usr/local/bin/python3.13)
+                              n0: 9840 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                   n0: 3936 in 1 place, below massif's threshold (1.00%)
+                n0: 1968 in 1 place, below massif's threshold (1.00%)
+           n1: 10824 0x174AA3A: exec_code_in_module (in /usr/local/bin/python3.13)
+            n1: 10824 0x174A922: PyImport_ImportFrozenModuleObject (in /usr/local/bin/python3.13)
+             n1: 10824 0x17479AB: pycore_interp_init (in /usr/local/bin/python3.13)
+              n1: 10824 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+               n1: 10824 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                n0: 10824 0x177DAB7: main (in /usr/local/bin/python3.13)
+          n0: 1024 in 1 place, below massif's threshold (1.00%)
+      n0: 3936 in 1 place, below massif's threshold (1.00%)
+    n0: 4920 in 1 place, below massif's threshold (1.00%)
+   n2: 41992 0x1691462: _PyType_FromMetaclass_impl (in /usr/local/bin/python3.13)
+    n0: 29472 in 28 places, all below massif's threshold (1.00%)
+    n1: 12520 0x179177D: _PyStructSequence_NewType (in /usr/local/bin/python3.13)
+     n0: 12520 in 10 places, all below massif's threshold (1.00%)
+  n1: 46384 0x18AD766: _PyCode_New.warm (in /usr/local/bin/python3.13)
+   n2: 46384 0x1625ABD: r_object (in /usr/local/bin/python3.13)
+    n1: 45632 0x16251CC: r_object (in /usr/local/bin/python3.13)
+     n2: 45632 0x16258DB: r_object (in /usr/local/bin/python3.13)
+      n2: 27416 0x1697732: read_object (in /usr/local/bin/python3.13)
+       n2: 25080 0x174A7A0: PyMarshal_ReadObjectFromString (in /usr/local/bin/python3.13)
+        n1: 12872 0x174A717: _imp_get_frozen_object (in /usr/local/bin/python3.13)
+         n1: 12872 0x160F1F5: cfunction_vectorcall_FASTCALL (in /usr/local/bin/python3.13)
+          n1: 12872 0x161AE5B: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+           n1: 12872 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+            n1: 12872 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+             n1: 12872 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+              n0: 12872 in 2 places, all below massif's threshold (1.00%)
+        n1: 12208 0x174A8D6: PyImport_ImportFrozenModuleObject (in /usr/local/bin/python3.13)
+         n1: 12208 0x17479AB: pycore_interp_init (in /usr/local/bin/python3.13)
+          n1: 12208 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+           n1: 12208 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+            n0: 12208 0x177DAB7: main (in /usr/local/bin/python3.13)
+       n0: 2336 in 1 place, below massif's threshold (1.00%)
+      n1: 18216 0x16251CC: r_object (in /usr/local/bin/python3.13)
+       n1: 18216 0x16258DB: r_object (in /usr/local/bin/python3.13)
+        n1: 18216 0x1697732: read_object (in /usr/local/bin/python3.13)
+         n2: 18216 0x174A7A0: PyMarshal_ReadObjectFromString (in /usr/local/bin/python3.13)
+          n1: 12928 0x174A717: _imp_get_frozen_object (in /usr/local/bin/python3.13)
+           n1: 12928 0x160F1F5: cfunction_vectorcall_FASTCALL (in /usr/local/bin/python3.13)
+            n1: 12928 0x161AE5B: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+             n1: 12928 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+              n1: 12928 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+               n2: 12928 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                n1: 10520 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                 n0: 10520 in 2 places, all below massif's threshold (1.00%)
+                n0: 2408 in 1 place, below massif's threshold (1.00%)
+          n0: 5288 in 1 place, below massif's threshold (1.00%)
+    n0: 752 in 1 place, below massif's threshold (1.00%)
+  n0: 33357 in 14 places, all below massif's threshold (1.00%)
+  n2: 30720 0x168C8E5: type_ready (in /usr/local/bin/python3.13)
+   n1: 28416 0x168E5F3: type_new (in /usr/local/bin/python3.13)
+    n1: 28416 0x1602FDF: type_call (in /usr/local/bin/python3.13)
+     n1: 28416 0x165F51E: _PyObject_MakeTpCall (in /usr/local/bin/python3.13)
+      n1: 28416 0x1690817: _PyObject_VectorcallDictTstate (in /usr/local/bin/python3.13)
+       n1: 28416 0x1690BD8: builtin___build_class__ (in /usr/local/bin/python3.13)
+        n1: 28416 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+         n1: 28416 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+          n2: 28416 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+           n2: 21504 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+            n2: 12288 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+             n1: 9216 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+              n1: 9216 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+               n1: 9216 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+                n1: 9216 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                 n1: 9216 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                  n1: 9216 0x165DFC8: _PyObject_VectorcallTstate.794 (in /usr/local/bin/python3.13)
+                   n1: 9216 0x16333A8: PyObject_CallMethod (in /usr/local/bin/python3.13)
+                    n1: 9216 0x1720C92: init_interp_main (in /usr/local/bin/python3.13)
+                     n1: 9216 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                      n1: 9216 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                       n0: 9216 0x177DAB7: main (in /usr/local/bin/python3.13)
+             n0: 3072 in 1 place, below massif's threshold (1.00%)
+            n1: 9216 0x1619F45: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+             n1: 9216 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+              n1: 9216 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+               n1: 9216 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                n0: 9216 in 2 places, all below massif's threshold (1.00%)
+           n0: 6912 in 1 place, below massif's threshold (1.00%)
+   n0: 2304 in 1 place, below massif's threshold (1.00%)
+  n2: 21204 0x1605EB9: PyUnicode_FromString (in /usr/local/bin/python3.13)
+   n0: 11968 in 3 places, all below massif's threshold (1.00%)
+   n1: 9236 0x16917FB: _PyType_FromMetaclass_impl (in /usr/local/bin/python3.13)
+    n0: 9236 in 8 places, all below massif's threshold (1.00%)
+  n1: 17325 0x1625371: r_object (in /usr/local/bin/python3.13)
+   n1: 17325 0x16251CC: r_object (in /usr/local/bin/python3.13)
+    n2: 17325 0x16258DB: r_object (in /usr/local/bin/python3.13)
+     n1: 13610 0x16251CC: r_object (in /usr/local/bin/python3.13)
+      n2: 13610 0x16258DB: r_object (in /usr/local/bin/python3.13)
+       n1: 9943 0x1697732: read_object (in /usr/local/bin/python3.13)
+        n1: 9943 0x174A7A0: PyMarshal_ReadObjectFromString (in /usr/local/bin/python3.13)
+         n0: 9943 in 2 places, all below massif's threshold (1.00%)
+       n0: 3667 in 1 place, below massif's threshold (1.00%)
+     n0: 3715 in 1 place, below massif's threshold (1.00%)
+  n1: 16384 0x160CAC3: make_new_set (in /usr/local/bin/python3.13)
+   n0: 16384 in 2 places, all below massif's threshold (1.00%)
+  n1: 11316 0x179245C: posixmodule_exec (in /usr/local/bin/python3.13)
+   n1: 11316 0x17C9C5E: PyModule_ExecDef (in /usr/local/bin/python3.13)
+    n1: 11316 0x17C9B43: _imp_exec_builtin (in /usr/local/bin/python3.13)
+     n1: 11316 0x16046AD: cfunction_vectorcall_O (in /usr/local/bin/python3.13)
+      n1: 11316 0x161ACEC: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+       n1: 11316 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+        n1: 11316 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+         n1: 11316 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+          n1: 11316 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+           n1: 11316 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+            n1: 11316 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+             n1: 11316 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+              n1: 11316 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+               n1: 11316 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+                n1: 11316 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+                 n1: 11316 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                  n1: 11316 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                   n1: 11316 0x165DFC8: _PyObject_VectorcallTstate.794 (in /usr/local/bin/python3.13)
+                    n1: 11316 0x16333A8: PyObject_CallMethod (in /usr/local/bin/python3.13)
+                     n1: 11316 0x1720C92: init_interp_main (in /usr/local/bin/python3.13)
+                      n1: 11316 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                       n1: 11316 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                        n0: 11316 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n1: 262144 0x189D746: _PyObject_Malloc.warm (in /usr/local/bin/python3.13)
+  n1: 262144 0x16848E3: PyDict_New (in /usr/local/bin/python3.13)
+   n1: 262144 0x1745546: pycore_interp_init (in /usr/local/bin/python3.13)
+    n1: 262144 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+     n1: 262144 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+      n0: 262144 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n1: 131072 0x189D701: _PyObject_Malloc.warm (in /usr/local/bin/python3.13)
+  n1: 131072 0x16848E3: PyDict_New (in /usr/local/bin/python3.13)
+   n1: 131072 0x1745546: pycore_interp_init (in /usr/local/bin/python3.13)
+    n1: 131072 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+     n1: 131072 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+      n0: 131072 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n1: 31936 0x167F58E: _Py_hashtable_set (in /usr/local/bin/python3.13)
+  n0: 31936 in 742 places, all below massif's threshold (1.00%)
+ n2: 16384 0x167F625: _Py_hashtable_set (in /usr/local/bin/python3.13)
+  n1: 16384 0x175477A: _PyUnicode_InitStaticStrings (in /usr/local/bin/python3.13)
+   n1: 16384 0x17454FF: pycore_interp_init (in /usr/local/bin/python3.13)
+    n1: 16384 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+     n1: 16384 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+      n0: 16384 0x177DAB7: main (in /usr/local/bin/python3.13)
+  n0: 0 in 6 places, all below massif's threshold (1.00%)
+ n0: 15173 in 84 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=40
+#-----------
+time=20353931
+mem_heap_B=914911
+mem_heap_extra_B=13857
+mem_stacks_B=0
+heap_tree=detailed
+n7: 914911 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n9: 441746 0x1601B8C: _PyObject_Malloc (in /usr/local/bin/python3.13)
+  n4: 150096 0x1656274: dictresize (in /usr/local/bin/python3.13)
+   n3: 54120 0x1655B3D: PyDict_SetItem (in /usr/local/bin/python3.13)
+    n0: 27960 in 12 places, all below massif's threshold (1.00%)
+    n2: 16800 0x16555B5: PyModule_AddObjectRef (in /usr/local/bin/python3.13)
+     n1: 12992 0x17944B7: posixmodule_exec (in /usr/local/bin/python3.13)
+      n1: 12992 0x17C9C5E: PyModule_ExecDef (in /usr/local/bin/python3.13)
+       n1: 12992 0x17C9B43: _imp_exec_builtin (in /usr/local/bin/python3.13)
+        n1: 12992 0x16046AD: cfunction_vectorcall_O (in /usr/local/bin/python3.13)
+         n1: 12992 0x161ACEC: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+          n1: 12992 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+           n1: 12992 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+            n1: 12992 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+             n1: 12992 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+              n1: 12992 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+               n1: 12992 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+                n1: 12992 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+                 n1: 12992 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                  n1: 12992 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+                   n1: 12992 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+                    n1: 12992 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                     n1: 12992 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                      n1: 12992 0x165DFC8: _PyObject_VectorcallTstate.794 (in /usr/local/bin/python3.13)
+                       n1: 12992 0x16333A8: PyObject_CallMethod (in /usr/local/bin/python3.13)
+                        n1: 12992 0x1720C92: init_interp_main (in /usr/local/bin/python3.13)
+                         n1: 12992 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                          n1: 12992 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                           n0: 12992 0x177DAB7: main (in /usr/local/bin/python3.13)
+     n0: 3808 in 3 places, all below massif's threshold (1.00%)
+    n1: 9360 0x161CF5E: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+     n1: 9360 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+      n0: 9360 in 3 places, all below massif's threshold (1.00%)
+   n1: 51904 0x18ADD40: _PyUnicode_InternImmortal.warm (in /usr/local/bin/python3.13)
+    n1: 51904 0x16555A3: PyModule_AddObjectRef (in /usr/local/bin/python3.13)
+     n1: 51904 0x1792D20: posixmodule_exec (in /usr/local/bin/python3.13)
+      n1: 51904 0x17C9C5E: PyModule_ExecDef (in /usr/local/bin/python3.13)
+       n1: 51904 0x17C9B43: _imp_exec_builtin (in /usr/local/bin/python3.13)
+        n1: 51904 0x16046AD: cfunction_vectorcall_O (in /usr/local/bin/python3.13)
+         n1: 51904 0x161ACEC: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+          n1: 51904 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+           n1: 51904 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+            n1: 51904 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+             n1: 51904 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+              n1: 51904 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+               n1: 51904 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+                n1: 51904 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+                 n1: 51904 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                  n1: 51904 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+                   n1: 51904 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+                    n1: 51904 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                     n1: 51904 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                      n1: 51904 0x165DFC8: _PyObject_VectorcallTstate.794 (in /usr/local/bin/python3.13)
+                       n1: 51904 0x16333A8: PyObject_CallMethod (in /usr/local/bin/python3.13)
+                        n1: 51904 0x1720C92: init_interp_main (in /usr/local/bin/python3.13)
+                         n1: 51904 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                          n1: 51904 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                           n0: 51904 0x177DAB7: main (in /usr/local/bin/python3.13)
+   n2: 32968 0x1688F6F: PyDict_SetDefaultRef (in /usr/local/bin/python3.13)
+    n0: 16920 in 4 places, all below massif's threshold (1.00%)
+    n1: 16048 0x1688322: type_add_method (in /usr/local/bin/python3.13)
+     n2: 16048 0x168CC2F: type_ready (in /usr/local/bin/python3.13)
+      n1: 12976 0x168B8CD: _PyStaticType_InitBuiltin (in /usr/local/bin/python3.13)
+       n1: 12976 0x17457A1: pycore_interp_init (in /usr/local/bin/python3.13)
+        n1: 12976 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+         n1: 12976 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+          n0: 12976 0x177DAB7: main (in /usr/local/bin/python3.13)
+      n0: 3072 in 1 place, below massif's threshold (1.00%)
+   n0: 11104 in 3 places, all below massif's threshold (1.00%)
+  n2: 95168 0x16031EF: PyType_GenericAlloc (in /usr/local/bin/python3.13)
+   n2: 53176 0x168E1BD: type_new (in /usr/local/bin/python3.13)
+    n1: 48256 0x1602FDF: type_call (in /usr/local/bin/python3.13)
+     n2: 48256 0x165F51E: _PyObject_MakeTpCall (in /usr/local/bin/python3.13)
+      n1: 44320 0x1690817: _PyObject_VectorcallDictTstate (in /usr/local/bin/python3.13)
+       n1: 44320 0x1690BD8: builtin___build_class__ (in /usr/local/bin/python3.13)
+        n1: 44320 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+         n2: 44320 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+          n2: 43296 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+           n2: 32472 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+            n2: 16728 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+             n1: 11808 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+              n1: 11808 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+               n1: 11808 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+                n1: 11808 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                 n1: 11808 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                  n1: 11808 0x165DFC8: _PyObject_VectorcallTstate.794 (in /usr/local/bin/python3.13)
+                   n1: 11808 0x16333A8: PyObject_CallMethod (in /usr/local/bin/python3.13)
+                    n1: 11808 0x1720C92: init_interp_main (in /usr/local/bin/python3.13)
+                     n1: 11808 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                      n1: 11808 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                       n0: 11808 0x177DAB7: main (in /usr/local/bin/python3.13)
+             n0: 4920 in 1 place, below massif's threshold (1.00%)
+            n1: 15744 0x1619F45: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+             n1: 15744 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+              n1: 15744 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+               n2: 15744 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                n1: 13776 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                 n1: 13776 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+                  n2: 13776 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+                   n1: 9840 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+                    n1: 9840 0x161ACEC: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                     n1: 9840 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+                      n1: 9840 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+                       n1: 9840 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                        n1: 9840 0x1608225: builtin___import__ (in /usr/local/bin/python3.13)
+                         n1: 9840 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+                          n1: 9840 0x1633A30: _PyObject_CallFunctionVa (in /usr/local/bin/python3.13)
+                           n1: 9840 0x16338EA: PyObject_CallFunction (in /usr/local/bin/python3.13)
+                            n1: 9840 0x1632B39: PyImport_Import (in /usr/local/bin/python3.13)
+                             n1: 9840 0x1721393: init_interp_main (in /usr/local/bin/python3.13)
+                              n0: 9840 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                   n0: 3936 in 1 place, below massif's threshold (1.00%)
+                n0: 1968 in 1 place, below massif's threshold (1.00%)
+           n1: 10824 0x174AA3A: exec_code_in_module (in /usr/local/bin/python3.13)
+            n1: 10824 0x174A922: PyImport_ImportFrozenModuleObject (in /usr/local/bin/python3.13)
+             n1: 10824 0x17479AB: pycore_interp_init (in /usr/local/bin/python3.13)
+              n1: 10824 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+               n1: 10824 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                n0: 10824 0x177DAB7: main (in /usr/local/bin/python3.13)
+          n0: 1024 in 1 place, below massif's threshold (1.00%)
+      n0: 3936 in 1 place, below massif's threshold (1.00%)
+    n0: 4920 in 1 place, below massif's threshold (1.00%)
+   n2: 41992 0x1691462: _PyType_FromMetaclass_impl (in /usr/local/bin/python3.13)
+    n0: 29472 in 28 places, all below massif's threshold (1.00%)
+    n1: 12520 0x179177D: _PyStructSequence_NewType (in /usr/local/bin/python3.13)
+     n0: 12520 in 10 places, all below massif's threshold (1.00%)
+  n0: 53901 in 16 places, all below massif's threshold (1.00%)
+  n1: 45632 0x18AD766: _PyCode_New.warm (in /usr/local/bin/python3.13)
+   n2: 45632 0x1625ABD: r_object (in /usr/local/bin/python3.13)
+    n1: 45632 0x16251CC: r_object (in /usr/local/bin/python3.13)
+     n2: 45632 0x16258DB: r_object (in /usr/local/bin/python3.13)
+      n2: 27416 0x1697732: read_object (in /usr/local/bin/python3.13)
+       n2: 25080 0x174A7A0: PyMarshal_ReadObjectFromString (in /usr/local/bin/python3.13)
+        n1: 12872 0x174A717: _imp_get_frozen_object (in /usr/local/bin/python3.13)
+         n1: 12872 0x160F1F5: cfunction_vectorcall_FASTCALL (in /usr/local/bin/python3.13)
+          n1: 12872 0x161AE5B: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+           n1: 12872 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+            n1: 12872 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+             n1: 12872 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+              n0: 12872 in 2 places, all below massif's threshold (1.00%)
+        n1: 12208 0x174A8D6: PyImport_ImportFrozenModuleObject (in /usr/local/bin/python3.13)
+         n1: 12208 0x17479AB: pycore_interp_init (in /usr/local/bin/python3.13)
+          n1: 12208 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+           n1: 12208 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+            n0: 12208 0x177DAB7: main (in /usr/local/bin/python3.13)
+       n0: 2336 in 1 place, below massif's threshold (1.00%)
+      n1: 18216 0x16251CC: r_object (in /usr/local/bin/python3.13)
+       n1: 18216 0x16258DB: r_object (in /usr/local/bin/python3.13)
+        n1: 18216 0x1697732: read_object (in /usr/local/bin/python3.13)
+         n2: 18216 0x174A7A0: PyMarshal_ReadObjectFromString (in /usr/local/bin/python3.13)
+          n1: 12928 0x174A717: _imp_get_frozen_object (in /usr/local/bin/python3.13)
+           n1: 12928 0x160F1F5: cfunction_vectorcall_FASTCALL (in /usr/local/bin/python3.13)
+            n1: 12928 0x161AE5B: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+             n1: 12928 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+              n1: 12928 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+               n2: 12928 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                n1: 10520 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                 n0: 10520 in 2 places, all below massif's threshold (1.00%)
+                n0: 2408 in 1 place, below massif's threshold (1.00%)
+          n0: 5288 in 1 place, below massif's threshold (1.00%)
+    n0: 0 in 1 place, below massif's threshold (1.00%)
+  n2: 30720 0x168C8E5: type_ready (in /usr/local/bin/python3.13)
+   n1: 28416 0x168E5F3: type_new (in /usr/local/bin/python3.13)
+    n1: 28416 0x1602FDF: type_call (in /usr/local/bin/python3.13)
+     n1: 28416 0x165F51E: _PyObject_MakeTpCall (in /usr/local/bin/python3.13)
+      n1: 28416 0x1690817: _PyObject_VectorcallDictTstate (in /usr/local/bin/python3.13)
+       n1: 28416 0x1690BD8: builtin___build_class__ (in /usr/local/bin/python3.13)
+        n1: 28416 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+         n1: 28416 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+          n2: 28416 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+           n2: 21504 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+            n1: 12288 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+             n0: 12288 in 2 places, all below massif's threshold (1.00%)
+            n0: 9216 in 1 place, below massif's threshold (1.00%)
+           n0: 6912 in 1 place, below massif's threshold (1.00%)
+   n0: 2304 in 1 place, below massif's threshold (1.00%)
+  n1: 21204 0x1605EB9: PyUnicode_FromString (in /usr/local/bin/python3.13)
+   n0: 21204 in 4 places, all below massif's threshold (1.00%)
+  n1: 17325 0x1625371: r_object (in /usr/local/bin/python3.13)
+   n1: 17325 0x16251CC: r_object (in /usr/local/bin/python3.13)
+    n2: 17325 0x16258DB: r_object (in /usr/local/bin/python3.13)
+     n1: 13610 0x16251CC: r_object (in /usr/local/bin/python3.13)
+      n2: 13610 0x16258DB: r_object (in /usr/local/bin/python3.13)
+       n1: 9943 0x1697732: read_object (in /usr/local/bin/python3.13)
+        n1: 9943 0x174A7A0: PyMarshal_ReadObjectFromString (in /usr/local/bin/python3.13)
+         n0: 9943 in 2 places, all below massif's threshold (1.00%)
+       n0: 3667 in 1 place, below massif's threshold (1.00%)
+     n0: 3715 in 1 place, below massif's threshold (1.00%)
+  n1: 16384 0x160CAC3: make_new_set (in /usr/local/bin/python3.13)
+   n0: 16384 in 2 places, all below massif's threshold (1.00%)
+  n1: 11316 0x179245C: posixmodule_exec (in /usr/local/bin/python3.13)
+   n1: 11316 0x17C9C5E: PyModule_ExecDef (in /usr/local/bin/python3.13)
+    n1: 11316 0x17C9B43: _imp_exec_builtin (in /usr/local/bin/python3.13)
+     n1: 11316 0x16046AD: cfunction_vectorcall_O (in /usr/local/bin/python3.13)
+      n1: 11316 0x161ACEC: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+       n1: 11316 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+        n1: 11316 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+         n1: 11316 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+          n1: 11316 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+           n1: 11316 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+            n1: 11316 0x1690F90: builtin_exec (in /usr/local/bin/python3.13)
+             n1: 11316 0x162B8D4: cfunction_vectorcall_FASTCALL_KEYWORDS (in /usr/local/bin/python3.13)
+              n1: 11316 0x161A52D: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+               n1: 11316 0x167150F: object_vacall (in /usr/local/bin/python3.13)
+                n1: 11316 0x167137A: PyObject_CallMethodObjArgs (in /usr/local/bin/python3.13)
+                 n1: 11316 0x160860E: PyImport_ImportModuleLevelObject (in /usr/local/bin/python3.13)
+                  n1: 11316 0x161E341: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+                   n1: 11316 0x165DFC8: _PyObject_VectorcallTstate.794 (in /usr/local/bin/python3.13)
+                    n1: 11316 0x16333A8: PyObject_CallMethod (in /usr/local/bin/python3.13)
+                     n1: 11316 0x1720C92: init_interp_main (in /usr/local/bin/python3.13)
+                      n1: 11316 0x17807C8: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+                       n1: 11316 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+                        n0: 11316 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n1: 262144 0x189D746: _PyObject_Malloc.warm (in /usr/local/bin/python3.13)
+  n1: 262144 0x16848E3: PyDict_New (in /usr/local/bin/python3.13)
+   n1: 262144 0x1745546: pycore_interp_init (in /usr/local/bin/python3.13)
+    n1: 262144 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+     n1: 262144 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+      n0: 262144 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n1: 131072 0x189D701: _PyObject_Malloc.warm (in /usr/local/bin/python3.13)
+  n1: 131072 0x16848E3: PyDict_New (in /usr/local/bin/python3.13)
+   n1: 131072 0x1745546: pycore_interp_init (in /usr/local/bin/python3.13)
+    n1: 131072 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+     n1: 131072 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+      n0: 131072 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n1: 31936 0x167F58E: _Py_hashtable_set (in /usr/local/bin/python3.13)
+  n0: 31936 in 742 places, all below massif's threshold (1.00%)
+ n2: 16384 0x167F625: _Py_hashtable_set (in /usr/local/bin/python3.13)
+  n1: 16384 0x175477A: _PyUnicode_InitStaticStrings (in /usr/local/bin/python3.13)
+   n1: 16384 0x17454FF: pycore_interp_init (in /usr/local/bin/python3.13)
+    n1: 16384 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+     n1: 16384 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+      n0: 16384 0x177DAB7: main (in /usr/local/bin/python3.13)
+  n0: 0 in 6 places, all below massif's threshold (1.00%)
+ n1: 16080 0x1644AE0: _PyObject_Calloc (in /usr/local/bin/python3.13)
+  n1: 16080 0x16BF547: _PyParser_ASTFromString (in /usr/local/bin/python3.13)
+   n1: 16080 0x177EB1F: _PyRun_SimpleString (in /usr/local/bin/python3.13)
+    n1: 16080 0x177E077: Py_RunMain (in /usr/local/bin/python3.13)
+     n1: 16080 0x177DC53: pymain_main (in /usr/local/bin/python3.13)
+      n0: 16080 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n0: 15549 in 85 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=41
+#-----------
+time=20744817
+mem_heap_B=921340
+mem_heap_extra_B=13932
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=42
+#-----------
+time=21089145
+mem_heap_B=13506446
+mem_heap_extra_B=14530
+mem_stacks_B=0
+heap_tree=peak
+n4: 13506446 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n2: 12600858 0x1644AE0: _PyObject_Calloc (in /usr/local/bin/python3.13)
+  n1: 12600858 0x188A549: _PyBytes_FromSize (in /usr/local/bin/python3.13)
+   n1: 12600858 0x18D5A63: bytes_new.warm (in /usr/local/bin/python3.13)
+    n1: 12600858 0x1602FDF: type_call (in /usr/local/bin/python3.13)
+     n1: 12600858 0x161A3EF: _PyEval_EvalFrameDefault (in /usr/local/bin/python3.13)
+      n1: 12600858 0x16905CF: PyEval_EvalCode (in /usr/local/bin/python3.13)
+       n1: 12600858 0x168B2AE: run_eval_code_obj (in /usr/local/bin/python3.13)
+        n1: 12600858 0x16BEB00: run_mod (in /usr/local/bin/python3.13)
+         n1: 12600858 0x177EB43: _PyRun_SimpleString (in /usr/local/bin/python3.13)
+          n1: 12600858 0x177E077: Py_RunMain (in /usr/local/bin/python3.13)
+           n1: 12600858 0x177DC53: pymain_main (in /usr/local/bin/python3.13)
+            n0: 12600858 0x177DAB7: main (in /usr/local/bin/python3.13)
+  n0: 0 in 5 places, all below massif's threshold (1.00%)
+ n2: 448503 0x1601B8C: _PyObject_Malloc (in /usr/local/bin/python3.13)
+  n0: 297639 in 24 places, all below massif's threshold (1.00%)
+  n1: 150864 0x1656274: dictresize (in /usr/local/bin/python3.13)
+   n0: 150864 in 6 places, all below massif's threshold (1.00%)
+ n1: 262144 0x189D746: _PyObject_Malloc.warm (in /usr/local/bin/python3.13)
+  n1: 262144 0x16848E3: PyDict_New (in /usr/local/bin/python3.13)
+   n1: 262144 0x1745546: pycore_interp_init (in /usr/local/bin/python3.13)
+    n1: 262144 0x1780759: Py_InitializeFromConfig (in /usr/local/bin/python3.13)
+     n1: 262144 0x177DC22: pymain_main (in /usr/local/bin/python3.13)
+      n0: 262144 0x177DAB7: main (in /usr/local/bin/python3.13)
+ n0: 194941 in 90 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=43
+#-----------
+time=22502708
+mem_heap_B=12881037
+mem_heap_extra_B=14475
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=44
+#-----------
+time=23817235
+mem_heap_B=865972
+mem_heap_extra_B=13820
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=45
+#-----------
+time=24224984
+mem_heap_B=784530
+mem_heap_extra_B=12502
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=46
+#-----------
+time=25452254
+mem_heap_B=754351
+mem_heap_extra_B=12105
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=47
+#-----------
+time=25830839
+mem_heap_B=643083
+mem_heap_extra_B=10805
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=48
+#-----------
+time=26471070
+mem_heap_B=629936
+mem_heap_extra_B=10160
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=49
+#-----------
+time=27051935
+mem_heap_B=521642
+mem_heap_extra_B=8878
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=50
+#-----------
+time=27476639
+mem_heap_B=451643
+mem_heap_extra_B=8725
+mem_stacks_B=0
+heap_tree=empty

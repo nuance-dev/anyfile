@@ -1,0 +1,19 @@
+{{! A receipt by mail }}
+Hello {{name}},
+
+thank you for your order {{number}}.
+
+{{#items}}
+  {{count}} x {{title}}{{#gift}} (gift wrapped){{/gift}}   {{price}}
+{{/items}}
+{{^items}}
+  This order is empty.
+{{/items}}
+
+Total: {{total}}
+
+{{#shipping}}
+We send it to:
+{{> address}}
+It should arrive on {{date}}.
+{{/shipping}}

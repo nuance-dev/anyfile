@@ -1,0 +1,37 @@
+FORMAT: 1A
+HOST: https://api.tide.example
+
+# Tides
+
+High and low water for every harbour on the coast.
+
+# Group Harbours
+
+## Harbours [/harbours{?near}]
+
++ Parameters
+    + near: `43.36,-8.41` (string, optional) - A place, as latitude and longitude
+
+### List every harbour [GET]
+
++ Response 200 (application/json)
+
+        [{ "id": "coruna", "name": "A Coruña", "range": 3.9 }]
+
+### Add a harbour [POST]
+
++ Request (application/json)
+
+        { "name": "Muros" }
+
++ Response 201
+
+## One harbour [/harbours/{id}]
+
+### Read it [GET]
+
++ Response 200 (application/json)
+
+        { "id": "coruna", "name": "A Coruña", "range": 3.9 }
+
++ Response 404

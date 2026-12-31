@@ -1,0 +1,8 @@
+#MCell 4.00
+#GAME Life
+#RULE 23/3
+#BOARD 80x80
+#SPEED 0
+#WRAP 1
+#D R-pentomino
+#L .2A$2A$.A

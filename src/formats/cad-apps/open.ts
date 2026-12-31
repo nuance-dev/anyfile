@@ -1,0 +1,20 @@
+import type { Open } from '../../core/types.ts';
+import { said } from './see.ts';
+const read: Open = async (id, input) => {
+  if (id === 'sldprt' || id === 'sldasm') return (await import('./solidworks-show.ts')).solidworks(id, input);
+  if (id === 'catpart') return (await import('./translate.ts')).model('catia', input.bytes, 'z');
+  if (id === 'f3d') return (await import('./translate.ts')).model('f3d', input.bytes, 'z');
+  if (id === 'ipt') return (await import('./translate.ts')).model('inventor', input.bytes, 'z');
+  if (id === 'skp') return (await import('./skp.ts')).sketchup(input);
+  if (id === 'fcstd') return (await import('./fcstd.ts')).freecad(input);
+  if (id === 'nx-prt') return (await import('./parts.ts')).nx(input);
+  const saved = await import('./saved.ts');
+  if (id === 'rvt' || id === 'rfa') return saved.revit(id, input);
+  if (id === 'vwx') return saved.vectorworks(input);
+  if (id === 'creo-prt') return saved.creo(input);
+  if (id === 'ironcad') return saved.ironcad(input);
+  if (id === 'archicad-gsm') return saved.gsm(input);
+  throw new Error('This file cannot be shown.');
+};
+const open: Open = async (id, input) => { try { return await read(id, input); } catch (e) { throw new Error(said(e, 'This file is damaged, or not what its name says.'), { cause: e }); } };
+export default open;

@@ -1,0 +1,12 @@
+// Picture and Greek typefaces keep their signs under ordinary letters. These are the letters a reader without the typeface can still draw.
+const G = 'Α=A Β=B Χ=C Δ=D Ε=E Φ=F Γ=G Η=H Ι=I ϑ=J Κ=K Λ=L Μ=M Ν=N Ο=O Π=P Θ=Q Ρ=R Σ=S Τ=T Υ=U ς=V Ω=W Ξ=X Ψ=Y Ζ=Z α=a β=b χ=c δ=d ε=e φ=f γ=g η=h ι=i ϕ=j κ=k λ=l μ=m ν=n ο=o π=p θ=q ρ=r σ=s τ=t υ=u ϖ=v ω=w ξ=x ψ=y ζ=z ∀=" ∃=$ ∋=\' ∗=* −=- ≅=@ ∴=\\ ⊥=^ ∼=~';
+const HIGH = '\u20acϒ′≤⁄∞ƒ♣♦♥♠↔←↑→↓°±″≥×∝∂•÷≠≡≈…\u23d0\u23af↵ℵℑℜ℘⊗⊕∅∩∪⊃⊇⊄⊂⊆∈∉∠∇®©™∏√⋅¬∧∨⇔⇐⇑⇒⇓◊〈®©™∑';
+const symbol = new Map<string, string>(G.split(' ').map(p => [p.slice(2), p[0]] as [string, string]));
+[...HIGH].forEach((c, i) => symbol.set(String.fromCharCode(0xa0 + i), c)); symbol.set('\u00f1', '〉').set('\u00f2', '∫');
+const ding = new Map<string, string>(); for (let c = 0x21; c < 0x7f; c++) ding.set(String.fromCharCode(c), String.fromCharCode(0x2700 + c - 0x20));
+for (const [c, s] of Object.entries({ '%': '☎', '*': '☛', '+': '☞', H: '★', l: '●', n: '■', s: '▲', t: '▼', u: '◆', w: '◗' })) ding.set(c, s);
+for (let c = 0xa1; c < 0xff; c++) { const u = c < 0xa8 ? 0x2761 + c - 0xa1 : c < 0xac ? '♣♦♥♠'.charCodeAt(c - 0xa8) : c < 0xb6 ? 0x2460 + c - 0xac : c < 0xd4 ? 0x2776 + c - 0xb6 : c === 0xd4 ? 0x2794 : c === 0xd5 ? 0x2192 : c === 0xd6 ? 0x2194 : c === 0xd7 ? 0x2195 : 0x2798 + c - 0xd8; ding.set(String.fromCharCode(c), String.fromCharCode(u)); }
+const wing = new Map<string, string>(Object.entries({ '!': '✏', '"': '✂', '#': '✁', '(': '☎', ')': '✆', '*': '✉', '6': '⌛', '7': '⌨', A: '✌', C: '👍', D: '👎', E: '☜', F: '☞', G: '☝', H: '☟', J: '☺', K: '😐', L: '☹', N: '☠', O: '⚐', Q: '✈', R: '☼', S: '💧', T: '❄', X: '✠', Y: '✡', Z: '☪', '[': '☯', l: '●', m: '❍', n: '■', o: '□', p: '❐', q: '❑', r: '❒', s: '⬧', t: '⧫', u: '◆', v: '❖', w: '⬥', x: '⌧', '\u00a1': '○', '\u00a7': '▪', '\u00a8': '◻', '\u00aa': '✦', '\u00ab': '★', '\u00ac': '✶', '\u00d8': '➢', '\u00df': '←', '\u00e0': '→', '\u00e1': '↑', '\u00e2': '↓', '\u00e8': '➔', '\u00ef': '⇦', '\u00f0': '⇨', '\u00f1': '⇧', '\u00f2': '⇩', '\u00fb': '✘', '\u00fc': '✔', '\u00fd': '☒', '\u00fe': '☑' }));
+const pick = (font: string) => /^symbol( ?mt)?$/i.test(font) ? symbol : /zapf ?dingbats|itc ?dingbats|^dingbats$/i.test(font) ? ding : /^wingdings$/i.test(font) ? wing : null;
+/** Letters set in a sign typeface, as the signs. raw: the text as Latin-1, one letter for each byte. */
+export function signs(font: string, raw: string): string | null { const m = pick(font); return m && [...raw].map(c => c <= ' ' ? c : m.get(c) ?? (m === symbol ? c : ' ')).join(''); }

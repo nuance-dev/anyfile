@@ -1,0 +1,13 @@
+// Shared by every target
+#include "Version.xcconfig"
+
+PRODUCT_BUNDLE_IDENTIFIER = org.example.tide
+MARKETING_VERSION = 1.4.0
+SWIFT_VERSION = 6.0
+IPHONEOS_DEPLOYMENT_TARGET = 18.0
+
+// Smaller downloads
+GCC_OPTIMIZATION_LEVEL = s
+SWIFT_OPTIMIZATION_LEVEL = -Osize
+OTHER_LDFLAGS[sdk=iphonesimulator*] = $(inherited) -ObjC
+CODE_SIGN_STYLE = Automatic // Xcode picks the profile

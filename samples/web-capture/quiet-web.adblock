@@ -1,0 +1,15 @@
+[Adblock Plus 2.0]
+! Title: Quiet web
+! Description: Fewer things that move
+! Expires: 7 days
+! License: CC0
+
+! Things that follow you down the page
+##.sticky-newsletter
+##div[class^="cookie-wall"]
+news.example##.autoplay-video
+
+! Counters
+||count.example^$third-party
+||pixel.example/visit?$image
+@@||plates.example/plates/$image

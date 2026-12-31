@@ -1,0 +1,24 @@
+/// Counts up while enabled, and starts again at the limit
+pub module Counter #(
+    param WIDTH: u32 = 8,
+) (
+    i_clk   : input  clock       ,
+    i_rst   : input  reset       ,
+    i_enable: input  logic       ,
+    i_limit : input  logic<WIDTH>,
+    o_count : output logic<WIDTH>,
+    o_wrap  : output logic       ,
+) {
+    var count: logic<WIDTH>;
+
+    assign o_count = count;
+    assign o_wrap  = i_enable && count == i_limit;
+
+    always_ff {
+        if_reset {
+            count = 0;
+        } else if i_enable {
+            count = if count == i_limit ? 0 : count + 1;
+        }
+    }
+}

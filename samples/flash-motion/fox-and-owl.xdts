@@ -1,0 +1,799 @@
+exchangeDigitalTimeSheet Save Data
+{
+ "header": {
+  "cut": "12",
+  "scene": "3"
+ },
+ "timeTables": [
+  {
+   "duration": 144,
+   "name": "sheet1",
+   "fields": [
+    {
+     "fieldId": 0,
+     "tracks": [
+      {
+       "trackNo": 0,
+       "frames": [
+        {
+         "frame": 0,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "1"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 144,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "SYMBOL_NULL_CELL"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "trackNo": 1,
+       "frames": [
+        {
+         "frame": 0,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "1"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 6,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "2"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 12,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "3"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 18,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "4"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 24,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "5"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 30,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "6"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 36,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "7"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 42,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "8"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 48,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "1"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 54,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "2"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 60,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "3"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 66,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "4"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 72,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "5"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 78,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "6"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 84,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "7"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 90,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "8"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 96,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "1"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 102,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "2"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 108,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "3"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 114,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "4"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 120,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "5"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 126,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "6"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 132,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "7"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 138,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "8"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 144,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "SYMBOL_NULL_CELL"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "trackNo": 2,
+       "frames": [
+        {
+         "frame": 0,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "SYMBOL_NULL_CELL"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 24,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "1"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 30,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "SYMBOL_TICK_2"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 36,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "2"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 42,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "SYMBOL_TICK_1"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 48,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "3"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 54,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "SYMBOL_TICK_2"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 60,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "4"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 66,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "SYMBOL_TICK_1"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 72,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "5"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 78,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "SYMBOL_TICK_2"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 84,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "6"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 90,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "SYMBOL_TICK_1"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 96,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "7"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 102,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "SYMBOL_TICK_2"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 108,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "8"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 114,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "SYMBOL_TICK_1"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 120,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "9"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 126,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "SYMBOL_TICK_2"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 144,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "SYMBOL_NULL_CELL"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "trackNo": 3,
+       "frames": [
+        {
+         "frame": 0,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "1"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 40,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "2"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 43,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "3"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 46,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "2"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 49,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "1"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 100,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "2"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 103,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "3"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 106,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "1"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 144,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "SYMBOL_NULL_CELL"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "fieldId": 3,
+     "tracks": [
+      {
+       "trackNo": 0,
+       "frames": [
+        {
+         "frame": 0,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "SYMBOL_NULL_CELL"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 30,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "Fox"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 66,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "SYMBOL_NULL_CELL"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 84,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "Owl"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 120,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "SYMBOL_NULL_CELL"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 144,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "SYMBOL_NULL_CELL"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "fieldId": 5,
+     "tracks": [
+      {
+       "trackNo": 0,
+       "frames": [
+        {
+         "frame": 0,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "Fix"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 72,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "Pan"
+           ]
+          }
+         ]
+        },
+        {
+         "frame": 144,
+         "data": [
+          {
+           "id": 0,
+           "values": [
+            "SYMBOL_NULL_CELL"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "timeTableHeaders": [
+    {
+     "fieldId": 0,
+     "names": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "fieldId": 3,
+     "names": [
+      "Voice"
+     ]
+    },
+    {
+     "fieldId": 5,
+     "names": [
+      "Cam"
+     ]
+    }
+   ]
+  }
+ ],
+ "version": 5
+}

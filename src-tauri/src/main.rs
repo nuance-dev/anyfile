@@ -1,0 +1,268 @@
+//! The window around the page: one per file, shaped like what is in it.
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
+mod disk;
+#[cfg(target_os = "macos")]
+mod mac;
+
+use disk::{Given, No};
+use std::{collections::HashMap, path::{Path, PathBuf}, sync::Mutex, thread, time::{Duration, Instant}};
+use tauri::{AppHandle, DragDropEvent, Emitter, EventTarget, LogicalPosition, LogicalSize, Manager, PhysicalSize, State, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent, ipc::Response, webview::{Color, NewWindowResponse}, window::Monitor};
+use tauri_plugin_dialog::{DialogExt, MessageDialogKind};
+
+const LEAST: (f64, f64) = (420., 320.);
+
+struct Pane {
+    given: Given,
+    /// A file is here or on its way.
+    taken: bool,
+    /// A file has been read, so there is something on screen.
+    full: bool,
+    /// The page has asked for its first file; from then on it hears about new ones by event.
+    asked: bool,
+    waiting: Option<String>,
+    shown: bool,
+    /// The person set the size, so it is theirs.
+    sized: bool,
+    /// Size changes until this moment, or to this size, are the app's own.
+    ours: Instant,
+    want: (f64, f64),
+    /// The middle of the window where the app last put it.
+    mid: Option<(f64, f64)>,
+    size: Option<PhysicalSize<u32>>,
+}
+
+#[derive(Default)]
+struct Desk { panes: Mutex<HashMap<String, Pane>>, made: Mutex<u32> }
+
+impl Desk {
+    fn with<T>(&self, label: &str, f: impl FnOnce(&mut Pane) -> T) -> Option<T> { self.panes.lock().unwrap().get_mut(label).map(f) }
+    fn ours(&self, label: &str) { self.with(label, |p| p.ours = Instant::now() + Duration::from_millis(700)); }
+}
+
+/* What the page may ask. Each window reads only what it was given itself. */
+
+#[tauri::command(async)]
+fn read(window: WebviewWindow, desk: State<Desk>, path: String) -> Result<Response, String> {
+    let got = desk.with(window.label(), |p| p.given.file(&path)).unwrap_or(Err(No::Unknown)).and_then(|f| disk::read(&f));
+    // when the first file fails the window is empty again
+    desk.with(window.label(), |p| { p.full |= got.is_ok(); p.taken = p.full; });
+    got.map(Response::new).map_err(|e| {
+        let name = Path::new(&path).file_name().unwrap_or_default().to_string_lossy();
+        let why = match e { No::TooLarge => format!("“{name}” is too large to open. The limit is 2 GB."), _ => format!("“{name}” could not be read.") };
+        if e != No::Unknown { show(&window); window.dialog().message(&why).title("Anyfile").kind(MessageDialogKind::Warning).parent(&window).show(|_| {}); }
+        why
+    })
+}
+
+#[tauri::command(async)]
+fn sibling(window: WebviewWindow, desk: State<Desk>, path: String, name: String) -> Result<Response, ()> {
+    let file = desk.with(window.label(), |p| p.given.file(&path).map(|_| p.given.beside(&path, &name))).ok_or(())?.map_err(|_| ())?.map_err(|_| ())?;
+    disk::read(&file).map(Response::new).map_err(|_| ())
+}
+
+#[tauri::command(async)]
+fn step(window: WebviewWindow, desk: State<Desk>, path: String, by: i64) -> Option<String> { desk.with(window.label(), |p| p.given.step(&path, by))? }
+
+#[tauri::command(async)]
+fn title(window: WebviewWindow, title: String) { let _ = window.set_title(if title.is_empty() { "Anyfile" } else { &title }); }
+
+#[tauri::command(async)]
+fn shape(window: WebviewWindow, desk: State<Desk>, w: f64, h: f64) {
+    let theirs = desk.with(window.label(), |p| p.sized).unwrap_or(true) || window.is_maximized().unwrap_or(false) || window.is_fullscreen().unwrap_or(false);
+    if !theirs && w.is_finite() && h.is_finite() && w >= 1. && h >= 1. { let _ = take_shape(&window, &desk, w, h); }
+    show(&window);
+}
+
+/// The person picks; an empty window takes the first file, the others get windows of their own.
+#[tauri::command(async)]
+fn pick(window: WebviewWindow, desk: State<Desk>) -> Option<String> {
+    let mut files = window.dialog().file().set_parent(&window).blocking_pick_files()?.into_iter().filter_map(|f| f.into_path().ok()).collect::<Vec<_>>();
+    let here = desk.with(window.label(), |p| { if p.taken { return None; } while !files.is_empty() { if let Some(t) = p.given.give(&files.remove(0)) { p.taken = true; return Some(t); } } None })?;
+    if !files.is_empty() { open(window.app_handle(), files, None); }
+    here
+}
+
+#[tauri::command(async)]
+fn first(window: WebviewWindow, desk: State<Desk>) -> Option<String> {
+    let path = desk.with(window.label(), |p| { p.asked = true; p.waiting.take() })?;
+    if path.is_none() { let _ = take_shape(&window, &desk, 860., 620.); show(&window); }
+    path
+}
+
+/// Something is on screen, or there is nothing to wait for.
+#[tauri::command(async)]
+fn ready(window: WebviewWindow) { show(&window); }
+
+/// The three buttons of a Mac window appear when the pointer comes near.
+#[tauri::command(async)]
+fn lights(window: WebviewWindow) {
+    #[cfg(target_os = "macos")]
+    mac::lights(window);
+    #[cfg(not(target_os = "macos"))]
+    let _ = window;
+}
+
+#[tauri::command(async)]
+fn close(window: WebviewWindow) { let _ = window.close(); }
+
+#[tauri::command(async)]
+fn quit(app: AppHandle) { app.exit(0); }
+
+/* Windows */
+
+/// Shapes the window like its content: natural size, but never more than four fifths of the screen. Its middle stays where it was.
+fn take_shape(window: &WebviewWindow, desk: &Desk, w: f64, h: f64) -> tauri::Result<()> {
+    let Some(screen) = window.current_monitor()?.or(window.primary_monitor()?) else { return Ok(()) };
+    let (x, y, aw, ah) = area(&screen);
+    let (w, h) = fit(w, h, aw * 0.8, ah * 0.8);
+    let scale = window.scale_factor()?;
+    let (old, at) = (window.outer_size()?.to_logical::<f64>(scale), window.outer_position()?.to_logical::<f64>(scale));
+    let inner = window.inner_size()?.to_logical::<f64>(scale);
+    let (fw, fh) = (w + (old.width - inner.width).max(0.), h + (old.height - inner.height).max(0.));
+    let (shown, just, mid) = desk.with(window.label(), |p| { p.want = (w * scale, h * scale); (p.shown, Instant::now() < p.ours, p.mid) }).unwrap_or((true, false, None));
+    // a window nobody has seen has no place yet, and one that the app has only just placed may not know its place yet
+    let (cx, cy) = if let (true, true, Some(m)) = (shown, just, mid) { m } else if shown && !just { (at.x + old.width / 2., at.y + old.height / 2.) } else { let d = nudge(window.label()); (x + aw / 2. + d, y + ah / 2. + d) };
+    desk.ours(window.label());
+    window.set_size(LogicalSize::new(w, h))?;
+    let (px, py) = (within(cx - fw / 2., x, aw - fw), within(cy - fh / 2., y, ah - fh));
+    desk.with(window.label(), |p| p.mid = Some((px + fw / 2., py + fh / 2.)));
+    window.set_position(LogicalPosition::new(px, py))
+}
+/// Each new window sits a little lower and to the right of the one before.
+fn nudge(label: &str) -> f64 { label[1..].parse::<u32>().map_or(0., |n| f64::from((n - 1) % 8) * 26.) }
+fn within(v: f64, from: f64, room: f64) -> f64 { v.min(from + room).max(from).round() }
+fn area(m: &Monitor) -> (f64, f64, f64, f64) { let (a, k) = (m.work_area(), m.scale_factor()); let (p, s) = (a.position.to_logical::<f64>(k), a.size.to_logical::<f64>(k)); (p.x, p.y, s.width, s.height) }
+fn fit(w: f64, h: f64, most_w: f64, most_h: f64) -> (f64, f64) { let k = (most_w / w).min(most_h / h).min(1.); ((w * k).round().max(LEAST.0), (h * k).round().max(LEAST.1)) }
+
+/// Windows are made unseen and appear once their content has its shape, so nothing jumps.
+fn show(window: &WebviewWindow) {
+    let desk = window.state::<Desk>();
+    if desk.with(window.label(), |p| std::mem::replace(&mut p.shown, true)) != Some(false) { return; }
+    desk.ours(window.label());
+    let _ = window.show();
+    let _ = window.set_focus();
+}
+
+/// Hands files to windows. `into` names the window they were dropped on; without it an empty window is used before a new one is made. Never call this on the main thread once the app runs: on Windows, making a window there can lock up.
+fn open(app: &AppHandle, files: Vec<PathBuf>, mut into: Option<String>) {
+    let desk = app.state::<Desk>();
+    for file in files {
+        let label = into.take().or_else(|| desk.panes.lock().unwrap().iter().find(|(_, p)| !p.taken).map(|(l, _)| l.clone())).or_else(|| make(app).ok());
+        let Some(label) = label else { continue };
+        let Some(tell) = desk.with(&label, |p| { let t = p.given.give(&file)?; p.taken = true; if p.asked { Some(Some(t)) } else { p.waiting = Some(t); Some(None) } }) else { continue };
+        let Some(window) = app.get_webview_window(&label) else { continue };
+        match tell {
+            Some(Some(path)) => { let _ = window.unminimize(); let _ = window.set_focus(); let _ = app.emit_to(EventTarget::webview_window(&label), "open", path); }
+            Some(None) => {}
+            None => show(&window),
+        }
+    }
+}
+
+fn make(app: &AppHandle) -> tauri::Result<String> {
+    let desk = app.state::<Desk>();
+    let n = { let mut made = desk.made.lock().unwrap(); *made += 1; *made };
+    let label = format!("w{n}");
+    desk.panes.lock().unwrap().insert(label.clone(), Pane { given: Given::default(), taken: false, full: false, asked: false, waiting: None, shown: false, sized: false, ours: Instant::now() + Duration::from_secs(2), want: (0., 0.), mid: None, size: None });
+    let b = WebviewWindowBuilder::new(app, &label, WebviewUrl::default()).title("Anyfile").inner_size(860., 620.).min_inner_size(LEAST.0, LEAST.1).center().visible(false)
+        .on_navigation(|u| u.scheme() == "tauri" || u.host_str() == Some("tauri.localhost") || (cfg!(debug_assertions) && u.host_str() == Some("localhost")))
+        .on_new_window(|_, _| NewWindowResponse::Deny)
+        .on_download(|_, _| false);
+    #[cfg(target_os = "macos")]
+    let b = b.title_bar_style(tauri::TitleBarStyle::Overlay).hidden_title(true).accept_first_mouse(true);
+    let window = match b.build() { Ok(w) => w, Err(e) => { desk.panes.lock().unwrap().remove(&label); return Err(e); } };
+    let _ = window.set_background_color(Some(if matches!(window.theme(), Ok(tauri::Theme::Dark)) { Color(16, 16, 17, 255) } else { Color(255, 255, 255, 255) }));
+    #[cfg(target_os = "macos")]
+    mac::fade(&window, false);
+    let w = window.clone();
+    window.on_window_event(move |e| on_event(&w, e));
+    // a slow file must not look like nothing happened
+    thread::spawn(move || { thread::sleep(Duration::from_millis(1200)); show(&window); });
+    Ok(label)
+}
+
+fn on_event(window: &WebviewWindow, event: &WindowEvent) {
+    let (app, desk, label) = (window.app_handle(), window.state::<Desk>(), window.label());
+    let over = |on: bool| { let _ = app.emit_to(EventTarget::webview_window(label), "over", on); };
+    match event {
+        WindowEvent::Resized(to) => {
+            // a window that only moved or came forward says this too, so only a different size counts
+            desk.with(label, |p| {
+                let before = p.size.replace(*to);
+                let asked = (f64::from(to.width) - p.want.0).abs() < 3. && (f64::from(to.height) - p.want.1).abs() < 3.;
+                if p.shown && !asked && before.is_some_and(|b| b != *to) && Instant::now() > p.ours { p.sized = true; }
+            });
+            #[cfg(target_os = "macos")]
+            if window.is_fullscreen().unwrap_or(false) { mac::fade(window, true); }
+        }
+        WindowEvent::ScaleFactorChanged { .. } => desk.ours(label),
+        WindowEvent::DragDrop(DragDropEvent::Enter { .. }) => over(true),
+        WindowEvent::DragDrop(DragDropEvent::Leave) => over(false),
+        WindowEvent::DragDrop(DragDropEvent::Drop { paths, .. }) => { over(false); let (app, paths, label) = (app.clone(), paths.clone(), label.to_owned()); thread::spawn(move || open(&app, paths, Some(label))); }
+        WindowEvent::Destroyed => { desk.panes.lock().unwrap().remove(label); }
+        _ => {}
+    }
+}
+
+/// Files named on the command line: plain paths, or file:// addresses from some file managers.
+#[cfg(not(target_os = "macos"))]
+fn named(args: &[String], folder: &Path) -> Vec<PathBuf> {
+    args.iter().skip(1).filter_map(|a| if a.starts_with("file://") { tauri::Url::parse(a).ok()?.to_file_path().ok() } else { Some(folder.join(a)) }).filter(|p| p.exists()).collect()
+}
+
+fn main() {
+    #[cfg(target_os = "linux")]
+    // WebKit draws nothing on some NVIDIA drivers unless it is told not to share buffers with them.
+    if Path::new("/proc/driver/nvidia/version").exists() && std::env::var_os("WEBKIT_DISABLE_DMABUF_RENDERER").is_none() { unsafe { std::env::set_var("WEBKIT_DISABLE_DMABUF_RENDERER", "1") } }
+
+    let app = tauri::Builder::default();
+    #[cfg(not(target_os = "macos"))]
+    let app = app.plugin(tauri_plugin_single_instance::init(|app, args, folder| {
+        let (app, files) = (app.clone(), named(&args, Path::new(&folder)));
+        thread::spawn(move || if files.is_empty() { new_or_empty(&app) } else { open(&app, files, None) });
+    }));
+    #[cfg(target_os = "macos")]
+    let app = app.menu(mac::menu).on_menu_event(mac::on_menu);
+
+    app.plugin(tauri_plugin_dialog::init())
+        .manage(Desk::default())
+        .invoke_handler(tauri::generate_handler![read, sibling, step, title, shape, pick, first, ready, lights, close, quit])
+        .setup(|app| {
+            let app = app.handle();
+            // a Mac may already have sent the file that started the app
+            if app.webview_windows().is_empty() { make(app)?; }
+            #[cfg(not(target_os = "macos"))]
+            open(app, named(&std::env::args().collect::<Vec<_>>(), &std::env::current_dir().unwrap_or_default()), None);
+            Ok(())
+        })
+        .build(tauri::generate_context!())
+        .expect("the app could not start")
+        .run(|_app, _event| {
+            #[cfg(target_os = "macos")]
+            mac::on_run(_app, _event);
+        });
+}
+
+/// Started again without a file: bring an empty window forward, or make one.
+fn new_or_empty(app: &AppHandle) {
+    let empty = app.state::<Desk>().panes.lock().unwrap().iter().find(|(_, p)| !p.taken).map(|(l, _)| l.clone());
+    match empty.and_then(|l| app.get_webview_window(&l)) { Some(w) => { let _ = w.unminimize(); let _ = w.set_focus(); } None => { let _ = make(app); } }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn shapes() {
+        assert_eq!(fit(1000., 500., 1600., 900.), (1000., 500.));
+        assert_eq!(fit(4000., 2000., 1600., 900.), (1600., 800.));
+        assert_eq!(fit(1000., 9000., 1600., 900.), (420., 900.));
+        assert_eq!(fit(16., 16., 1600., 900.), LEAST);
+        assert_eq!((within(-50., 0., 200.), within(500., 0., 200.), within(9., 30., -10.)), (0., 200., 30.));
+    }
+    #[cfg(target_os = "linux")]
+    #[test] fn command_line() {
+        let a: Vec<String> = ["anyfile", "null", "file:///dev/zero", "/dev/none", "--flag"].map(String::from).into();
+        assert_eq!(named(&a, Path::new("/dev")), [PathBuf::from("/dev/null"), PathBuf::from("/dev/zero")]);
+    }
+}

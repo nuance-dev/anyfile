@@ -1,0 +1,33 @@
+{namespace example.mail}
+
+/**
+ * A mail that lists what is waiting.
+ */
+{template welcome}
+  {@param name: string}
+  {@param tasks: list<[title: string, late: bool]>}
+  {@param? tip: string|null}
+
+  <p>{msg desc="Greets the reader"}Hello {$name}{/msg}</p>
+
+  {if length($tasks) > 0}
+    <ul>
+      {for $task, $i in $tasks}
+        <li {if $task.late}style="color: crimson"{/if}>
+          {$i + 1}. {$task.title}
+        </li>
+      {/for}
+    </ul>
+  {else}
+    <p>Nothing waits for you today.</p>
+  {/if}
+
+  {if $tip}
+    {call tipBox}{param text: $tip /}{/call}
+  {/if}
+{/template}
+
+{template tipBox visibility="private"}
+  {@param text: string}
+  <aside>{$text}</aside>
+{/template}

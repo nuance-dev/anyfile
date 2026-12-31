@@ -1,0 +1,39 @@
+//Font select and font size
+$FontName = Arial
+$FontSize = 30
+
+//Character attributes (global)
+$Bold = FALSE
+$UnderLined = FALSE
+$Italic = FALSE
+
+//Position Control
+$HorzAlign = Center
+$VertAlign = Bottom
+
+//Subtitles
+00:00:02:00 , 00:00:04:05 , ^IThere was a table set out under a tree in front of the house.^I
+00:00:04:14 , 00:00:07:10 , ^IThe March Hare and the Hatter were having tea at it;|a Dormouse was sitting between them, fast asleep.^I
+00:00:08:04 , 00:00:09:14 , No room! No room!
+00:00:10:00 , 00:00:12:02 , There's plenty of room!
+00:00:13:00 , 00:00:14:20 , Have some wine.
+00:00:15:14 , 00:00:17:09 , I don't see any wine.
+00:00:17:20 , 00:00:19:00 , There isn't any.
+00:00:19:09 , 00:00:21:20 , Then it wasn't very civil of you to offer it.
+00:00:22:04 , 00:00:25:00 , It wasn't very civil of you to sit down|without being invited.
+00:00:25:15 , 00:00:28:15 , I didn't know it was your table.|It's laid for a great many more than three.
+00:00:34:05 , 00:00:36:00 , Your hair wants cutting.
+00:00:36:15 , 00:00:39:15 , You should learn not to make personal remarks.|It's very rude.
+00:00:42:09 , 00:00:45:05 , Why is a raven like a writing-desk?
+00:00:46:00 , 00:00:48:19 , I'm glad they've begun asking riddles.|I believe I can guess that.
+00:00:49:05 , 00:00:52:00 , Do you mean that you think|you can find out the answer to it?
+00:00:52:07 , 00:00:53:07 , Exactly so.
+00:00:53:17 , 00:00:56:05 , Then you should say what you mean.
+00:00:56:15 , 00:01:00:09 , I do. At least, at least I mean what I say.|That's the same thing, you know.
+00:01:00:19 , 00:01:02:05 , Not the same thing a bit!
+00:01:02:15 , 00:01:07:00 , You might just as well say that "I see what I eat"|is the same thing as "I eat what I see"!
+00:01:10:00 , 00:01:12:10 , ^II breathe when I sleep...^I
+00:01:18:00 , 00:01:20:00 , What day of the month is it?
+00:01:22:10 , 00:01:23:19 , The fourth.
+00:01:24:10 , 00:01:28:00 , Two days wrong!|I told you butter wouldn't suit the works!
+00:01:28:19 , 00:01:31:00 , ^IIt was the best butter.^I

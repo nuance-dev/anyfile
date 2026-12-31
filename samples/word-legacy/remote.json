@@ -1,0 +1,10 @@
+[
+  { "file": "table-merges.doc", "url": "https://raw.githubusercontent.com/apache/poi/trunk/test-data/document/table-merges.doc", "license": "Apache-2.0" },
+  { "file": "word95-paragraphs.doc", "url": "https://raw.githubusercontent.com/apache/poi/trunk/test-data/document/Word95.doc", "license": "Apache-2.0" },
+  { "file": "pictures.doc", "url": "https://raw.githubusercontent.com/apache/poi/trunk/test-data/document/testPictures.doc", "license": "Apache-2.0" },
+  { "file": "lists.doc", "url": "https://raw.githubusercontent.com/apache/poi/trunk/test-data/document/Lists.doc", "license": "Apache-2.0" },
+  { "file": "three-column-head-foot.doc", "url": "https://raw.githubusercontent.com/apache/poi/trunk/test-data/document/ThreeColHeadFoot.doc", "license": "Apache-2.0" },
+  { "file": "write-3.1.wri", "url": "https://raw.githubusercontent.com/LibreOffice/core/master/writerperfect/qa/unit/data/writer/libwps/pass/Write_3.1.wri", "license": "MPL-2.0" },
+  { "file": "various.rtf", "url": "https://svn.apache.org/repos/asf/tika/trunk/tika-parsers/src/test/resources/test-documents/testRTFVarious.rtf", "license": "Apache-2.0" },
+  { "file": "regular-images.rtf", "url": "https://svn.apache.org/repos/asf/tika/trunk/tika-parsers/src/test/resources/test-documents/testRTFRegularImages.rtf", "license": "Apache-2.0" }
+]

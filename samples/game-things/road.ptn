@@ -1,0 +1,24 @@
+[Site "Made for the test"]
+[Event "First roads"]
+[Date "2026.12.31"]
+[Player1 "White"]
+[Player2 "Black"]
+[Size "5"]
+[Result "R-0"]
+
+1. a5 e1
+2. c3 c2
+3. d3 d2
+4. b3 Cb4
+5. Cd4 b4-
+6. e3 c2+
+7. c4 2c3>11
+8. d4- Sc2
+9. c3 b2
+10. c5 b2+
+11. d4 a3
+12. 3d3+21 e2
+13. d3 d2+
+14. b4 c1
+15. e4 b1
+16. a4 R-0

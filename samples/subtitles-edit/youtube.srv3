@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?><timedtext format="3">
+<head>
+<pen id="0" i="1"/><pen id="1" fc="#7FD4FF"/><pen id="2" fc="#FFD75E"/>
+</head>
+<body>
+<p t="2000" d="2200" p="0">There was a table set out under a tree in front of the house.</p>
+<p t="4600" d="2800" p="0">The March Hare and the Hatter were having tea at it;
+a Dormouse was sitting between them, fast asleep.</p>
+<p t="8200" d="1400" p="2">No room! No room!</p>
+<p t="10000" d="2100" p="1">There's plenty of room!</p>
+<p t="13000" d="1800">Have some wine.</p>
+<p t="15600" d="1800" p="1">I don't see any wine.</p>
+<p t="17800" d="1200">There isn't any.</p>
+<p t="19400" d="2400" p="1">Then it wasn't very civil of you to offer it.</p>
+<p t="22200" d="2800">It wasn't very civil of you to sit down
+without being invited.</p>
+<p t="25600" d="3000" p="1">I didn't know it was your table.
+It's laid for a great many more than three.</p>
+<p t="34200" d="1800" p="2">Your hair wants cutting.</p>
+<p t="36600" d="3000" p="1">You should learn not to make personal remarks.
+It's very rude.</p>
+<p t="42400" d="2800" p="2">Why is a raven like a writing-desk?</p>
+<p t="46000" d="2800" p="1">I'm glad they've begun asking riddles.
+I believe I can guess that.</p>
+<p t="49200" d="2800">Do you mean that you think
+you can find out the answer to it?</p>
+<p t="52300" d="1000" p="1">Exactly so.</p>
+<p t="53700" d="2500">Then you should say what you mean.</p>
+<p t="56600" d="3800" p="1">I do. At least, at least I mean what I say.
+That's the same thing, you know.</p>
+<p t="60800" d="1400" p="2">Not the same thing a bit!</p>
+<p t="62600" d="4400" p="2">You might just as well say that &quot;I see what I eat&quot;
+is the same thing as &quot;I eat what I see&quot;!</p>
+<p t="70000" d="2400" p="0">I breathe when I sleep...</p>
+<p t="78000" d="2000" p="2">What day of the month is it?</p>
+<p t="82400" d="1400" p="1">The fourth.</p>
+<p t="84400" d="3600" p="2">Two days wrong!
+I told you butter wouldn't suit the works!</p>
+<p t="88800" d="2200" p="0">It was the best butter.</p>
+</body>
+</timedtext>

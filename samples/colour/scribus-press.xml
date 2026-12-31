@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SCRIBUSCOLORS Name="Letterpress">
+ <COLOR NAME="Paper" SPACE="CMYK" C="2" M="3" Y="8" K="0"/>
+ <COLOR NAME="Warm Black" SPACE="CMYK" C="30" M="40" Y="40" K="95"/>
+ <COLOR NAME="Oxblood" SPACE="CMYK" C="20" M="95" Y="80" K="30"/>
+ <COLOR NAME="Vermilion" SPACE="CMYK" C="0" M="82" Y="90" K="0"/>
+ <COLOR NAME="Ochre" SPACE="CMYK" C="8" M="38" Y="92" K="2"/>
+ <COLOR NAME="Moss" SPACE="CMYK" C="55" M="25" Y="90" K="12"/>
+ <COLOR NAME="Spruce" SPACE="CMYK" C="88" M="38" Y="65" K="30"/>
+ <COLOR NAME="Prussian" SPACE="CMYK" C="98" M="72" Y="30" K="18"/>
+ <COLOR NAME="Sky" SPACE="CMYK" C="45" M="8" Y="4" K="0"/>
+ <COLOR NAME="Lavender" SPACE="CMYK" C="38" M="42" Y="2" K="0"/>
+</SCRIBUSCOLORS>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0"><head><title>A week at sea</title><dateModified>Fri, 01 Mar 2024 08:00:00 GMT</dateModified></head><body>
+<outline text="Clothes"><outline text="Wool, not cotton" _note="Wet cotton is a cold hug."/><outline text="Two hats"><outline text="one to wear"/><outline text="one to lose"/></outline><outline text="Oilskins"/></outline>
+<outline text="Food"><outline text="Dry"><outline text="Rice"/><outline text="Lentils"/><outline text="Chocolate, hidden"/></outline><outline text="Fresh"><outline text="Cabbage lasts a month"/><outline text="Bananas last until lunch"/></outline></outline>
+<outline text="Instruments"><outline text="Compass"/><outline text="Second compass, for arguments"/><outline text="Weather bulletins" type="rss" xmlUrl="https://example.org/bulletin.xml" htmlUrl="https://example.org/"/></outline>
+<outline text="Leave at home"><outline text="Whistling"/><outline text="Certainty"/></outline>
+</body></opml>

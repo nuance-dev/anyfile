@@ -1,0 +1,56 @@
+// The picture is the window. What the picture does not cover glows with its colours.
+import { el, type Mount } from '../core/host.ts';
+import type { Bytes } from '../core/types.ts';
+
+const places = new WeakMap<Bytes, { t: number; on: boolean; muted: boolean }>();
+const CSS = `.vid{position:absolute;inset:0;background:#000;overflow:hidden}.vid.still{cursor:none}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;outline:none}
+.vid canvas{position:absolute;inset:-12%;width:124%;height:124%;filter:blur(56px) saturate(1.35);opacity:.5}
+.vid video,.vid canvas{transition:opacity .7s var(--ease)}.vid.wait video,.vid.wait canvas{opacity:0}
+.vid p{position:absolute;inset:0;margin:0;display:grid;place-items:center;text-align:center;padding:0 32px;font-size:15px;color:#8b8c91;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){.vid video,.vid canvas{transition:none}}`;
+const clock = (t: number, long: boolean) => { t = Math.max(0, Math.floor(t + .001)); const s = String(t % 60).padStart(2, '0'), m = Math.floor(t / 60) % 60, h = Math.floor(t / 3600); return long ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`; };
+
+const mount: Mount<'video'> = async (host, v, ctx) => {
+  el('style', '', host, CSS); const box = el('div', 'vid wait', host), glow = el('canvas', '', box), film = el('video', '', box), was = places.get(ctx.bytes); glow.width = 32; glow.height = 18; const g = glow.getContext('2d')!;
+  film.playsInline = true; film.preload = 'auto'; film.disableRemotePlayback = true; film.muted = was?.muted ?? false; film.src = ctx.url(v.blob);
+  let gone = false, length = 0, want: number | null = null, frame = 1 / 30, last = -1, raf = 0, seekable = true;
+  const until = (name: string, ms: number) => new Promise<void>(ok => { const t = setTimeout(done, ms); function done() { clearTimeout(t); film.removeEventListener(name, done); film.removeEventListener('error', done); ok(); } film.addEventListener(name, done); film.addEventListener('error', done); });
+  const stop = () => { gone = true; cancelAnimationFrame(raf); clearTimeout(idle); film.pause(); film.removeAttribute('src'); film.load(); };
+  let idle = 0;
+
+  if (film.readyState < 1) await until('loadedmetadata', 15000);
+  if (film.error || film.readyState < 1) { film.remove(); glow.remove(); box.classList.remove('wait'); el('p', '', box, 'This video needs a decoder that is missing here'); return { dispose: stop }; }
+  if (film.duration === Infinity) { film.currentTime = 1e9; await until('durationchange', 4000); if (film.duration === Infinity) seekable = false; else { film.currentTime = 0; await until('seeked', 4000); } }   // recordings that never wrote their length
+  length = Number.isFinite(film.duration) ? film.duration : 0; if (film.videoWidth) ctx.shape(film.videoWidth, film.videoHeight); else { film.remove(); glow.remove(); el('p', '', box, 'Sound only'); }
+
+  const long = length >= 3600, now = () => want ?? film.currentTime;
+  const pill = () => { if (!gone) ctx.pill({ play: { on: !film.paused && !film.ended, toggle }, ...(seekable && length ? { scrub: { value: Math.min(now(), length), max: length, on: seek } } : {}), text: length ? `${clock(now(), long)} / ${clock(length, long)}` : clock(now(), long) }); };
+  // A drag asks for more places than a decoder can reach: only the newest waits.
+  function seek(t: number) { want = Math.min(Math.max(0, t), length || t); if (!film.seeking) film.currentTime = want; pill(); }
+  film.addEventListener('seeked', () => { if (want !== null) { if (Math.abs(film.currentTime - want) > .002 && want < length - .05) film.currentTime = want; else want = null; } paint(true); pill(); });
+  function toggle() { if (film.paused || film.ended) { if (film.ended) film.currentTime = 0; film.play().catch(() => {}); } else film.pause(); pill(); }
+  const step = (n: number) => { film.pause(); seek(Math.min((Math.floor(now() / frame + .01) + n + .5) * frame, length - frame / 2)); };
+
+  let count = 0; const paint = (sharp = false) => { if (!film.videoWidth || film.readyState < 2) return; g.globalAlpha = sharp || film.paused ? 1 : .12; try { g.drawImage(film, 0, 0, 32, 18); } catch { /* the next frame will do */ } };
+  const gaps: number[] = [], rv = film as HTMLVideoElement & { requestVideoFrameCallback?(f: (n: number, m: { mediaTime: number }) => void): number };
+  const onFrame = (_: number, m: { mediaTime: number }) => { if (gone) return; const d = m.mediaTime - last; if (last >= 0 && !film.paused && d > .004 && d < .2 && gaps.length < 90) { gaps.push(d); const s = [...gaps].sort((a, b) => a - b); frame = s[s.length >> 2]; } last = m.mediaTime; if (++count % 3 === 0 || film.paused) paint(); rv.requestVideoFrameCallback!(onFrame); }; rv.requestVideoFrameCallback?.(onFrame);
+  let shown = 0; const loop = (t: number) => { if (gone || film.paused) return; if (t - shown > 60) { shown = t; if (!rv.requestVideoFrameCallback) paint(); pill(); } raf = requestAnimationFrame(loop); };
+  const keep = () => places.set(ctx.bytes, { t: film.ended ? 0 : film.currentTime, on: !film.paused && !film.ended, muted: film.muted });
+  for (const e of ['play', 'pause', 'ended', 'volumechange']) film.addEventListener(e, () => { if (gone) return; keep(); pill(); if (e === 'play') { cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); } rest(); }); film.addEventListener('timeupdate', () => { if (!gone) keep(); });
+
+  const rest = () => { box.classList.remove('still'); clearTimeout(idle); idle = window.setTimeout(() => { if (!film.paused) box.classList.add('still'); }, 1800); };
+  box.addEventListener('pointermove', e => { if (e.movementX || e.movementY) rest(); }); box.addEventListener('click', toggle);
+  const full = () => { if (document.fullscreenElement) void document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); }; box.addEventListener('dblclick', full);
+
+  if (was?.t) { film.currentTime = was.t; await until('seeked', 3000); } if (film.videoWidth && film.readyState < 2) await until('loadeddata', 8000);
+  paint(true); pill(); requestAnimationFrame(() => box.classList.remove('wait')); if (was?.on ?? true) film.play().catch(() => pill());
+  return {
+    key(e) {
+      const k = e.key.toLowerCase(); if (k === ' ' || k === 'k') toggle(); else if (e.key === ',' || e.key === '.') { if (seekable) step(e.key === '.' ? 1 : -1); } else if (k === 'j' || k === 'l') seek(now() + (k === 'l' ? 10 : -10)); else if (e.shiftKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) seek(now() + (e.key === 'ArrowRight' ? 5 : -5));
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') film.volume = Math.min(1, Math.max(0, film.volume + (e.key === 'ArrowUp' ? .1 : -.1))); else if (k === 'm') film.muted = !film.muted; else if (k === 'f') full(); else if (e.key === 'Home') seek(0); else if (e.key === 'End') seek(length); else return; return true;
+    },
+    dispose: stop,
+  };
+};
+export default mount;

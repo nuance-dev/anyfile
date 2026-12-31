@@ -1,0 +1,11 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": { "siteName": { "type": "string", "defaultValue": "tide", "metadata": { "description": "A short name for the site" } } },
+  "variables": { "plan": "tide-plan", "store": "tidetables" },
+  "resources": [
+    { "type": "Microsoft.Storage/storageAccounts", "apiVersion": "2023-01-01", "name": "[variables('store')]", "location": "[resourceGroup().location]", "sku": { "name": "Standard_LRS" }, "kind": "StorageV2" },
+    { "type": "Microsoft.Web/serverfarms", "apiVersion": "2022-09-01", "name": "[variables('plan')]", "location": "[resourceGroup().location]", "sku": { "name": "B1" } },
+    { "type": "Microsoft.Web/sites", "apiVersion": "2022-09-01", "name": "[parameters('siteName')]", "location": "[resourceGroup().location]", "dependsOn": ["[resourceId('Microsoft.Web/serverfarms', variables('plan'))]", "[resourceId('Microsoft.Storage/storageAccounts', variables('store'))]"], "properties": { "serverFarmId": "[resourceId('Microsoft.Web/serverfarms', variables('plan'))]", "httpsOnly": true } }
+  ]
+}

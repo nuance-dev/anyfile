@@ -1,0 +1,190 @@
+{"app_name": "Photo Lab", "timestamp": "2026-02-11 16:20:04.00 +0000", "app_version": "4.2", "build_version": "118", "bundleID": "com.example.photolab", "bug_type": "309", "os_version": "macOS 15.3 (24D60)", "incident_id": "00000000-0000-4000-8000-000000000001", "name": "Photo Lab"}
+{
+  "uptime": 81000,
+  "procRole": "Foreground",
+  "version": 2,
+  "modelCode": "Mac14,2",
+  "captureTime": "2026-02-11 16:20:03.1180 +0000",
+  "procLaunch": "2026-02-11 15:58:41.0021 +0000",
+  "procName": "Photo Lab",
+  "procPath": "/Applications/Photo Lab.app/Contents/MacOS/Photo Lab",
+  "bundleInfo": {
+    "CFBundleShortVersionString": "4.2",
+    "CFBundleVersion": "118",
+    "CFBundleIdentifier": "com.example.photolab"
+  },
+  "osVersion": {
+    "train": "macOS 15.3",
+    "build": "24D60",
+    "releaseType": "User"
+  },
+  "exception": {
+    "codes": "0x0000000000000001, 0x0000000000000010",
+    "type": "EXC_BAD_ACCESS",
+    "signal": "SIGSEGV",
+    "subtype": "KERN_INVALID_ADDRESS at 0x0000000000000010"
+  },
+  "termination": {
+    "flags": 0,
+    "code": 11,
+    "namespace": "SIGNAL",
+    "indicator": "Segmentation fault: 11"
+  },
+  "faultingThread": 0,
+  "threads": [
+    {
+      "triggered": true,
+      "id": 8812,
+      "queue": "com.apple.main-thread",
+      "frames": [
+        {
+          "imageOffset": 3880,
+          "symbol": "Histogram.bin(at:)",
+          "symbolLocation": 40,
+          "imageIndex": 0,
+          "sourceFile": "Histogram.swift",
+          "sourceLine": 88
+        },
+        {
+          "imageOffset": 20564,
+          "symbol": "Histogram.draw(in:)",
+          "symbolLocation": 212,
+          "imageIndex": 0,
+          "sourceFile": "Histogram.swift",
+          "sourceLine": 41
+        },
+        {
+          "imageOffset": 9312,
+          "symbol": "EditorView.draw(_:)",
+          "symbolLocation": 96,
+          "imageIndex": 0,
+          "sourceFile": "EditorView.swift",
+          "sourceLine": 207
+        },
+        {
+          "imageOffset": 15520,
+          "symbol": "_NSViewDrawRect",
+          "symbolLocation": 160,
+          "imageIndex": 1
+        },
+        {
+          "imageOffset": 77600,
+          "symbol": "-[NSView _recursive:displayRectIgnoringOpacity:inContext:]",
+          "symbolLocation": 800,
+          "imageIndex": 1
+        },
+        {
+          "imageOffset": 46560,
+          "symbol": "-[NSApplication run]",
+          "symbolLocation": 480,
+          "imageIndex": 1
+        },
+        {
+          "imageOffset": 85360,
+          "symbol": "NSApplicationMain",
+          "symbolLocation": 880,
+          "imageIndex": 1
+        },
+        {
+          "imageOffset": 2328,
+          "symbol": "main",
+          "symbolLocation": 24,
+          "imageIndex": 0,
+          "sourceFile": "AppDelegate.swift",
+          "sourceLine": 6
+        },
+        {
+          "imageOffset": 275480,
+          "symbol": "start",
+          "symbolLocation": 2840,
+          "imageIndex": 3
+        }
+      ]
+    },
+    {
+      "id": 8820,
+      "name": "Thumbnail maker",
+      "frames": [
+        {
+          "imageOffset": 776,
+          "symbol": "__psynch_cvwait",
+          "symbolLocation": 8,
+          "imageIndex": 2
+        },
+        {
+          "imageOffset": 6208,
+          "symbol": "ThumbnailQueue.wait()",
+          "symbolLocation": 64,
+          "imageIndex": 0,
+          "sourceFile": "ThumbnailQueue.swift",
+          "sourceLine": 52
+        },
+        {
+          "imageOffset": 11640,
+          "symbol": "ThumbnailQueue.run()",
+          "symbolLocation": 120,
+          "imageIndex": 0,
+          "sourceFile": "ThumbnailQueue.swift",
+          "sourceLine": 31
+        }
+      ]
+    },
+    {
+      "id": 8821,
+      "name": "com.apple.NSEventThread",
+      "frames": [
+        {
+          "imageOffset": 776,
+          "symbol": "mach_msg2_trap",
+          "symbolLocation": 8,
+          "imageIndex": 2
+        },
+        {
+          "imageOffset": 13968,
+          "symbol": "_NSEventThread",
+          "symbolLocation": 144,
+          "imageIndex": 1
+        }
+      ]
+    }
+  ],
+  "usedImages": [
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 4300000000,
+      "size": 983040,
+      "uuid": "1f2e3d4c-0000-3000-8000-000000000001",
+      "path": "/Applications/Photo Lab.app/Contents/MacOS/Photo Lab",
+      "name": "Photo Lab",
+      "CFBundleIdentifier": "com.example.photolab"
+    },
+    {
+      "source": "P",
+      "arch": "arm64e",
+      "base": 6600000000,
+      "size": 1300000,
+      "uuid": "1f2e3d4c-0000-3000-8000-000000000002",
+      "path": "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit",
+      "name": "AppKit"
+    },
+    {
+      "source": "P",
+      "arch": "arm64e",
+      "base": 6500000000,
+      "size": 240000,
+      "uuid": "1f2e3d4c-0000-3000-8000-000000000003",
+      "path": "/usr/lib/system/libsystem_kernel.dylib",
+      "name": "libsystem_kernel.dylib"
+    },
+    {
+      "source": "P",
+      "arch": "arm64e",
+      "base": 6400000000,
+      "size": 600000,
+      "uuid": "1f2e3d4c-0000-3000-8000-000000000004",
+      "path": "/usr/lib/dyld",
+      "name": "dyld"
+    }
+  ]
+}

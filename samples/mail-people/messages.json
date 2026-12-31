@@ -1,0 +1,59 @@
+{
+  "messages": [
+    {
+      "creator": {
+        "name": "Amara Okafor",
+        "email": "amara@example.org",
+        "user_type": "Human"
+      },
+      "created_date": "Monday, October 12, 2026 at 9:00:00 AM UTC",
+      "text": "The map of the old harbour is back.",
+      "topic_id": "0",
+      "message_id": "x/0/0"
+    },
+    {
+      "creator": {
+        "name": "Noor Haddad",
+        "email": "noor@example.org",
+        "user_type": "Human"
+      },
+      "created_date": "Monday, October 12, 2026 at 9:04:00 AM UTC",
+      "text": "Who had it?",
+      "topic_id": "1",
+      "message_id": "x/1/1"
+    },
+    {
+      "creator": {
+        "name": "Amara Okafor",
+        "email": "amara@example.org",
+        "user_type": "Human"
+      },
+      "created_date": "Monday, October 12, 2026 at 9:05:00 AM UTC",
+      "text": "Lars. It smells of *herring*.",
+      "topic_id": "2",
+      "message_id": "x/2/2"
+    },
+    {
+      "creator": {
+        "name": "Lars Holm",
+        "email": "lars@example.org",
+        "user_type": "Human"
+      },
+      "created_date": "Monday, October 12, 2026 at 9:40:00 AM UTC",
+      "text": "I brought bread to say sorry",
+      "topic_id": "3",
+      "message_id": "x/3/3",
+      "reactions": [
+        {
+          "emoji": {
+            "unicode": "🥐"
+          },
+          "reactor_emails": [
+            "a@example.org",
+            "b@example.org"
+          ]
+        }
+      ]
+    }
+  ]
+}

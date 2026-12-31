@@ -1,0 +1,49 @@
+socialcalc:version:1.0
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary=SocialCalcSpreadsheetControlSave
+--SocialCalcSpreadsheetControlSave
+Content-type: text/plain; charset=UTF-8
+
+# SocialCalc Spreadsheet Control Save
+version:1.0
+part:sheet
+--SocialCalcSpreadsheetControlSave
+Content-type: text/plain; charset=UTF-8
+
+version:1.5
+cell:A1:t:Harbour tides
+cell:A3:t:Day
+cell:B3:t:High water m
+cell:C3:t:Low water m
+cell:D3:t:Range m
+cell:A4:t:Monday
+cell:B4:v:3.4
+cell:C4:v:0.8
+cell:D4:vtf:n:2.6:B4-C4
+cell:A5:t:Tuesday
+cell:B5:v:3.6
+cell:C5:v:0.7
+cell:D5:vtf:n:2.9:B5-C5
+cell:A6:t:Wednesday
+cell:B6:v:3.9
+cell:C6:v:0.5
+cell:D6:vtf:n:3.4:B6-C6
+cell:A7:t:Thursday
+cell:B7:v:4.1
+cell:C7:v:0.3
+cell:D7:vtf:n:3.8:B7-C7
+cell:A8:t:Friday
+cell:B8:v:4.2
+cell:C8:v:0.2
+cell:D8:vtf:n:4.0:B8-C8
+cell:A9:t:Saturday
+cell:B9:v:4.1
+cell:C9:v:0.3
+cell:D9:vtf:n:3.8:B9-C9
+cell:A10:t:Sunday
+cell:B10:v:3.8
+cell:C10:v:0.6
+cell:D10:vtf:n:3.2:B10-C10
+cell:A11:t:Notes\c Low\nand high
+sheet:c:4:r:11
+--SocialCalcSpreadsheetControlSave--

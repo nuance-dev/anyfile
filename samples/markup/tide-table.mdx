@@ -1,0 +1,27 @@
+---
+title: Tides, explained by a bathtub
+---
+import { Chart } from '../components/chart'
+export const year = 2024
+
+# Tides, explained by a bathtub
+
+Push the water at one end of a bathtub and it comes back. Push at the right moment and it comes back **higher**. The sea does the same, twice a day.
+
+<Callout type="info">
+  Spring tides have nothing to do with spring. They come at every new and full moon.
+</Callout>
+
+<Chart data={tides} x="hour" y="height" />
+
+## Three words worth knowing
+
+1. *Flood*: the water is coming in
+2. *Ebb*: the water is going out
+3. *Slack*: the water is thinking about it
+
+```js
+const height = (t) => 2.1 * Math.cos((2 * Math.PI * t) / 12.42)
+```
+
+Printed in {year}.

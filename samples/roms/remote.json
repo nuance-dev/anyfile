@@ -1,0 +1,6 @@
+[
+  { "file": "concentration-room.nes", "url": "https://raw.githubusercontent.com/bfirsh/jsnes/master/roms/croom/croom.nes", "license": "Free homebrew by its author, licence not stated beside the file" },
+  { "file": "lj65.nes", "url": "https://raw.githubusercontent.com/bfirsh/jsnes/master/roms/lj65/lj65.nes", "license": "Free homebrew by its author, licence not stated beside the file" },
+  { "file": "raster-demo.nes", "url": "https://raw.githubusercontent.com/christopherpow/nes-test-roms/master/other/RasterDemo.NES", "license": "Public test program, licence not stated" },
+  { "file": "gba-memory-test.gba", "url": "https://raw.githubusercontent.com/jsmolka/gba-tests/master/memory/memory.gba", "license": "MIT" }
+]

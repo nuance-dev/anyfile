@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<test-run id="2" testcasecount="4" result="Failed" total="4" passed="2" failed="1" inconclusive="0" skipped="1" asserts="5" engine-version="3.16.3.0" clr-version="8.0.4" start-time="2026-12-01 10:40:02Z" end-time="2026-12-01 10:40:03Z" duration="0.412">
+  <test-suite type="Assembly" id="0-1007" name="Tide.Tests.dll" fullname="/home/tide/Tide.Tests.dll" runstate="Runnable" testcasecount="4" result="Failed" site="Child" total="4" passed="2" failed="1" skipped="1" asserts="5">
+    <test-suite type="TestFixture" id="0-1000" name="HeightTests" fullname="Tide.Tests.HeightTests" classname="Tide.Tests.HeightTests" runstate="Runnable" testcasecount="3" result="Failed" total="3" passed="2" failed="1" skipped="0" asserts="4">
+      <test-case id="0-1001" name="StartsAtHighWater" fullname="Tide.Tests.HeightTests.StartsAtHighWater" methodname="StartsAtHighWater" classname="Tide.Tests.HeightTests" runstate="Runnable" result="Passed" duration="0.021004" asserts="1" />
+      <test-case id="0-1002" name="At(6.21,-1.0d)" fullname="Tide.Tests.HeightTests.At(6.21,-1.0d)" methodname="At" classname="Tide.Tests.HeightTests" runstate="Runnable" result="Passed" duration="0.000842" asserts="1" />
+      <test-case id="0-1003" name="At(24.0,1.0d)" fullname="Tide.Tests.HeightTests.At(24.0,1.0d)" methodname="At" classname="Tide.Tests.HeightTests" runstate="Runnable" result="Failed" duration="0.018330" asserts="1">
+        <failure>
+          <message><![CDATA[  Expected: 1.0d +/- 0.005d
+  But was:  0.904306d
+]]></message>
+          <stack-trace><![CDATA[   at Tide.Tests.HeightTests.At(Double hours, Double expected) in /home/tide/HeightTests.cs:line 21
+]]></stack-trace>
+        </failure>
+      </test-case>
+    </test-suite>
+    <test-suite type="TestFixture" id="0-1005" name="MoonTests" fullname="Tide.Tests.MoonTests" classname="Tide.Tests.MoonTests" runstate="Runnable" testcasecount="1" result="Skipped" total="1" passed="0" failed="0" skipped="1" asserts="0">
+      <test-case id="0-1006" name="NewMoon" fullname="Tide.Tests.MoonTests.NewMoon" methodname="NewMoon" classname="Tide.Tests.MoonTests" runstate="Ignored" result="Skipped" label="Ignored" duration="0" asserts="0">
+        <reason><message><![CDATA[Waiting for the new almanac]]></message></reason>
+      </test-case>
+    </test-suite>
+  </test-suite>
+</test-run>

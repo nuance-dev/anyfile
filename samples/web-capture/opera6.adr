@@ -1,0 +1,103 @@
+Opera Hotlist version 2.0
+Options: encoding = utf8, version=3
+
+#FOLDER
+	ID=49
+	NAME=Bookmarks bar
+	CREATED=1229076900
+
+#URL
+	ID=50
+	NAME=NASA image library
+	URL=https://images.nasa.gov/
+	CREATED=1229076900
+
+#URL
+	ID=51
+	NAME=Biodiversity Heritage Library
+	URL=https://www.biodiversitylibrary.org/
+	CREATED=1229076900
+
+#URL
+	ID=52
+	NAME=Project Gutenberg
+	URL=https://www.gutenberg.org/
+	CREATED=1229076900
+
+#FOLDER
+	ID=53
+	NAME=Kitchen
+	CREATED=1229076900
+
+#URL
+	ID=54
+	NAME=Bread, by the numbers
+	URL=https://bread.example/hydration
+	CREATED=1229076900
+
+#URL
+	ID=55
+	NAME=What to do with one lemon
+	URL=https://kitchen.example/lemon
+	CREATED=1229076900
+
+#URL
+	ID=56
+	NAME=Knife sharpening, slowly
+	URL=https://kitchen.example/knives
+	CREATED=1229076900
+
+-
+
+#FOLDER
+	ID=57
+	NAME=Maps and walks
+	CREATED=1229076900
+
+#URL
+	ID=58
+	NAME=OpenStreetMap
+	URL=https://www.openstreetmap.org/
+	CREATED=1229076900
+
+#URL
+	ID=59
+	NAME=Tide tables
+	URL=https://tides.example/harbour
+	CREATED=1229076900
+
+#URL
+	ID=60
+	NAME=Natural Earth
+	URL=https://www.naturalearthdata.com/
+	CREATED=1229076900
+
+-
+
+-
+
+#FOLDER
+	ID=61
+	NAME=Other bookmarks
+	CREATED=1229076900
+
+#URL
+	ID=62
+	NAME=The Unicode standard
+	URL=https://www.unicode.org/standard/standard.html
+	CREATED=1229076900
+
+#URL
+	ID=63
+	NAME=How to fold a fitted sheet
+	URL=https://house.example/fitted-sheet
+	CREATED=1229076900
+
+#URL
+	ID=64
+	NAME=RFC 1149: IP over avian carriers
+	URL=https://www.rfc-editor.org/rfc/rfc1149
+	CREATED=1229076900
+
+-
+

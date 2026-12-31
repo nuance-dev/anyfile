@@ -1,0 +1,20 @@
+# Contributor: Harbour Works <hello@example.org>
+# Maintainer: Harbour Works <hello@example.org>
+pkgname=tide
+pkgver=2.1.0
+pkgrel=0
+pkgdesc="Tide times for the beach you are on"
+url="https://example.org/tide"
+arch="noarch"
+license="MIT"
+depends="python3 font-inter"
+source="https://example.org/$pkgname/$pkgname-$pkgver.tar.xz"
+
+check() {
+	./tide --selftest
+}
+
+package() {
+	install -Dm755 tide "$pkgdir"/usr/bin/tide
+	install -Dm644 harbours.json -t "$pkgdir"/usr/share/tide
+}

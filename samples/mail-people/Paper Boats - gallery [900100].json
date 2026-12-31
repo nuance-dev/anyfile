@@ -1,0 +1,191 @@
+{
+ "guild": {
+  "id": "900",
+  "name": "Paper Boats",
+  "iconUrl": ""
+ },
+ "channel": {
+  "id": "900100",
+  "type": "GuildTextChat",
+  "categoryId": "1",
+  "category": "Text",
+  "name": "gallery",
+  "topic": null
+ },
+ "dateRange": {
+  "after": null,
+  "before": null
+ },
+ "exportedAt": "2026-11-01T10:00:00-03:00",
+ "messages": [
+  {
+   "id": "1",
+   "type": "Default",
+   "timestamp": "2026-10-30T20:01:00-03:00",
+   "timestampEdited": null,
+   "callEndedTimestamp": null,
+   "isPinned": false,
+   "content": "The opening is on the **12th**. Forty boats, one long table.",
+   "author": {
+    "id": "Noor",
+    "name": "noor",
+    "discriminator": "0000",
+    "nickname": "Noor",
+    "isBot": false
+   },
+   "attachments": [],
+   "embeds": [],
+   "stickers": [],
+   "reactions": [],
+   "mentions": []
+  },
+  {
+   "id": "2",
+   "type": "Default",
+   "timestamp": "2026-10-30T20:03:00-03:00",
+   "timestampEdited": null,
+   "callEndedTimestamp": null,
+   "isPinned": false,
+   "content": "Forty?! Last week it was twelve",
+   "author": {
+    "id": "Clara",
+    "name": "clara",
+    "discriminator": "0000",
+    "nickname": "Clara",
+    "isBot": false
+   },
+   "attachments": [],
+   "embeds": [],
+   "stickers": [],
+   "reactions": [
+    {
+     "emoji": {
+      "id": "",
+      "name": "😂",
+      "code": "joy"
+     },
+     "count": 4
+    }
+   ],
+   "mentions": []
+  },
+  {
+   "id": "3",
+   "type": "Reply",
+   "timestamp": "2026-10-30T20:04:00-03:00",
+   "timestampEdited": null,
+   "callEndedTimestamp": null,
+   "isPinned": false,
+   "content": "I could not stop folding",
+   "author": {
+    "id": "Noor",
+    "name": "noor",
+    "discriminator": "0000",
+    "nickname": "Noor",
+    "isBot": false
+   },
+   "attachments": [],
+   "embeds": [],
+   "stickers": [],
+   "reactions": [],
+   "mentions": [],
+   "reference": {
+    "messageId": "2",
+    "channelId": "900100",
+    "guildId": "900"
+   }
+  },
+  {
+   "id": "4",
+   "type": "Default",
+   "timestamp": "2026-10-30T20:09:00-03:00",
+   "timestampEdited": null,
+   "callEndedTimestamp": null,
+   "isPinned": false,
+   "content": "Plan for the table:\n```\n4.80 m x 0.70 m\noak, two trestles\n```",
+   "author": {
+    "id": "Tomás",
+    "name": "tomás",
+    "discriminator": "0000",
+    "nickname": "Tomás",
+    "isBot": false
+   },
+   "attachments": [
+    {
+     "id": "5",
+     "url": "https://example.org/table.pdf",
+     "fileName": "table.pdf",
+     "fileSizeBytes": 20480
+    }
+   ],
+   "embeds": [],
+   "stickers": [],
+   "reactions": [],
+   "mentions": []
+  },
+  {
+   "id": "5",
+   "type": "Default",
+   "timestamp": "2026-10-31T09:00:00-03:00",
+   "timestampEdited": null,
+   "callEndedTimestamp": null,
+   "isPinned": false,
+   "content": "I can lend a real one",
+   "author": {
+    "id": "Lars",
+    "name": "lars",
+    "discriminator": "0000",
+    "nickname": "Lars",
+    "isBot": false
+   },
+   "attachments": [],
+   "embeds": [],
+   "stickers": [],
+   "reactions": [],
+   "mentions": []
+  },
+  {
+   "id": "6",
+   "type": "Default",
+   "timestamp": "2026-10-31T09:01:00-03:00",
+   "timestampEdited": null,
+   "callEndedTimestamp": null,
+   "isPinned": false,
+   "content": "A real *boat*?",
+   "author": {
+    "id": "Noor",
+    "name": "noor",
+    "discriminator": "0000",
+    "nickname": "Noor",
+    "isBot": false
+   },
+   "attachments": [],
+   "embeds": [],
+   "stickers": [],
+   "reactions": [],
+   "mentions": []
+  },
+  {
+   "id": "7",
+   "type": "Default",
+   "timestamp": "2026-10-31T09:01:00-03:00",
+   "timestampEdited": null,
+   "callEndedTimestamp": null,
+   "isPinned": false,
+   "content": "A small one 🚣",
+   "author": {
+    "id": "Lars",
+    "name": "lars",
+    "discriminator": "0000",
+    "nickname": "Lars",
+    "isBot": false
+   },
+   "attachments": [],
+   "embeds": [],
+   "stickers": [],
+   "reactions": [],
+   "mentions": []
+  }
+ ],
+ "messageCount": 7
+}

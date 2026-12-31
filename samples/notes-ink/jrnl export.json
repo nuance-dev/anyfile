@@ -1,0 +1,37 @@
+{
+  "tags": {
+    "@lighthouse": 3
+  },
+  "entries": [
+    {
+      "title": "The boat leaves at six and does not wait.",
+      "body": "Three crates of books, one of oranges, and the good lamp.",
+      "date": "2026-05-18",
+      "time": "06:00",
+      "tags": [
+        "@lighthouse"
+      ],
+      "starred": true
+    },
+    {
+      "title": "Counted forty-one ships between noon and four.",
+      "body": "The keeper says that is nothing.",
+      "date": "2026-05-19",
+      "time": "16:10",
+      "tags": [
+        "@lighthouse"
+      ],
+      "starred": false
+    },
+    {
+      "title": "Fog until ten.",
+      "body": "We sounded the horn every ninety seconds, and I learned to sleep between two of them.",
+      "date": "2026-05-20",
+      "time": "10:20",
+      "tags": [
+        "@lighthouse"
+      ],
+      "starred": false
+    }
+  ]
+}

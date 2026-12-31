@@ -1,0 +1,23 @@
+= Storm drill =
+When the glass falls **ten points in an hour**, do not stand there admiring it.
+
+== In this order ==
+# Boats up the slip
+## the dinghy first
+## then the one you like
+# Shutters
+# Kettle
+
+== Signals ==
+|= Flag |= Meaning |= What to do |
+| One red | Small craft warning | Stay in |
+| Two red | Gale | Stay in, cook something |
+| Black square on red | Storm | //Really// stay in |
+
+----
+See [[https://example.org/flags|the full list of flags]]. Raw text goes {{{**like this**}}}.
+
+{{{
+wind = 52 knots
+advice = "soup"
+}}}

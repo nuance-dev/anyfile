@@ -1,0 +1,21 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/medusas",
+      "destination": "/jellyfish",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/plates/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000"
+        }
+      ]
+    }
+  ]
+}

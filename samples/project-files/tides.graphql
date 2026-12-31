@@ -1,0 +1,45 @@
+"""
+The coast, as its gauges see it.
+"""
+schema { query: Query mutation: Mutation subscription: Subscription }
+
+"A moment, written as 2026-12-01T06:42:00Z"
+scalar Moment
+
+type Query {
+  "Every harbour, nearest first when a place is given"
+  harbours(near: Place, first: Int = 20): [Harbour!]!
+  harbour(id: ID!): Harbour
+  search(words: String!): [Found!]!
+}
+
+type Mutation {
+  "Tell us how high the water stood"
+  addMark(harbour: ID!, mark: NewMark!): Mark!
+  removeMark(id: ID!): Boolean! @deprecated(reason: "Marks are now kept for good")
+}
+
+type Subscription { waterChanged(harbour: ID!): Mark! }
+
+interface Named { id: ID!, name: String! }
+
+type Harbour implements Named {
+  id: ID!
+  name: String!
+  "Metres between high and low water at springs"
+  range: Float
+  "The turns of one day, in order"
+  tides(day: Moment!): [Turn!]!
+  marks(last: Int = 10): [Mark!]!
+}
+
+type Boat implements Named { id: ID!, name: String!, draught: Float! }
+union Found = Harbour | Boat
+
+type Turn { kind: Kind!, at: Moment!, height: Float! }
+type Mark { id: ID!, height: Float!, seen: Moment!, by: String }
+
+input Place { lat: Float!, lon: Float! }
+input NewMark { height: Float!, seen: Moment }
+
+enum Kind { HIGH LOW }

@@ -1,0 +1,6 @@
+// The number we are allowed to say: distinct types with at least one sample that opens. Writes FORMATS.md.
+import { execFileSync } from 'node:child_process'; import { readFileSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path';
+const tmp = join(tmpdir(), 'anyfile-count.json'); try { execFileSync('node', ['scripts/check.mjs', '--json=' + tmp], { stdio: 'ignore' }); } catch { /* broken samples are reported below */ }
+const { proof, bad, all } = JSON.parse(readFileSync(tmp, 'utf8')), ok = new Set(proof.map(p => p.id)), good = all.filter(a => ok.has(a.id)), by = Map.groupBy(good, a => a.group);
+writeFileSync('FORMATS.md', `# ${good.length} file types\n\nEach one has at least one file that opens in the tests. Some are the work of the real program, some were made from the specification: \`SOURCES.md\` in each sample folder says which.\n\n` + [...by].sort((a, b) => b[1].length - a[1].length).map(([g, l]) => `**${g}** ${l.length}  \n${l.sort((a, b) => a.name.localeCompare(b.name)).map(a => `${a.name} \`.${a.ext[0] ?? a.names?.[0]}\``).join(' · ')}\n`).join('\n'));
+console.log(good.length, 'proven of', all.length, 'declared;', bad.length, 'broken'); for (const [g, l] of by) console.log(' ', g, l.length); if (process.argv.includes('-v')) console.log(bad.join('\n'));

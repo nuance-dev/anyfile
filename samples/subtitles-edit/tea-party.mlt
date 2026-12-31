@@ -1,0 +1,95 @@
+<?xml version="1.0" standalone="no"?>
+<mlt LC_NUMERIC="C" version="7.24.0" title="Shotcut version 24.06.26" producer="main_bin">
+  <profile description="PAL 4:3 DV or DVD" width="1920" height="1080" progressive="1" sample_aspect_num="1" sample_aspect_den="1" display_aspect_num="16" display_aspect_den="9" frame_rate_num="25" frame_rate_den="1" colorspace="709"/>
+  <playlist id="main_bin">
+    <property name="xml_retain">1</property>
+  </playlist>
+  <producer id="black" in="00:00:00.000" out="00:00:58.960">
+    <property name="length">00:00:59.000</property>
+    <property name="resource">0</property>
+    <property name="mlt_service">color</property>
+  </producer>
+  <playlist id="background">
+    <entry producer="black" in="00:00:00.000" out="00:00:58.960"/>
+  </playlist>
+  <chain id="chain0" out="00:00:38.360">
+    <property name="length">00:01:40.000</property>
+    <property name="eof">pause</property>
+    <property name="resource">garden-wide.mp4</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="shotcut:caption">garden-wide.mp4</property>
+  </chain>
+  <chain id="chain1" out="00:00:51.960">
+    <property name="length">00:01:40.000</property>
+    <property name="eof">pause</property>
+    <property name="resource">hatter-close.mp4</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="shotcut:caption">hatter-close.mp4</property>
+  </chain>
+  <chain id="chain2" out="00:00:47.160">
+    <property name="length">00:01:40.000</property>
+    <property name="eof">pause</property>
+    <property name="resource">alice-close.mp4</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="shotcut:caption">alice-close.mp4</property>
+  </chain>
+  <chain id="chain3" out="00:00:09.960">
+    <property name="length">00:01:40.000</property>
+    <property name="eof">pause</property>
+    <property name="resource">teapot.png</property>
+    <property name="mlt_service">qimage</property>
+    <property name="shotcut:caption">teapot.png</property>
+  </chain>
+  <chain id="chain4" out="00:00:59.960">
+    <property name="length">00:01:40.000</property>
+    <property name="eof">pause</property>
+    <property name="resource">waltz-in-a.mp3</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="shotcut:caption">waltz-in-a.mp3</property>
+  </chain>
+  <chain id="chain5" out="00:00:59.960">
+    <property name="length">00:01:40.000</property>
+    <property name="eof">pause</property>
+    <property name="resource">birds.wav</property>
+    <property name="mlt_service">avformat-novalidate</property>
+    <property name="shotcut:caption">birds.wav</property>
+  </chain>
+  <playlist id="playlist0">
+    <property name="shotcut:video">1</property>
+    <property name="shotcut:name">V1</property>
+    <entry producer="chain0" in="00:00:00.000" out="00:00:09.960"/>
+    <entry producer="chain1" in="00:00:04.000" out="00:00:15.960"/>
+    <entry producer="chain2" in="00:00:10.000" out="00:00:18.960"/>
+    <entry producer="chain1" in="00:00:20.000" out="00:00:31.960"/>
+    <entry producer="chain0" in="00:00:20.000" out="00:00:35.960"/>
+  </playlist>
+  <playlist id="playlist1">
+    <property name="shotcut:video">1</property>
+    <property name="shotcut:name">V2</property>
+    <blank length="00:00:14.000"/>
+    <entry producer="chain3" in="00:00:00.000" out="00:00:03.960"/>
+    <blank length="00:00:18.000"/>
+    <entry producer="chain3" in="00:00:02.000" out="00:00:06.960"/>
+  </playlist>
+  <playlist id="playlist2">
+    <property name="shotcut:audio">1</property>
+    <property name="shotcut:name">A1</property>
+    <entry producer="chain4" in="00:00:00.000" out="00:00:58.960"/>
+  </playlist>
+  <playlist id="playlist3">
+    <property name="shotcut:audio">1</property>
+    <property name="shotcut:name">A2</property>
+    <entry producer="chain5" in="00:00:00.000" out="00:00:19.960"/>
+    <blank length="00:00:16.000"/>
+    <entry producer="chain5" in="00:00:20.000" out="00:00:42.960"/>
+  </playlist>
+  <tractor id="tractor0" title="Shotcut version 24.06.26" in="00:00:00.000" out="00:00:58.960">
+    <property name="shotcut">1</property>
+    <property name="shotcut:projectAudioChannels">2</property>
+    <track producer="background"/>
+    <track producer="playlist0"/>
+    <track producer="playlist1"/>
+    <track producer="playlist2" hide="video"/>
+    <track producer="playlist3" hide="video"/>
+  </tractor>
+</mlt>

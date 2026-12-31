@@ -1,0 +1,33 @@
+{%- liquid
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+  endif
+-%}
+
+<div class="card{% if on_sale %} card--sale{% endif %}">
+  <a href="{{ product.url | within: collection }}">
+    {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: product.title }}
+    <h3>{{ product.title | escape }}</h3>
+  </a>
+
+  {% if product.available == false %}
+    <span class="badge">{{ 'products.sold_out' | t }}</span>
+  {% elsif on_sale %}
+    <s>{{ product.compare_at_price | money }}</s>
+  {% endif %}
+  <strong>{{ product.price | money }}</strong>
+
+  {% for variant in product.variants limit: 4 %}
+    <button data-id="{{ variant.id }}" {% unless variant.available %}disabled{% endunless %}>
+      {{ variant.title }}
+    </button>
+  {% endfor %}
+</div>
+
+{% schema %}
+{
+  "name": "Product card",
+  "settings": [{ "type": "checkbox", "id": "show_vendor", "label": "Show the maker", "default": false }]
+}
+{% endschema %}

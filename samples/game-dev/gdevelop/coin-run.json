@@ -1,0 +1,360 @@
+{
+ "firstLayout": "Meadow",
+ "gdVersion": {
+  "major": 5,
+  "minor": 3,
+  "build": 200,
+  "revision": 0
+ },
+ "properties": {
+  "name": "Coin run",
+  "windowWidth": 480,
+  "windowHeight": 240,
+  "version": "1.0.0"
+ },
+ "resources": {
+  "resources": [
+   {
+    "kind": "image",
+    "name": "player.png",
+    "file": "player.png"
+   },
+   {
+    "kind": "image",
+    "name": "coin.png",
+    "file": "coin.png"
+   },
+   {
+    "kind": "image",
+    "name": "bat.png",
+    "file": "bat.png"
+   },
+   {
+    "kind": "image",
+    "name": "flag.png",
+    "file": "flag.png"
+   },
+   {
+    "kind": "image",
+    "name": "ground.png",
+    "file": "ground.png"
+   },
+   {
+    "kind": "image",
+    "name": "sky.png",
+    "file": "sky.png"
+   }
+  ]
+ },
+ "objects": [],
+ "layouts": [
+  {
+   "name": "Meadow",
+   "r": 223,
+   "v": 246,
+   "b": 245,
+   "layers": [
+    {
+     "name": "",
+     "visibility": true
+    }
+   ],
+   "objects": [
+    {
+     "name": "player",
+     "type": "Sprite",
+     "animations": [
+      {
+       "name": "",
+       "directions": [
+        {
+         "looping": true,
+         "timeBetweenFrames": 0.1,
+         "sprites": [
+          {
+           "image": "player.png",
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "coin",
+     "type": "Sprite",
+     "animations": [
+      {
+       "name": "",
+       "directions": [
+        {
+         "looping": true,
+         "timeBetweenFrames": 0.1,
+         "sprites": [
+          {
+           "image": "coin.png",
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "bat",
+     "type": "Sprite",
+     "animations": [
+      {
+       "name": "",
+       "directions": [
+        {
+         "looping": true,
+         "timeBetweenFrames": 0.1,
+         "sprites": [
+          {
+           "image": "bat.png",
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "flag",
+     "type": "Sprite",
+     "animations": [
+      {
+       "name": "",
+       "directions": [
+        {
+         "looping": true,
+         "timeBetweenFrames": 0.1,
+         "sprites": [
+          {
+           "image": "flag.png",
+           "originPoint": {
+            "name": "origine",
+            "x": 0,
+            "y": 0
+           },
+           "centerPoint": {
+            "automatic": true
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ground",
+     "type": "TiledSpriteObject::TiledSprite",
+     "texture": "ground.png",
+     "width": 32,
+     "height": 32
+    },
+    {
+     "name": "sky",
+     "type": "TiledSpriteObject::TiledSprite",
+     "texture": "sky.png",
+     "width": 32,
+     "height": 32
+    },
+    {
+     "name": "Title",
+     "type": "TextObject::Text",
+     "string": "Coin run",
+     "characterSize": 22,
+     "color": {
+      "r": 60,
+      "g": 70,
+      "b": 90
+     }
+    }
+   ],
+   "instances": [
+    {
+     "name": "sky",
+     "x": 0,
+     "y": 0,
+     "zOrder": 0,
+     "angle": 0,
+     "layer": "",
+     "customSize": true,
+     "width": 480,
+     "height": 240,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "name": "ground",
+     "x": 0,
+     "y": 186,
+     "zOrder": 1,
+     "angle": 0,
+     "layer": "",
+     "customSize": true,
+     "width": 480,
+     "height": 54,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "name": "ground",
+     "x": 180,
+     "y": 132,
+     "zOrder": 1,
+     "angle": 0,
+     "layer": "",
+     "customSize": true,
+     "width": 108,
+     "height": 18,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "name": "player",
+     "x": 48,
+     "y": 162,
+     "zOrder": 3,
+     "angle": 0,
+     "layer": "",
+     "customSize": false,
+     "width": 0,
+     "height": 0,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "name": "player",
+     "x": 300,
+     "y": 154,
+     "zOrder": 3,
+     "angle": 0,
+     "layer": "",
+     "customSize": true,
+     "width": 48,
+     "height": 32,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "name": "coin",
+     "x": 198,
+     "y": 108,
+     "zOrder": 2,
+     "angle": 0,
+     "layer": "",
+     "customSize": false,
+     "width": 0,
+     "height": 0,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "name": "coin",
+     "x": 225,
+     "y": 108,
+     "zOrder": 2,
+     "angle": 0,
+     "layer": "",
+     "customSize": false,
+     "width": 0,
+     "height": 0,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "name": "coin",
+     "x": 252,
+     "y": 108,
+     "zOrder": 2,
+     "angle": 0,
+     "layer": "",
+     "customSize": false,
+     "width": 0,
+     "height": 0,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "name": "bat",
+     "x": 380,
+     "y": 60,
+     "zOrder": 2,
+     "angle": -15,
+     "layer": "",
+     "customSize": true,
+     "width": 48,
+     "height": 48,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "name": "flag",
+     "x": 440,
+     "y": 168,
+     "zOrder": 2,
+     "angle": 0,
+     "layer": "",
+     "customSize": false,
+     "width": 0,
+     "height": 0,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    },
+    {
+     "name": "Title",
+     "x": 16,
+     "y": 10,
+     "zOrder": 5,
+     "angle": 0,
+     "layer": "",
+     "customSize": false,
+     "width": 0,
+     "height": 0,
+     "numberProperties": [],
+     "stringProperties": [],
+     "initialVariables": []
+    }
+   ],
+   "events": []
+  }
+ ]
+}

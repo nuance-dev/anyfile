@@ -1,0 +1,1740 @@
+{
+ "timelineObjects": [
+  {
+   "activitySegment": {
+    "startLocation": {
+     "latitudeE7": 387110000,
+     "longitudeE7": -91290000
+    },
+    "endLocation": {
+     "latitudeE7": 387106000,
+     "longitudeE7": -91427000
+    },
+    "duration": {
+     "startTimestamp": "2026-03-02T07:40:00.000Z",
+     "endTimestamp": "2026-03-02T08:05:00.000Z"
+    },
+    "distance": 1000,
+    "activityType": "WALKING",
+    "confidence": "HIGH",
+    "waypointPath": {
+     "waypoints": [
+      {
+       "latE7": 387112563,
+       "lngE7": -91296928
+      },
+      {
+       "latE7": 387107289,
+       "lngE7": -91308194
+      },
+      {
+       "latE7": 387097493,
+       "lngE7": -91333004
+      },
+      {
+       "latE7": 387094688,
+       "lngE7": -91349438
+      },
+      {
+       "latE7": 387104668,
+       "lngE7": -91343343
+      },
+      {
+       "latE7": 387119424,
+       "lngE7": -91340526
+      },
+      {
+       "latE7": 387125051,
+       "lngE7": -91364369
+      },
+      {
+       "latE7": 387116817,
+       "lngE7": -91394238
+      },
+      {
+       "latE7": 387103900,
+       "lngE7": -91402448
+      },
+      {
+       "latE7": 387098466,
+       "lngE7": -91400385
+      },
+      {
+       "latE7": 387102191,
+       "lngE7": -91410986
+      }
+     ],
+     "source": "INFERRED"
+    }
+   }
+  },
+  {
+   "placeVisit": {
+    "location": {
+     "latitudeE7": 387106000,
+     "longitudeE7": -91427000,
+     "placeId": "invented",
+     "name": "Corner caf\u00e9",
+     "address": "Rua Inventada 1, Lisboa"
+    },
+    "duration": {
+     "startTimestamp": "2026-03-02T08:05:00.000Z",
+     "endTimestamp": "2026-03-02T08:35:00.000Z"
+    },
+    "placeConfidence": "HIGH_CONFIDENCE"
+   }
+  },
+  {
+   "activitySegment": {
+    "startLocation": {
+     "latitudeE7": 387106000,
+     "longitudeE7": -91427000
+    },
+    "endLocation": {
+     "latitudeE7": 387370000,
+     "longitudeE7": -91450000
+    },
+    "duration": {
+     "startTimestamp": "2026-03-02T08:35:00.000Z",
+     "endTimestamp": "2026-03-02T08:55:00.000Z"
+    },
+    "distance": 1000,
+    "activityType": "CYCLING",
+    "confidence": "HIGH",
+    "waypointPath": {
+     "waypoints": [
+      {
+       "latE7": 387128315,
+       "lngE7": -91423283
+      },
+      {
+       "latE7": 387141250,
+       "lngE7": -91424694
+      },
+      {
+       "latE7": 387148479,
+       "lngE7": -91442649
+      },
+      {
+       "latE7": 387163901,
+       "lngE7": -91450839
+      },
+      {
+       "latE7": 387195538,
+       "lngE7": -91430369
+      },
+      {
+       "latE7": 387234612,
+       "lngE7": -91412519
+      },
+      {
+       "latE7": 387262996,
+       "lngE7": -91430523
+      },
+      {
+       "latE7": 387271685,
+       "lngE7": -91460320
+      },
+      {
+       "latE7": 387270229,
+       "lngE7": -91458949
+      },
+      {
+       "latE7": 387276763,
+       "lngE7": -91435216
+      },
+      {
+       "latE7": 387299569,
+       "lngE7": -91429690
+      },
+      {
+       "latE7": 387330178,
+       "lngE7": -91445545
+      },
+      {
+       "latE7": 387354745,
+       "lngE7": -91453526
+      }
+     ],
+     "source": "INFERRED"
+    }
+   }
+  },
+  {
+   "placeVisit": {
+    "location": {
+     "latitudeE7": 387370000,
+     "longitudeE7": -91450000,
+     "placeId": "invented",
+     "name": "Library",
+     "address": "Avenida Inventada 20, Lisboa"
+    },
+    "duration": {
+     "startTimestamp": "2026-03-02T08:55:00.000Z",
+     "endTimestamp": "2026-03-02T15:55:00.000Z"
+    },
+    "placeConfidence": "HIGH_CONFIDENCE"
+   }
+  },
+  {
+   "activitySegment": {
+    "startLocation": {
+     "latitudeE7": 387370000,
+     "longitudeE7": -91450000
+    },
+    "endLocation": {
+     "latitudeE7": 387110000,
+     "longitudeE7": -91290000
+    },
+    "duration": {
+     "startTimestamp": "2026-03-02T15:55:00.000Z",
+     "endTimestamp": "2026-03-02T16:45:00.000Z"
+    },
+    "distance": 1000,
+    "activityType": "WALKING",
+    "confidence": "HIGH",
+    "waypointPath": {
+     "waypoints": [
+      {
+       "latE7": 387354729,
+       "lngE7": -91444866
+      },
+      {
+       "latE7": 387344541,
+       "lngE7": -91437901
+      },
+      {
+       "latE7": 387338579,
+       "lngE7": -91420748
+      },
+      {
+       "latE7": 387329171,
+       "lngE7": -91406941
+      },
+      {
+       "latE7": 387309902,
+       "lngE7": -91411063
+      },
+      {
+       "latE7": 387283598,
+       "lngE7": -91417872
+      },
+      {
+       "latE7": 387261318,
+       "lngE7": -91402013
+      },
+      {
+       "latE7": 387252414,
+       "lngE7": -91371917
+      },
+      {
+       "latE7": 387255059,
+       "lngE7": -91361293
+      },
+      {
+       "latE7": 387256877,
+       "lngE7": -91375758
+      },
+      {
+       "latE7": 387245665,
+       "lngE7": -91381749
+      },
+      {
+       "latE7": 387220292,
+       "lngE7": -91358698
+      },
+      {
+       "latE7": 387191491,
+       "lngE7": -91330538
+      },
+      {
+       "latE7": 387171914,
+       "lngE7": -91326493
+      },
+      {
+       "latE7": 387165067,
+       "lngE7": -91336890
+      },
+      {
+       "latE7": 387163422,
+       "lngE7": -91333424
+      },
+      {
+       "latE7": 387156743,
+       "lngE7": -91314297
+      },
+      {
+       "latE7": 387141805,
+       "lngE7": -91300102
+      },
+      {
+       "latE7": 387123985,
+       "lngE7": -91296300
+      }
+     ],
+     "source": "INFERRED"
+    }
+   }
+  },
+  {
+   "placeVisit": {
+    "location": {
+     "latitudeE7": 387110000,
+     "longitudeE7": -91290000,
+     "placeId": "invented",
+     "name": "Guest house",
+     "address": "Beco Inventado 3, Lisboa"
+    },
+    "duration": {
+     "startTimestamp": "2026-03-02T16:45:00.000Z",
+     "endTimestamp": "2026-03-03T02:45:00.000Z"
+    },
+    "placeConfidence": "HIGH_CONFIDENCE"
+   }
+  },
+  {
+   "activitySegment": {
+    "startLocation": {
+     "latitudeE7": 387110000,
+     "longitudeE7": -91290000
+    },
+    "endLocation": {
+     "latitudeE7": 387106000,
+     "longitudeE7": -91427000
+    },
+    "duration": {
+     "startTimestamp": "2026-03-03T07:40:00.000Z",
+     "endTimestamp": "2026-03-03T08:05:00.000Z"
+    },
+    "distance": 1000,
+    "activityType": "WALKING",
+    "confidence": "HIGH",
+    "waypointPath": {
+     "waypoints": [
+      {
+       "latE7": 387108161,
+       "lngE7": -91297943
+      },
+      {
+       "latE7": 387100853,
+       "lngE7": -91316816
+      },
+      {
+       "latE7": 387098205,
+       "lngE7": -91336755
+      },
+      {
+       "latE7": 387106918,
+       "lngE7": -91336962
+      },
+      {
+       "latE7": 387120655,
+       "lngE7": -91330775
+      },
+      {
+       "latE7": 387125877,
+       "lngE7": -91347971
+      },
+      {
+       "latE7": 387116813,
+       "lngE7": -91380785
+      },
+      {
+       "latE7": 387102046,
+       "lngE7": -91395664
+      },
+      {
+       "latE7": 387094937,
+       "lngE7": -91391054
+      },
+      {
+       "latE7": 387099115,
+       "lngE7": -91395251
+      },
+      {
+       "latE7": 387105889,
+       "lngE7": -91413735
+      }
+     ],
+     "source": "INFERRED"
+    }
+   }
+  },
+  {
+   "placeVisit": {
+    "location": {
+     "latitudeE7": 387106000,
+     "longitudeE7": -91427000,
+     "placeId": "invented",
+     "name": "Corner caf\u00e9",
+     "address": "Rua Inventada 1, Lisboa"
+    },
+    "duration": {
+     "startTimestamp": "2026-03-03T08:05:00.000Z",
+     "endTimestamp": "2026-03-03T08:35:00.000Z"
+    },
+    "placeConfidence": "HIGH_CONFIDENCE"
+   }
+  },
+  {
+   "activitySegment": {
+    "startLocation": {
+     "latitudeE7": 387106000,
+     "longitudeE7": -91427000
+    },
+    "endLocation": {
+     "latitudeE7": 387370000,
+     "longitudeE7": -91450000
+    },
+    "duration": {
+     "startTimestamp": "2026-03-03T08:35:00.000Z",
+     "endTimestamp": "2026-03-03T08:55:00.000Z"
+    },
+    "distance": 1000,
+    "activityType": "IN_SUBWAY",
+    "confidence": "HIGH",
+    "waypointPath": {
+     "waypoints": [
+      {
+       "latE7": 387123059,
+       "lngE7": -91424494
+      },
+      {
+       "latE7": 387133494,
+       "lngE7": -91435086
+      },
+      {
+       "latE7": 387149352,
+       "lngE7": -91447242
+      },
+      {
+       "latE7": 387179236,
+       "lngE7": -91435195
+      },
+      {
+       "latE7": 387216248,
+       "lngE7": -91414087
+      },
+      {
+       "latE7": 387243350,
+       "lngE7": -91422601
+      },
+      {
+       "latE7": 387251152,
+       "lngE7": -91454127
+      },
+      {
+       "latE7": 387248591,
+       "lngE7": -91462550
+      },
+      {
+       "latE7": 387254368,
+       "lngE7": -91438785
+      },
+      {
+       "latE7": 387278171,
+       "lngE7": -91424066
+      },
+      {
+       "latE7": 387311941,
+       "lngE7": -91438887
+      },
+      {
+       "latE7": 387340100,
+       "lngE7": -91455157
+      },
+      {
+       "latE7": 387356656,
+       "lngE7": -91452881
+      }
+     ],
+     "source": "INFERRED"
+    }
+   }
+  },
+  {
+   "placeVisit": {
+    "location": {
+     "latitudeE7": 387370000,
+     "longitudeE7": -91450000,
+     "placeId": "invented",
+     "name": "Library",
+     "address": "Avenida Inventada 20, Lisboa"
+    },
+    "duration": {
+     "startTimestamp": "2026-03-03T08:55:00.000Z",
+     "endTimestamp": "2026-03-03T15:55:00.000Z"
+    },
+    "placeConfidence": "HIGH_CONFIDENCE"
+   }
+  },
+  {
+   "activitySegment": {
+    "startLocation": {
+     "latitudeE7": 387370000,
+     "longitudeE7": -91450000
+    },
+    "endLocation": {
+     "latitudeE7": 387110000,
+     "longitudeE7": -91290000
+    },
+    "duration": {
+     "startTimestamp": "2026-03-03T15:55:00.000Z",
+     "endTimestamp": "2026-03-03T16:45:00.000Z"
+    },
+    "distance": 1000,
+    "activityType": "WALKING",
+    "confidence": "HIGH",
+    "waypointPath": {
+     "waypoints": [
+      {
+       "latE7": 387357584,
+       "lngE7": -91444604
+      },
+      {
+       "latE7": 387349473,
+       "lngE7": -91432075
+      },
+      {
+       "latE7": 387339302,
+       "lngE7": -91416930
+      },
+      {
+       "latE7": 387320954,
+       "lngE7": -91415380
+      },
+      {
+       "latE7": 387296486,
+       "lngE7": -91422441
+      },
+      {
+       "latE7": 387275825,
+       "lngE7": -91413221
+      },
+      {
+       "latE7": 387267580,
+       "lngE7": -91384936
+      },
+      {
+       "latE7": 387269861,
+       "lngE7": -91367632
+      },
+      {
+       "latE7": 387270644,
+       "lngE7": -91377843
+      },
+      {
+       "latE7": 387258149,
+       "lngE7": -91389228
+      },
+      {
+       "latE7": 387231641,
+       "lngE7": -91372318
+      },
+      {
+       "latE7": 387202295,
+       "lngE7": -91341028
+      },
+      {
+       "latE7": 387183180,
+       "lngE7": -91330191
+      },
+      {
+       "latE7": 387177842,
+       "lngE7": -91341355
+      },
+      {
+       "latE7": 387178103,
+       "lngE7": -91344115
+      },
+      {
+       "latE7": 387172588,
+       "lngE7": -91325840
+      },
+      {
+       "latE7": 387157174,
+       "lngE7": -91306524
+      },
+      {
+       "latE7": 387137351,
+       "lngE7": -91301259
+      },
+      {
+       "latE7": 387121034,
+       "lngE7": -91299292
+      }
+     ],
+     "source": "INFERRED"
+    }
+   }
+  },
+  {
+   "placeVisit": {
+    "location": {
+     "latitudeE7": 387110000,
+     "longitudeE7": -91290000,
+     "placeId": "invented",
+     "name": "Guest house",
+     "address": "Beco Inventado 3, Lisboa"
+    },
+    "duration": {
+     "startTimestamp": "2026-03-03T16:45:00.000Z",
+     "endTimestamp": "2026-03-04T02:45:00.000Z"
+    },
+    "placeConfidence": "HIGH_CONFIDENCE"
+   }
+  },
+  {
+   "activitySegment": {
+    "startLocation": {
+     "latitudeE7": 387110000,
+     "longitudeE7": -91290000
+    },
+    "endLocation": {
+     "latitudeE7": 387106000,
+     "longitudeE7": -91427000
+    },
+    "duration": {
+     "startTimestamp": "2026-03-04T07:40:00.000Z",
+     "endTimestamp": "2026-03-04T08:05:00.000Z"
+    },
+    "distance": 1000,
+    "activityType": "WALKING",
+    "confidence": "HIGH",
+    "waypointPath": {
+     "waypoints": [
+      {
+       "latE7": 387105143,
+       "lngE7": -91302152
+      },
+      {
+       "latE7": 387102215,
+       "lngE7": -91321777
+      },
+      {
+       "latE7": 387108842,
+       "lngE7": -91329009
+      },
+      {
+       "latE7": 387120757,
+       "lngE7": -91323295
+      },
+      {
+       "latE7": 387125313,
+       "lngE7": -91333200
+      },
+      {
+       "latE7": 387115894,
+       "lngE7": -91365097
+      },
+      {
+       "latE7": 387100166,
+       "lngE7": -91387209
+      },
+      {
+       "latE7": 387092137,
+       "lngE7": -91383915
+      },
+      {
+       "latE7": 387097065,
+       "lngE7": -91381219
+      },
+      {
+       "latE7": 387106706,
+       "lngE7": -91398314
+      },
+      {
+       "latE7": 387109995,
+       "lngE7": -91418183
+      }
+     ],
+     "source": "INFERRED"
+    }
+   }
+  },
+  {
+   "placeVisit": {
+    "location": {
+     "latitudeE7": 387106000,
+     "longitudeE7": -91427000,
+     "placeId": "invented",
+     "name": "Corner caf\u00e9",
+     "address": "Rua Inventada 1, Lisboa"
+    },
+    "duration": {
+     "startTimestamp": "2026-03-04T08:05:00.000Z",
+     "endTimestamp": "2026-03-04T08:35:00.000Z"
+    },
+    "placeConfidence": "HIGH_CONFIDENCE"
+   }
+  },
+  {
+   "activitySegment": {
+    "startLocation": {
+     "latitudeE7": 387106000,
+     "longitudeE7": -91427000
+    },
+    "endLocation": {
+     "latitudeE7": 387370000,
+     "longitudeE7": -91450000
+    },
+    "duration": {
+     "startTimestamp": "2026-03-04T08:35:00.000Z",
+     "endTimestamp": "2026-03-04T08:55:00.000Z"
+    },
+    "distance": 1000,
+    "activityType": "CYCLING",
+    "confidence": "HIGH",
+    "waypointPath": {
+     "waypoints": [
+      {
+       "latE7": 387119456,
+       "lngE7": -91429520
+      },
+      {
+       "latE7": 387135135,
+       "lngE7": -91441064
+      },
+      {
+       "latE7": 387162378,
+       "lngE7": -91437756
+      },
+      {
+       "latE7": 387196588,
+       "lngE7": -91418059
+      },
+      {
+       "latE7": 387222283,
+       "lngE7": -91417229
+      },
+      {
+       "latE7": 387229832,
+       "lngE7": -91445789
+      },
+      {
+       "latE7": 387227216,
+       "lngE7": -91463364
+      },
+      {
+       "latE7": 387233097,
+       "lngE7": -91444179
+      },
+      {
+       "latE7": 387258133,
+       "lngE7": -91421380
+      },
+      {
+       "latE7": 387294658,
+       "lngE7": -91430718
+      },
+      {
+       "latE7": 387325681,
+       "lngE7": -91453770
+      },
+      {
+       "latE7": 387342838,
+       "lngE7": -91457006
+      },
+      {
+       "latE7": 387353498,
+       "lngE7": -91448077
+      }
+     ],
+     "source": "INFERRED"
+    }
+   }
+  },
+  {
+   "placeVisit": {
+    "location": {
+     "latitudeE7": 387370000,
+     "longitudeE7": -91450000,
+     "placeId": "invented",
+     "name": "Library",
+     "address": "Avenida Inventada 20, Lisboa"
+    },
+    "duration": {
+     "startTimestamp": "2026-03-04T08:55:00.000Z",
+     "endTimestamp": "2026-03-04T15:55:00.000Z"
+    },
+    "placeConfidence": "HIGH_CONFIDENCE"
+   }
+  },
+  {
+   "activitySegment": {
+    "startLocation": {
+     "latitudeE7": 387370000,
+     "longitudeE7": -91450000
+    },
+    "endLocation": {
+     "latitudeE7": 387110000,
+     "longitudeE7": -91290000
+    },
+    "duration": {
+     "startTimestamp": "2026-03-04T15:55:00.000Z",
+     "endTimestamp": "2026-03-04T16:45:00.000Z"
+    },
+    "distance": 1000,
+    "activityType": "WALKING",
+    "confidence": "HIGH",
+    "waypointPath": {
+     "waypoints": [
+      {
+       "latE7": 387359902,
+       "lngE7": -91441947
+      },
+      {
+       "latE7": 387349373,
+       "lngE7": -91428018
+      },
+      {
+       "latE7": 387332393,
+       "lngE7": -91421451
+      },
+      {
+       "latE7": 387310021,
+       "lngE7": -91426228
+      },
+      {
+       "latE7": 387290898,
+       "lngE7": -91422381
+      },
+      {
+       "latE7": 387282923,
+       "lngE7": -91398254
+      },
+      {
+       "latE7": 387284342,
+       "lngE7": -91376192
+      },
+      {
+       "latE7": 387283759,
+       "lngE7": -91380234
+      },
+      {
+       "latE7": 387270007,
+       "lngE7": -91394537
+      },
+      {
+       "latE7": 387242735,
+       "lngE7": -91385020
+      },
+      {
+       "latE7": 387213351,
+       "lngE7": -91353400
+      },
+      {
+       "latE7": 387195059,
+       "lngE7": -91335285
+      },
+      {
+       "latE7": 387191253,
+       "lngE7": -91344378
+      },
+      {
+       "latE7": 387193109,
+       "lngE7": -91353132
+      },
+      {
+       "latE7": 387188287,
+       "lngE7": -91338363
+      },
+      {
+       "latE7": 387172019,
+       "lngE7": -91314725
+      },
+      {
+       "latE7": 387150090,
+       "lngE7": -91305624
+      },
+      {
+       "latE7": 387131655,
+       "lngE7": -91306775
+      },
+      {
+       "latE7": 387119890,
+       "lngE7": -91301096
+      }
+     ],
+     "source": "INFERRED"
+    }
+   }
+  },
+  {
+   "placeVisit": {
+    "location": {
+     "latitudeE7": 387110000,
+     "longitudeE7": -91290000,
+     "placeId": "invented",
+     "name": "Guest house",
+     "address": "Beco Inventado 3, Lisboa"
+    },
+    "duration": {
+     "startTimestamp": "2026-03-04T16:45:00.000Z",
+     "endTimestamp": "2026-03-05T02:45:00.000Z"
+    },
+    "placeConfidence": "HIGH_CONFIDENCE"
+   }
+  },
+  {
+   "activitySegment": {
+    "startLocation": {
+     "latitudeE7": 387110000,
+     "longitudeE7": -91290000
+    },
+    "endLocation": {
+     "latitudeE7": 387106000,
+     "longitudeE7": -91427000
+    },
+    "duration": {
+     "startTimestamp": "2026-03-05T07:40:00.000Z",
+     "endTimestamp": "2026-03-05T08:05:00.000Z"
+    },
+    "distance": 1000,
+    "activityType": "WALKING",
+    "confidence": "HIGH",
+    "waypointPath": {
+     "waypoints": [
+      {
+       "latE7": 387106285,
+       "lngE7": -91305685
+      },
+      {
+       "latE7": 387110121,
+       "lngE7": -91318515
+      },
+      {
+       "latE7": 387119624,
+       "lngE7": -91316888
+      },
+      {
+       "latE7": 387123479,
+       "lngE7": -91321002
+      },
+      {
+       "latE7": 387114360,
+       "lngE7": -91348390
+      },
+      {
+       "latE7": 387098653,
+       "lngE7": -91376157
+      },
+      {
+       "latE7": 387090415,
+       "lngE7": -91377735
+      },
+      {
+       "latE7": 387096199,
+       "lngE7": -91369792
+      },
+      {
+       "latE7": 387108327,
+       "lngE7": -91381985
+      },
+      {
+       "latE7": 387114261,
+       "lngE7": -91406758
+      },
+      {
+       "latE7": 387110735,
+       "lngE7": -91420241
+      }
+     ],
+     "source": "INFERRED"
+    }
+   }
+  },
+  {
+   "placeVisit": {
+    "location": {
+     "latitudeE7": 387106000,
+     "longitudeE7": -91427000,
+     "placeId": "invented",
+     "name": "Corner caf\u00e9",
+     "address": "Rua Inventada 1, Lisboa"
+    },
+    "duration": {
+     "startTimestamp": "2026-03-05T08:05:00.000Z",
+     "endTimestamp": "2026-03-05T08:35:00.000Z"
+    },
+    "placeConfidence": "HIGH_CONFIDENCE"
+   }
+  },
+  {
+   "activitySegment": {
+    "startLocation": {
+     "latitudeE7": 387106000,
+     "longitudeE7": -91427000
+    },
+    "endLocation": {
+     "latitudeE7": 387370000,
+     "longitudeE7": -91450000
+    },
+    "duration": {
+     "startTimestamp": "2026-03-05T08:35:00.000Z",
+     "endTimestamp": "2026-03-05T08:55:00.000Z"
+    },
+    "distance": 1000,
+    "activityType": "IN_SUBWAY",
+    "confidence": "HIGH",
+    "waypointPath": {
+     "waypoints": [
+      {
+       "latE7": 387120819,
+       "lngE7": -91433740
+      },
+      {
+       "latE7": 387144663,
+       "lngE7": -91437133
+      },
+      {
+       "latE7": 387175582,
+       "lngE7": -91422912
+      },
+      {
+       "latE7": 387200002,
+       "lngE7": -91415184
+      },
+      {
+       "latE7": 387208093,
+       "lngE7": -91436907
+      },
+      {
+       "latE7": 387206486,
+       "lngE7": -91460766
+      },
+      {
+       "latE7": 387213194,
+       "lngE7": -91449741
+      },
+      {
+       "latE7": 387239448,
+       "lngE7": -91422098
+      },
+      {
+       "latE7": 387278062,
+       "lngE7": -91422736
+      },
+      {
+       "latE7": 387311065,
+       "lngE7": -91449056
+      },
+      {
+       "latE7": 387328156,
+       "lngE7": -91460655
+      },
+      {
+       "latE7": 387335874,
+       "lngE7": -91449393
+      },
+      {
+       "latE7": 387348175,
+       "lngE7": -91443530
+      }
+     ],
+     "source": "INFERRED"
+    }
+   }
+  },
+  {
+   "placeVisit": {
+    "location": {
+     "latitudeE7": 387370000,
+     "longitudeE7": -91450000,
+     "placeId": "invented",
+     "name": "Library",
+     "address": "Avenida Inventada 20, Lisboa"
+    },
+    "duration": {
+     "startTimestamp": "2026-03-05T08:55:00.000Z",
+     "endTimestamp": "2026-03-05T15:55:00.000Z"
+    },
+    "placeConfidence": "HIGH_CONFIDENCE"
+   }
+  },
+  {
+   "activitySegment": {
+    "startLocation": {
+     "latitudeE7": 387370000,
+     "longitudeE7": -91450000
+    },
+    "endLocation": {
+     "latitudeE7": 387110000,
+     "longitudeE7": -91290000
+    },
+    "duration": {
+     "startTimestamp": "2026-03-05T15:55:00.000Z",
+     "endTimestamp": "2026-03-05T16:45:00.000Z"
+    },
+    "distance": 1000,
+    "activityType": "WALKING",
+    "confidence": "HIGH",
+    "waypointPath": {
+     "waypoints": [
+      {
+       "latE7": 387359552,
+       "lngE7": -91439339
+      },
+      {
+       "latE7": 387344333,
+       "lngE7": -91429461
+      },
+      {
+       "latE7": 387324202,
+       "lngE7": -91430154
+      },
+      {
+       "latE7": 387306424,
+       "lngE7": -91429511
+      },
+      {
+       "latE7": 387298275,
+       "lngE7": -91410938
+      },
+      {
+       "latE7": 387298367,
+       "lngE7": -91386731
+      },
+      {
+       "latE7": 387296192,
+       "lngE7": -91383821
+      },
+      {
+       "latE7": 387281329,
+       "lngE7": -91398138
+      },
+      {
+       "latE7": 387253734,
+       "lngE7": -91396027
+      },
+      {
+       "latE7": 387224806,
+       "lngE7": -91367002
+      },
+      {
+       "latE7": 387207609,
+       "lngE7": -91342389
+      },
+      {
+       "latE7": 387205237,
+       "lngE7": -91346748
+      },
+      {
+       "latE7": 387208287,
+       "lngE7": -91360056
+      },
+      {
+       "latE7": 387203679,
+       "lngE7": -91350997
+      },
+      {
+       "latE7": 387186255,
+       "lngE7": -91324922
+      },
+      {
+       "latE7": 387162239,
+       "lngE7": -91310299
+      },
+      {
+       "latE7": 387142004,
+       "lngE7": -91312425
+      },
+      {
+       "latE7": 387129954,
+       "lngE7": -91311578
+      },
+      {
+       "latE7": 387121606,
+       "lngE7": -91300053
+      }
+     ],
+     "source": "INFERRED"
+    }
+   }
+  },
+  {
+   "placeVisit": {
+    "location": {
+     "latitudeE7": 387110000,
+     "longitudeE7": -91290000,
+     "placeId": "invented",
+     "name": "Guest house",
+     "address": "Beco Inventado 3, Lisboa"
+    },
+    "duration": {
+     "startTimestamp": "2026-03-05T16:45:00.000Z",
+     "endTimestamp": "2026-03-06T02:45:00.000Z"
+    },
+    "placeConfidence": "HIGH_CONFIDENCE"
+   }
+  },
+  {
+   "activitySegment": {
+    "startLocation": {
+     "latitudeE7": 387110000,
+     "longitudeE7": -91290000
+    },
+    "endLocation": {
+     "latitudeE7": 387106000,
+     "longitudeE7": -91427000
+    },
+    "duration": {
+     "startTimestamp": "2026-03-06T07:40:00.000Z",
+     "endTimestamp": "2026-03-06T08:05:00.000Z"
+    },
+    "distance": 1000,
+    "activityType": "WALKING",
+    "confidence": "HIGH",
+    "waypointPath": {
+     "waypoints": [
+      {
+       "latE7": 387110536,
+       "lngE7": -91305294
+      },
+      {
+       "latE7": 387117303,
+       "lngE7": -91310029
+      },
+      {
+       "latE7": 387120638,
+       "lngE7": -91311536
+      },
+      {
+       "latE7": 387112583,
+       "lngE7": -91332192
+      },
+      {
+       "latE7": 387097866,
+       "lngE7": -91362378
+      },
+      {
+       "latE7": 387090006,
+       "lngE7": -91370983
+      },
+      {
+       "latE7": 387096525,
+       "lngE7": -91361073
+      },
+      {
+       "latE7": 387110498,
+       "lngE7": -91366280
+      },
+      {
+       "latE7": 387118369,
+       "lngE7": -91392649
+      },
+      {
+       "latE7": 387114834,
+       "lngE7": -91412819
+      },
+      {
+       "latE7": 387107428,
+       "lngE7": -91418017
+      }
+     ],
+     "source": "INFERRED"
+    }
+   }
+  },
+  {
+   "placeVisit": {
+    "location": {
+     "latitudeE7": 387106000,
+     "longitudeE7": -91427000,
+     "placeId": "invented",
+     "name": "Corner caf\u00e9",
+     "address": "Rua Inventada 1, Lisboa"
+    },
+    "duration": {
+     "startTimestamp": "2026-03-06T08:05:00.000Z",
+     "endTimestamp": "2026-03-06T08:35:00.000Z"
+    },
+    "placeConfidence": "HIGH_CONFIDENCE"
+   }
+  },
+  {
+   "activitySegment": {
+    "startLocation": {
+     "latitudeE7": 387106000,
+     "longitudeE7": -91427000
+    },
+    "endLocation": {
+     "latitudeE7": 387370000,
+     "longitudeE7": -91450000
+    },
+    "duration": {
+     "startTimestamp": "2026-03-06T08:35:00.000Z",
+     "endTimestamp": "2026-03-06T08:55:00.000Z"
+    },
+    "distance": 1000,
+    "activityType": "CYCLING",
+    "confidence": "HIGH",
+    "waypointPath": {
+     "waypoints": [
+      {
+       "latE7": 387125895,
+       "lngE7": -91433273
+      },
+      {
+       "latE7": 387153320,
+       "lngE7": -91426906
+      },
+      {
+       "latE7": 387176824,
+       "lngE7": -91416358
+      },
+      {
+       "latE7": 387186340,
+       "lngE7": -91429215
+      },
+      {
+       "latE7": 387186726,
+       "lngE7": -91455029
+      },
+      {
+       "latE7": 387194777,
+       "lngE7": -91453761
+      },
+      {
+       "latE7": 387221979,
+       "lngE7": -91425783
+      },
+      {
+       "latE7": 387261805,
+       "lngE7": -91416607
+      },
+      {
+       "latE7": 387295833,
+       "lngE7": -91441606
+      },
+      {
+       "latE7": 387312308,
+       "lngE7": -91462220
+      },
+      {
+       "latE7": 387317091,
+       "lngE7": -91453213
+      },
+      {
+       "latE7": 387325611,
+       "lngE7": -91439317
+      },
+      {
+       "latE7": 387345580,
+       "lngE7": -91443422
+      }
+     ],
+     "source": "INFERRED"
+    }
+   }
+  },
+  {
+   "placeVisit": {
+    "location": {
+     "latitudeE7": 387370000,
+     "longitudeE7": -91450000,
+     "placeId": "invented",
+     "name": "Library",
+     "address": "Avenida Inventada 20, Lisboa"
+    },
+    "duration": {
+     "startTimestamp": "2026-03-06T08:55:00.000Z",
+     "endTimestamp": "2026-03-06T15:55:00.000Z"
+    },
+    "placeConfidence": "HIGH_CONFIDENCE"
+   }
+  },
+  {
+   "activitySegment": {
+    "startLocation": {
+     "latitudeE7": 387370000,
+     "longitudeE7": -91450000
+    },
+    "endLocation": {
+     "latitudeE7": 387110000,
+     "longitudeE7": -91290000
+    },
+    "duration": {
+     "startTimestamp": "2026-03-06T15:55:00.000Z",
+     "endTimestamp": "2026-03-06T16:45:00.000Z"
+    },
+    "distance": 1000,
+    "activityType": "WALKING",
+    "confidence": "HIGH",
+    "waypointPath": {
+     "waypoints": [
+      {
+       "latE7": 387356856,
+       "lngE7": -91439177
+      },
+      {
+       "latE7": 387338987,
+       "lngE7": -91435077
+      },
+      {
+       "latE7": 387322262,
+       "lngE7": -91435038
+      },
+      {
+       "latE7": 387313470,
+       "lngE7": -91422211
+      },
+      {
+       "latE7": 387311835,
+       "lngE7": -91398633
+      },
+      {
+       "latE7": 387307957,
+       "lngE7": -91389246
+      },
+      {
+       "latE7": 387292236,
+       "lngE7": -91400809
+      },
+      {
+       "latE7": 387264806,
+       "lngE7": -91404882
+      },
+      {
+       "latE7": 387236786,
+       "lngE7": -91380943
+      },
+      {
+       "latE7": 387220847,
+       "lngE7": -91351741
+      },
+      {
+       "latE7": 387219696,
+       "lngE7": -91349409
+      },
+      {
+       "latE7": 387223472,
+       "lngE7": -91364879
+      },
+      {
+       "latE7": 387218621,
+       "lngE7": -91362812
+      },
+      {
+       "latE7": 387199834,
+       "lngE7": -91336913
+      },
+      {
+       "latE7": 387173875,
+       "lngE7": -91316150
+      },
+      {
+       "latE7": 387152239,
+       "lngE7": -91316631
+      },
+      {
+       "latE7": 387140350,
+       "lngE7": -91320674
+      },
+      {
+       "latE7": 387133812,
+       "lngE7": -91311253
+      },
+      {
+       "latE7": 387124603,
+       "lngE7": -91297123
+      }
+     ],
+     "source": "INFERRED"
+    }
+   }
+  },
+  {
+   "placeVisit": {
+    "location": {
+     "latitudeE7": 387110000,
+     "longitudeE7": -91290000,
+     "placeId": "invented",
+     "name": "Guest house",
+     "address": "Beco Inventado 3, Lisboa"
+    },
+    "duration": {
+     "startTimestamp": "2026-03-06T16:45:00.000Z",
+     "endTimestamp": "2026-03-07T02:45:00.000Z"
+    },
+    "placeConfidence": "HIGH_CONFIDENCE"
+   }
+  },
+  {
+   "activitySegment": {
+    "startLocation": {
+     "latitudeE7": 387060000,
+     "longitudeE7": -91440000
+    },
+    "endLocation": {
+     "latitudeE7": 386970000,
+     "longitudeE7": -94210000
+    },
+    "duration": {
+     "startTimestamp": "2026-03-07T09:00:00.000Z",
+     "endTimestamp": "2026-03-07T09:40:00.000Z"
+    },
+    "distance": 1000,
+    "activityType": "IN_TRAIN",
+    "confidence": "HIGH",
+    "waypointPath": {
+     "waypoints": [
+      {
+       "latE7": 387050000,
+       "lngE7": -91560000
+      },
+      {
+       "latE7": 387030000,
+       "lngE7": -91750000
+      },
+      {
+       "latE7": 386965000,
+       "lngE7": -92060000
+      },
+      {
+       "latE7": 386995000,
+       "lngE7": -92300000
+      },
+      {
+       "latE7": 387010000,
+       "lngE7": -92660000
+      },
+      {
+       "latE7": 386880000,
+       "lngE7": -92970000
+      },
+      {
+       "latE7": 386850000,
+       "lngE7": -93340000
+      },
+      {
+       "latE7": 386930000,
+       "lngE7": -93680000
+      },
+      {
+       "latE7": 387010000,
+       "lngE7": -93980000
+      }
+     ],
+     "source": "INFERRED"
+    }
+   }
+  },
+  {
+   "placeVisit": {
+    "location": {
+     "latitudeE7": 386970000,
+     "longitudeE7": -94210000,
+     "placeId": "invented",
+     "name": "Beach",
+     "address": "Cascais"
+    },
+    "duration": {
+     "startTimestamp": "2026-03-07T09:40:00.000Z",
+     "endTimestamp": "2026-03-07T13:40:00.000Z"
+    },
+    "placeConfidence": "HIGH_CONFIDENCE"
+   }
+  },
+  {
+   "activitySegment": {
+    "startLocation": {
+     "latitudeE7": 386970000,
+     "longitudeE7": -94210000
+    },
+    "endLocation": {
+     "latitudeE7": 386976000,
+     "longitudeE7": -92060000
+    },
+    "duration": {
+     "startTimestamp": "2026-03-07T13:40:00.000Z",
+     "endTimestamp": "2026-03-07T14:15:00.000Z"
+    },
+    "distance": 1000,
+    "activityType": "IN_PASSENGER_VEHICLE",
+    "confidence": "HIGH",
+    "waypointPath": {
+     "waypoints": [
+      {
+       "latE7": 386968088,
+       "lngE7": -94085376
+      },
+      {
+       "latE7": 386957776,
+       "lngE7": -93977165
+      },
+      {
+       "latE7": 386954038,
+       "lngE7": -93871316
+      },
+      {
+       "latE7": 386968450,
+       "lngE7": -93734359
+      },
+      {
+       "latE7": 386993382,
+       "lngE7": -93584036
+      },
+      {
+       "latE7": 387006405,
+       "lngE7": -93473071
+      },
+      {
+       "latE7": 386992107,
+       "lngE7": -93397384
+      },
+      {
+       "latE7": 386959307,
+       "lngE7": -93290659
+      },
+      {
+       "latE7": 386935091,
+       "lngE7": -93129671
+      },
+      {
+       "latE7": 386940280,
+       "lngE7": -92976533
+      },
+      {
+       "latE7": 386970080,
+       "lngE7": -92881199
+      },
+      {
+       "latE7": 386998957,
+       "lngE7": -92803630
+      },
+      {
+       "latE7": 387004702,
+       "lngE7": -92682139
+      },
+      {
+       "latE7": 386987823,
+       "lngE7": -92528951
+      },
+      {
+       "latE7": 386967902,
+       "lngE7": -92398397
+      },
+      {
+       "latE7": 386962296,
+       "lngE7": -92296290
+      },
+      {
+       "latE7": 386969903,
+       "lngE7": -92185662
+      }
+     ],
+     "source": "INFERRED"
+    }
+   }
+  },
+  {
+   "placeVisit": {
+    "location": {
+     "latitudeE7": 386976000,
+     "longitudeE7": -92060000,
+     "placeId": "invented",
+     "name": "Museum by the river",
+     "address": "Bel\u00e9m, Lisboa"
+    },
+    "duration": {
+     "startTimestamp": "2026-03-07T14:15:00.000Z",
+     "endTimestamp": "2026-03-07T16:15:00.000Z"
+    },
+    "placeConfidence": "HIGH_CONFIDENCE"
+   }
+  },
+  {
+   "activitySegment": {
+    "startLocation": {
+     "latitudeE7": 386976000,
+     "longitudeE7": -92060000
+    },
+    "endLocation": {
+     "latitudeE7": 387110000,
+     "longitudeE7": -91290000
+    },
+    "duration": {
+     "startTimestamp": "2026-03-07T16:15:00.000Z",
+     "endTimestamp": "2026-03-07T17:00:00.000Z"
+    },
+    "distance": 1000,
+    "activityType": "CYCLING",
+    "confidence": "HIGH",
+    "waypointPath": {
+     "waypoints": [
+      {
+       "latE7": 386982322,
+       "lngE7": -92014632
+      },
+      {
+       "latE7": 386984444,
+       "lngE7": -91977471
+      },
+      {
+       "latE7": 386989852,
+       "lngE7": -91941491
+      },
+      {
+       "latE7": 387004336,
+       "lngE7": -91889957
+      },
+      {
+       "latE7": 387024080,
+       "lngE7": -91831740
+      },
+      {
+       "latE7": 387037869,
+       "lngE7": -91793202
+      },
+      {
+       "latE7": 387037998,
+       "lngE7": -91772303
+      },
+      {
+       "latE7": 387028876,
+       "lngE7": -91735885
+      },
+      {
+       "latE7": 387024046,
+       "lngE7": -91672335
+      },
+      {
+       "latE7": 387033918,
+       "lngE7": -91612711
+      },
+      {
+       "latE7": 387056095,
+       "lngE7": -91581988
+      },
+      {
+       "latE7": 387077812,
+       "lngE7": -91560148
+      },
+      {
+       "latE7": 387087962,
+       "lngE7": -91516347
+      },
+      {
+       "latE7": 387086801,
+       "lngE7": -91456698
+      },
+      {
+       "latE7": 387084117,
+       "lngE7": -91408365
+      },
+      {
+       "latE7": 387088593,
+       "lngE7": -91374256
+      },
+      {
+       "latE7": 387099674,
+       "lngE7": -91335887
+      }
+     ],
+     "source": "INFERRED"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+[
+ { "file": "koda.car", "url": "https://raw.githubusercontent.com/lijunzh/koda/HEAD/apps/desktop/assets/Assets.car", "license": "MIT" },
+ { "file": "haptik.car", "url": "https://media.githubusercontent.com/media/hellohaptik/HaptikLib-iOS/HEAD/Frameworks/Core/HaptikLib.framework/Assets.car", "license": "Apache-2.0" },
+ { "file": "swapi.graphql", "url": "https://raw.githubusercontent.com/graphql/swapi-graphql/HEAD/schema.graphql", "license": "not stated" },
+ { "file": "world-music.raml", "url": "https://raw.githubusercontent.com/raml-org/raml-examples/HEAD/others/world-music-api/api.raml", "license": "not stated" },
+ { "file": "Dracula.terminal", "url": "https://raw.githubusercontent.com/lysyi3m/macos-terminal-themes/HEAD/themes/Dracula.terminal", "license": "not stated" }
+]

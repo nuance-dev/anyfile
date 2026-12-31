@@ -1,0 +1,12 @@
+# What the build makes
+node_modules/
+dist/
+*.log
+
+# Keep this one
+!dist/robots.txt
+
+# Editors and systems
+.DS_Store
+.vscode/*
+!.vscode/settings.json

@@ -1,0 +1,112 @@
+[
+ {
+  "file": "road.ldt",
+  "url": "https://raw.githubusercontent.com/holg/eulumdat-rs/HEAD/EulumdatApp/EulumdatApp/Resources/Templates/road_luminaire.ldt",
+  "license": "AGPL-3.0"
+ },
+ {
+  "file": "projector.ldt",
+  "url": "https://raw.githubusercontent.com/holg/eulumdat-rs/HEAD/EulumdatApp/EulumdatApp/Resources/Templates/projector.ldt",
+  "license": "AGPL-3.0"
+ },
+ {
+  "file": "uplight.ldt",
+  "url": "https://raw.githubusercontent.com/holg/eulumdat-rs/HEAD/EulumdatApp/EulumdatApp/Resources/Templates/floor_uplight.ldt",
+  "license": "AGPL-3.0"
+ },
+ {
+  "file": "combined.rad",
+  "url": "https://raw.githubusercontent.com/NatLabRockies/Radiance/HEAD/test/renders/ref/combined.rad",
+  "license": "BSD-3-Clause"
+ },
+ {
+  "file": "tags.L5X",
+  "url": "https://raw.githubusercontent.com/ottowayi/pycomm3/HEAD/tests/pycomm3.L5X",
+  "license": "MIT"
+ },
+ {
+  "file": "coupled-clutches.fmu",
+  "url": "https://raw.githubusercontent.com/CATIA-Systems/FMPy/HEAD/tests/resources/Bounce.fmu",
+  "license": "CC BY 4.0"
+ },
+ {
+  "file": "town.xodr",
+  "url": "https://raw.githubusercontent.com/Scenic-Foundation/Scenic/HEAD/assets/maps/CARLA/Town01.xodr",
+  "license": "BSD-3-Clause"
+ },
+ {
+  "file": "crossings.xodr",
+  "url": "https://raw.githubusercontent.com/esmini/esmini/HEAD/EnvironmentSimulator/Unittest/xodr/fabriksgatan_mixed_id_types.xodr",
+  "license": "MPL-2.0"
+ },
+ {
+  "file": "multi.xodr",
+  "url": "https://raw.githubusercontent.com/esmini/esmini/HEAD/EnvironmentSimulator/Unittest/xodr/multi_intersections.xodr",
+  "license": "MPL-2.0"
+ },
+ {
+  "file": "kentucky.inp",
+  "url": "https://raw.githubusercontent.com/USEPA/WNTR/HEAD/wntr/library/networks/ky4.inp",
+  "license": "BSD-3-Clause"
+ },
+ {
+  "file": "ingolstadt.net.xml",
+  "url": "https://raw.githubusercontent.com/LucasAlegre/sumo-rl/HEAD/sumo_rl/nets/RESCO/ingolstadt7/ingolstadt7.net.xml",
+  "license": "MIT"
+ },
+ {
+  "file": "drive.asc",
+  "url": "https://raw.githubusercontent.com/hardbyte/python-can/HEAD/test/data/logfile.asc",
+  "license": "LGPL"
+ },
+ {
+  "file": "demo161.a2l",
+  "url": "https://raw.githubusercontent.com/ecubus/EcuBus-Pro/HEAD/resources/examples/xcp/ASAP2_Demo_V161.a2l",
+  "license": "Apache-2.0"
+ },
+ {
+  "file": "weather-year.csv",
+  "url": "https://raw.githubusercontent.com/pvlib/pvlib-python/HEAD/pvlib/data/703165TY.csv",
+  "license": "BSD-3-Clause"
+ },
+ {
+  "file": "all-glass.agf",
+  "url": "https://raw.githubusercontent.com/AI4Optics/AutoLens/HEAD/deeplens/material/SCHOTT.AGF",
+  "license": "Apache-2.0"
+ },
+ {
+  "file": "orbits.sp3",
+  "url": "https://raw.githubusercontent.com/geospace-code/georinex/HEAD/src/georinex/tests/data/igs19362.sp3c",
+  "license": "MIT"
+ },
+ {
+  "file": "scan.alto.xml",
+  "url": "https://raw.githubusercontent.com/altoxml/documentation/HEAD/v3/Glyph/00001.xml",
+  "license": "CC BY-SA"
+ },
+ {
+  "file": "kant.page.xml",
+  "url": "https://raw.githubusercontent.com/OCR-D/assets/HEAD/data/kant_aufklaerung_1784-complex/data/OCR-D-GT-PAGE/PAGE_0020_PAGE.xml",
+  "license": "CC BY-SA"
+ },
+ {
+  "file": "demofile.stdf",
+  "url": "https://raw.githubusercontent.com/cmars/pystdf/HEAD/data/demofile.stdf",
+  "license": "GPL"
+ },
+ {
+  "file": "lorenz.zcos",
+  "url": "https://raw.githubusercontent.com/scilab/scilab/HEAD/scilab/modules/xcos/demos/Lorenz.zcos",
+  "license": "CeCILL"
+ },
+ {
+  "file": "inverted_pendulum.zcos",
+  "url": "https://raw.githubusercontent.com/scilab/scilab/HEAD/scilab/modules/xcos/demos/Inverted_pendulum.zcos",
+  "license": "CeCILL"
+ },
+ {
+  "file": "kalman.zcos",
+  "url": "https://raw.githubusercontent.com/scilab/scilab/HEAD/scilab/modules/xcos/demos/Kalman.zcos",
+  "license": "CeCILL"
+ }
+]

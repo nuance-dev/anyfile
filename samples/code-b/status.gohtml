@@ -1,0 +1,25 @@
+{{define "title"}}Status of {{.Site}}{{end}}
+
+{{define "body"}}
+  {{- /* Green when everything answers */ -}}
+  {{$down := 0}}
+  <h1 class="{{if .AllUp}}good{{else}}bad{{end}}">{{.Site}}</h1>
+
+  <ul>
+    {{range $i, $check := .Checks}}
+      <li>
+        {{with $check}}
+          <b>{{.Name | html}}</b> {{printf "%.0f ms" .Latency}}
+          {{if not .Up}}{{$down = add $down 1}}<em>since {{.Since.Format "15:04"}}</em>{{end}}
+        {{end}}
+      </li>
+    {{else}}
+      <li>Nothing is being watched.</li>
+    {{end}}
+  </ul>
+
+  {{if and (gt $down 0) (lt $down (len .Checks))}}
+    <p>{{$down}} of {{len .Checks}} do not answer.</p>
+  {{end}}
+  {{template "footer" .}}
+{{end}}

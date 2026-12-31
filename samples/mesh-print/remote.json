@@ -1,0 +1,16 @@
+[
+  { "file": "mini-cube.bgcode", "url": "https://raw.githubusercontent.com/prusa3d/libbgcode/main/tests/data/mini_cube_b.bgcode", "license": "AGPL-3.0 project, used only for tests" },
+  { "file": "mini-cube.gcode", "url": "https://raw.githubusercontent.com/prusa3d/libbgcode/main/tests/data/mini_cube_a.gcode", "license": "AGPL-3.0 project, used only for tests" },
+  { "file": "benchy-project.3mf", "url": "https://raw.githubusercontent.com/prusa3d/PrusaSlicer/master/tests/data/seam_test_object.3mf", "license": "AGPL-3.0 project, used only for tests" },
+  { "file": "flow-test.3mf", "url": "https://raw.githubusercontent.com/bambulab/BambuStudio/master/resources/calib/filament_flow/flowrate-test-pass1.3mf", "license": "AGPL-3.0 project, used only for tests" },
+  { "file": "truck.3mf", "url": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/3mf/truck.3mf", "license": "not stated for the model" },
+  { "file": "textures.3mf", "url": "https://raw.githubusercontent.com/3MFConsortium/3mf-samples/master/examples/material/multipletextures.3mf", "license": "BSD-2-Clause" },
+  { "file": "heart-gears.3mf", "url": "https://raw.githubusercontent.com/3MFConsortium/3mf-samples/master/examples/core/heartgears.3mf", "license": "BSD-2-Clause" },
+  { "file": "chips.ngc", "url": "https://raw.githubusercontent.com/LinuxCNC/linuxcnc/master/nc_files/3D_Chips.ngc", "license": "GPL-2.0 project, used only for tests" },
+  { "file": "arc-spiral.ngc", "url": "https://raw.githubusercontent.com/LinuxCNC/linuxcnc/master/nc_files/arcspiral.ngc", "license": "GPL-2.0 project, used only for tests" },
+  { "file": "ben.ctm", "url": "https://raw.githubusercontent.com/mrdoob/three.js/r100/examples/models/ctm/ben.ctm", "license": "not stated for the model" },
+  { "file": "camaro.ctm", "url": "https://raw.githubusercontent.com/mrdoob/three.js/r100/examples/models/ctm/camaro/camaro.ctm", "license": "not stated for the model" },
+  { "file": "lucy.ply", "url": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/ply/binary/Lucy100k.ply", "license": "Stanford 3D Scanning Repository, not for resale" },
+  { "file": "keyboard.x3d", "url": "https://raw.githubusercontent.com/assimp/assimp/master/test/models/X3D/ComputerKeyboard.x3d", "license": "not stated for the model" },
+  { "file": "coloured.stl", "url": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/stl/binary/colored.stl", "license": "not stated for the model" }
+]

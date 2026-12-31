@@ -1,0 +1,19 @@
+class Reading < Struct[untyped]
+  attr_accessor date: String
+  attr_accessor low: Float
+  attr_accessor high: Float
+
+  def range: () -> Float
+  def wet?: () -> bool
+end
+
+class Diary
+  include Enumerable[Reading]
+
+  @readings: Array[Reading]
+
+  def initialize: (String path) -> void
+  def each: () { (Reading) -> void } -> self
+          | () -> Enumerator[Reading, self]
+  def summary: () -> String
+end

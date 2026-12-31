@@ -1,0 +1,28 @@
+import "pkg:/source/utils.bs"
+
+namespace Library
+  enum Quality
+    sd = "SD"
+    hd = "HD"
+  end enum
+
+  class Video
+    title as string
+    quality = Quality.hd
+
+    function new(title as string)
+      m.title = title
+    end function
+
+    function label() as string
+      return `${m.title} (${m.quality})`
+    end function
+  end class
+end namespace
+
+sub init()
+  m.list = m.top.findNode("list")
+  video = new Library.Video("A Trip to the Moon")
+  title = video?.label() ?? "Nothing on"
+  m.list.content = [title]
+end sub

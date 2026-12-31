@@ -1,0 +1,12 @@
+apiVersion: v2
+name: tides
+description: Tide tables for every harbour
+type: application
+version: 1.4.2
+appVersion: "2.4.1"
+home: https://tide.example
+dependencies:
+  - name: postgresql
+    version: 15.5.38
+    repository: https://charts.bitnami.com/bitnami
+    condition: postgresql.enabled

@@ -1,0 +1,1372 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+ <FDSNStationXML xmlns="http://www.fdsn.org/xml/station/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:iris="http://www.fdsn.org/xml/station/1/iris" xsi:schemaLocation="http://www.fdsn.org/xml/station/1 http://www.fdsn.org/xml/station/fdsn-station-1.1.xsd" schemaVersion="1.1">
+  <Source>EarthScope</Source>
+  <Sender>EarthScope</Sender>
+  <Module>EarthScope WEB SERVICE: fdsnws-station | version: 1.1.61</Module>
+  <ModuleURI>https://service.earthscope.org/fdsnws/station/1/query?net=IU&amp;level=station&amp;format=xml</ModuleURI>
+  <Created>2026-12-31T03:31:20.0603</Created>
+  <Network code="IU" startDate="1988-01-01T00:00:00.0000">
+   <Description>Global Seismograph Network (GSN - IRIS/USGS) (GSN)</Description>
+   <Identifier type="DOI">10.7914/SN/IU</Identifier>
+   <TotalNumberStations>114</TotalNumberStations>
+   <SelectedNumberStations>114</SelectedNumberStations>
+   <Station code="AAE" startDate="1994-12-12T00:00:00.0000" endDate="1997-09-16T00:00:00.0000" iris:alternateNetworkCodes="_FDSN-ALL,_GSN,_GSN-BROADBAND,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and Addis Ababa Univ.</Description>
+    <Latitude>9.0292</Latitude>
+    <Longitude>38.7656</Longitude>
+    <Elevation>2442.0</Elevation>
+    <Site>
+     <Name>Addis Ababa, Ethiopia</Name>
+    </Site>
+    <CreationDate>1994-12-12T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>7</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="AAE1" startDate="1994-12-11T23:59:59.0000" endDate="1997-09-15T23:59:59.0000" iris:alternateNetworkCodes="_FDSN-ALL,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and Addis Ababa Univ.</Description>
+    <Latitude>9.0292</Latitude>
+    <Longitude>38.7656</Longitude>
+    <Elevation>2442.0</Elevation>
+    <Site>
+     <Name>Addis Ababa, Ethiopia</Name>
+    </Site>
+    <CreationDate>1994-12-11T23:59:59.0000</CreationDate>
+    <TotalNumberChannels>6</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="ADK" startDate="1993-09-21T00:00:00.0000" iris:alternateNetworkCodes="_ANSS-BB,.EARTHSCOPE,_FDSN,_FDSN-ALL,.GREG,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED,_US-ALL,_US-REF">
+    <Description>(GSN) Global Seismograph Network (IRIS/USGS)</Description>
+    <Latitude>51.8823</Latitude>
+    <Longitude>-176.6842</Longitude>
+    <Elevation>130.0</Elevation>
+    <Site>
+     <Name>Adak, Aleutian Islands, Alaska</Name>
+     <Description>WWSN vault</Description>
+     <Region>Adak, Aleutian Islands, Alaska</Region>
+    </Site>
+    <CreationDate>1993-09-21T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>342</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="AFI" startDate="1993-08-24T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,.SPACIFIC,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and Samoa Met. Div.</Description>
+    <Latitude>-13.90853</Latitude>
+    <Longitude>-171.78265</Longitude>
+    <Elevation>706.0</Elevation>
+    <Site>
+     <Name>Afiamalu, Samoa</Name>
+    </Site>
+    <CreationDate>1993-08-24T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>301</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="ANMO" startDate="1989-08-29T00:00:00.0000" endDate="2000-10-19T16:00:00.0000" iris:alternateNetworkCodes=".CEUSN-CONTRIB,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,.TEST,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and ANSS</Description>
+    <Latitude>34.9459</Latitude>
+    <Longitude>-106.4572</Longitude>
+    <Elevation>1850.0</Elevation>
+    <Site>
+     <Name>Albuquerque, New Mexico, USA</Name>
+    </Site>
+    <CreationDate>1989-08-29T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>290</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="ANMO" startDate="2000-10-19T16:00:00.0000" endDate="2002-11-19T21:07:00.0000" iris:alternateNetworkCodes=".CEUSN-CONTRIB,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,.TEST,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and ANSS</Description>
+    <Latitude>34.9502</Latitude>
+    <Longitude>-106.4602</Longitude>
+    <Elevation>1839.0</Elevation>
+    <Site>
+     <Name>Albuquerque, New Mexico, USA</Name>
+    </Site>
+    <CreationDate>2000-10-19T16:00:00.0000</CreationDate>
+    <TotalNumberChannels>77</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="ANMO" startDate="2002-11-19T21:07:00.0000" iris:alternateNetworkCodes="_ANSS-BB,_CARIBE-EWS,_CEUSN,.CEUSN-CONTRIB,.EARTHSCOPE,_FDSN,_FDSN-ALL,.GREG,_GSN,_GSN-BROADBAND,_REALTIME,.TEST,.UNRESTRICTED,_US-ALL,_US-REF,_US-TA">
+    <Description>(GSN) IRIS/USGS (IU) and ANSS</Description>
+    <Latitude>34.94591</Latitude>
+    <Longitude>-106.4572</Longitude>
+    <Elevation>1820.0</Elevation>
+    <Site>
+     <Name>Albuquerque, New Mexico, USA</Name>
+    </Site>
+    <CreationDate>2002-11-19T21:07:00.0000</CreationDate>
+    <TotalNumberChannels>362</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="ANTO" startDate="1992-09-25T00:00:00.0000" iris:alternateNetworkCodes="_CARIBE-EWS,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU), DEPREM, and METU</Description>
+    <Latitude>39.8681</Latitude>
+    <Longitude>32.79356</Longitude>
+    <Elevation>1080.0</Elevation>
+    <Site>
+     <Name>Ankara, Turkey</Name>
+    </Site>
+    <TotalNumberChannels>217</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="BBSR" startDate="2002-07-10T00:00:00.0000" iris:alternateNetworkCodes="_CARIBE-EWS,_CEUSN,.CEUSN-CONTRIB,_FDSN-ALL,.GREG,_GSN,_GSN-BROADBAND,_REALTIME,.UNRESTRICTED">
+    <Latitude>32.371299</Latitude>
+    <Longitude>-64.696299</Longitude>
+    <Elevation>30.0</Elevation>
+    <Site>
+     <Name>Bermuda Institute of Ocean Sciences, St George&apos;s Bermuda</Name>
+    </Site>
+    <CreationDate>2002-07-10T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>257</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="BILL" startDate="1995-08-16T00:00:00.0000" iris:alternateNetworkCodes="_ARCTIC,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and GSRAS</Description>
+    <Latitude>68.0653</Latitude>
+    <Longitude>166.4531</Longitude>
+    <Elevation>320.0</Elevation>
+    <Site>
+     <Name>Bilibino, Russia</Name>
+    </Site>
+    <CreationDate>1995-08-16T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>137</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="BOCO" startDate="1994-06-06T00:00:00.0000" endDate="1996-08-22T00:00:00.0000" iris:alternateNetworkCodes="_FDSN-ALL,_GSN,_GSN-BROADBAND,.UNRESTRICTED">
+    <Description>(GSN) Global Seismograph Network (IRIS/USGS)</Description>
+    <Latitude>4.5869</Latitude>
+    <Longitude>-74.0432</Longitude>
+    <Elevation>3160.0</Elevation>
+    <Site>
+     <Name>Bogota, Colombia</Name>
+    </Site>
+    <CreationDate>1994-06-06T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>46</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="CASY" startDate="1996-02-19T00:00:00.0000" iris:alternateNetworkCodes="_ANTARCTICA,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and ANARE</Description>
+    <Latitude>-66.2792</Latitude>
+    <Longitude>110.5354</Longitude>
+    <Elevation>10.0</Elevation>
+    <Site>
+     <Name>Casey, Antarctica</Name>
+    </Site>
+    <CreationDate>1996-02-19T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>197</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="CCM" startDate="1989-07-28T00:00:00.0000" iris:alternateNetworkCodes="_ANSS-BB,_CEUSN,.CEUSN-CONTRIB,.EARTHSCOPE,_FDSN,_FDSN-ALL,.GREG,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED,_US-ALL,_US-REF,_US-TA">
+    <Description>(GSN) IRIS/USGS (IU), St Louis Univ., and ANSS</Description>
+    <Latitude>38.0557</Latitude>
+    <Longitude>-91.2446</Longitude>
+    <Elevation>222.0</Elevation>
+    <Site>
+     <Name>Cathedral Cave, Missouri, USA</Name>
+    </Site>
+    <CreationDate>1989-07-28T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>401</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="CHTO" startDate="1992-08-31T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,.UNRESTRICTED">
+    <Latitude>18.81401</Latitude>
+    <Longitude>98.94447</Longitude>
+    <Elevation>481.0</Elevation>
+    <Site>
+     <Name>Chiang Mai, Thailand</Name>
+    </Site>
+    <CreationDate>1992-08-31T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>485</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="COL" startDate="1991-03-04T00:00:00.0000" endDate="1996-05-11T00:00:00.0000" iris:alternateNetworkCodes="_ARCTIC,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) Global Seismograph Network (IRIS/USGS)</Description>
+    <Latitude>64.8993</Latitude>
+    <Longitude>-147.7954</Longitude>
+    <Elevation>320.0</Elevation>
+    <Site>
+     <Name>College Outpost, Alaska, USA</Name>
+    </Site>
+    <CreationDate>1991-03-04T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>13</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="COL" startDate="1997-08-22T00:00:00.0000" endDate="1997-10-30T00:00:00.0000" iris:alternateNetworkCodes="_ARCTIC,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,.UNRESTRICTED">
+    <Description>(GSN) Global Seismograph Network (IRIS/USGS)</Description>
+    <Latitude>64.8993</Latitude>
+    <Longitude>-147.7954</Longitude>
+    <Elevation>320.0</Elevation>
+    <Site>
+     <Name>College Outpost, Alaska, USA</Name>
+    </Site>
+    <CreationDate>1997-08-22T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>9</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="COLA" startDate="1996-06-14T00:00:00.0000" iris:alternateNetworkCodes="_ANSS-BB,_ARCTIC,.EARTHSCOPE,_FDSN,_FDSN-ALL,.GREG,_GSN,_GSN-BROADBAND,_REALTIME,.UNRESTRICTED,_US-ALL,_US-REF,_US-TA">
+    <Latitude>64.873566</Latitude>
+    <Longitude>-147.861772</Longitude>
+    <Elevation>200.0</Elevation>
+    <Site>
+     <Name>College Outpost, Alaska, USA</Name>
+    </Site>
+    <TotalNumberChannels>343</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="COR" startDate="1989-10-26T00:00:00.0000" iris:alternateNetworkCodes="_ANSS-BB,_CASCADIA,.EARTHSCOPE,_FDSN,_FDSN-ALL,.GREG,_GSN,_GSN-BROADBAND,_PACNW,_REALTIME,_STS-1,.UNRESTRICTED,_US-ALL,_US-REF">
+    <Description>(GSN) IRIS/USGS (IU), Oregon State Univ., and ANSS</Description>
+    <Latitude>44.5855</Latitude>
+    <Longitude>-123.3046</Longitude>
+    <Elevation>110.0</Elevation>
+    <Site>
+     <Name>Corvallis, Oregon, USA</Name>
+    </Site>
+    <CreationDate>1989-10-26T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>295</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="CTAO" startDate="1991-06-17T00:00:00.0000" endDate="2019-02-04T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and Geoscience Australia</Description>
+    <Latitude>-20.0882</Latitude>
+    <Longitude>146.2545</Longitude>
+    <Elevation>357.0</Elevation>
+    <Site>
+     <Name>Charters Towers, Australia</Name>
+     <Description>tunnel collapse in 2019</Description>
+    </Site>
+    <CreationDate>1991-06-17T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>213</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="CTAO" startDate="2019-05-17T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Latitude>-20.08765</Latitude>
+    <Longitude>146.24998</Longitude>
+    <Elevation>367.0</Elevation>
+    <Site>
+     <Name>Charters Towers, Australia</Name>
+    </Site>
+    <CreationDate>2019-05-17T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>83</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="DAV" startDate="1994-12-18T00:00:00.0000" endDate="2011-07-22T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED,.VOLCANO">
+    <Description>(GSN) IRIS/USGS (IU) and PHIVOLCS</Description>
+    <Latitude>7.0697</Latitude>
+    <Longitude>125.5791</Longitude>
+    <Elevation>150.0</Elevation>
+    <Site>
+     <Name>Davao, Philippines</Name>
+    </Site>
+    <CreationDate>1994-12-18T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>162</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="DAV" startDate="2011-07-27T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED,.VOLCANO">
+    <Description>(GSN) IRIS/USGS (IU) and PHIVOLCS</Description>
+    <Latitude>7.0697</Latitude>
+    <Longitude>125.5791</Longitude>
+    <Elevation>151.0</Elevation>
+    <Site>
+     <Name>Davao, Philippines</Name>
+    </Site>
+    <CreationDate>2011-07-27T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>44</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="DWPF" startDate="1998-08-02T00:00:00.0000" iris:alternateNetworkCodes="_ANSS-BB,_CARIBE-EWS,_CEUSN,.CEUSN-CONTRIB,.EARTHSCOPE,_FDSN,_FDSN-ALL,.GREG,_GSN,_GSN-BROADBAND,_REALTIME,.UNRESTRICTED,_US-ALL,_US-REF,_US-TA">
+    <Description>(GSN) IRIS/USGS (IU) and ANSS</Description>
+    <Latitude>28.1103</Latitude>
+    <Longitude>-81.4327</Longitude>
+    <Elevation>30.0</Elevation>
+    <Site>
+     <Name>Disney Wilderness Preserve, Florida, USA</Name>
+    </Site>
+    <CreationDate>1998-08-02T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>232</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="FUNA" startDate="2004-01-21T20:24:00.0000" iris:alternateNetworkCodes="_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU), NIED, Tuvalu Met Serv</Description>
+    <Latitude>-8.5259</Latitude>
+    <Longitude>179.1966</Longitude>
+    <Elevation>20.0</Elevation>
+    <Site>
+     <Name>Funafuti, Tuvalu</Name>
+    </Site>
+    <CreationDate>2004-01-21T20:24:00.0000</CreationDate>
+    <TotalNumberChannels>177</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="FURI" startDate="1997-09-01T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU), MEDNET, Addis Ababa Univ</Description>
+    <Latitude>8.8952</Latitude>
+    <Longitude>38.6798</Longitude>
+    <Elevation>2570.0</Elevation>
+    <Site>
+     <Name>Mt. Furi, Ethiopia</Name>
+    </Site>
+    <CreationDate>1997-09-01T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>163</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="GNI" startDate="1991-07-10T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and WSSP</Description>
+    <Latitude>40.148</Latitude>
+    <Longitude>44.741</Longitude>
+    <Elevation>1609.0</Elevation>
+    <Site>
+     <Name>Garni, Armenia</Name>
+    </Site>
+    <CreationDate>1991-07-10T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>220</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="GRFO" startDate="1994-01-26T00:00:00.0000" endDate="2013-11-20T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and GFZ</Description>
+    <Latitude>49.6909</Latitude>
+    <Longitude>11.2203</Longitude>
+    <Elevation>384.0</Elevation>
+    <Site>
+     <Name>Grafenberg, Germany</Name>
+    </Site>
+    <CreationDate>1994-01-26T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>45</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="GRFO" startDate="2015-01-19T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and GFZ</Description>
+    <Latitude>49.6909</Latitude>
+    <Longitude>11.2203</Longitude>
+    <Elevation>384.0</Elevation>
+    <Site>
+     <Name>Grafenberg, Germany</Name>
+    </Site>
+    <CreationDate>2015-01-19T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>42</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="GUMO" startDate="1991-06-09T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,.SPACIFIC,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU)</Description>
+    <Latitude>13.5893</Latitude>
+    <Longitude>144.8684</Longitude>
+    <Elevation>142.0</Elevation>
+    <Site>
+     <Name>Guam, Mariana Islands</Name>
+    </Site>
+    <CreationDate>1991-06-09T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>385</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="HKT" startDate="1995-07-11T00:00:00.0000" endDate="2018-01-26T16:50:00.0000" iris:alternateNetworkCodes="_ANSS-BB,_CARIBE-EWS,_CEUSN,.CEUSN-CONTRIB,.EARTHSCOPE,_FDSN,_FDSN-ALL,.GREG,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED,_US-ALL,_US-REF">
+    <Latitude>29.9618</Latitude>
+    <Longitude>-95.8384</Longitude>
+    <Elevation>56.0</Elevation>
+    <Site>
+     <Name>Hockley, Texas</Name>
+    </Site>
+    <CreationDate>1995-07-11T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>209</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="HKT" startDate="2018-01-26T16:50:00.0000" iris:alternateNetworkCodes="_ANSS-BB,_CARIBE-EWS,_CEUSN,.CEUSN-CONTRIB,.EARTHSCOPE,_FDSN,_FDSN-ALL,.GREG,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED,_US-ALL,_US-REF">
+    <Latitude>29.96478</Latitude>
+    <Longitude>-95.83812</Longitude>
+    <Elevation>56.0</Elevation>
+    <Site>
+     <Name>Hockley, Texas</Name>
+    </Site>
+    <CreationDate>2018-01-26T16:50:00.0000</CreationDate>
+    <TotalNumberChannels>83</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="HNR" startDate="1993-10-22T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,.SPACIFIC,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU), Solomon Is. Min Mines &amp; Ener</Description>
+    <Latitude>-9.4387</Latitude>
+    <Longitude>159.9475</Longitude>
+    <Elevation>100.0</Elevation>
+    <Site>
+     <Name>Honiara, Solomon Islands</Name>
+    </Site>
+    <CreationDate>1993-10-22T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>288</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="HRV" startDate="1988-01-01T00:00:00.0000" iris:alternateNetworkCodes="_ANSS-BB,_CEUSN,.CEUSN-CONTRIB,.EARTHSCOPE,_FDSN,_FDSN-ALL,.GREG,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED,_US-ALL,_US-REF,_US-TA">
+    <Description>(GSN) IRIS/USGS, Harvard University</Description>
+    <Latitude>42.5064</Latitude>
+    <Longitude>-71.5583</Longitude>
+    <Elevation>200.0</Elevation>
+    <Site>
+     <Name>Adam Dziewonski Observatory (Oak Ridge), Massachusetts, USA</Name>
+    </Site>
+    <CreationDate>1988-01-01T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>740</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="INCN" startDate="1995-07-20T00:00:00.0000" endDate="2012-10-16T00:00:00.0000" iris:alternateNetworkCodes="_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and Korea Met. Adminstration</Description>
+    <Latitude>37.4776</Latitude>
+    <Longitude>126.6239</Longitude>
+    <Elevation>80.0</Elevation>
+    <Site>
+     <Name>Inchon, Republic of Korea</Name>
+    </Site>
+    <CreationDate>1995-07-20T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>181</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="INCN" startDate="2013-11-21T00:00:00.0000" iris:alternateNetworkCodes="_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and Korea Met. Adminstration</Description>
+    <Latitude>37.47768</Latitude>
+    <Longitude>126.62436</Longitude>
+    <Elevation>55.0</Elevation>
+    <Site>
+     <Name>Inchon, Republic of Korea</Name>
+    </Site>
+    <CreationDate>2013-11-21T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>47</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="JOHN" startDate="1998-07-24T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_HAWAII,_REALTIME,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU)</Description>
+    <Latitude>16.7329</Latitude>
+    <Longitude>-169.5292</Longitude>
+    <Elevation>2.0</Elevation>
+    <Site>
+     <Name>Johnston Island, USA</Name>
+    </Site>
+    <CreationDate>1998-07-24T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>262</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="KBL" startDate="2006-11-09T00:00:00.0000" endDate="2024-01-09T00:00:00.0000" iris:alternateNetworkCodes="_FDSN-ALL,_GSN,_GSN-BROADBAND,.UNRESTRICTED">
+    <Description>(GSN affil.), USGS (IU), and AFTAC</Description>
+    <Latitude>34.5408</Latitude>
+    <Longitude>69.0432</Longitude>
+    <Elevation>1920.0</Elevation>
+    <Site>
+     <Name>Kabul, Afghanistan</Name>
+    </Site>
+    <CreationDate>2006-11-09T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>3</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="KBS" startDate="1994-11-05T00:00:00.0000" iris:alternateNetworkCodes="_ARCTIC,_FDSN,_FDSN-ALL,_GLISN,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU), GEOFON (GE), AWI, and UB</Description>
+    <Latitude>78.9154</Latitude>
+    <Longitude>11.9385</Longitude>
+    <Elevation>90.0</Elevation>
+    <Site>
+     <Name>Ny-Alesund, Spitzbergen, Norway</Name>
+    </Site>
+    <CreationDate>1994-11-05T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>203</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="KEV" startDate="1993-06-07T00:00:00.0000" iris:alternateNetworkCodes="_ARCTIC,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and Univ. Helsinki</Description>
+    <Latitude>69.7565</Latitude>
+    <Longitude>27.0035</Longitude>
+    <Elevation>100.0</Elevation>
+    <Site>
+     <Name>Kevo, Finland</Name>
+    </Site>
+    <CreationDate>1993-06-07T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>266</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="KIEV" startDate="1995-01-30T00:00:00.0000" endDate="2017-10-27T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and Nat. Acad. Sci. Ukraine</Description>
+    <Latitude>50.7012</Latitude>
+    <Longitude>29.2242</Longitude>
+    <Elevation>180.0</Elevation>
+    <Site>
+     <Name>Kiev, Ukraine</Name>
+    </Site>
+    <CreationDate>1995-01-30T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>140</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="KIEV" startDate="2017-11-07T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and Nat. Acad. Sci. Ukraine</Description>
+    <Latitude>50.7012</Latitude>
+    <Longitude>29.2242</Longitude>
+    <Elevation>180.0</Elevation>
+    <Site>
+     <Name>Kiev, Ukraine</Name>
+    </Site>
+    <CreationDate>2017-11-07T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>41</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="KIP" startDate="1988-08-15T00:00:00.0000" iris:alternateNetworkCodes="_ANSS-BB,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_HAWAII,.SPACIFIC,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU), GEOSCOPE (G), and NOAA</Description>
+    <Latitude>21.42</Latitude>
+    <Longitude>-158.0112</Longitude>
+    <Elevation>110.0</Elevation>
+    <Site>
+     <Name>Kipapa, Hawaii, USA</Name>
+    </Site>
+    <CreationDate>1988-08-15T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>437</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="KMBO" startDate="1995-09-17T00:00:00.0000" iris:alternateNetworkCodes="_CARIBE-EWS,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU), GEOFON (GE), &amp; Univ. Nairobi</Description>
+    <Latitude>-1.1271</Latitude>
+    <Longitude>37.2525</Longitude>
+    <Elevation>1950.0</Elevation>
+    <Site>
+     <Name>Kilima Mbogo, Kenya</Name>
+    </Site>
+    <CreationDate>1995-09-17T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>266</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="KNTN" startDate="2007-12-04T00:00:00.0000" endDate="2016-08-17T00:00:00.0000" iris:alternateNetworkCodes="_FDSN-ALL,_GSN,_GSN-BROADBAND,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU), NIED, Kiribati Weather Serv</Description>
+    <Latitude>-2.7744</Latitude>
+    <Longitude>-171.7186</Longitude>
+    <Elevation>20.0</Elevation>
+    <Site>
+     <Name>Kanton, Kiritibati</Name>
+    </Site>
+    <CreationDate>2007-12-04T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>76</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="KONO" startDate="1991-06-20T00:00:00.0000" endDate="2009-09-12T11:42:58.0000" iris:alternateNetworkCodes="_ARCTIC,_CARIBE-EWS,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and Univ. Bergen</Description>
+    <Latitude>59.6491</Latitude>
+    <Longitude>9.5982</Longitude>
+    <Elevation>216.0</Elevation>
+    <Site>
+     <Name>Kongsberg, Norway</Name>
+    </Site>
+    <CreationDate>1991-06-20T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>134</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="KONO" startDate="2009-09-12T15:02:42.0000" endDate="2022-10-31T10:00:00.0000" iris:alternateNetworkCodes="_ARCTIC,_CARIBE-EWS,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and Univ. Bergen</Description>
+    <Latitude>59.6491</Latitude>
+    <Longitude>9.5982</Longitude>
+    <Elevation>216.0</Elevation>
+    <Site>
+     <Name>Kongsberg, Norway</Name>
+    </Site>
+    <CreationDate>2009-09-12T15:02:42.0000</CreationDate>
+    <TotalNumberChannels>82</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="KONO" startDate="2022-10-31T10:00:00.0000" iris:alternateNetworkCodes="_ARCTIC,_CARIBE-EWS,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and Univ. Bergen</Description>
+    <Latitude>59.6521</Latitude>
+    <Longitude>9.5946</Longitude>
+    <Elevation>558.0</Elevation>
+    <Site>
+     <Name>Kongsberg, Norway</Name>
+    </Site>
+    <CreationDate>2022-10-31T10:00:00.0000</CreationDate>
+    <TotalNumberChannels>41</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="KOWA" startDate="1998-03-08T00:00:00.0000" endDate="2001-05-20T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and CNRST Mali</Description>
+    <Latitude>14.4967</Latitude>
+    <Longitude>-4.014</Longitude>
+    <Elevation>321.0</Elevation>
+    <Site>
+     <Name>Kowa, Mali</Name>
+    </Site>
+    <CreationDate>1998-03-08T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>53</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="KOWA" startDate="2011-05-27T00:00:00.0000" endDate="2017-10-26T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and CNRST Mali</Description>
+    <Latitude>14.4967</Latitude>
+    <Longitude>-4.014</Longitude>
+    <Elevation>321.0</Elevation>
+    <Site>
+     <Name>Kowa, Mali</Name>
+    </Site>
+    <CreationDate>2011-05-27T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>80</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="LCO" startDate="1998-12-20T00:00:00.0000" endDate="2014-08-04T00:00:00.0000" iris:alternateNetworkCodes="_CARIBE-EWS,_FDSN-ALL,_GSN,_GSN-BROADBAND,_LACSN,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU),CIW,Fund Andes,Las Camp. Obs.</Description>
+    <Latitude>-29.011</Latitude>
+    <Longitude>-70.7004</Longitude>
+    <Elevation>2300.0</Elevation>
+    <Site>
+     <Name>Las Campanas Astronomical Observatory, Chile</Name>
+    </Site>
+    <CreationDate>1998-12-20T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>76</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="LCO" startDate="2014-08-04T00:00:00.0000" iris:alternateNetworkCodes="_CARIBE-EWS,_FDSN-ALL,_GSN,_GSN-BROADBAND,_LACSN,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU),CIW,Fund Andes,Las Camp. Obs.</Description>
+    <Latitude>-29.011</Latitude>
+    <Longitude>-70.7005</Longitude>
+    <Elevation>2274.0</Elevation>
+    <Site>
+     <Name>Las Campanas Astronomical Observatory, Chile</Name>
+    </Site>
+    <CreationDate>2014-08-04T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>50</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="LSZ" startDate="1994-08-05T00:00:00.0000" iris:alternateNetworkCodes="_CARIBE-EWS,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and Zambia Geological Survey</Description>
+    <Latitude>-15.2779</Latitude>
+    <Longitude>28.1882</Longitude>
+    <Elevation>1200.0</Elevation>
+    <Site>
+     <Name>Lusaka, Zambia</Name>
+    </Site>
+    <CreationDate>1994-08-05T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>256</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="LVC" startDate="1996-12-02T00:00:00.0000" endDate="2009-04-09T06:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU), GEOFON (GE), and U of Chile</Description>
+    <Latitude>-22.6127</Latitude>
+    <Longitude>-68.9111</Longitude>
+    <Elevation>2960.0</Elevation>
+    <Site>
+     <Name>Limon Verde, Chile</Name>
+    </Site>
+    <CreationDate>1996-12-02T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>72</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="LVC" startDate="2009-04-10T00:00:00.0000" endDate="2018-11-10T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_LACSN,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU), GEOFON (GE), and U of Chile</Description>
+    <Latitude>-22.6127</Latitude>
+    <Longitude>-68.9111</Longitude>
+    <Elevation>2960.0</Elevation>
+    <Site>
+     <Name>Limon Verde, Chile</Name>
+    </Site>
+    <CreationDate>2009-04-10T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>83</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="MA2" startDate="1993-09-17T00:00:00.0000" endDate="2007-08-06T00:00:00.0000" iris:alternateNetworkCodes="_ARCTIC,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and GSRAS</Description>
+    <Latitude>59.5756</Latitude>
+    <Longitude>150.77</Longitude>
+    <Elevation>339.0</Elevation>
+    <Site>
+     <Name>Magadan, Russia</Name>
+    </Site>
+    <CreationDate>1993-09-17T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>128</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="MA2" startDate="2010-07-20T00:00:00.0000" iris:alternateNetworkCodes="_ARCTIC,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and GSRAS</Description>
+    <Latitude>59.5756</Latitude>
+    <Longitude>150.77</Longitude>
+    <Elevation>337.0</Elevation>
+    <Site>
+     <Name>Magadan, Russia</Name>
+    </Site>
+    <CreationDate>2010-07-20T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>37</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="MACI" startDate="2008-08-01T00:00:00.0000" iris:alternateNetworkCodes="_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and IGN</Description>
+    <Latitude>28.2502</Latitude>
+    <Longitude>-16.508199</Longitude>
+    <Elevation>1674.0</Elevation>
+    <Site>
+     <Name>Morro de la Arena, Canary Islands</Name>
+    </Site>
+    <CreationDate>2008-08-01T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>65</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="MAJO" startDate="1990-08-18T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and JMA</Description>
+    <Latitude>36.54567</Latitude>
+    <Longitude>138.20406</Longitude>
+    <Elevation>405.0</Elevation>
+    <Site>
+     <Name>Matsushiro, Japan</Name>
+    </Site>
+    <CreationDate>1990-08-18T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>326</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="MAKZ" startDate="1996-09-14T00:00:00.0000" endDate="2004-03-18T00:00:00.0000" iris:alternateNetworkCodes="_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and NNC Kazakhstan</Description>
+    <Latitude>46.808</Latitude>
+    <Longitude>81.977</Longitude>
+    <Elevation>600.0</Elevation>
+    <Site>
+     <Name>Makanchi, Kazakhstan</Name>
+    </Site>
+    <CreationDate>1996-09-14T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>71</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="MAKZ" startDate="2010-09-10T00:00:00.0000" iris:alternateNetworkCodes="_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and NNC Kazakhstan</Description>
+    <Latitude>46.808</Latitude>
+    <Longitude>81.977</Longitude>
+    <Elevation>600.0</Elevation>
+    <Site>
+     <Name>Makanchi, Kazakhstan</Name>
+    </Site>
+    <CreationDate>2010-09-10T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>70</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="MBWA" startDate="2001-08-25T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and Geoscience Australia</Description>
+    <Latitude>-21.159</Latitude>
+    <Longitude>119.7313</Longitude>
+    <Elevation>190.0</Elevation>
+    <Site>
+     <Name>Marble Bar, Western Australia</Name>
+    </Site>
+    <CreationDate>2001-08-25T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>332</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="MIDW" startDate="1999-10-23T00:00:00.0000" iris:alternateNetworkCodes="_FDSN-ALL,_GSN,_GSN-BROADBAND,_HAWAII,_REALTIME,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and NIED</Description>
+    <Latitude>28.2154</Latitude>
+    <Longitude>-177.3697</Longitude>
+    <Elevation>9.0</Elevation>
+    <Site>
+     <Name>Midway Island, USA</Name>
+    </Site>
+    <CreationDate>1999-10-23T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>138</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="MSKU" startDate="1999-02-27T00:00:00.0000" endDate="2010-06-16T00:00:00.0000" iris:alternateNetworkCodes="_FDSN-ALL,_GSN,_GSN-BROADBAND,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and USTM</Description>
+    <Latitude>-1.6557</Latitude>
+    <Longitude>13.6116</Longitude>
+    <Elevation>312.0</Elevation>
+    <Site>
+     <Name>Masuku, Gabon</Name>
+    </Site>
+    <CreationDate>1999-02-27T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>79</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="NAI" startDate="1995-01-05T00:00:00.0000" endDate="1995-09-18T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) Global Seismograph Network (IRIS/USGS)</Description>
+    <Latitude>-1.2739</Latitude>
+    <Longitude>36.8037</Longitude>
+    <Elevation>1692.0</Elevation>
+    <Site>
+     <Name>Nairobi, Kenya</Name>
+    </Site>
+    <CreationDate>1995-01-05T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>26</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="NWAO" startDate="1991-11-25T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and Geoscience Australia</Description>
+    <Latitude>-32.9277</Latitude>
+    <Longitude>117.239</Longitude>
+    <Elevation>380.0</Elevation>
+    <Site>
+     <Name>Narrogin, Australia</Name>
+    </Site>
+    <CreationDate>1991-11-25T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>277</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="OTAV" startDate="2000-09-07T00:00:00.0000" iris:alternateNetworkCodes="_CARIBE-EWS,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_LACSN,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Latitude>0.2376</Latitude>
+    <Longitude>-78.45076</Longitude>
+    <Elevation>3491.0</Elevation>
+    <Site>
+     <Name>Otavalo, Ecuador</Name>
+    </Site>
+    <TotalNumberChannels>260</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="PAB" startDate="1992-10-20T00:00:00.0000" endDate="2009-08-13T19:00:00.0000" iris:alternateNetworkCodes="_CARIBE-EWS,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and IGN</Description>
+    <Latitude>39.5446</Latitude>
+    <Longitude>-4.3499</Longitude>
+    <Elevation>950.0</Elevation>
+    <Site>
+     <Name>San Pablo, Spain</Name>
+    </Site>
+    <CreationDate>1992-10-20T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>75</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="PAB" startDate="2009-08-14T00:00:00.0000" iris:alternateNetworkCodes="_CARIBE-EWS,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and IGN</Description>
+    <Latitude>39.5446</Latitude>
+    <Longitude>-4.3499</Longitude>
+    <Elevation>950.0</Elevation>
+    <Site>
+     <Name>San Pablo, Spain</Name>
+    </Site>
+    <CreationDate>2009-08-14T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>147</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="PAYG" startDate="1998-06-19T00:00:00.0000" iris:alternateNetworkCodes="_CARIBE-EWS,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_LACSN,.UNRESTRICTED,.VOLCANO">
+    <Description>(GSN) IRIS/USGS (IU), ECCD, and EPN</Description>
+    <Latitude>-0.6742</Latitude>
+    <Longitude>-90.2861</Longitude>
+    <Elevation>270.0</Elevation>
+    <Site>
+     <Name>Puerto Ayora, Galapagos Islands</Name>
+    </Site>
+    <CreationDate>1998-06-19T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>368</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="PET" startDate="1993-08-28T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) Global Seismograph Network (IRIS/USGS)</Description>
+    <Latitude>53.0233</Latitude>
+    <Longitude>158.6499</Longitude>
+    <Elevation>110.0</Elevation>
+    <Site>
+     <Name>Petropavlovsk, Russia</Name>
+    </Site>
+    <CreationDate>1993-08-28T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>145</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="PMG" startDate="1993-09-10T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,.SPACIFIC,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU),GEOFON(GE)Poseidon,PM Geo Obs</Description>
+    <Latitude>-9.4047</Latitude>
+    <Longitude>147.1597</Longitude>
+    <Elevation>90.0</Elevation>
+    <Site>
+     <Name>Port Moresby, New Guinea</Name>
+    </Site>
+    <CreationDate>1993-09-10T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>264</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="PMSA" startDate="1993-03-03T00:00:00.0000" iris:alternateNetworkCodes="_ANTARCTICA,_CARIBE-EWS,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and NSF-OPP</Description>
+    <Latitude>-64.7744</Latitude>
+    <Longitude>-64.0489</Longitude>
+    <Elevation>10.0</Elevation>
+    <Site>
+     <Name>Palmer Station, Antarctica</Name>
+    </Site>
+    <CreationDate>1993-03-03T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>111</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="POHA" startDate="1999-11-13T00:00:00.0000" iris:alternateNetworkCodes="_ANSS-BB,_CARIBE-EWS,_FDSN-ALL,_GSN,_GSN-BROADBAND,_HAWAII,_REALTIME,.SPACIFIC,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and NIED</Description>
+    <Latitude>19.7573</Latitude>
+    <Longitude>-155.5326</Longitude>
+    <Elevation>1990.0</Elevation>
+    <Site>
+     <Name>Pohakuloa, Hawaii, USA</Name>
+    </Site>
+    <CreationDate>1999-11-13T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>228</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="PTCN" startDate="1996-12-29T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,.SPACIFIC,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU), NIED, and British Geo. Surv.</Description>
+    <Latitude>-25.0713</Latitude>
+    <Longitude>-130.0953</Longitude>
+    <Elevation>220.0</Elevation>
+    <Site>
+     <Name>Pitcairn Island, South Pacific</Name>
+    </Site>
+    <CreationDate>1996-12-29T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>113</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="PTGA" startDate="1995-11-15T00:00:00.0000" endDate="2015-11-27T00:00:00.0000" iris:alternateNetworkCodes="_CARIBE-EWS,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_LACSN,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and Univ. of Brasilia</Description>
+    <Latitude>-0.7308</Latitude>
+    <Longitude>-59.9666</Longitude>
+    <Elevation>237.0</Elevation>
+    <Site>
+     <Name>Pitinga, Brazil</Name>
+    </Site>
+    <CreationDate>1995-11-15T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>120</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="QSPA" startDate="2002-12-29T00:00:00.0000" iris:alternateNetworkCodes="_ANTARCTICA,_FDSN-ALL,_GSN,_GSN-BROADBAND,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and NSF-OPP</Description>
+    <Latitude>-89.9289</Latitude>
+    <Longitude>144.4382</Longitude>
+    <Elevation>2850.0</Elevation>
+    <Site>
+     <Name>South Pole Remote Earth Science Observatory (Quiet Zone)</Name>
+    </Site>
+    <TotalNumberChannels>337</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="RAIO" startDate="1995-08-30T00:00:00.0000" endDate="1997-05-08T00:00:00.0000" iris:alternateNetworkCodes="_FDSN-ALL,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and Oregon State Univ.</Description>
+    <Latitude>46.0403</Latitude>
+    <Longitude>-122.8851</Longitude>
+    <Elevation>1.0</Elevation>
+    <Site>
+     <Name>Rainier, Oregon, USA</Name>
+    </Site>
+    <CreationDate>1995-08-30T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>20</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="RAIO" startDate="1997-05-08T00:00:00.0000" endDate="1999-01-04T00:00:00.0000" iris:alternateNetworkCodes="_FDSN-ALL,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and Oregon State Univ.</Description>
+    <Latitude>46.0403</Latitude>
+    <Longitude>-122.8851</Longitude>
+    <Elevation>11.0</Elevation>
+    <Site>
+     <Name>Rainier, Oregon, USA</Name>
+    </Site>
+    <CreationDate>1997-05-08T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>12</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="RAO" startDate="2004-07-18T00:00:00.0000" iris:alternateNetworkCodes="_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,.SPACIFIC,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU), NIED, and GNS Science</Description>
+    <Latitude>-29.245</Latitude>
+    <Longitude>-177.929</Longitude>
+    <Elevation>60.0</Elevation>
+    <Site>
+     <Name>Raoul, Kermadec Islands</Name>
+    </Site>
+    <CreationDate>2004-07-18T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>250</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="RAR" startDate="1992-03-07T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,.SPACIFIC,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and GNS Science</Description>
+    <Latitude>-21.2125</Latitude>
+    <Longitude>-159.7733</Longitude>
+    <Elevation>28.0</Elevation>
+    <Site>
+     <Name>Rarotonga, Cook Islands</Name>
+    </Site>
+    <CreationDate>1992-03-07T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>210</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="RCBR" startDate="1999-03-01T00:00:00.0000" endDate="2009-07-28T17:00:00.0000" iris:alternateNetworkCodes="_CARIBE-EWS,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and UFRN</Description>
+    <Latitude>-5.8274</Latitude>
+    <Longitude>-35.9014</Longitude>
+    <Elevation>400.0</Elevation>
+    <Site>
+     <Name>Riachuelo, Brazil</Name>
+    </Site>
+    <CreationDate>1999-03-01T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>93</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="RCBR" startDate="2009-07-29T00:00:00.0000" iris:alternateNetworkCodes="_CARIBE-EWS,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_LACSN,_REALTIME,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and UFRN</Description>
+    <Latitude>-5.8274</Latitude>
+    <Longitude>-35.9014</Longitude>
+    <Elevation>400.0</Elevation>
+    <Site>
+     <Name>Riachuelo, Brazil</Name>
+    </Site>
+    <CreationDate>2009-07-29T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>90</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="RSSD" startDate="1999-09-24T00:00:00.0000" endDate="2009-09-08T20:00:00.0000" iris:alternateNetworkCodes="_ANSS-BB,.CEUSN-CONTRIB,.EARTHSCOPE,_FDSN,_FDSN-ALL,.GREG,_GSN,_GSN-BROADBAND,_REALTIME,.UNRESTRICTED,_US-ALL,_US-REF,_US-TA">
+    <Description>(GSN) IRIS/USGS (IU) and ANSS</Description>
+    <Latitude>44.1212</Latitude>
+    <Longitude>-104.0359</Longitude>
+    <Elevation>2090.0</Elevation>
+    <Site>
+     <Name>Black Hills, South Dakota, USA</Name>
+    </Site>
+    <CreationDate>1999-09-24T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>72</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="RSSD" startDate="2009-09-09T00:00:00.0000" iris:alternateNetworkCodes="_ANSS-BB,_CEUSN,.CEUSN-CONTRIB,.EARTHSCOPE,_FDSN,_FDSN-ALL,.GREG,_GSN,_GSN-BROADBAND,_REALTIME,.UNRESTRICTED,_US-ALL,_US-REF,_US-TA">
+    <Description>(GSN) IRIS/USGS (IU) and ANSS</Description>
+    <Latitude>44.1212</Latitude>
+    <Longitude>-104.0359</Longitude>
+    <Elevation>2090.0</Elevation>
+    <Site>
+     <Name>Black Hills, South Dakota, USA</Name>
+    </Site>
+    <CreationDate>2009-09-09T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>131</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="SAML" startDate="2003-05-05T00:00:00.0000" iris:alternateNetworkCodes="_CARIBE-EWS,_FDSN-ALL,_GSN,_GSN-BROADBAND,_LACSN,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and Univ. of Brasilia</Description>
+    <Latitude>-8.9489</Latitude>
+    <Longitude>-63.1831</Longitude>
+    <Elevation>120.0</Elevation>
+    <Site>
+     <Name>Samuel, Brazil</Name>
+    </Site>
+    <CreationDate>2003-05-05T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>200</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="SBA" startDate="1998-10-28T00:00:00.0000" iris:alternateNetworkCodes="_ANTARCTICA,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU), NSF-OPP, and GNS Science</Description>
+    <Latitude>-77.8492</Latitude>
+    <Longitude>166.7572</Longitude>
+    <Elevation>50.0</Elevation>
+    <Site>
+     <Name>Scott Base, Antarctica</Name>
+    </Site>
+    <CreationDate>1998-10-28T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>72</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="SDV" startDate="1994-08-19T00:00:00.0000" iris:alternateNetworkCodes="_CARIBE-EWS,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_LACSN,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and FUNVISIS</Description>
+    <Latitude>8.8839</Latitude>
+    <Longitude>-70.634</Longitude>
+    <Elevation>1620.0</Elevation>
+    <Site>
+     <Name>Santo Domingo, Venezuela</Name>
+    </Site>
+    <CreationDate>1994-08-19T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>338</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="SEO" startDate="1994-11-26T00:00:00.0000" endDate="1995-07-04T00:00:00.0000" iris:alternateNetworkCodes="_FDSN-ALL,_GSN,_GSN-BROADBAND,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and Korea Met. Adminstration</Description>
+    <Latitude>37.5667</Latitude>
+    <Longitude>126.9667</Longitude>
+    <Elevation>86.0</Elevation>
+    <Site>
+     <Name>Seoul, South Korea</Name>
+    </Site>
+    <CreationDate>1994-11-26T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>6</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="SFJ" startDate="1996-03-21T00:00:00.0000" endDate="2005-01-31T16:00:00.0000" iris:alternateNetworkCodes="_ARCTIC,_FDSN,_FDSN-ALL,_GLISN,_GSN,_GSN-BROADBAND,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS, GEOFON</Description>
+    <Latitude>66.9967</Latitude>
+    <Longitude>-50.6156</Longitude>
+    <Elevation>365.0</Elevation>
+    <Site>
+     <Name>Sondre Stromfjord, Greenland</Name>
+    </Site>
+    <CreationDate>1996-03-21T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>57</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="SFJD" startDate="2005-01-31T16:00:00.0000" iris:alternateNetworkCodes="_ARCTIC,_CARIBE-EWS,_FDSN,_FDSN-ALL,_GLISN,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU), GEOFON (GE), and GEUS</Description>
+    <Latitude>66.9961</Latitude>
+    <Longitude>-50.62076</Longitude>
+    <Elevation>330.0</Elevation>
+    <Site>
+     <Name>Sondre Stromfjord, Greenland</Name>
+    </Site>
+    <CreationDate>2005-01-31T16:00:00.0000</CreationDate>
+    <TotalNumberChannels>140</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="SJG" startDate="1993-05-26T00:00:00.0000" iris:alternateNetworkCodes="_CARIBE-EWS,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_LACSN,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU)</Description>
+    <Latitude>18.1091</Latitude>
+    <Longitude>-66.15</Longitude>
+    <Elevation>420.0</Elevation>
+    <Site>
+     <Name>San Juan, Puerto Rico</Name>
+    </Site>
+    <CreationDate>1993-05-26T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>213</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="SLBS" startDate="2008-12-15T00:00:00.0000" iris:alternateNetworkCodes="_CARIBE-EWS,_FDSN-ALL,_GSN,_GSN-BROADBAND,_LACSN,_REALTIME,.SPACIFIC,.UNRESTRICTED">
+    <Latitude>23.6858</Latitude>
+    <Longitude>-109.9443</Longitude>
+    <Elevation>825.0</Elevation>
+    <Site>
+     <Name>Sierra la Laguna Baja California Sur, Mexico</Name>
+    </Site>
+    <CreationDate>2008-12-15T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>239</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="SNZO" startDate="1992-04-07T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and GNS Science</Description>
+    <Latitude>-41.3087</Latitude>
+    <Longitude>174.7043</Longitude>
+    <Elevation>120.0</Elevation>
+    <Site>
+     <Name>South Karori, New Zealand</Name>
+    </Site>
+    <CreationDate>1992-04-07T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>218</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="SPA" startDate="1991-12-18T00:00:00.0000" endDate="1996-12-09T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) Global Seismograph Network (IRIS/USGS)</Description>
+    <Latitude>-89.9954</Latitude>
+    <Longitude>115</Longitude>
+    <Elevation>2927.0</Elevation>
+    <Site>
+     <Name>South Pole, Antarctica</Name>
+    </Site>
+    <CreationDate>1991-12-18T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>16</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="SPA" startDate="1996-12-09T00:00:00.0000" endDate="2004-01-08T00:00:00.0000" iris:alternateNetworkCodes="_ANTARCTICA,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) Global Seismograph Network (IRIS/USGS)</Description>
+    <Latitude>-90</Latitude>
+    <Longitude>0</Longitude>
+    <Elevation>2927.0</Elevation>
+    <Site>
+     <Name>South Pole, Antarctica</Name>
+    </Site>
+    <CreationDate>1996-12-09T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>151</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="SSPA" startDate="1994-12-01T00:00:00.0000" iris:alternateNetworkCodes="_ANSS-BB,_CARIBE-EWS,_CEUSN,.CEUSN-CONTRIB,.EARTHSCOPE,_FDSN,_FDSN-ALL,.GREG,_GSN,_GSN-BROADBAND,_REALTIME,.UNRESTRICTED,_US-ALL,_US-REF,_US-TA">
+    <Description>(GSN) IRIS/USGS (IU), Penn. State Univ., and ANSS</Description>
+    <Latitude>40.6358</Latitude>
+    <Longitude>-77.8876</Longitude>
+    <Elevation>270.0</Elevation>
+    <Site>
+     <Name>Standing Stone, Pennsylvania</Name>
+    </Site>
+    <CreationDate>1994-12-01T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>321</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="TARA" startDate="2007-01-01T00:00:00.0000" endDate="2009-11-12T20:11:34.0000" iris:alternateNetworkCodes="_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU),NIED, Kiribati Weather Serv</Description>
+    <Latitude>1.3549</Latitude>
+    <Longitude>172.9229</Longitude>
+    <Elevation>20.0</Elevation>
+    <Site>
+     <Name>Tarawa Island, Republic of Kiribati</Name>
+    </Site>
+    <CreationDate>2007-01-01T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>47</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="TARA" startDate="2009-11-13T00:10:27.0000" iris:alternateNetworkCodes="_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU),NIED, Kiribati Weather Serv</Description>
+    <Latitude>1.3549</Latitude>
+    <Longitude>172.9229</Longitude>
+    <Elevation>20.0</Elevation>
+    <Site>
+     <Name>Tarawa Island, Republic of Kiribati</Name>
+    </Site>
+    <CreationDate>2009-11-13T00:10:27.0000</CreationDate>
+    <TotalNumberChannels>151</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="TATO" startDate="1992-09-26T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,.UNRESTRICTED">
+    <Latitude>24.9735</Latitude>
+    <Longitude>121.4971</Longitude>
+    <Elevation>160.0</Elevation>
+    <Site>
+     <Name>Taipei, Taiwan</Name>
+    </Site>
+    <CreationDate>1992-09-26T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>350</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="TBT" startDate="1993-03-17T00:00:00.0000" endDate="1996-08-22T00:00:00.0000" iris:alternateNetworkCodes="_FDSN-ALL,_GSN,_GSN-BROADBAND,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and IGN</Description>
+    <Latitude>28.6794</Latitude>
+    <Longitude>-17.9145</Longitude>
+    <Elevation>180.0</Elevation>
+    <Site>
+     <Name>Taburiente, Canary Islands, Spain</Name>
+    </Site>
+    <CreationDate>1993-03-17T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>16</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="TEIG" startDate="1996-11-01T00:00:00.0000" iris:alternateNetworkCodes="_CARIBE-EWS,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_LACSN,_REALTIME,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and UNAM</Description>
+    <Latitude>20.22624</Latitude>
+    <Longitude>-88.27633</Longitude>
+    <Elevation>32.0</Elevation>
+    <Site>
+     <Name>Tepich, Yucatan, Mexico</Name>
+    </Site>
+    <CreationDate>1996-11-01T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>247</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="TIXI" startDate="1995-08-15T00:00:00.0000" iris:alternateNetworkCodes="_ARCTIC,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and GSRAS</Description>
+    <Latitude>71.6341</Latitude>
+    <Longitude>128.8667</Longitude>
+    <Elevation>40.0</Elevation>
+    <Site>
+     <Name>Tiksi, Russia</Name>
+    </Site>
+    <CreationDate>1995-08-15T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>232</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="TOL" startDate="1991-08-09T00:00:00.0000" endDate="1992-10-01T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and IGN</Description>
+    <Latitude>39.8814</Latitude>
+    <Longitude>-4.048499</Longitude>
+    <Elevation>480.0</Elevation>
+    <Site>
+     <Name>Toledo, Spain</Name>
+    </Site>
+    <CreationDate>1991-08-09T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>12</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="TRIS" startDate="2004-03-03T00:00:00.0000" iris:alternateNetworkCodes="_CARIBE-EWS,_FDSN-ALL,_GSN,_GSN-BROADBAND,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU), GEOSCOPE (G), and BGS</Description>
+    <Latitude>-37.0681</Latitude>
+    <Longitude>-12.3152</Longitude>
+    <Elevation>60.0</Elevation>
+    <Site>
+     <Name>Tristan da Cunha</Name>
+    </Site>
+    <CreationDate>2004-03-03T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>65</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="TRQA" startDate="2000-10-28T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_LACSN,.UNRESTRICTED">
+    <Latitude>-38.0568</Latitude>
+    <Longitude>-61.9787</Longitude>
+    <Elevation>540.0</Elevation>
+    <Site>
+     <Name>Tornquist, Argentina</Name>
+    </Site>
+    <CreationDate>2000-10-28T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>171</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="TSUM" startDate="1994-08-19T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and Geological Survey Namibia</Description>
+    <Latitude>-19.20227</Latitude>
+    <Longitude>17.58376</Longitude>
+    <Elevation>1229.0</Elevation>
+    <Site>
+     <Name>Tsumeb, Namibia</Name>
+    </Site>
+    <CreationDate>1994-08-19T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>327</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="TUC" startDate="1992-06-13T00:00:00.0000" iris:alternateNetworkCodes="_ANSS-BB,_CARIBE-EWS,.EARTHSCOPE,_FDSN,_FDSN-ALL,.GREG,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED,_US-ALL,_US-REF,_US-TA">
+    <Description>(GSN) IRIS/USGS (IU), Univ. of Arizona, and ANSS</Description>
+    <Latitude>32.3098</Latitude>
+    <Longitude>-110.7847</Longitude>
+    <Elevation>910.0</Elevation>
+    <Site>
+     <Name>Tucson, Arizona</Name>
+    </Site>
+    <CreationDate>1992-06-13T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>592</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="ULN" startDate="1994-10-31T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and Mongolia Acad. of Science</Description>
+    <Latitude>47.8651</Latitude>
+    <Longitude>107.0532</Longitude>
+    <Elevation>1610.0</Elevation>
+    <Site>
+     <Name>Ulaanbaatar, Mongolia</Name>
+    </Site>
+    <CreationDate>1994-10-31T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>175</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="WAKE" startDate="1997-05-06T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,.SPACIFIC,.UNRESTRICTED,.VOLCANO">
+    <Description>(GSN) IRIS/USGS (IU)</Description>
+    <Latitude>19.2834</Latitude>
+    <Longitude>166.652</Longitude>
+    <Elevation>8.0</Elevation>
+    <Site>
+     <Name>Wake Island</Name>
+    </Site>
+    <CreationDate>1997-05-06T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>416</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="WCI" startDate="1997-07-17T00:00:00.0000" iris:alternateNetworkCodes="_ANSS-BB,_CEUSN,.CEUSN-CONTRIB,.EARTHSCOPE,_FDSN-ALL,.GREG,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED,_US-ALL,_US-REF,_US-TA">
+    <Description>(GSN) IRIS/USGS (IU), St Louis Univ., and ANSS</Description>
+    <Latitude>38.2289</Latitude>
+    <Longitude>-86.2939</Longitude>
+    <Elevation>210.0</Elevation>
+    <Site>
+     <Name>Wyandotte Cave, Indiana, USA</Name>
+    </Site>
+    <CreationDate>1997-07-17T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>202</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="WVT" startDate="1997-04-16T00:00:00.0000" iris:alternateNetworkCodes="_ANSS-BB,_CARIBE-EWS,_CEUSN,.CEUSN-CONTRIB,.EARTHSCOPE,_FDSN-ALL,.GREG,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED,_US-ALL,_US-REF,_US-TA">
+    <Description>(GSN) IRIS/USGS (IU), St Louis Univ., and ANSS</Description>
+    <Latitude>36.1297</Latitude>
+    <Longitude>-87.83</Longitude>
+    <Elevation>170.0</Elevation>
+    <Site>
+     <Name>Waverly, Tennessee, USA</Name>
+    </Site>
+    <CreationDate>1997-04-16T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>191</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="XMAS" startDate="1997-08-22T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_HAWAII,_REALTIME,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU), NIED, Kiribati Weather Serv</Description>
+    <Latitude>2.0448</Latitude>
+    <Longitude>-157.4457</Longitude>
+    <Elevation>20.0</Elevation>
+    <Site>
+     <Name>Kiritimati Island, Republic of Kiribati</Name>
+    </Site>
+    <CreationDate>1997-08-22T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>166</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="YAK" startDate="1993-08-31T00:00:00.0000" iris:alternateNetworkCodes="_ARCTIC,_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU) and GSRAS</Description>
+    <Latitude>62.031</Latitude>
+    <Longitude>129.6805</Longitude>
+    <Elevation>110.0</Elevation>
+    <Site>
+     <Name>Yakutsk, Russia</Name>
+    </Site>
+    <CreationDate>1993-08-31T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>116</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+   <Station code="YSS" startDate="1992-05-31T00:00:00.0000" iris:alternateNetworkCodes="_FDSN,_FDSN-ALL,_GSN,_GSN-BROADBAND,_REALTIME,_STS-1,.UNRESTRICTED">
+    <Description>(GSN) IRIS/USGS (IU), Pacific 21, and GSRAS</Description>
+    <Latitude>46.9587</Latitude>
+    <Longitude>142.7604</Longitude>
+    <Elevation>150.0</Elevation>
+    <Site>
+     <Name>Yuzhno Sakhalinsk, Russia</Name>
+    </Site>
+    <CreationDate>1992-05-31T00:00:00.0000</CreationDate>
+    <TotalNumberChannels>177</TotalNumberChannels>
+    <SelectedNumberChannels>0</SelectedNumberChannels>
+   </Station>
+  </Network>
+ </FDSNStationXML>

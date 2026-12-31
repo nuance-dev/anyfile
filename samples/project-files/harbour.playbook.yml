@@ -1,0 +1,35 @@
+---
+- name: Raise the tide server
+  hosts: harbour
+  become: true
+  vars:
+    tide_version: 2.4.1
+    tide_port: 8080
+  roles:
+    - common
+    - role: firewall
+  tasks:
+    - name: Install what it needs
+      ansible.builtin.apt:
+        name: [nginx, sqlite3]
+        state: present
+        update_cache: true
+    - name: Fetch the program
+      ansible.builtin.get_url:
+        url: "https://tide.example/releases/tide-{{ tide_version }}.tar.gz"
+        dest: /opt/tide.tar.gz
+        mode: "0644"
+    - name: Write its settings
+      ansible.builtin.template:
+        src: tide.conf.j2
+        dest: /etc/tide.conf
+      notify: Restart tide
+    - name: Tables for each harbour
+      ansible.builtin.command: "tide tables {{ item }}"
+      loop: [coruna, muros, vigo]
+      when: tide_version is version('2.0', '>=')
+  handlers:
+    - name: Restart tide
+      ansible.builtin.service:
+        name: tide
+        state: restarted

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ColorCorrection id="dusk" xmlns="urn:ASC:CDL:v1.2"><SOPNode><Description>Gold in the light, violet in the dark</Description><Slope>1.16 0.98 0.84</Slope><Offset>0.01 -0.01 0.03</Offset><Power>1.02 1.1 1.08</Power></SOPNode><SatNode><Saturation>1.1</Saturation></SatNode></ColorCorrection>

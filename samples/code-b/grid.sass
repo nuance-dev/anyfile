@@ -1,0 +1,26 @@
+$columns: 12
+$gap: 16px
+$breaks: (small: 480px, medium: 768px, large: 1200px)
+
+=from($name)
+  @media (min-width: map-get($breaks, $name))
+    @content
+
+.grid
+  display: grid
+  gap: $gap
+  grid-template-columns: repeat($columns, 1fr)
+
+  > *
+    grid-column: 1 / -1
+
+@each $name, $width in $breaks
+  +from($name)
+    @for $i from 1 through $columns
+      .#{$name}-#{$i}
+        grid-column: span $i
+
+.button
+  padding: 0.5em 1em
+  &:hover
+    background: darken(#ffd166, 8%)

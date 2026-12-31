@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<document type="Open Screenplay Format document" version="40">
+<info title="Three in the Morning" written_by="The Night Shift" pagecount="1"/>
+<styles><style name="Normal Text" font="Courier Screenplay"/></styles>
+<paragraphs>
+<para><style basestylename="Scene Heading"/><text>INT. RADIO STUDIO - NIGHT</text></para>
+<para><style basestylename="Action"/><text>A small room full of clocks, no two of them right. MARA (40s) sits at the microphone with her shoes off.</text></para>
+<para><style basestylename="Character"/><text>MARA</text></para>
+<para><style basestylename="Parenthetical"/><text>(into the microphone)</text></para>
+<para><style basestylename="Dialogue"/><text>It is three in the morning somewhere. If it is three in the morning where you are, stay on the line.</text></para>
+<para><style basestylename="Action"/><text>A red light BLINKS. Line one. It has never blinked before.</text></para>
+<para><style basestylename="Character"/><text>MARA</text></para>
+<para><style basestylename="Dialogue"/><text>You are on the air.</text></para>
+<para><style basestylename="Character"/><text>VOICE (V.O.)</text></para>
+<para><style basestylename="Dialogue"/><text>Which clock do you use?</text></para>
+<para><style basestylename="Action"/><text>She looks at the clocks. All of them have stopped.</text></para>
+<para><style basestylename="Transition"/><text>CUT TO:</text></para>
+<para><style basestylename="Scene Heading"/><text>EXT. RADIO TOWER - DAWN</text></para>
+<para><style basestylename="Action"/><text>The tower stands in a field of sheep. At the very top, a man in pyjamas is WINDING something.</text></para>
+<para><style basestylename="Character"/><text>MARA (O.S.)</text></para>
+<para><style basestylename="Dialogue"/><text>Sir? Are you the one with the key?</text></para>
+<para><style basestylename="Character"/><text>THE WINDER</text></para>
+<para><style basestylename="Dialogue"/><text>I am the one with the ladder. The key is a separate department.</text></para>
+<para><style basestylename="Transition"/><text>FADE OUT.</text></para>
+</paragraphs>
+<titlepage><para bookmark=""><style basestylename="Normal Text" align="center"/><text></text></para><para bookmark=""><style basestylename="Normal Text" align="center"/><text></text></para><para bookmark=""><style basestylename="Normal Text" align="center"/><text></text></para><para bookmark=""><style basestylename="Normal Text" align="center"/><text></text></para><para bookmark=""><style basestylename="Normal Text" align="center"/><text></text></para><para bookmark=""><style basestylename="Normal Text" align="center"/><text></text></para><para bookmark=""><style basestylename="Normal Text" align="center"/><text></text></para><para bookmark=""><style basestylename="Normal Text" align="center"/><text></text></para><para bookmark=""><style basestylename="Normal Text" align="center"/><text bold="1">THREE IN THE MORNING</text></para><para bookmark=""><style basestylename="Normal Text" align="center"/><text></text></para><para bookmark=""><style basestylename="Normal Text" align="center"/><text>Written by</text></para><para bookmark=""><style basestylename="Normal Text" align="center"/><text></text></para><para bookmark=""><style basestylename="Normal Text" align="center"/><text>The Night Shift</text></para></titlepage>
+</document>

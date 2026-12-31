@@ -1,0 +1,37 @@
+#:kivy 2.3
+#:import hex kivy.utils.get_color_from_hex
+
+<RoundButton@ButtonBehavior+Label>:
+    size_hint: None, None
+    size: dp(64), dp(64)
+    canvas.before:
+        Color:
+            rgba: hex('#ff5a5f') if self.state == 'down' else hex('#ff7b80')
+        Ellipse:
+            pos: self.pos
+            size: self.size
+
+<Player>:
+    orientation: 'vertical'
+    padding: dp(24)
+    spacing: dp(16)
+
+    AsyncImage:
+        source: root.cover
+        keep_ratio: True
+
+    Label:
+        text: '[b]%s[/b]\n%s' % (root.title, root.artist)
+        markup: True
+
+    Slider:
+        max: root.length
+        value: root.position
+        on_touch_up: root.seek(self.value)
+
+    BoxLayout:
+        size_hint_y: None
+        height: dp(64)
+        RoundButton:
+            text: 'II' if root.playing else '>'
+            on_release: root.toggle()

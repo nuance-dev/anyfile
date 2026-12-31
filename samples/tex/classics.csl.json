@@ -1,0 +1,5 @@
+[
+  { "id": "turing1936", "type": "article-journal", "title": "On computable numbers, with an application to the Entscheidungsproblem", "author": [{ "family": "Turing", "given": "A. M." }], "container-title": "Proceedings of the London Mathematical Society", "volume": "s2-42", "issue": "1", "page": "230-265", "issued": { "date-parts": [[1937]] }, "DOI": "10.1112/plms/s2-42.1.230" },
+  { "id": "curie1910", "type": "book", "title": "Traité de radioactivité", "author": [{ "family": "Curie", "given": "Marie" }], "publisher": "Gauthier-Villars", "publisher-place": "Paris", "issued": { "date-parts": [[1910]] } },
+  { "id": "einstein1905", "type": "article-journal", "title": "Zur Elektrodynamik bewegter Körper", "author": [{ "family": "Einstein", "given": "A." }], "container-title": "Annalen der Physik", "volume": "322", "issue": "10", "page": "891-921", "issued": { "date-parts": [[1905]] }, "DOI": "10.1002/andp.19053221004" }
+]

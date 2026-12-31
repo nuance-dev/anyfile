@@ -1,0 +1,43 @@
+
+primes.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <_start>:
+   0:	bb 02 00 00 00       	mov    $0x2,%ebx
+
+0000000000000005 <next>:
+   5:	80 bb 00 00 00 00 00 	cmpb   $0x0,0x0(%rbx)
+   c:	75 49                	jne    57 <next.skip>
+   e:	89 d9                	mov    %ebx,%ecx
+
+0000000000000010 <next.cross>:
+  10:	01 d9                	add    %ebx,%ecx
+  12:	83 f9 64             	cmp    $0x64,%ecx
+  15:	73 09                	jae    20 <next.print>
+  17:	c6 81 00 00 00 00 01 	movb   $0x1,0x0(%rcx)
+  1e:	eb f0                	jmp    10 <next.cross>
+
+0000000000000020 <next.print>:
+  20:	89 d8                	mov    %ebx,%eax
+  22:	31 d2                	xor    %edx,%edx
+  24:	b9 0a 00 00 00       	mov    $0xa,%ecx
+  29:	f7 f1                	div    %ecx
+  2b:	83 c0 30             	add    $0x30,%eax
+  2e:	83 c2 30             	add    $0x30,%edx
+  31:	88 04 25 00 00 00 00 	mov    %al,0x0
+  38:	88 14 25 00 00 00 00 	mov    %dl,0x0
+  3f:	b8 01 00 00 00       	mov    $0x1,%eax
+  44:	bf 01 00 00 00       	mov    $0x1,%edi
+  49:	48 8d 35 00 00 00 00 	lea    0x0(%rip),%rsi        # 50 <next.print+0x30>
+  50:	ba 03 00 00 00       	mov    $0x3,%edx
+  55:	0f 05                	syscall
+
+0000000000000057 <next.skip>:
+  57:	ff c3                	inc    %ebx
+  59:	83 fb 64             	cmp    $0x64,%ebx
+  5c:	72 a7                	jb     5 <next>
+  5e:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  63:	31 ff                	xor    %edi,%edi
+  65:	0f 05                	syscall

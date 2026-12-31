@@ -1,0 +1,82 @@
+{
+ "room_name": "Star watchers",
+ "room_creator": "@ivo:example.org",
+ "topic": "Clear nights only",
+ "export_date": "10/12/2026",
+ "exported_by": "@ivo:example.org",
+ "messages": [
+  {
+   "type": "m.room.member",
+   "sender": "@ivo:example.org",
+   "content": {
+    "membership": "join",
+    "displayname": "Ivo"
+   },
+   "origin_server_ts": 1791676800000,
+   "event_id": "$0",
+   "room_id": "!hut:example.org",
+   "state_key": "@ivo:example.org"
+  },
+  {
+   "type": "m.room.message",
+   "sender": "@ivo:example.org",
+   "content": {
+    "msgtype": "m.text",
+    "body": "Saturn is up, just left of the chimney"
+   },
+   "origin_server_ts": 1791676860000,
+   "event_id": "$1",
+   "room_id": "!hut:example.org"
+  },
+  {
+   "type": "m.room.member",
+   "sender": "@amara:example.org",
+   "content": {
+    "membership": "join",
+    "displayname": "Amara"
+   },
+   "origin_server_ts": 1791676920000,
+   "event_id": "$2",
+   "room_id": "!hut:example.org",
+   "state_key": "@amara:example.org"
+  },
+  {
+   "type": "m.room.message",
+   "sender": "@amara:example.org",
+   "content": {
+    "msgtype": "m.text",
+    "body": "> <@ivo:example.org> Saturn is up\n\nI see **two** moons!",
+    "m.relates_to": {
+     "m.in_reply_to": {
+      "event_id": "$1"
+     }
+    }
+   },
+   "origin_server_ts": 1791677040000,
+   "event_id": "$3",
+   "room_id": "!hut:example.org"
+  },
+  {
+   "type": "m.room.message",
+   "sender": "@ivo:example.org",
+   "content": {
+    "msgtype": "m.image",
+    "body": "saturn.jpg"
+   },
+   "origin_server_ts": 1791677160000,
+   "event_id": "$4",
+   "room_id": "!hut:example.org"
+  },
+  {
+   "type": "m.room.message",
+   "sender": "@ivo:example.org",
+   "content": {
+    "msgtype": "m.text",
+    "body": "Second one is a moth, sorry"
+   },
+   "origin_server_ts": 1791677220000,
+   "event_id": "$5",
+   "room_id": "!hut:example.org"
+  }
+ ]
+}

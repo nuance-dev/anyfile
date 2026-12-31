@@ -1,0 +1,41 @@
+import("//build/config/features.gni")
+
+declare_args() {
+  # Draw with the graphics card when there is one.
+  orrery_use_gpu = is_linux || is_mac
+}
+
+config("strict") {
+  cflags = [ "-Wall", "-Wextra" ]
+  if (is_debug) {
+    defines = [ "DEBUG_ORBITS=1" ]
+  }
+}
+
+static_library("planets") {
+  sources = [
+    "src/kepler.cc",
+    "src/planets.cc",
+    "src/planets.h",
+  ]
+  public_configs = [ ":strict" ]
+  deps = [ "//base" ]
+}
+
+executable("orrery") {
+  sources = [ "src/main.cc" ]
+  deps = [ ":planets" ]
+  if (orrery_use_gpu) {
+    sources += [ "src/draw_gpu.cc" ]
+    deps += [ "//gpu" ]
+  } else {
+    sources += [ "src/draw_plain.cc" ]
+  }
+}
+
+action("icons") {
+  script = "tools/icons.py"
+  inputs = [ "data/orrery.svg" ]
+  outputs = [ "$target_gen_dir/orrery.png" ]
+  args = rebase_path(inputs + outputs, root_build_dir)
+}

@@ -1,0 +1,36 @@
+// Buttons that agree with each other
+@import (reference) "reset";
+
+@accent: #3b6ef6;
+@radius: 8px;
+@sizes: {
+  small: 28px;
+  large: 48px;
+}
+
+.lift(@by: 2px) when (@by > 0) {
+  transform: translateY(-@by);
+  box-shadow: 0 (@by * 2) (@by * 6) fade(@accent, 30%);
+}
+
+.button {
+  border-radius: @radius;
+  background: @accent;
+  color: contrast(@accent, #111, #fff);
+  transition: transform .15s ease-out;
+
+  &:hover { .lift(); }
+  &:active { background: darken(@accent, 8%); }
+
+  &-quiet {
+    background: none;
+    color: @accent;
+    &:hover { background: fade(@accent, 10%); }
+  }
+
+  each(@sizes, {
+    &-@{key} { height: @value; padding: 0 round((@value / 2)); }
+  });
+
+  @media (max-width: 480px) { width: 100%; }
+}

@@ -1,0 +1,8 @@
+[
+  { "file": "web-history-95.ppt", "url": "https://raw.githubusercontent.com/apache/poi/trunk/test-data/slideshow/PPT95.ppt", "license": "Apache-2.0, too big to include" },
+  { "file": "disease-maps.ppt", "url": "https://raw.githubusercontent.com/apache/poi/trunk/test-data/slideshow/missing_core_records.ppt", "license": "Apache-2.0, too big to include" },
+  { "file": "bus-fleet.ppt", "url": "https://raw.githubusercontent.com/apache/poi/trunk/test-data/slideshow/37625.ppt", "license": "Apache-2.0, too big to include" },
+  { "file": "qtour.shw", "url": "https://sembiance.com/fileFormatSamples/document/corelSHOW/qtour.shw", "license": "not stated, a file from the period: linked for testing, not included" },
+  { "file": "frog.shw", "url": "https://sembiance.com/fileFormatSamples/document/corelSHOW/frog.shw", "license": "not stated, a file from the period: linked for testing, not included" },
+  { "file": "lesson.shw", "url": "https://sembiance.com/fileFormatSamples/document/corelSHOW/lesson.shw", "license": "not stated, a file from the period: linked for testing, not included" }
+]

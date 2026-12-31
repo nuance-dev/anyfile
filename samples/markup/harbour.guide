@@ -1,0 +1,38 @@
+@database harbour.guide
+@$VER: harbour.guide 1.2 (01.03.2024)
+@author "Harbour office"
+@node Main "Harbour Master 1.2"
+
+        @{b}Harbour Master@{ub}
+        A small program for large boats
+
+    @{" Installation " link Install}   Three floppies, one drawer
+    @{" The tide     " link Tide}   What the numbers mean
+    @{" Shortcuts    " link Keys}   For hands that are cold
+
+ @{i}Works with Workbench 2.0 and better weather.@{ui}
+@endnode
+@node Install "Installation"
+
+ Drag the @{b}Harbour@{ub} drawer wherever you like.
+
+   1. Open the drawer
+   2. Double click @{fg highlight}HarbourMaster@{fg text}
+   3. Wait for the tide
+
+ Then read about @{"the tide" link Tide}.
+@endnode
+@node Tide "The tide"
+
+ High      @{u}04:12@{uu}     5.1 m
+ Low       @{u}10:30@{uu}     0.8 m
+ High      @{u}16:41@{uu}     4.9 m
+
+ Nothing in this window can be changed. It is the sea.
+@endnode
+@node Keys "Shortcuts"
+
+ Amiga-O   Open a harbour
+ Amiga-F   Ask for fog
+ Amiga-Q   Go ashore
+@endnode

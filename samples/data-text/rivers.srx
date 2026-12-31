@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<sparql xmlns="http://www.w3.org/2005/sparql-results#">
+  <head><variable name="river"/><variable name="name"/><variable name="km"/><variable name="mouth"/></head>
+  <results>
+    <result><binding name="river"><uri>http://example.org/nile</uri></binding><binding name="name"><literal xml:lang="en">Nile</literal></binding><binding name="km"><literal datatype="http://www.w3.org/2001/XMLSchema#integer">6650</literal></binding><binding name="mouth"><literal>Mediterranean Sea</literal></binding></result>
+    <result><binding name="river"><uri>http://example.org/amazon</uri></binding><binding name="name"><literal xml:lang="en">Amazon</literal></binding><binding name="km"><literal datatype="http://www.w3.org/2001/XMLSchema#integer">6400</literal></binding><binding name="mouth"><literal>Atlantic Ocean</literal></binding></result>
+    <result><binding name="river"><uri>http://example.org/yangtze</uri></binding><binding name="name"><literal xml:lang="en">Yangtze</literal></binding><binding name="km"><literal datatype="http://www.w3.org/2001/XMLSchema#integer">6300</literal></binding><binding name="mouth"><literal>East China Sea</literal></binding></result>
+    <result><binding name="river"><uri>http://example.org/okavango</uri></binding><binding name="name"><literal xml:lang="en">Okavango</literal></binding><binding name="km"><literal datatype="http://www.w3.org/2001/XMLSchema#integer">1600</literal></binding></result>
+  </results>
+</sparql>

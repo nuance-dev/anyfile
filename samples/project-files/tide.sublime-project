@@ -1,0 +1,8 @@
+{
+	"folders": [
+		{ "path": ".", "folder_exclude_patterns": ["node_modules", "dist"] },
+		{ "path": "../almanac", "name": "Almanac" }
+	],
+	"settings": { "tab_size": 2, "translate_tabs_to_spaces": true },
+	"build_systems": [ { "name": "Tables", "shell_cmd": "npm run tables" } ]
+}

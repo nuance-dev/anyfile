@@ -1,0 +1,6 @@
+cm.bin             Computer Modern, Euler and AMS symbol fonts, redrawn as outlines from the Type 1 files of the
+                   American Mathematical Society (amsfonts on CTAN). Copyright (c) 1997, 2009 American Mathematical
+                   Society, reserved font names CMBX10 and others. SIL Open Font License 1.1.
+typst/Libertinus*  Libertinus Serif. SIL Open Font License 1.1.
+typst/NewCMMath*   New Computer Modern Math. GUST Font License 1.0.
+typst/DejaVu*      DejaVu Sans Mono. Bitstream Vera licence, changes in the public domain.

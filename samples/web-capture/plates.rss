@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+<title>Plates of the week</title>
+<link>https://plates.example/</link>
+<description>One old print, every Saturday morning.</description>
+<language>en</language>
+<item>
+<title>Sea anemones</title>
+<link>https://plates.example/anemones.html</link>
+<guid isPermaLink="false">plate-anemones</guid>
+<pubDate>Sat, 12 Dec 2026 10:15:00 +0000</pubDate>
+<dc:creator>The print room</dc:creator>
+<description>&lt;p&gt;They look like &lt;em&gt;flowers&lt;/em&gt; and hunt like nettles. Ea</description>
+<content:encoded><![CDATA[<p>They look like <em>flowers</em> and hunt like nettles. Each tentacle carries thousands of tiny harpoons, fired by touch.</p><p>Plate 49 sets fifteen of them in one tank, which no aquarium would dare.</p>]]></content:encoded>
+</item>
+<item>
+<title>What an ammonite knows</title>
+<link>https://plates.example/ammonites.html</link>
+<guid isPermaLink="false">plate-ammonites</guid>
+<pubDate>Sat, 05 Dec 2026 08:00:00 +0000</pubDate>
+<dc:creator>The print room</dc:creator>
+<description>&lt;p&gt;Gone for sixty-six million years, and still the best cloc</description>
+<content:encoded><![CDATA[<p>Gone for sixty-six million years, and still the best clock there is for dating rock.</p><ul><li>The seams between the chambers fold more with every age.</li><li>A layer of rock with the right seam has a date, give or take a few hundred thousand years.</li></ul>]]></content:encoded>
+</item>
+<item>
+<title>One petal is a landing place</title>
+<link>https://plates.example/orchids.html</link>
+<guid isPermaLink="false">plate-orchids</guid>
+<pubDate>Sat, 28 Nov 2026 08:00:00 +0000</pubDate>
+<dc:creator>The print room</dc:creator>
+<description>&lt;p&gt;The rest is advertising. &lt;a href="/orchids.html"&gt;See the </description>
+<content:encoded><![CDATA[<p>The rest is advertising. <a href="/orchids.html">See the plate</a>.</p>]]></content:encoded>
+</item>
+</channel>
+</rss>

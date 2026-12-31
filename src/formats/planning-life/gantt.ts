@@ -1,0 +1,53 @@
+// A plan, drawn the way planning programs do: the list of work on the left, bars along the calendar on the right.
+import type { Cell, Opened } from '../../core/types.ts';
+import { esc } from '../../core/bytes.ts';
+import { Ink, flow, luma, mix, num, width } from '../diagrams/ink.ts';
+import { day, months, slim, stamp } from './kit.ts';
+
+export interface Task { id: string; name: string; level: number; start?: number; end?: number; days?: number; done?: number; milestone?: boolean; group?: boolean; who?: string; color?: string; after?: { id: string; kind?: 'FS' | 'SS' | 'FF' | 'SF' }[]; note?: string }
+export interface Plan { name?: string; tasks: Task[]; author?: string; facts?: Opened['facts'] }
+const DAY = 864e5, ROW = 27, BAR = 13, HEAD = 46;
+/** A date and time as the file wrote it, without a time zone, so that nobody's plan moves by a day. */
+export const when = (s?: string | null): number | undefined => { const m = /^\s*(\d{4})-(\d\d?)-(\d\d?)(?:[T ](\d\d?):(\d\d)(?::(\d\d))?)?/.exec(s ?? ''); if (!m) return; const t = Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] ?? 0), +(m[5] ?? 0), +(m[6] ?? 0)); return +m[1] > 1900 && +m[1] < 2200 && Number.isFinite(t) ? t : undefined; };
+const human = (t: Task) => { if (t.milestone) return ''; const d = t.days; if (d === undefined) return ''; const n = Math.round(d * 10) / 10; return d > 0 && d < 1 ? `${Math.round(d * 80) / 10} h` : `${n} day${n === 1 ? '' : 's'}`; };
+
+/** Work that ends at midnight ended the day before. */
+const last = (t: Task) => t.end! > t.start! && t.end! % DAY === 0 ? t.end! - 1 : t.end!, whole = (t: Task) => !t.milestone && (t.days === undefined || t.days >= 1);
+export function gantt(p: Plan): Opened {
+  const list = p.tasks.slice(0, 6000); if (!list.length) throw new Error('There are no tasks in this plan.');
+  for (let i = 0; i < list.length; i++) list[i].group ||= (list[i + 1]?.level ?? 0) > list[i].level;
+  // A heading without dates of its own covers what is under it.
+  for (let i = list.length - 1; i >= 0; i--) { const t = list[i]; if (!t.group || t.start !== undefined && t.end !== undefined) continue; let a = Infinity, b = -Infinity; for (let j = i + 1; j < list.length && list[j].level > t.level; j++) { a = Math.min(a, list[j].start ?? Infinity); b = Math.max(b, list[j].end ?? -Infinity); } if (a <= b) { t.start ??= a; t.end ??= b; } }
+  const dated = list.filter(t => t.start !== undefined && t.end !== undefined), table = (): Cell[][] => slim([['Task', 'Length', 'Start', 'Finish', 'Done', 'Who', 'Notes'], ...p.tasks.map((t): Cell[] => ['   '.repeat(Math.min(12, t.level)) + t.name, human(t) || null, t.start === undefined ? null : stamp(t.start), t.end === undefined ? null : stamp(last(t)), t.done ? `${Math.round(t.done)}%` : null, t.who ?? null, t.note?.replace(/\s+/g, ' ') ?? null])]);
+  const facts = { Project: p.name || undefined, Tasks: p.tasks.length, Starts: undefined as string | undefined, Ends: undefined as string | undefined, ...p.facts };
+  if (!dated.length) return { view: { kind: 'table', sheets: [{ name: 'Tasks', rows: table(), header: true }] }, facts };
+  let a = Infinity, b = -Infinity; for (const t of dated) { a = Math.min(a, t.start!); b = Math.max(b, t.end!); } facts.Starts = day(stamp(a)); facts.Ends = day(stamp(Math.max(...dated.map(last)))); const days = Math.max(1, (b - a) / DAY);
+  const ppd = Math.max(.05, Math.min(30, Math.max(860, Math.min(1500, days * 9)) / (days + 4))); a = Math.floor(a / DAY) * DAY - Math.max(1, 24 / ppd) * DAY; b = Math.ceil(b / DAY) * DAY + Math.max(1, 24 / ppd) * DAY; a = Math.floor(a / DAY) * DAY;
+  const k = new Ink(), type = { size: 12.5 }, line = '#e9ebef', soft = '#78808a', nameW = Math.min(420, Math.max(170, ...list.map(t => width(t.name, 12.5, { b: t.group }) + Math.min(12, t.level) * 16 + 24))), wide = nameW + 96 + 84, X = (t: number) => wide + (t - a) / DAY * ppd, end = X(b), H = HEAD + list.length * ROW, top = p.name ? 44 : 0;
+  if (p.name) k.text(p.name, { x: 0, y: 0, w: 900, h: 26 }, { size: 19, b: true }, 'l');
+  k.add(`<g transform="translate(0 ${top})">`); const g = new Ink();
+  if (ppd >= 9) for (let t = a; t < b; t += DAY) { const w = new Date(t).getUTCDay(); if (w === 0 || w === 6) g.add(`<path d="M${num(X(t))} ${HEAD}h${num(ppd)}V${H}h${num(-ppd)}z" fill="#f7f8fa"/>`); }
+  const at = new Date(a), tick = (t: number, y: number, s: string, o: { strong?: boolean; room: number }) => { const x = Math.max(X(t), wide); g.add(`<path d="M${num(X(t))} ${y}V${o.strong ? H : HEAD}" stroke="${o.strong ? '#dfe2e7' : line}"/>`); if (o.room > width(s, 11) + 8) g.text(s, { x: x + 6, y, w: 10, h: HEAD / 2 }, { size: 11, color: soft, b: o.strong }, 'l'); };
+  const step = (from: Date, next: (d: Date) => Date, y: number, name: (d: Date) => string, strong = false) => { let d = from; for (let n = 0; +d < b && n < 3000; n++) { const e = next(d), x0 = Math.max(+d, a), x1 = Math.min(+e, b); if (x1 > a) { if (+d >= a) tick(+d, y, name(d), { strong, room: (x1 - x0) / DAY * ppd }); else if ((x1 - x0) / DAY * ppd > width(name(d), 11) + 8) g.text(name(d), { x: wide + 6, y, w: 10, h: HEAD / 2 }, { size: 11, color: soft, b: strong }, 'l'); } d = e; } };
+  const month = (d: Date) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)), first = new Date(Date.UTC(at.getUTCFullYear(), at.getUTCMonth(), 1)), year = new Date(Date.UTC(at.getUTCFullYear(), 0, 1)), nextYear = (d: Date) => new Date(Date.UTC(d.getUTCFullYear() + 1, 0, 1)), plus = (n: number) => (d: Date) => new Date(+d + n * DAY), monday = new Date(a - ((at.getUTCDay() + 6) % 7) * DAY);
+  if (ppd >= 19) { step(first, month, 0, d => `${months[d.getUTCMonth()]} ${d.getUTCFullYear()}`, true); step(at, plus(1), HEAD / 2, d => String(d.getUTCDate())); } else if (ppd >= 3.4) { step(first, month, 0, d => `${months[d.getUTCMonth()]} ${d.getUTCFullYear()}`, true); step(monday, plus(7), HEAD / 2, d => String(d.getUTCDate())); } else { step(year, nextYear, 0, d => String(d.getUTCFullYear()), true); step(first, ppd > .9 ? month : d => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 3 - d.getUTCMonth() % 3, 1)), HEAD / 2, d => ppd > .9 ? months[d.getUTCMonth()] : `Q${Math.floor(d.getUTCMonth() / 3) + 1}`); }
+  for (const [s, x] of [['Task', 0], ['Length', nameW], ['Start', nameW + 84]] as const) g.text(s, { x, y: HEAD / 2, w: 10, h: HEAD / 2 }, { size: 11, color: soft, b: true }, 'l');
+  const lines: string[] = []; for (let i = 0; i <= list.length; i++) lines.push(`M0 ${HEAD + i * ROW}H${num(end)}`); g.add(`<path d="${lines.join('')}" stroke="${line}" fill="none"/>`);
+  const from = (t: Task) => whole(t) ? Math.floor(t.start! / DAY) * DAY : t.start!, till = (t: Task) => whole(t) ? Math.ceil(t.end! / DAY) * DAY : t.end!, row = new Map<string, number>(); list.forEach((t, i) => row.set(t.id, i)); const bars: Ink = new Ink(), wires: string[] = [];
+  list.forEach((t, i) => {
+    const y = HEAD + i * ROW, m = y + ROW / 2, ind = Math.min(12, t.level) * 16; let name = flow(t.name || ' ', { size: 12.5, b: t.group }, nameW - ind - 14); if (name.length > 1) { let s = t.name; while (s.length > 1 && width(s + '…', 12.5, { b: t.group }) > nameW - ind - 14) s = s.slice(0, -1); name = flow(s.trimEnd() + '…', { size: 12.5, b: t.group }); }
+    g.text(name, { x: ind, y, w: 10, h: ROW }, { ...type, b: t.group }, 'l'); const len = human(t); if (len) g.text(len, { x: nameW, y, w: 10, h: ROW }, { size: 12, color: soft }, 'l'); if (t.start !== undefined) g.text(day(stamp(t.start)), { x: nameW + 84, y, w: 10, h: ROW }, { size: 12, color: soft }, 'l');
+    if (t.start === undefined || t.end === undefined) return; const x1 = X(from(t)), x2 = Math.max(x1 + (t.milestone ? 0 : 2.5), X(till(t))), c = t.color && luma(t.color) < .93 ? t.color : '#5b8def', tail = [t.who, t.done && t.done < 100 && !t.milestone && !t.group ? `${Math.round(t.done)}%` : ''].filter(Boolean).join('  ');
+    if (t.milestone) { bars.add(`<path d="M${num(x1)} ${num(m - 7)}l7 7l-7 7l-7 -7z" fill="${esc(t.color ?? '#2b3038')}"/>`); bars.text(day(stamp(t.start)).replace(/ \d{4}$/, ''), { x: x1 + 12, y, w: 10, h: ROW }, { size: 11, color: soft }, 'l'); }
+    else if (t.group) { bars.add(`<path d="M${num(x1)} ${num(m - 5)}H${num(x2)}v10l-5 -5H${num(Math.min(x2, x1 + 5))}l-5 5z" fill="${esc(t.color && luma(t.color) < .6 ? t.color : '#3a414b')}"/>`); }
+    else { const w = x2 - x1, r = Math.min(3.5, w / 2); bars.add(`<rect x="${num(x1)}" y="${num(m - BAR / 2)}" width="${num(w)}" height="${BAR}" rx="${num(r)}" fill="${mix(c, '#ffffff', t.done === 100 ? 0 : t.done === undefined ? .12 : .45)}"/>`); if (t.done && t.done < 100) bars.add(`<rect x="${num(x1)}" y="${num(m - BAR / 2)}" width="${num(w * t.done / 100)}" height="${BAR}" rx="${num(r)}" fill="${esc(c)}"/>`); if (tail) bars.text(tail, { x: x2 + 7, y, w: 10, h: ROW }, { size: 11, color: soft, halo: '#ffffff' }, 'l'); }
+    for (const l of t.after ?? []) {
+      const j = row.get(l.id), q = j === undefined ? undefined : list[j]; if (j === undefined || !q || q.start === undefined || q.end === undefined || j === i) continue; const kind = l.kind ?? 'FS', fx = X(kind[0] === 'F' ? till(q) : from(q)) + (q.milestone ? 6 : 0), tx = kind[1] === 'S' ? x1 - (t.milestone ? 7 : 0) : x2, fy = HEAD + j * ROW + ROW / 2, up = fy > m, ty = up ? m + (t.milestone ? 7 : BAR / 2) : m - (t.milestone ? 7 : BAR / 2), dir = kind[0] === 'F' ? 1 : -1;
+      if (kind === 'FS' && tx >= fx - 1) { const cx = t.milestone ? x1 : Math.max(fx + 5, x1 + Math.min(5, (x2 - x1) / 2)); wires.push(`<path d="M${num(fx)} ${num(fy)}H${num(cx)}V${num(ty)}"/><path d="M${num(cx - 3.2)} ${num(ty + (up ? 5 : -5))}h6.4l-3.2 ${up ? -5 : 5}z" fill="#8d96a3" stroke="none"/>`); }
+      else { const o = kind[1] === 'S' ? -1 : 1, mid = fy + (up ? -1 : 1) * ROW / 2; wires.push(`<path d="M${num(fx)} ${num(fy)}h${6 * dir}V${num(mid)}H${num(tx + 10 * o)}V${num(m)}H${num(tx + o)}"/><path d="M${num(tx + 6 * o)} ${num(m - 3.2)}v6.4l${-5 * o} -3.2z" fill="#8d96a3" stroke="none"/>`); }
+    }
+  });
+  g.add(`<g fill="none" stroke="#8d96a3" stroke-width="1.1" stroke-linejoin="round">${wires.slice(0, 8000).join('')}</g>`).add(bars.out.join('')); k.add(g.out.join('')).add('</g>'); k.grow(0, 0, Math.max(end, bars.x1), top + H);
+  // A long plan reads down the page; a short one is seen whole.
+  const page = k.page({ pad: 32 }); return { view: page.h > page.w * 1.1 ? { kind: 'pages', pages: [{ w: page.w, h: page.h, svg: page.svg }] } : { kind: 'boards', boards: [page], background: '#ffffff' }, facts: { ...facts, 'Not shown': p.tasks.length > list.length ? `${p.tasks.length - list.length} more tasks` : undefined }, also: [{ name: 'Table', view: { kind: 'table', sheets: [{ name: 'Tasks', rows: table(), header: true }] } }] };
+}

@@ -1,0 +1,28 @@
+; Writes a greeting to the screen of the DCPU-16
+:start
+        SET I, 0
+        SET J, 0x8000               ; the screen
+        SET B, 0xf000               ; white on black
+
+:next   SET A, [text + I]
+        IFE A, 0
+            SET PC, done
+        BOR A, B
+        SET [J], A
+        ADD I, 1
+        ADD J, 1
+        SET PC, next
+
+:done   ADD B, 0x1000               ; another colour every time round
+        SET I, 0
+        SET J, 0x8000
+        JSR wait
+        SET PC, next
+
+:wait   SET X, 0xffff
+:tick   SUB X, 1
+        IFN X, 0
+            SET PC, tick
+        SET PC, POP
+
+:text   DAT "Sixteen bits are plenty", 0

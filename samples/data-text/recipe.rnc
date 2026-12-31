@@ -1,0 +1,16 @@
+default namespace = "http://example.org/ns/recipe"
+datatypes xsd = "http://www.w3.org/2001/XMLSchema-datatypes"
+
+# A book holds at least one recipe
+start = element cookbook { Recipe+ }
+
+Recipe = element recipe {
+  attribute serves { xsd:positiveInteger },
+  attribute level { "easy" | "medium" | "hard" }?,
+  element title { text },
+  element ingredient { Amount, text }+,
+  element step { text }+,
+  element note { text }*
+}
+
+Amount = attribute amount { xsd:decimal }, attribute unit { "g" | "ml" | "piece" }

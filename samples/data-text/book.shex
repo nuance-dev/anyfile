@@ -1,0 +1,17 @@
+PREFIX ex: <http://example.org/shapes#>
+PREFIX schema: <http://schema.org/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# A book has a title, an ISBN and at least one author
+ex:Book {
+  a [ schema:Book ] ;
+  schema:name xsd:string ;
+  schema:isbn /[0-9]{13}/ ;
+  schema:author @ex:Person + ;
+  schema:numberOfPages xsd:integer MININCLUSIVE 1 ?
+}
+
+ex:Person CLOSED {
+  schema:name xsd:string ;
+  schema:birthDate xsd:date ?
+}

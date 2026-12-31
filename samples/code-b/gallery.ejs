@@ -1,0 +1,25 @@
+<%- include('partials/head', { title: album.name }) %>
+
+<main>
+  <h1><%= album.name %></h1>
+
+  <% if (album.photos.length === 0) { %>
+    <p>No photos yet.</p>
+  <% } else { %>
+    <div class="grid">
+      <% album.photos.forEach((photo, i) => { %>
+        <figure style="--i: <%= i %>">
+          <img src="<%= photo.thumb %>" alt="<%= photo.caption || '' %>" loading="lazy">
+          <% if (photo.caption) { %>
+            <figcaption><%= photo.caption %></figcaption>
+          <% } %>
+        </figure>
+      <% }) %>
+    </div>
+  <% } %>
+
+  <%# The count is for people who like numbers %>
+  <p><%= album.photos.length %> photos, <%= new Set(album.photos.map(p => p.place)).size %> places</p>
+</main>
+
+<%- include('partials/foot') -%>

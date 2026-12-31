@@ -1,0 +1,15 @@
+{
+    "_meta": {
+        "hash": { "sha256": "0000000000000000000000000000000000000000000000000000000000000000" },
+        "pipfile-spec": 6,
+        "requires": { "python_version": "3.12" },
+        "sources": [ { "name": "pypi", "url": "https://pypi.org/simple", "verify_ssl": true } ]
+    },
+    "default": {
+        "idna": { "hashes": [], "markers": "python_version >= '3.6'", "version": "==3.10" },
+        "requests": { "hashes": [], "index": "pypi", "markers": "python_version >= '3.8'", "version": "==2.32.3" }
+    },
+    "develop": {
+        "pytest": { "hashes": [], "index": "pypi", "version": "==8.3.3" }
+    }
+}

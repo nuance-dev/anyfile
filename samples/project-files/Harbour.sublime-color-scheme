@@ -1,0 +1,14 @@
+{
+	"name": "Harbour",
+	"variables": { "deep": "#10243a", "foam": "#dfe9f1", "buoy": "#ff7a59", "kelp": "#7fc8a9", "sand": "#f2cf8d", "mist": "#6d8aa3", "sky": "#7db7ff" },
+	"globals": { "background": "var(deep)", "foreground": "var(foam)", "caret": "var(buoy)", "line_highlight": "#17304b", "selection": "#2a4f75", "gutter_foreground": "#48647d" },
+	"rules": [
+		{ "name": "Comment", "scope": "comment", "foreground": "var(mist)", "font_style": "italic" },
+		{ "name": "String", "scope": "string", "foreground": "var(kelp)" },
+		{ "name": "Number", "scope": "constant.numeric, constant.language", "foreground": "var(sand)" },
+		{ "name": "Keyword", "scope": "keyword, storage", "foreground": "var(buoy)" },
+		{ "name": "Function", "scope": "entity.name.function, support.function", "foreground": "var(sky)" },
+		{ "name": "Class", "scope": "entity.name.class, support.class", "foreground": "var(sand)", "font_style": "bold" },
+		{ "name": "Argument", "scope": "variable.parameter", "foreground": "#c5b3ff" }
+	]
+}

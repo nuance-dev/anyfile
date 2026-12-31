@@ -1,0 +1,20 @@
+package Counter where
+
+-- Counts up, and starts again when told to.
+interface Counter =
+    value :: Bit 8
+    clear :: Action
+
+{-# verilog mkCounter #-}
+mkCounter :: Module Counter
+mkCounter =
+    module
+        count :: Reg (Bit 8)
+        count <- mkReg 0
+
+        rules
+            "tick": when True ==> count := count + 1
+
+        interface
+            value = count
+            clear = count := 0

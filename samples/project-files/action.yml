@@ -1,0 +1,31 @@
+name: Publish tides
+description: Works out the tables for a harbour and puts them on the web
+inputs:
+  harbour:
+    description: Which harbour, by its short name
+    required: true
+  days:
+    description: How many days ahead
+    default: "30"
+  token:
+    description: A key for the web host
+    required: true
+outputs:
+  url:
+    description: Where the tables ended up
+    value: ${{ steps.put.outputs.url }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with: { node-version: 22 }
+    - name: Work out the tables
+      shell: bash
+      run: |
+        npx tide tables \
+          --harbour "${{ inputs.harbour }}" \
+          --days "${{ inputs.days }}" > tables.json
+    - name: Put them on the web
+      id: put
+      shell: bash
+      run: ./put.sh tables.json

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<calls count="6">
+  <call number="+81 90 5550 0112" duration="312" date="1791202320000" type="1" presentation="1" readable_date="" contact_name="Mei Tanaka" />
+  <call number="+44 7700 900113" duration="0" date="1791292320000" type="3" presentation="1" readable_date="" contact_name="Ivo Marsh" />
+  <call number="+44 7700 900113" duration="48" date="1791382320000" type="2" presentation="1" readable_date="" contact_name="Ivo Marsh" />
+  <call number="+81 90 5550 0112" duration="1260" date="1791472320000" type="2" presentation="1" readable_date="" contact_name="Mei Tanaka" />
+  <call number="+81 90 5550 0112" duration="0" date="1791562320000" type="3" presentation="1" readable_date="" contact_name="Mei Tanaka" />
+  <call number="+44 7700 900113" duration="95" date="1791652320000" type="1" presentation="1" readable_date="" contact_name="Ivo Marsh" />
+</calls>

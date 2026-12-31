@@ -1,0 +1,13 @@
+% A basket of fruit, written the short way
+@relation 'fruit basket'
+@attribute apples numeric
+@attribute pears numeric
+@attribute 'dried figs' numeric
+@attribute buyer {anyone, regular, 'first timer'}
+
+@data
+{0 3, 3 regular}
+{1 2, 2 0.5}
+{0 12, 1 4, 3 'first timer'}
+{}
+{2 ?, 3 regular}

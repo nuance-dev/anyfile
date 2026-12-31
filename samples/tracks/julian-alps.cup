@@ -1,0 +1,17 @@
+name,code,country,lat,lon,elev,style,rwdir,rwlen,freq,desc
+"Lesce","LESCE",SI,4621.636N,01410.482E,504.0m,5,130,1130.0m,123.500,"Gliding centre"
+"Bled castle","BLED",SI,4622.194N,01406.030E,600.0m,16,,,,"Above the lake"
+"Stol","STOL",SI,4626.040N,01410.416E,2236.0m,7,,,,"Highest of the Karawanks"
+"Triglav","TRIGLAV",SI,4622.716N,01350.214E,2864.0m,7,,,,"Highest in Slovenia"
+"Vrsic pass","VRSIC",SI,4626.076N,01344.616E,1611.0m,6,,,,"Road pass"
+"Bovec","BOVEC",SI,4619.716N,01332.916E,434.0m,2,130,1130.0m,123.500,"Grass"
+"Krn","KRN",SI,4615.966N,01339.516E,2244.0m,7,,,,""
+"Tolmin","TOLMIN",SI,4611.220N,01344.100E,180.0m,3,,,,"Launching site above"
+"Jezersko","JEZER",SI,4624.030N,01430.300E,890.0m,3,,,,"Field in the valley"
+"Grintovec","GRINT",SI,4621.456N,01432.148E,2558.0m,7,,,,""
+"Klagenfurt","LOWK",AT,4638.550N,01420.262E,448.0m,5,130,1130.0m,118.100,"Airport"
+"Villach","VILL",AT,4636.864N,01350.790E,500.0m,1,,,,""
+-----Related Tasks-----
+"Round the Julian Alps","Lesce","Lesce","Grintovec","Bovec","Villach","Lesce","Lesce"
+Options,NoStart=12:00:00,TaskTime=03:00:00
+ObsZone=0,Style=2,R1=3000m,A1=90

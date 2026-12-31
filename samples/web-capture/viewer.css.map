@@ -1,0 +1,1 @@
+{"version": 3, "file": "viewer.css", "sourceRoot": "", "sources": ["../src/viewer.scss", "../src/_colours.scss"], "sourcesContent": ["@use \"colours\" as c;\n\n.viewer {\n  background: c.$sea;\n\n  img { max-width: 100%; }\n  figcaption { color: c.$foam; }\n}\n", "$sea: #0d2b33;\n$foam: #f3ecdd;\n"], "names": [], "mappings": "AAEA,QACE,WCHI,QDKJ,YACA,mBCLK"}

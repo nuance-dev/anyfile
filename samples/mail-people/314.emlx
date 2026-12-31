@@ -1,0 +1,22 @@
+262       
+From: Mei Tanaka <mei@example.org>
+To: Clara Winter <clara@example.org>
+Subject: Bread for Saturday
+Date: Thu, 03 Sep 2026 07:12:00 -0300
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Eight loaves, two of them rye?
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>date-received</key>
+	<integer>1788430320</integer>
+	<key>flags</key>
+	<integer>8590195729</integer>
+	<key>remote-id</key>
+	<string>41</string>
+</dict>
+</plist>

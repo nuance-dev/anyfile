@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Example//EN
+METHOD:REQUEST
+BEGIN:VEVENT
+UID:77
+DTSTART;TZID=Europe/Madrid:20261112T190000
+DTEND;TZID=Europe/Madrid:20261112T213000
+SUMMARY:Opening night: Paper Boats
+LOCATION:Galería del Puerto\, Calle Mayor 4
+ORGANIZER;CN=Clara Winter:mailto:clara@example.org
+ATTENDEE;CN=Tomás Peña;PARTSTAT=ACCEPTED:mailto:tomas@example.org
+ATTENDEE;CN=Mei Tanaka;PARTSTAT=NEEDS-ACTION:mailto:mei@example.org
+DESCRIPTION:Forty small boats\, one long table and a little music.\nCome early for the soup.
+URL:https://example.org/boats
+END:VEVENT
+END:VCALENDAR

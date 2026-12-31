@@ -1,0 +1,5 @@
+# What runs in production, one line each
+web: bundle exec puma -C config/puma.rb
+worker: bundle exec sidekiq -q critical -q default
+clock: bundle exec clockwork config/clock.rb
+release: bin/rails db:migrate

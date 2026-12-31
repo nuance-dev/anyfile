@@ -1,0 +1,48 @@
+import { esc } from '../../core/bytes.ts';
+import type { Cell, Opened, View } from '../../core/types.ts';
+
+export type Kind = 'video' | 'audio' | 'text' | 'still' | 'nest' | 'effect';
+export interface Clip { s: number; d: number; name: string; kind?: Kind; color?: string; off?: boolean }
+export interface Lane { name?: string; kind: Kind; clips: Clip[]; cross?: { s: number; d: number; name?: string }[]; off?: boolean }
+/** One timeline. Lanes are listed as they are seen, top first. from: the timecode it starts at. */
+export interface Line { name: string; lanes: Lane[]; fps?: number; from?: number; marks?: { t: number; name?: string; color?: string }[]; length?: number; rows?: boolean }
+
+const INK: Record<Kind, string> = { video: '#4f7fd9', audio: '#3f9d74', text: '#9a6bd6', still: '#4a93a8', nest: '#c98a3c', effect: '#b8608f' }, MOST = 6000;
+const STEPS = [.1, .2, .5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600, 7200, 14400, 36000, 86400];
+const code = (t: number, step: number) => { const s = Math.floor(t + 1e-6), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, '0'), tail = step < 1 ? `.${Math.floor((t + 1e-6 - s) * 10)}` : ''; return h ? `${h}:${String(m).padStart(2, '0')}:${x}${tail}` : `${m}:${x}${tail}`; };
+export const long = (t: number) => t < 60 ? `${+t.toFixed(t < 10 ? 1 : 0)} s` : code(Math.round(t), 1);
+const f = (n: number) => +n.toFixed(2), wide = (c: string) => c.charCodeAt(0) > 0x2e80 ? 1 : /[ilI.,'!|:;()\-]/.test(c) ? .3 : /[A-Zmw_]/.test(c) ? .68 : .54, span = (t: string) => [...t].reduce((a, c) => a + wide(c), 0);
+const shade = (c: string, k: number) => { const v = parseInt(c.slice(1), 16), m = (x: number) => Math.round(k < 0 ? x * (1 + k) : x + (255 - x) * k).toString(16).padStart(2, '0'); return `#${m(v >> 16)}${m(v >> 8 & 255)}${m(v & 255)}`; };
+
+/** A name that fits its clip. In a clip too narrow for words the whole name is set small, to be read when you come closer. */
+function label(t: string, x: number, y: number, w: number, h: number, big: number, off?: boolean): string {
+  t = t.replace(/\s+/g, ' ').trim().slice(0, 200); const room = w - big * .9; if (!t || w < 1) return ''; let size = big, n = span(t); if (n * size > room) { if (room / n >= big * .78) size = room / n; else if (room > big * 4.4) { let k = 0, u = .6; const cs = [...t]; while (k < cs.length && (u + wide(cs[k])) * size < room) u += wide(cs[k++]); t = `${cs.slice(0, k).join('').trimEnd()}…`; } else size = Math.max(.3, w * .86 / n); }
+  const small = size < big * .7, pad = small ? w * .07 : big * .5; return `<text x="${f(x + pad)}" y="${f(small ? y + h / 2 + size * .35 : y + big * 1.22)}" font-size="${f(size)}" fill="#fff" fill-opacity="${off ? .45 : .94}">${esc(t)}</text>`;
+}
+
+export function draw(l: Line): { w: number; h: number; svg: string } {
+  let left = MOST; const lanes = l.lanes.map(t => { const clips = t.clips.filter(c => Number.isFinite(c.s) && Number.isFinite(c.d) && c.d > 0).slice(0, Math.max(0, left)); left -= clips.length; return { ...t, clips }; }), end = Math.max(l.length ?? 0, ...lanes.flatMap(t => t.clips.map(c => c.s + c.d)), .04), start = Math.min(0, ...lanes.flatMap(t => t.clips.map(c => c.s))), len = end - start;
+  const busy = Math.max(1, ...lanes.map(t => t.clips.length)), named = lanes.some(t => t.name), big = 12, head = named ? Math.min(230, Math.max(46, ...lanes.map(t => span(t.name ?? '') * 11 + 26))) : 14, W = Math.min(5200, Math.max(1180, busy * (l.rows ? 0 : 34))), base = (k: Kind) => l.rows ? 24 : k === 'audio' ? 38 : k === 'text' ? 30 : 50, sum = lanes.reduce((a, t) => a + base(t.kind) + 3, 0), grow = l.rows ? Math.min(1.35, Math.max(1, W / 3 / sum)) : Math.min(2, Math.max(1, W / 3.1 / sum));
+  const X = (t: number) => head + (t - start) / len * W, full = head + W + 16, ruler = 30; let y = ruler + 4, o = '';
+  const step = STEPS.find(s => s / len * W >= 78) ?? Math.ceil(len / 12 / 86400) * 86400, from = l.from ?? 0; let ticks = '', words = ''; for (let i = Math.ceil((start + from) / step), n = 0; i * step <= end + from + 1e-6 && n < 400; i++, n++) { const x = f(X(i * step - from)); ticks += `M${x} ${ruler - 7}V${ruler}`; if (x < full - 44) words += `<text x="${x + 4}" y="${ruler - 11}" font-size="10.5" fill="#fff" fill-opacity=".5">${code(i * step, step)}</text>`; for (let k = 1; k < 5; k++) { const z = X((i + k / 5) * step - from); if (z < full - 16) ticks += `M${f(z)} ${ruler - 3}V${ruler}`; } }
+  for (const t of lanes) {
+    const h = base(t.kind) * grow; o += `<rect x="${head}" y="${f(y)}" width="${W}" height="${f(h)}" fill="#fff" fill-opacity=".035"/>`; if (t.name) { let n = t.name; while (span(n) * 11 > head - 20 && n.length > 2) n = n.slice(0, -2).trimEnd() + '…'; o += `<text x="${head - 10}" y="${f(y + h / 2 + 4)}" font-size="11" text-anchor="end" fill="#fff" fill-opacity="${t.off ? .28 : .58}">${esc(n)}</text>`; }
+    for (const c of t.clips) { const x = X(c.s), w = Math.max(.6, c.d / len * W), g = Math.min(.8, w * .08), r = Math.min(4, w / 4), k = c.color ?? INK[c.kind ?? t.kind], dim = c.off || t.off; o += `<g${dim ? ' opacity=".38"' : ''}><rect x="${f(x)}" y="${f(y)}" width="${f(w - g)}" height="${f(h)}" rx="${f(r)}" fill="${shade(k, -.3)}"/>${h > 30 && w > 3 ? `<path d="M${f(x)} ${f(y + 18)}V${f(y + r)}a${f(r)} ${f(r)} 0 0 1 ${f(r)} ${f(-r)}h${f(w - g - 2 * r)}a${f(r)} ${f(r)} 0 0 1 ${f(r)} ${f(r)}V${f(y + 18)}z" fill="${k}"/>` : `<rect x="${f(x)}" y="${f(y)}" width="${f(w - g)}" height="${f(h)}" rx="${f(r)}" fill="${k}"/>`}${label(c.name, x, h > 30 ? y : y + (h - big * 1.62) / 2, w - g, h, big, c.off)}</g>`; }
+    for (const c of t.cross ?? []) { if (!(c.d > 0) || !Number.isFinite(c.s)) continue; const x = X(c.s), w = c.d / len * W; o += `<path d="M${f(x)} ${f(y + h)}L${f(x + w)} ${f(y)}V${f(y + h)}z" fill="#fff" fill-opacity=".3"/><rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="2" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".5" stroke-width=".8"/>`; }
+    y += h + 3;
+  }
+  let marks = '', free = -1; for (const m of (l.marks ?? []).slice(0, 2000).sort((a, b) => a.t - b.t)) { const x = X(m.t); if (!(x >= head - 1 && x <= head + W + 1)) continue; const c = m.color ?? '#ffcf4a'; marks += `<path d="M${f(x)} ${ruler}V${f(y - 3)}" stroke="${c}" stroke-opacity=".45" stroke-width="1"/><path d="M${f(x - 4)} ${ruler - 6}h8v5l-4 4l-4-4z" fill="${c}"/>${m.name && x >= free ? `<text x="${f(x + 6)}" y="${f(y + 9)}" font-size="9" fill="${c}">${esc(m.name.slice(0, 60))}</text>` : ''}`; if (m.name && x >= free) free = x + 12 + Math.min(60, m.name.length) * 5; }
+  const h = y + (marks.includes('<text') ? 18 : 10); return { w: full, h: f(h), svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f(full)} ${f(h)}" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif"><path d="${ticks}" stroke="#fff" stroke-opacity=".28" stroke-width="1" fill="none"/>${words}${o}${marks}</svg>` };
+}
+
+export interface Media { name: string; kind?: string; length?: number; size?: string; path?: string }
+/** Timelines first, the material they are cut from beside them. */
+export function edit(lines: Line[], media: Media[] = [], facts: Opened['facts'] = {}, also: { name: string; view: View }[] = []): Opened {
+  const bad = /undefined|NaN|\0/, seen = new Set<string>(); for (const l of lines) { if (!Number.isFinite(l.length ?? 0)) l.length = undefined; for (const t of l.lanes) t.clips = t.clips.filter(c => Number.isFinite(c.s) && Number.isFinite(c.d)); } facts = Object.fromEntries(Object.entries(facts).filter(([, v]) => !bad.test(String(v ?? '')))); for (const m of media) if (bad.test(m.size ?? '')) m.size = undefined; media = media.filter(m => { const k = `${m.name}|${m.path}|${m.kind}`; return m.name && !seen.has(k) && seen.add(k); }); const kept = lines.filter(l => l.lanes.some(t => t.clips.length)).slice(0, 60);
+  const cols = ([['Kind', m => m.kind], ['Length', m => m.length ? long(m.length) : undefined], ['Size', m => m.size], ['File', m => m.path]] as [string, (m: Media) => string | undefined][]).filter(([, g]) => media.some(m => g(m))), table: View | null = media.length ? { kind: 'table', sheets: [{ name: 'Material', header: true, rows: [['Name', ...cols.map(c => c[0])], ...media.slice(0, 20000).map(m => [m.name, ...cols.map(c => c[1](m) ?? null)] as Cell[])] }] } : null;
+  if (!kept.length) { if (table) return { view: table, facts, also }; if (lines.length || Object.keys(facts).length) return { view: { kind: 'text', text: 'Nothing has been placed on the timeline yet.', wrap: true }, facts, also }; throw new Error('There is no timeline in this file.'); }
+  const names = new Map<string, number>(), boards = kept.map(l => { let name = l.name || 'Timeline'; const n = (names.get(name) ?? 0) + 1; names.set(name, n); if (n > 1) name += ` ${n}`; return { x: 0, y: 0, name, ...(kept.length > 1 ? { page: name } : {}), ...draw(l) }; });
+  const main = kept[0], len = Math.max(main.length ?? 0, ...main.lanes.flatMap(t => t.clips.map(c => c.s + c.d))), clips = main.lanes.reduce((a, t) => a + t.clips.length, 0);
+  return { view: { kind: 'boards', boards, background: '#1c1d20' }, facts: { Length: long(len), Clips: clips > MOST ? `${clips}, the first ${MOST} drawn` : clips, 'Frames a second': main.fps ? +main.fps.toFixed(3) : undefined, Timelines: kept.length > 1 ? kept.length : undefined, ...facts }, also: [...(table ? [{ name: 'Material', view: table }] : []), ...also].slice(0, 3) };
+}
+export const base = (p: string | undefined) => { const n = (p ?? '').split(/[\\/]/).filter(Boolean).pop() ?? ''; if (/^[a-z]+:\/\//i.test(p ?? '') || /%[\da-f]{2}/i.test(n)) try { return decodeURIComponent(n); } catch { /* a stray percent sign */ } return n; };

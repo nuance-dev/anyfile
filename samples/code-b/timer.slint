@@ -1,0 +1,32 @@
+import { Button, VerticalBox, HorizontalBox } from "std-widgets.slint";
+
+component Ring inherits Rectangle {
+    in property <float> progress;
+    Path {
+        viewbox-width: 100; viewbox-height: 100;
+        stroke: #ff7a45; stroke-width: 6px;
+        MoveTo { x: 50; y: 5; }
+        ArcTo {
+            radius-x: 45; radius-y: 45;
+            x: 50 - 45 * sin(-root.progress * 360deg);
+            y: 50 - 45 * cos(-root.progress * 360deg);
+            sweep: root.progress > 0; large-arc: root.progress > 0.5;
+        }
+    }
+}
+
+export component TimerWindow inherits Window {
+    in-out property <int> seconds: 180;
+    in-out property <int> left: seconds;
+    callback start();
+
+    title: "Kitchen timer";
+    VerticalBox {
+        Ring { progress: root.left / root.seconds; min-width: 200px; min-height: 200px; }
+        Text { text: "\{floor(left / 60)}:\{mod(left, 60)}"; font-size: 32px; horizontal-alignment: center; }
+        HorizontalBox {
+            Button { text: "Start"; primary: true; clicked => { root.start(); } }
+            Button { text: "Reset"; clicked => { root.left = root.seconds; } }
+        }
+    }
+}

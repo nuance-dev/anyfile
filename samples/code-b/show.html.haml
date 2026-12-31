@@ -1,0 +1,26 @@
+-# One photo, with its place and notes
+!!!
+%html{ lang: I18n.locale }
+  %head
+    %title= @photo.title
+    = stylesheet_link_tag 'application', media: 'all'
+  %body
+    %main#photo.wide{ data: { id: @photo.id } }
+      %h1= @photo.title
+      = image_tag @photo.url, alt: @photo.title
+      %dl
+        - @photo.details.each do |name, value|
+          %dt= name.humanize
+          %dd= value
+      - if @photo.notes.any?
+        %h2 Notes
+        %ul
+          - @photo.notes.each do |note|
+            %li
+              %strong= note.author
+              &nbsp;
+              = simple_format note.text
+      - else
+        %p.quiet No notes yet.
+      :javascript
+        document.title += ' (#{j @photo.year.to_s})'

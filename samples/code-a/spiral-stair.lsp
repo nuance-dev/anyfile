@@ -1,0 +1,18 @@
+;;; SPIRALSTAIR: draws the steps of a spiral stair in plan
+(defun c:SPIRALSTAIR (/ centre inner outer steps ang i p1 p2)
+  (setq centre (getpoint "\nCentre of the stair: ")
+        inner  (getdist centre "\nInner radius: ")
+        outer  (getdist centre "\nOuter radius: ")
+        steps  (getint "\nSteps in a full turn <16>: "))
+  (if (null steps) (setq steps 16))
+  (setq ang (/ (* 2 pi) steps)
+        i   0)
+  (command "_.CIRCLE" centre inner)
+  (command "_.CIRCLE" centre outer)
+  (repeat steps
+    (setq p1 (polar centre (* i ang) inner)
+          p2 (polar centre (* i ang) outer))
+    (entmake (list '(0 . "LINE") (cons 10 p1) (cons 11 p2)))
+    (setq i (1+ i)))
+  (princ (strcat "\n" (itoa steps) " steps drawn."))
+  (princ))

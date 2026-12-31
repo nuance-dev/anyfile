@@ -1,0 +1,31 @@
+`include "constants.vams"
+`include "disciplines.vams"
+
+// An amplifier with one pole and limits
+module opamp(out, inp, inn, vdd, vss);
+    input inp, inn;
+    output out;
+    inout vdd, vss;
+    electrical out, inp, inn, vdd, vss, pole;
+
+    parameter real gain = 1e5 from (0:inf);
+    parameter real gbw  = 1e6 from (0:inf);
+    parameter real rout = 50  from [0:inf);
+
+    real r1, c1, v;
+
+    analog begin
+        @(initial_step) begin
+            r1 = 1e6;
+            c1 = gain / (2 * `M_PI * gbw * r1);
+        end
+
+        I(pole) <+ V(pole) / r1 + c1 * ddt(V(pole)) - gain * V(inp, inn) / r1;
+
+        v = V(pole);
+        if (v > V(vdd)) v = V(vdd);
+        else if (v < V(vss)) v = V(vss);
+
+        V(out) <+ v + rout * I(out);
+    end
+endmodule

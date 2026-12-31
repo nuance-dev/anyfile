@@ -1,0 +1,8 @@
+customer_id  full_name              city           balance     
+------------ ---------------------- -------------- ------------
+         101 Example Trading Co     Montevideo          1520.50
+         102 Sample & Sons Ltd      Porto                -88.10
+         103 Test Kitchen           Osaka                  0.00
+         117 Blue Whale Shipping    Rotterdam          90431.77
+
+(4 rows affected)

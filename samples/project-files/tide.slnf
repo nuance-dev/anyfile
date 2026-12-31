@@ -1,0 +1,6 @@
+{
+  "solution": {
+    "path": "..\\Tide.sln",
+    "projects": [ "src\\Tide\\Tide.csproj", "src\\Tide.Web\\Tide.Web.csproj", "test\\Tide.Tests\\Tide.Tests.csproj" ]
+  }
+}

@@ -1,0 +1,26 @@
+// Whoever offers most, wins. Everyone else gets their money back.
+namespace Auction {
+  export type storage = {
+    leader: address,
+    offer: tez,
+    closes: timestamp,
+  };
+
+  type result = [list<operation>, storage];
+
+  // @entry
+  const bid = (_: unit, s: storage): result => {
+    const amount = Tezos.get_amount();
+    if (Tezos.get_now() >= s.closes) {
+      failwith("The auction is over");
+    }
+    if (amount <= s.offer) {
+      failwith("Someone already offered more");
+    }
+    const refund = Tezos.transaction(unit, s.offer, Tezos.get_contract_with_error(s.leader, "No way back"));
+    return [list([refund]), { ...s, leader: Tezos.get_sender(), offer: amount }];
+  };
+
+  // @view
+  const winner = (_: unit, s: storage): address => s.leader;
+}

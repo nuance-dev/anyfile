@@ -1,0 +1,11 @@
+[
+  { "file": "deer.procreate", "url": "https://media.githubusercontent.com/media/rakeshmalik91/rawsuite-pick/HEAD/resources/test-images/Deer.procreate", "license": "MIT" },
+  { "file": "blend-modes.procreate", "url": "https://media.githubusercontent.com/media/axaril/silicate/HEAD/demo_files/Reference_Blend_File.procreate", "license": "MIT" },
+  { "file": "tone-scrapers.brushset", "url": "https://archive.org/download/halftone-hospital-basic-tone-kit/Halftone%20Hospital_Procreate_Tone_Scrapers.brushset", "license": "CC BY-SA 4.0" },
+  { "file": "all-features.clip", "url": "https://raw.githubusercontent.com/dobrokot/clip_to_psd/HEAD/tests/test_export_all_features.clip", "license": "MIT" },
+  { "file": "erasers.concept", "url": "https://raw.githubusercontent.com/Milarco/concept-reader/HEAD/fixtures/masks.concept", "license": "Apache-2.0" },
+  { "file": "pacster.ipv", "url": "https://archive.org/download/pacster-pixelated-ibispaint/Pacster%20Pixelated%20for%20ibisPaint.ipv", "license": "not stated" },
+  { "file": "clover.rif", "url": "https://telparia.com/fileFormatSamples/image/painterRIF/clover.rif", "license": "not stated" },
+  { "file": "splat.rif", "url": "https://telparia.com/fileFormatSamples/image/painterRIF/splat.rif", "license": "not stated" },
+  { "file": "hoodie.apd", "url": "https://raw.githubusercontent.com/lincerely/QuickLookAzpainter/HEAD/testv4.apd", "license": "GPL-3.0 project" }
+]

@@ -1,0 +1,50 @@
+// Numbers and bullets: counting as Word counts.
+import type { Xml } from '../../core/bytes.ts';
+import { A, num, on, readP, readR, val, type PP, type RP, type Styles, type Theme } from './props.ts';
+
+export interface Level { start: number; fmt: string; text: string; suff: string; jc: string; p: PP; r: RP; legal: boolean; restart?: number; pic?: string; style?: string; custom?: string }
+interface List { abs: string; own: Map<number, { start?: number; level?: Level }>; used: Set<number> }
+
+const roman = (n: number) => { if (n < 1 || n > 32767) return String(n); let o = ''; for (const [v, s] of [[1000, 'm'], [900, 'cm'], [500, 'd'], [400, 'cd'], [100, 'c'], [90, 'xc'], [50, 'l'], [40, 'xl'], [10, 'x'], [9, 'ix'], [5, 'v'], [4, 'iv'], [1, 'i']] as const) while (n >= v) { o += s; n -= v; } return o; };
+const from = (set: string) => (n: number) => { const c = [...set]; return n < 1 ? String(n) : c[(n - 1) % c.length].repeat(Math.min(20, Math.floor((n - 1) / c.length) + 1)); };
+const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'], TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+const words = (n: number): string => n < 20 ? ONES[n] ?? String(n) : n < 100 ? TENS[n / 10 | 0] + (n % 10 ? '-' + ONES[n % 10] : '') : n < 1000 ? `${ONES[n / 100 | 0]} hundred${n % 100 ? ' ' + words(n % 100) : ''}` : n < 1e6 ? `${words(n / 1000 | 0)} thousand${n % 1000 ? ' ' + words(n % 1000) : ''}` : String(n);
+const nth = (s: string) => { const m = /^(.*?)([a-z]+)$/.exec(s)!, x: Record<string, string> = { one: 'first', two: 'second', three: 'third', five: 'fifth', eight: 'eighth', nine: 'ninth', twelve: 'twelfth' }; return m[1] + (x[m[2]] ?? (m[2].endsWith('y') ? m[2].slice(0, -1) + 'ieth' : m[2] + 'th')); };
+const big = (s: string) => s[0].toUpperCase() + s.slice(1);
+const cjk = (d: string, u: string[], one: boolean) => (n: number): string => { const D = [...d]; if (n === 0) return D[0]; if (n > 99999 || n < 0) return String(n); let o = '', gap = false; const s = String(n); for (let i = 0; i < s.length; i++) { const v = +s[i], p = s.length - 1 - i; if (!v) { gap = !!o; continue; } if (gap && one) o += D[0]; gap = false; o += (v === 1 && p > 0 && (!one || (p === 1 && i === 0)) ? '' : D[v]) + (u[p] ?? ''); } return o; };
+const digits = (z: number) => (n: number) => String(n).replace(/\d/g, d => String.fromCodePoint(z + +d));
+const hebrew = (n: number) => { if (n < 1 || n > 999) return String(n); let o = ''; for (const [v, s] of [[400, 'ת'], [300, 'ש'], [200, 'ר'], [100, 'ק'], [90, 'צ'], [80, 'פ'], [70, 'ע'], [60, 'ס'], [50, 'נ'], [40, 'מ'], [30, 'ל'], [20, 'כ']] as const) while (n >= v) { o += s; n -= v; } if (n === 15) return o + 'טו'; if (n === 16) return o + 'טז'; if (n >= 10) { o += 'י'; n -= 10; } return o + (n ? 'אבגדהוזחט'[n - 1] : ''); };
+const ABC = 'abcdefghijklmnopqrstuvwxyz', chinese = cjk('〇一二三四五六七八九', ['', '十', '百', '千', '万'], true), japanese = cjk('〇一二三四五六七八九', ['', '十', '百', '千', '万'], false), formal = cjk('零壹贰叁肆伍陆柒捌玖', ['', '拾', '佰', '仟', '萬'], true);
+const FMT: Record<string, (n: number) => string> = {
+  decimal: String, upperRoman: n => roman(n).toUpperCase(), lowerRoman: roman, upperLetter: from(ABC.toUpperCase()), lowerLetter: from(ABC), ordinal: n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'), cardinalText: n => big(words(n)), ordinalText: n => big(nth(words(n))), decimalZero: n => String(n).padStart(2, '0'), hex: n => n.toString(16).toUpperCase(), numberInDash: n => `- ${n} -`, chicago: from('*†‡§'),
+  chineseCounting: chinese, chineseCountingThousand: chinese, taiwaneseCounting: chinese, taiwaneseCountingThousand: chinese, japaneseCounting: japanese, koreanCounting: cjk('영일이삼사오육칠팔구', ['', '십', '백', '천', '만'], false), chineseLegalSimplified: formal, japaneseLegal: formal, ideographLegalTraditional: formal, ideographDigital: n => String(n).replace(/\d/g, d => '〇一二三四五六七八九'[+d]), japaneseDigitalTenThousand: n => String(n).replace(/\d/g, d => '〇一二三四五六七八九'[+d]), ideographTraditional: from('甲乙丙丁戊己庚辛壬癸'), ideographZodiac: from('子丑寅卯辰巳午未申酉戌亥'),
+  aiueoFullWidth: from('アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン'), aiueo: from('アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン'), irohaFullWidth: from('イロハニホヘトチリヌルヲワカヨタレソツネナラムウヰノオクヤマケフコエテアサキユメミシヱヒモセス'), iroha: from('イロハニホヘトチリヌルヲワカヨタレソツネナラムウヰノオクヤマケフコエテアサキユメミシヱヒモセス'), ganada: from('가나다라마바사아자차카타파하'), chosung: from('ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'),
+  decimalFullWidth: digits(0xff10), decimalFullWidth2: digits(0xff10), decimalHalfWidth: String, decimalEnclosedCircle: n => n < 1 || n > 50 ? String(n) : String.fromCodePoint(n < 21 ? 0x245f + n : n < 36 ? 0x323c + n : 0x328d + n), decimalEnclosedCircleChinese: n => n < 1 || n > 20 ? String(n) : String.fromCodePoint(0x245f + n), decimalEnclosedParen: n => n < 1 || n > 20 ? String(n) : String.fromCodePoint(0x2473 + n), decimalEnclosedFullstop: n => n < 1 || n > 20 ? String(n) : String.fromCodePoint(0x2487 + n),
+  hebrew1: hebrew, hebrew2: from('אבגדהוזחטיכלמנסעפצקרשת'), arabicAlpha: from('أبتثجحخدذرزسشصضطظعغفقكلمنهوي'), arabicAbjad: from('أبجدهوزحطيكلمنسعفصقرشتثخذضظغ'), hindiNumbers: digits(0x966), hindiVowels: from('अआइईउऊऋएऐओऔ'), hindiConsonants: from('कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसह'), thaiNumbers: digits(0xe50), thaiLetters: from('กขคฆงจฉชซฌญฎฏฐฑฒณดตถทธนบปผฝพฟภมยรลวศษสหฬอฮ'), russianLower: from('абвгдежзиклмнопрстуфхцчшщыэюя'), russianUpper: from('АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЫЭЮЯ'), none: () => '', bullet: () => '•',
+};
+const OLD = ['decimal', 'upperRoman', 'lowerRoman', 'upperLetter', 'lowerLetter', 'ordinal', 'cardinalText', 'ordinalText'];
+export const count = (n: number, fmt: string, custom?: string) => { if (fmt === 'custom' && custom) { const pad = custom.split(',')[0].trim(); return /^0*1$/.test(pad) ? String(n).padStart(pad.length, '0') : String(n); } fmt = fmt.replace(/-(\w)/g, (_, c) => c.toUpperCase()); return (FMT[fmt] ?? String)(Math.max(0, Math.trunc(n))); };
+
+export class Lists {
+  private levels = new Map<string, Map<number, Level>>(); private links = new Map<string, string>(); private nums = new Map<string, List>(); private now = new Map<string, (number | undefined)[]>(); pics = new Map<string, Xml>();
+  private styles: Styles; private t: Theme;
+  constructor(x: Xml | null | undefined, styles: Styles, t: Theme) {
+    this.styles = styles; this.t = t;
+    for (const p of x?.of('w:numPicBullet') ?? []) this.pics.set(A(p, 'numPicBulletId') ?? '', p);
+    for (const a of [...x?.of('w:abstractNum') ?? [], ...x?.of('w:listDef') ?? []]) { const id = A(a, 'abstractNumId') ?? A(a, 'listDefId') ?? '', m = new Map<number, Level>(); for (const l of a.of('w:lvl')) m.set(num(A(l, 'ilvl')), this.level(l)); this.levels.set(id, m); const s = val(a.one('w:numStyleLink')) ?? val(a.one('w:listStyleLink')); if (s) this.links.set(id, s); }
+    for (const n of [...x?.of('w:num') ?? [], ...x?.of('w:list') ?? []]) { const own: List['own'] = new Map(); for (const o of n.of('w:lvlOverride')) { const s = o.one('w:startOverride'), l = o.one('w:lvl'); own.set(num(A(o, 'ilvl')), { start: s && num(val(s)), level: l && this.level(l) }); } this.nums.set(A(n, 'numId') ?? A(n, 'ilfo') ?? '', { abs: val(n.one('w:abstractNumId')) ?? val(n.one('w:ilst')) ?? '', own, used: new Set() }); }
+  }
+  private level(l: Xml): Level { const f = l.one('w:numFmt') ?? l.nodes.find(k => k.is('AlternateContent'))?.find('w:numFmt'), old = val(l.one('w:nfc')), n = old === undefined ? val(f) ?? 'decimal' : old === '23' ? 'bullet' : old === '255' ? 'none' : OLD[+old] ?? 'decimal'; const rs = l.one('w:lvlRestart'); return { start: num(val(l.one('w:start')), 0), fmt: n, custom: A(f, 'format'), text: val(l.one('w:lvlText')) ?? '', suff: (val(l.one('w:suff')) ?? 'tab').toLowerCase(), jc: val(l.one('w:lvlJc')) ?? 'left', p: readP(l.one('w:pPr'), this.t), r: readR(l.one('w:rPr'), this.t), legal: !!on(l.one('w:isLgl')), restart: rs && num(val(rs)), pic: val(l.one('w:lvlPicBulletId')), style: val(l.one('w:pStyle')) }; }
+  private home(num: string | undefined, deep = 0): { list: List; levels: Map<number, Level>; key: string } | undefined { const list = num ? this.nums.get(num) : undefined; if (!list) return; const link = this.links.get(list.abs), m = this.levels.get(list.abs); if (link && !m?.size && deep < 8) { const to = this.styles.line(link).findLast(s => s.p.numId)?.p.numId; const h = to !== num ? this.home(to, deep + 1) : undefined; if (h) return { ...h, list: { ...h.list, own: list.own.size ? list.own : h.list.own, used: list.used } }; } return m && { list, levels: m, key: list.abs }; }
+  /** The level a paragraph style was tied to. */
+  tied(num: string | undefined, style: string): number | undefined { const h = this.home(num); if (h) for (const [i, l] of h.levels) if (l.style === style) return i; }
+  at(num: string | undefined, lvl: number): Level | undefined { const h = this.home(num); return h && (h.list.own.get(lvl)?.level ?? h.levels.get(lvl)); }
+  next(num: string, lvl: number): { level: Level; text: string } | undefined {
+    const h = this.home(num), level = this.at(num, lvl); if (!h || !level) return; let c = this.now.get(h.key); if (!c) this.now.set(h.key, c = []);
+    const o = h.list.own.get(lvl)?.start; if (o !== undefined && !h.list.used.has(lvl)) { h.list.used.add(lvl); c[lvl] = o; } else c[lvl] = c[lvl] === undefined ? level.start : c[lvl]! + 1;
+    for (let i = lvl + 1; i < 9; i++) { const r = this.at(num, i)?.restart; if (r === undefined || (r > 0 && lvl < r)) c[i] = undefined; }
+    if (level.fmt === 'bullet' || level.fmt === 'none') return { level, text: level.text.replace(/%\d/g, '') };
+    const text = level.text.replace(/%([1-9])/g, (_, d) => { const i = +d - 1, l = this.at(num, i); if (!l) return ''; const n = c![i] ?? (c![i] = this.nums.get(num)?.own.get(i)?.start ?? l.start); return l.fmt === 'bullet' ? '' : count(n, level.legal && i !== lvl ? 'decimal' : level.legal ? 'decimal' : l.fmt, l.custom); });
+    return { level, text };
+  }
+}

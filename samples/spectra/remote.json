@@ -1,0 +1,87 @@
+[
+ {
+  "file": "raman-map.wdf",
+  "url": "https://raw.githubusercontent.com/spectrochempy/spectrochempy_data/master/testdata/ramandata/wire/mapping.wdf",
+  "license": "MIT (from py-wdf-reader)"
+ },
+ {
+  "file": "grid.wdf",
+  "url": "https://raw.githubusercontent.com/cheminfo/wdf-parser/main/src/__tests__/data/6x6.wdf",
+  "license": "MIT"
+ },
+ {
+  "file": "rutin.jdf",
+  "url": "https://raw.githubusercontent.com/cheminfo/jeol-data-test/main/data/Rutin_3080ug200uL_DMSOd6_qHNMR_400MHz_Jeol.jdf",
+  "license": "MIT"
+ },
+ {
+  "file": "ibuprofen-cosy.zip",
+  "url": "https://raw.githubusercontent.com/cheminfo/bruker-data-test/main/data/zipped/ibuprofen/processed/cosy.zip",
+  "license": "MIT"
+ },
+ {
+  "file": "q-exactive.mzML",
+  "url": "https://raw.githubusercontent.com/pymzml/pymzML/master/tests/data/example.mzML",
+  "license": "MIT"
+ },
+ {
+  "file": "carotenoids.MS",
+  "url": "https://raw.githubusercontent.com/bovee/entab/main/entab/tests/data/carotenoid_extract.d/MSD1.MS",
+  "license": "MIT"
+ },
+ {
+  "file": "carotenoids.uv",
+  "url": "https://raw.githubusercontent.com/bovee/entab/main/entab/tests/data/carotenoid_extract.d/dad1.uv",
+  "license": "MIT"
+ },
+ {
+  "file": "gc-ms.cdf",
+  "url": "https://raw.githubusercontent.com/cheminfo/netcdf-gcms/main/src/__tests__/data/agilent-gcms.cdf",
+  "license": "MIT"
+ },
+ {
+  "file": "tungsten-disulfide.vms",
+  "url": "https://raw.githubusercontent.com/cheminfo/xps-analysis/main/testFiles/assigned.vms",
+  "license": "MIT"
+ },
+ {
+  "file": "camera.spe",
+  "url": "https://raw.githubusercontent.com/ashirsch/spe2py/master/tests/test_files/full_sensor_image.spe",
+  "license": "MIT"
+ },
+ {
+  "file": "camera.sif",
+  "url": "https://raw.githubusercontent.com/fujiisoup/sif_parser/master/testings/public_testdata/image.sif",
+  "license": "BSD-3-Clause"
+ },
+ {
+  "file": "manganese-56.n42",
+  "url": "https://raw.githubusercontent.com/sandialabs/SpecUtils/master/unit_tests/test_data/spectra/Mn56_DetX_Shielded.n42",
+  "license": "LGPL-2.1"
+ },
+ {
+  "file": "BT86.raw",
+  "url": "https://raw.githubusercontent.com/wojdyr/xylib/master/samples/BT86.raw",
+  "license": "LGPL-2.1, shared with permission"
+ },
+ {
+  "file": "BT86.uxd",
+  "url": "https://raw.githubusercontent.com/wojdyr/xylib/master/samples/BT86_.UXD",
+  "license": "LGPL-2.1, shared with permission"
+ },
+ {
+  "file": "field.ProcSpec",
+  "url": "https://raw.githubusercontent.com/ropensci/lightr/main/inst/testdata/procspec_files/OceanOptics_Windows.ProcSpec",
+  "license": "GPL-3.0"
+ },
+ {
+  "file": "gc-ms-library.msp",
+  "url": "https://raw.githubusercontent.com/matchms/matchms/master/tests/testdata/MoNA-export-GC-MS-first10.msp",
+  "license": "CC BY-NC-SA"
+ },
+ {
+  "file": "scrambled.raw",
+  "url": "https://raw.githubusercontent.com/FAIRmat-NFDI/readers-xrd/main/tests/data/TwoTheta_scan_scrambled.raw",
+  "license": "Apache-2.0"
+ }
+]

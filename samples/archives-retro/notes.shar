@@ -1,0 +1,95 @@
+#!/bin/sh
+# This is a shell archive. Remove anything before this line, then unpack
+# it by saving it into a file and typing "sh file".
+# Contents:  alice.txt recipes/soup.txt data/towns.csv sunset.png
+if test ! -d 'recipes' ; then
+    mkdir 'recipes'
+fi
+if test ! -d 'data' ; then
+    mkdir 'data'
+fi
+echo shar: Extracting \"'alice.txt'\"
+sed "s/^X//" >'alice.txt' <<'END_OF_FILE'
+XAlice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, "and what is the use of a book," thought Alice, "without pictures or conversations?"
+X
+XSo she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her.
+END_OF_FILE
+if test 595 -ne `wc -c <'alice.txt'`; then
+    echo shar: \"'alice.txt'\" unpacked with wrong size!
+fi
+echo shar: Extracting \"'recipes/soup.txt'\"
+sed "s/^X//" >'recipes/soup.txt' <<'END_OF_FILE'
+XPumpkin soup
+X
+X1 small pumpkin
+X2 onions
+X1 litre of stock
+XA little cream
+X
+XFry the onions slowly. Add the pumpkin in cubes and the stock.
+XSimmer for 25 minutes, then blend. Stir in the cream at the end.
+END_OF_FILE
+if test 200 -ne `wc -c <'recipes/soup.txt'`; then
+    echo shar: \"'recipes/soup.txt'\" unpacked with wrong size!
+fi
+echo shar: Extracting \"'data/towns.csv'\"
+sed "s/^X//" >'data/towns.csv' <<'END_OF_FILE'
+Xtown,people,height
+XHarbour,1200,4
+XMill Hill,310,122
+XOld Quarry,58,240
+XLake End,940,61
+END_OF_FILE
+if test 86 -ne `wc -c <'data/towns.csv'`; then
+    echo shar: \"'data/towns.csv'\" unpacked with wrong size!
+fi
+sed 's/^X//' << 'SHAR_EOF' | uudecode
+Xbegin 644 sunset.png
+XMB5!.1PT*&@H````-24A$4@```*````!X"`(```#ZP&XX```'74E$051XVNV9
+XM^XM5513'UQ_2#_W0#Q(1$A(29B9FDTT^TFRP44<=QW$<W^-TWX_1RE+13*2H
+XM0$*BJ$!"J`@B(H@((H**("*"B"`BB`CZI39L6"S6WF??QUR]:VT6?'Z8F7L>
+XME^]WG\]9YPRL75$R,@9&[BT9&0/K5I:,C('1^TI&QL"&524C8V#3_24C8V#S
+XMZI*1,;!U3<G(&!A[H&QD#&Q;6S8R!K8_6#8R!G:.E(V,@5T/E8V,@<F'RT;&
+XMP-1HV<@8F'ZD;&0,S*RO&!D#!S=4C(R!PQLK1L;`T4T5(V-@;G/%R!B8WU(Q
+XM,@9*CU6,C('JUHJ1,5!_O&ID##3'JD;&P,*VJI$Q<.J)JI$Q\/1XU<@8.+V]
+XM:F0,G-E1-3(&SNVL&AD#YR=J1L;`Q=TU(V/@TIZ:D3%P>;)F9`R\M+=F9`R\
+XM/%7+E?^^+75/KB'`J_MJ^=%3M93\HH`K^^O9T'>O(=ED`J_-U/-@@.UZ\H@%
+XMKAZH:V?@U5*TAP.OS]95<T/;]:C.!]X\6-?+36C7HS<B>.M072DWK5V/TI3@
+XMG<-UC=SD=CT:@X)K1^OJ&$J['G59P;O'&KH88KL>77'!]>,-70R]8%UQP7MS
+XM#44,O5V/HL3@@Q,-+0AIUZ,E-/APOJ$%405K"0T^*C6T(*I@+:'!Q^6&"D2U
+XMZU&1&WQ2::A`8,$J<H-/JTWY"&S7(S\Z^*S6E(_8@N5'!Y_7F_(16[#\Z."+
+XM1E,^8@N6'QU\V6K*1VS!\J.#K]I-^8@M6'YT\/5"4SYB"Y8?'7QSLBD?L07+
+XMCPZ^.]62C]B"Y4<'WS_5DH_8@N5'!S\\TY*/V(+E1P<_GF[)1VS!\J.#GYYM
+XMR4=LP?*C@Y^?:\E';,'RHX-?SK3D([9@^='!KV=;*A#8KHK<X+=S;14(+%A%
+XM;O#[^;861+6K)33XXT);"Z(*UA(:_/E\6PNB"M82&OQUL:T((>TJ2@S^?J&M
+XMBZ&WJRLN^.=26Q=#+UA77/#OY05U#+%==5G!+4O&Y;!Q]?XM:V;&UAX8'YF=
+XM6'=P<O30]/K#LQN/''GTZ-R68Z6MQVMC<ZUM)TZ-SY_>\:3C[$3IPN[RI<F*
+XMX\6IZBO3-<>5F?K5V8;CC4--Q]M'6IYKQ]J>ZW,+C/?G3WK"CW`O/(X_K#N^
+XM.Y'#G]2=W7\-]WW<MY(3J:R"HP5@Q(FLTW$[W&IPR\(M#K=$W$)QR\7AUHU;
+XM/6X-N97DUI-;56YMN44VNFIZ9.6^-2NF5MVS=\7RR>5W[UFV;/?2NW;=L73B
+XMMCMVW'K[=O]MW0_NUR5W[G0?N0W<9FYCMXO;T0J.@W%WG[C+UZ7,$G=_IZ&[
+XM'=WN[B`)0X22\)[PDO"><.N&>H*I@MK""HX3:KDH=";G:.XT^K`#I@$*[LZL
+XM4"2&T`U6<"$L8AHT9AW&[1/W-V:,&Q/W*@YM[*[F;O00.ME]Q)Q,#2$J3W$%
+XM]YUX>".,:CDM"3;!43\S5:`M$%R.5G`*%CJ3<R)W&GVT``;=$H_@#TBMP,2`
+XM*DZXP0I.D<XZ&G=T,`YMW*N0>S($E805W`%,O"<G1[7,!N9P9F9R9IY`5:`M
+XM$%R(#&EA2BR8RIGE'HT^6D`(VYXI@<[#43'0AV;J!C:L6<&=85FGXT85)VP<
+XM"CDQLD4-$6J9SFXH"8<5W)G$73"\$783NC<SE3/U,ZH";4&%09W1$;>Q%=P5
+XM/O=H]"S]-'2OJ!)P'J9B"%4<NH$.:Z@'@4D*+3@1=WCS0QO3\3@AY+23BP:W
+XM<&!F#]8.*[A;?.+T1MA-Z.QM!IV<F9]1T6CIT!G=P/:U@GL8I(L*Z`C=%_6+
+XM2J!6",70T0UHXZ@>K.`>8'&SFU^7B4=?7*"30RV'LQL;WT(Y2_:SZ()#+4=#
+XM3^3.%$U%S73=$_0(Z`.'%=SS2^GNH16B?M'`3,*A&-A@3-V`PUKX?HV-;%9P
+XM;U`51VW,$@^'9.]D?))F#]-,RU02'3V!JJ"VL()[)A$ZRST=/;IZ,="CX2G0
+XM"G8%]T.8;%'*5+]H8";A<$8+54S=T%'(J`>9\[."@A.)1X7,0B_2,C-SU!.A
+XM*J*V0&=8P?W09>XT^F@!3-TAT>VI":@/0B4XK.!^8/FRE(NR1@DS#S,5I]U0
+XM-"%'#>&P@OM_9\D2[^AD^A(#S<SD'/H954%M0841:@.QQZ1%61IS9]&'Z:=K
+XM""G:G9V%?@%<#=0*5O"BGH;#E&G0H8&C'F8J1ANG]<`,P;2,DK""!_//?YIX
+XMQ]"IG-'/5-'4TE343-<,=G$+G[`4%$Q?=X04U9"FZ&BT;^8#J@1F!>'I*2@X
+XM$33-&B5,/1RJ."WDJ"'"\8UZP@H>C*@3H=/<:?3,TE34H:Z+U-T1*W@`[[.*
+XMFN@55G!4`TP&:2LXK.`!4!0TRYIYF*HX_4\]NAD[`CL^.[O\Z-0HFN7>,?I0
+XMUXSPJNT#*WCP5W#?1%=`D0F*E-"]%:S@'@A3#K/N(_3H[E%;1)TA_P:LIN"B
+XM0;K[)FX$*G)34W`WO?9$T>6[&"58P6H\D4WQ5G#F_`]N5>G?DDF060````!)
+X'14Y$KD)@@@``
+X`
+Xend
+SHAR_EOF
+exit 0

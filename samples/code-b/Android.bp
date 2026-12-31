@@ -1,0 +1,36 @@
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+cc_defaults {
+    name: "orrery_defaults",
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+    shared_libs: [
+        "libbase",
+        "liblog",
+    ],
+}
+
+cc_binary {
+    name: "orrery",
+    defaults: ["orrery_defaults"],
+    srcs: ["src/*.cpp"],
+    init_rc: ["orrery.rc"],
+    arch: {
+        arm64: {
+            cflags: ["-DUSE_NEON"],
+        },
+    },
+}
+
+android_app {
+    name: "OrreryViewer",
+    srcs: ["java/**/*.java"],
+    resource_dirs: ["res"],
+    static_libs: ["androidx.appcompat_appcompat"],
+    platform_apis: true,
+    certificate: "platform",
+}

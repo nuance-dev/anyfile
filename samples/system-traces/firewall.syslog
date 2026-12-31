@@ -1,0 +1,4 @@
+<134>1 2026-01-09T08:00:01.003Z fw.example.com kernel - - - Accepted 192.0.2.17 to 198.51.100.34 port 443
+<132>1 2026-01-09T08:00:04.120Z fw.example.com kernel - - - Blocked 203.0.113.9 to 192.0.2.1 port 23
+<131>1 2026-01-09T08:00:09.550Z fw.example.com dhcpd 411 - - No free addresses for 02:00:5e:10:00:44
+<134>1 2026-01-09T08:01:00.000Z fw.example.com ntpd 398 ID12 [time@32473 offset="0.002"] Clock is right

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Task type="RT" task_scored="0" start_max_height="0">
+	<Point type="Start">
+		<Waypoint name="Lesce" id="0" comment="" altitude="504"><Location longitude="14.1747" latitude="46.3606"/></Waypoint>
+		<ObservationZone type="Line" length="5000"/>
+	</Point>
+	<Point type="Turn">
+		<Waypoint name="Grintovec" id="1" comment="" altitude="2558"><Location longitude="14.5358" latitude="46.3576"/></Waypoint>
+		<ObservationZone type="Cylinder" radius="3000"/>
+	</Point>
+	<Point type="Turn">
+		<Waypoint name="Bovec" id="2" comment="" altitude="434"><Location longitude="13.5486" latitude="46.3286"/></Waypoint>
+		<ObservationZone type="Cylinder" radius="3000"/>
+	</Point>
+	<Point type="Turn">
+		<Waypoint name="Villach" id="3" comment="" altitude="500"><Location longitude="13.8465" latitude="46.6144"/></Waypoint>
+		<ObservationZone type="Cylinder" radius="3000"/>
+	</Point>
+	<Point type="Finish">
+		<Waypoint name="Lesce" id="4" comment="" altitude="504"><Location longitude="14.1747" latitude="46.3606"/></Waypoint>
+		<ObservationZone type="Cylinder" radius="3000"/>
+	</Point>
+</Task>

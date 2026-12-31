@@ -1,0 +1,84 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,siunitx,hyperref,algorithm,algpseudocode}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\amp}{\theta_0}
+\title{How late is a wide swing?\\ \large The period of a pendulum beyond small angles}
+\author{A. Sample\thanks{Written to test a reader of papers.} \and B. Example}
+\date{4 March 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A pendulum clock keeps time only because its swing is small. We give the exact period for a swing of any width, a series that is good enough for clocks, and a short program that reaches fifteen digits in four steps.
+\end{abstract}
+\tableofcontents
+
+\section{The equation}\label{sec:equation}
+A weight on a rod of length $\ell$ obeys
+\begin{equation}\label{eq:motion}
+  \ddot\theta + \frac{g}{\ell}\sin\theta = 0 .
+\end{equation}
+For small angles $\sin\theta \approx \theta$, and every swing takes the same time, $T_0 = 2\pi\sqrt{\ell/g}$. That is what Galileo is said to have noticed in Pisa.\footnote{The story comes from his pupil Viviani, who wrote it down half a century later.} A rod of \SI{0.994}{\metre} gives a half swing of one second.
+
+\section{The exact period}
+Energy is conserved, so \eqref{eq:motion} can be integrated once. With $k = \sin(\amp/2)$ the time for a full swing is
+\begin{align}
+  T &= 4\sqrt{\frac{\ell}{g}} \int_0^{\pi/2} \frac{\dd\varphi}{\sqrt{1-k^2\sin^2\varphi}} \label{eq:exact}\\
+    &= T_0 \left( 1 + \frac{\amp^2}{16} + \frac{11\,\amp^4}{3072} + \cdots \right). \label{eq:series}
+\end{align}
+
+\begin{theorem}[Gauss]\label{thm:agm}
+Let $M(a,b)$ be the arithmetic-geometric mean of $a$ and $b$. Then
+\[ T = \frac{T_0}{M\bigl(1, \cos(\amp/2)\bigr)} . \]
+\end{theorem}
+\begin{proof}
+Put $a_{n+1} = \tfrac12(a_n+b_n)$ and $b_{n+1}=\sqrt{a_n b_n}$. The integral
+\[ I(a,b)=\int_0^{\pi/2}\frac{\dd\varphi}{\sqrt{a^2\cos^2\varphi+b^2\sin^2\varphi}} \]
+does not change from one step to the next, and at the limit it is $\pi/2M(a,b)$.
+\end{proof}
+
+\section{In numbers}
+Table~\ref{tab:late} sets the exact period beside the first correction of~\eqref{eq:series}.
+\begin{table}[ht]
+  \centering
+  \caption{How much longer a wide swing takes.}\label{tab:late}
+  \begin{tabular}{rccr}
+    \toprule
+    & \multicolumn{2}{c}{$T/T_0$} & \\
+    \cmidrule(lr){2-3}
+    $\amp$ & exact & first term & late in a day \\
+    \midrule
+    \ang{2}  & 1.0000762 & 1.0000762 & \SI{6.6}{\second} \\
+    \ang{10} & 1.0019072 & 1.0019039 & \SI{164}{\second} \\
+    \ang{45} & 1.0399733 & 1.0385531 & \SI{55}{\minute} \\
+    \ang{90} & 1.1803406 & 1.1542126 & \SI{3.7}{\hour} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{algorithm}
+\caption{The period, by Theorem~\ref{thm:agm}}
+\begin{algorithmic}[1]
+\Require length $\ell$, widest angle $\amp$
+\State $a \gets 1$, $b \gets \cos(\amp/2)$
+\While{$|a-b| > 10^{-15}$}
+  \State $(a, b) \gets \bigl(\tfrac{a+b}{2}, \sqrt{ab}\bigr)$
+\EndWhile
+\State \Return $2\pi\sqrt{\ell/g}\,/\,a$
+\end{algorithmic}
+\end{algorithm}
+
+\section{What it means for a clock}
+\begin{itemize}
+  \item A clock that swings \ang{2} loses \emph{under seven seconds} a day, always the same seconds, so it can be set right.
+  \item What hurts is a swing that \textbf{changes}, as oil thickens in winter.
+  \item Huygens hung the weight between curved cheeks, so that wide swings had a shorter rod~\cite{huygens}.
+\end{itemize}
+The same integral gives the length of an ellipse \cite[ch.~22]{whittaker}, which is where Section~\ref{sec:equation} meets a much older problem.
+
+\begin{thebibliography}{9}
+\bibitem{huygens} C. Huygens, \emph{Horologium Oscillatorium}, Paris, 1673.
+\bibitem{whittaker} E. T. Whittaker and G. N. Watson, \emph{A Course of Modern Analysis}, Cambridge University Press, 1927.
+\end{thebibliography}
+\end{document}

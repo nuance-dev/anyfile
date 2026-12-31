@@ -1,0 +1,53 @@
+FormatVersion=5.0 // Do not edit this line!
+Title="canmatrix-Export"
+{ENUMS}
+enum Direction(0="Stopped", 1="Forward", 2="Reverse")
+
+{SENDRECEIVE}
+
+[MotorStatus]
+ID=120h	// What the motor is doing right now.
+Type=Standard
+DLC=8
+CycleTime=20
+Var=Speed unsigned 0,16 /u:km/h /f:0.01 /min:0 /max:45 /d:0.00
+Var=Torque signed 16,12 /u:Nm /f:0.1 /min:-120 /max:120 /d:0.0
+Var=Direction unsigned 28,2 /min:0 /max:2 /e:Direction /d:0
+Var=Fault unsigned 30,1 /min:0 /max:1 /d:0
+Var=MotorTemp unsigned 32,8 /u:C /o:-40 /min:-40 /max:160 /d:0
+Var=Rpm unsigned 40,16 /u:rpm /min:0 /max:6500 /d:0
+
+[BatteryStatus]
+ID=200h
+Type=Standard
+DLC=8
+CycleTime=100
+Var=PackVoltage unsigned 0,16 -m /u:V /f:0.01 /min:0 /max:60 /d:0.00
+Var=PackCurrent signed 16,16 -m /u:A /f:0.05 /min:-200 /max:200 /d:0.00
+Var=Charge unsigned 32,8 -m /u:% /f:0.5 /min:0 /max:100 /d:0.0	// Estimated from the voltage and the current.
+Var=CellCount unsigned 40,5 -m /min:0 /max:16 /d:0
+Var=Charging unsigned 45,1 -m /min:0 /max:1 /d:0
+
+[CellInfo]
+ID=300h
+Type=Standard
+DLC=6
+Mux=Page0 0,4 0 
+Var=Cell1 unsigned 8,13 /u:V /f:0.001 /min:0 /max:5 /d:0.000
+Var=Cell2 unsigned 24,13 /u:V /f:0.001 /min:0 /max:5 /d:0.000
+
+[CellInfo]
+DLC=6
+Mux=Page1 0,4 1 
+Var=Cell3 unsigned 8,13 /u:V /f:0.001 /min:0 /max:5 /d:0.000
+Var=Cell4 unsigned 24,13 /u:V /f:0.001 /min:0 /max:5 /d:0.000
+
+[ThrottleCommand]
+ID=100h
+Type=Standard
+DLC=3
+CycleTime=10
+Var=Position unsigned 0,10 /u:% /f:0.1 /min:0 /max:100 /d:0.0
+Var=Brake unsigned 10,1 /min:0 /max:1 /d:0
+Var=Counter unsigned 16,4 /min:0 /max:15 /d:0
+

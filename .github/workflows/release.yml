@@ -1,0 +1,95 @@
+# A tag v1.2.3 becomes a draft release with every installer attached. The tag has to match the version in package.json.
+name: Release
+on:
+  push: { tags: ['v*'] }
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: 'release-${{ github.ref }}', cancel-in-progress: true }
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { on: macos-latest, name: mac, target: universal-apple-darwin, bundles: 'app,dmg' }
+          - { on: windows-latest, name: windows, target: x86_64-pc-windows-msvc, bundles: nsis }
+          - { on: windows-11-arm, name: windows-arm64, target: aarch64-pc-windows-msvc, bundles: nsis }
+          # the oldest Ubuntu there is: what is built here also runs on everything newer
+          - { on: ubuntu-22.04, name: linux, target: x86_64-unknown-linux-gnu, bundles: 'deb,rpm,appimage' }
+          - { on: ubuntu-22.04-arm, name: linux-arm64, target: aarch64-unknown-linux-gnu, bundles: 'deb,rpm,appimage' }
+    runs-on: ${{ matrix.on }}
+    timeout-minutes: 90
+    defaults: { run: { shell: bash } }
+    env: { CARGO_TARGET_DIR: '${{ github.workspace }}/target', OUT: 'target/${{ matrix.target }}/release', NAME: '${{ matrix.name }}' }
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - name: Tag and version agree
+        if: github.ref_type == 'tag'
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - name: Rust
+        run: rustup toolchain install stable --profile minimal && rustup default stable && rustup target add ${{ matrix.target == 'universal-apple-darwin' && 'aarch64-apple-darwin x86_64-apple-darwin' || matrix.target }}
+      - name: Linux libraries
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev patchelf rpm xdg-utils file gstreamer1.0-plugins-base gstreamer1.0-plugins-good
+      - run: npm ci
+      - run: node scripts/assoc.mjs
+      - run: npx vite build
+      - run: cargo test --locked --manifest-path src-tauri/Cargo.toml
+
+      # With no certificate the app is signed for this machine only ("-"): it runs, but people have to allow it once.
+      # Anyone can read the name on the certificate from the signed app. The log never shows it.
+      - name: Mac certificate
+        if: runner.os == 'macOS'
+        env: { CERT: '${{ secrets.APPLE_CERTIFICATE }}', CERT_PASSWORD: '${{ secrets.APPLE_CERTIFICATE_PASSWORD }}', KEY: '${{ secrets.APPLE_API_KEY_P8 }}', KEY_ID: '${{ secrets.APPLE_API_KEY }}', ISSUER: '${{ secrets.APPLE_API_ISSUER }}' }
+        run: |
+          if [ -z "$CERT" ]; then echo 'APPLE_SIGNING_IDENTITY=-' >> "$GITHUB_ENV"; echo 'No certificate: not signed.'; exit; fi
+          chain="$RUNNER_TEMP/sign.keychain-db"; pass="$(uuidgen)"; echo "::add-mask::$pass"
+          printf %s "$CERT" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$pass" "$chain" && security set-keychain-settings -lut 21600 "$chain" && security unlock-keychain -p "$pass" "$chain"
+          security import "$RUNNER_TEMP/cert.p12" -k "$chain" -P "$CERT_PASSWORD" -T /usr/bin/codesign > /dev/null 2>&1; rm "$RUNNER_TEMP/cert.p12"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$pass" "$chain" > /dev/null 2>&1
+          security list-keychains -d user -s "$chain" login.keychain-db
+          # sign by fingerprint, and hide every part of the name in case a tool prints it anyway
+          line="$(security find-identity -v -p codesigning "$chain" | grep 'Developer ID Application' | head -1)"; hash="$(awk '{print $2}' <<< "$line")"; full="$(sed -E 's/^[^"]*"(.*)"$/\1/' <<< "$line")"
+          who="$(sed -E 's/^Developer ID Application: (.*) \(.*\)$/\1/' <<< "$full")"; team="$(sed -E 's/.*\(([A-Z0-9]+)\)$/\1/' <<< "$full")"
+          [ -n "$hash" ] || { echo 'The certificate is not a Developer ID Application certificate.'; exit 1; }
+          for s in "$full" "$who" "$team" "$hash"; do echo "::add-mask::$s"; done
+          echo "APPLE_SIGNING_IDENTITY=$hash" >> "$GITHUB_ENV"
+          if [ -n "$KEY" ]; then printf %s "$KEY" > "$RUNNER_TEMP/key.p8"; { echo "APPLE_API_KEY_PATH=$RUNNER_TEMP/key.p8"; echo "APPLE_API_KEY=$KEY_ID"; echo "APPLE_API_ISSUER=$ISSUER"; } >> "$GITHUB_ENV"; fi
+      - name: Build
+        run: |
+          set -o pipefail
+          npx tauri build --ci --target ${{ matrix.target }} --bundles ${{ matrix.bundles }} --config '{"build":{"beforeBuildCommand":""}}' 2>&1 | sed -E 's/(Developer ID [A-Za-z]+: ).*/\1(hidden)/; s/(Authority|TeamIdentifier)=.*/\1=(hidden)/'
+      - name: Remove the keys
+        if: always() && runner.os == 'macOS'
+        run: rm -f "$RUNNER_TEMP/key.p8" "$RUNNER_TEMP/cert.p12"; security delete-keychain "$RUNNER_TEMP/sign.keychain-db" 2> /dev/null || true
+
+      - name: Short names
+        run: |
+          mkdir out; B="$OUT/bundle"
+          case "$NAME" in
+            mac) cp "$B"/dmg/*.dmg out/Anyfile-mac.dmg ;;
+            windows*) cp "$B"/nsis/*-setup.exe "out/Anyfile-$NAME.exe"; cp "$OUT/anyfile.exe" "out/Anyfile-$NAME-portable.exe" ;;
+            linux*) for k in deb rpm; do cp "$B/$k"/*."$k" "out/Anyfile-$NAME.$k"; done; cp "$B"/appimage/*.AppImage "out/Anyfile-$NAME.AppImage" ;;
+          esac
+          ls -l out
+      - uses: actions/upload-artifact@v7
+        with: { name: 'anyfile-${{ matrix.name }}', path: out/*, if-no-files-found: error, compression-level: 0 }
+
+  release:
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { path: out, merge-multiple: true }
+      - run: cd out && sha256sum -- * > checksums.txt && cat checksums.txt
+      # a draft: people see it when it is published by hand
+      - run: gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --draft --title "Anyfile ${GITHUB_REF_NAME#v}" --notes ''
+      - run: gh release upload "$GITHUB_REF_NAME" out/* --clobber

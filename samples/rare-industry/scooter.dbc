@@ -1,0 +1,43 @@
+VERSION "1.2"
+
+NS_ :
+
+BS_:
+
+BU_: Motor Battery Display Throttle
+
+BO_ 288 MotorStatus: 8 Motor
+ SG_ Speed : 0|16@1+ (0.01,0) [0|45] "km/h" Display
+ SG_ Torque : 16|12@1- (0.1,0) [-120|120] "Nm" Display,Battery
+ SG_ Direction : 28|2@1+ (1,0) [0|2] "" Display
+ SG_ Fault : 30|1@1+ (1,0) [0|1] "" Display,Battery
+ SG_ MotorTemp : 32|8@1+ (1,-40) [-40|160] "C" Display
+ SG_ Rpm : 40|16@1+ (1,0) [0|6500] "rpm" Display
+
+BO_ 512 BatteryStatus: 8 Battery
+ SG_ PackVoltage : 7|16@0+ (0.01,0) [0|60] "V" Display,Motor
+ SG_ PackCurrent : 23|16@0- (0.05,0) [-200|200] "A" Display,Motor
+ SG_ Charge : 39|8@0+ (0.5,0) [0|100] "%" Display
+ SG_ CellCount : 47|5@0+ (1,0) [0|16] "" Display
+ SG_ Charging : 42|1@0+ (1,0) [0|1] "" Display
+
+BO_ 768 CellInfo: 6 Battery
+ SG_ Page M : 0|4@1+ (1,0) [0|3] "" Display
+ SG_ Cell1 m0 : 8|13@1+ (0.001,0) [0|5] "V" Display
+ SG_ Cell2 m0 : 24|13@1+ (0.001,0) [0|5] "V" Display
+ SG_ Cell3 m1 : 8|13@1+ (0.001,0) [0|5] "V" Display
+ SG_ Cell4 m1 : 24|13@1+ (0.001,0) [0|5] "V" Display
+
+BO_ 256 ThrottleCommand: 3 Throttle
+ SG_ Position : 0|10@1+ (0.1,0) [0|100] "%" Motor
+ SG_ Brake : 10|1@1+ (1,0) [0|1] "" Motor
+ SG_ Counter : 16|4@1+ (1,0) [0|15] "" Motor
+
+CM_ BO_ 288 "What the motor is doing right now.";
+CM_ SG_ 512 Charge "Estimated from the voltage and the current.";
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 10000;
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_ "GenMsgCycleTime" BO_ 288 20;
+BA_ "GenMsgCycleTime" BO_ 512 100;
+BA_ "GenMsgCycleTime" BO_ 256 10;
+VAL_ 288 Direction 0 "Stopped" 1 "Forward" 2 "Reverse" ;

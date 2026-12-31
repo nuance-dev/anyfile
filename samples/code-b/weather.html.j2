@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+
+{% macro degrees(value, unit="C") -%}
+  <span class="{{ 'cold' if value < 5 else 'mild' }}">{{ value | round(1) }}°{{ unit }}</span>
+{%- endmacro %}
+
+{% block title %}{{ city.name }}: {{ super() }}{% endblock %}
+
+{% block content %}
+  <h1>{{ city.name | title }}</h1>
+  {# Only the coming week #}
+  <table>
+    {% for day in forecast[:7] if day.known %}
+      <tr class="{{ loop.cycle('odd', 'even') }}">
+        <th>{{ day.date | strftime("%A") }}</th>
+        <td>{{ icon(day.sky) }}</td>
+        <td>{{ degrees(day.high) }} / {{ degrees(day.low) }}</td>
+      </tr>
+    {% else %}
+      <tr><td>No forecast today.</td></tr>
+    {% endfor %}
+  </table>
+  {% set wettest = forecast | sort(attribute="rain") | last %}
+  <p>Most rain on {{ wettest.date | strftime("%A") }}, {{ wettest.rain }} mm.</p>
+{% endblock %}

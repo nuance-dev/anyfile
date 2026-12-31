@@ -1,0 +1,6 @@
+[
+  { "file": "shapes-test.odp", "url": "https://raw.githubusercontent.com/LibreOffice/core/master/sd/qa/unit/data/odp/shapes-test.odp", "license": "MPL-2.0" },
+  { "file": "Presentation1.odp", "url": "https://raw.githubusercontent.com/tdf/odftoolkit/master/odfdom/src/test/resources/test-input/Presentation1.odp", "license": "Apache-2.0" },
+  { "file": "howtouse.odt", "url": "https://svn.apache.org/repos/asf/openoffice/trunk/test/testgui/data/svt/howtouse.odt", "license": "Apache-2.0" },
+  { "file": "64K_Chart1.ods", "url": "https://svn.apache.org/repos/asf/openoffice/trunk/test/testgui/data/svt/64K_Chart1.ods", "license": "Apache-2.0" }
+]

@@ -1,0 +1,19 @@
+[
+  {"file": "KTBW20220928_190142_V06", "url": "https://unidata-nexrad-level2.s3.amazonaws.com/2022/09/28/KTBW/KTBW20220928_190142_V06", "license": "public domain (US government)"},
+  {"file": "ian-landfall.nids", "url": "https://unidata-nexrad-level3.s3.amazonaws.com/TBW_N0B_2022_09_28_19_04_56", "license": "public domain (US government)"},
+  {"file": "ian-N0G.nids", "url": "https://unidata-nexrad-level3.s3.amazonaws.com/TBW_N0G_2022_09_28_19_01_42", "license": "public domain (US government)"},
+  {"file": "ian-DAA.nids", "url": "https://unidata-nexrad-level3.s3.amazonaws.com/TBW_DAA_2022_09_28_19_01_42", "license": "public domain (US government)"},
+  {"file": "ian-NCR.nids", "url": "https://unidata-nexrad-level3.s3.amazonaws.com/TBW_NCR_2022_09_28_19_01_42", "license": "public domain (US government)"},
+  {"file": "ian-EET.nids", "url": "https://unidata-nexrad-level3.s3.amazonaws.com/TBW_EET_2022_09_28_19_01_42", "license": "public domain (US government)"},
+  {"file": "ian-OHA.nids", "url": "https://unidata-nexrad-level3.s3.amazonaws.com/TBW_OHA_2022_09_28_19_01_42", "license": "public domain (US government)"},
+  {"file": "hubble-wfpc2.fits", "url": "https://fits.gsfc.nasa.gov/samples/WFPC2u5780205r_c0fx.fits", "license": "public domain (US government)"},
+  {"file": "euve.fits", "url": "https://fits.gsfc.nasa.gov/samples/EUVEngc4151imgx.fits", "license": "public domain (US government)"},
+  {"file": "horsehead.fits", "url": "http://data.astropy.org/tutorials/FITS-images/HorseHead.fits", "license": "not checked"},
+  {"file": "tenerife-fine.hgt.gz", "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N28/N28W017.hgt.gz", "license": "public domain (SRTM, US government)"},
+  {"file": "volve.dlis", "url": "https://raw.githubusercontent.com/equinor/dlisio/master/python/data/206_05a-_3_DWL_DWL_WIRE_258276498.DLIS", "license": "LGPL-3.0 repository, licence of the data not stated"},
+  {"file": "mud-log.lis", "url": "https://raw.githubusercontent.com/equinor/dlisio/master/python/data/lis/MUD_LOG_1.LIS", "license": "LGPL-3.0 repository, licence of the data not stated"},
+  {"file": "lasio-6038.las", "url": "https://raw.githubusercontent.com/kinverarity1/lasio/main/tests/examples/6038187_v1.2.las", "license": "MIT"},
+  {"file": "lasio-s12.las", "url": "https://raw.githubusercontent.com/kinverarity1/lasio/main/tests/examples/1.2/sample_wrapped.las", "license": "MIT"},
+  {"file": "lasio-3.las", "url": "https://raw.githubusercontent.com/kinverarity1/lasio/main/tests/examples/3.0/sample_3.0.las", "license": "MIT"},
+  {"file": "kennetcook-full.las", "url": "https://raw.githubusercontent.com/agilescientific/welly/main/tests/assets/P-129_out.LAS", "license": "Apache-2.0"}
+]

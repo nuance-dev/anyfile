@@ -1,0 +1,30 @@
+        .TITLE  HELLO
+        .IDENT  /V01.00/
+        .MCALL  .TTYOUT, .PRINT, .EXIT
+
+;+
+; Prints a greeting and the squares from 1 to 5, for RT-11
+;-
+        .PSECT  CODE
+
+START:  .PRINT  #TEXT
+        MOV     #1,R1
+LOOP:   MOV     R1,R3
+        MUL     R1,R3           ; R3 = R1 * R1
+        CLR     R2
+        DIV     #10.,R2         ; tens in R2, ones in R3
+        ADD     #60,R2
+        ADD     #60,R3
+        .TTYOUT R2
+        .TTYOUT R3
+        .TTYOUT #15
+        .TTYOUT #12
+        INC     R1
+        CMP     R1,#5
+        BLE     LOOP
+        .EXIT
+
+        .PSECT  DATA
+TEXT:   .ASCIZ  /HELLO FROM THE PDP-11/
+        .EVEN
+        .END    START

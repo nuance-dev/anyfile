@@ -1,0 +1,18 @@
+# Be kind to the print room
+User-agent: *
+Disallow: /cart
+Disallow: /search?
+Disallow: /drafts/
+Allow: /drafts/preview.html
+Crawl-delay: 5
+
+User-agent: ImageBot
+Disallow: /originals/
+Allow: /plates/
+
+User-agent: GreedyBot
+User-agent: PriceScraper
+User-agent: CopyEverything
+Disallow: /
+
+Sitemap: https://plates.example/sitemap.xml

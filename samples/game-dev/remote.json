@@ -1,0 +1,8 @@
+[
+  { "file": "lq_dev_legacy.wad", "url": "https://raw.githubusercontent.com/lavenderdotpet/LibreQuake/master/texture-wads/lq_dev_legacy/lq_dev_legacy.wad", "license": "BSD-3-Clause" },
+  { "file": "makecode.hex", "url": "https://raw.githubusercontent.com/bbcmicrobit/PythonEditor/master/tests/spec/test-files/makecode.hex", "license": "MIT" },
+  { "file": "microbit-blocks.hex", "url": "https://raw.githubusercontent.com/microsoft/pxt-microbit/master/tests/import/microbit-blocks.hex", "license": "MIT" },
+  { "file": "Game.rgss3a", "url": "https://raw.githubusercontent.com/uuksu/RPGMakerDecrypter/master/RPGMakerDecrypter.Tests/EncryptedArchives/Game.rgss3a", "license": "MIT" },
+  { "file": "Game.rgssad", "url": "https://raw.githubusercontent.com/uuksu/RPGMakerDecrypter/master/RPGMakerDecrypter.Tests/EncryptedArchives/Game.rgssad", "license": "MIT" },
+  { "file": "default.sb", "url": "https://raw.githubusercontent.com/scratchfoundation/scratch-sb1-converter/develop/test/fixtures/valid/default.sb", "license": "AGPL-3.0, fetched for tests only" }
+]

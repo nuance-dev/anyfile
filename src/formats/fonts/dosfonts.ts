@@ -1,0 +1,72 @@
+import type { Bytes, Cell, Input, Opened, View } from '../../core/types.ts';
+import { ascii, bad, bits, byName, clean, dos, type Dots, type Drawn, many, penned, pixels, Reader, rights, shapes, wide, windows } from './kit.ts';
+
+/** One Windows bitmap or stroke font, as cut from a program or on its own. */
+export function fnt(b: Bytes, file: string): { name: string; view: View; size: number; facts: NonNullable<Opened['facts']> } {
+  const r = new Reader(b, true), ver = r.u16(), size = r.u32(); if (![0x100, 0x200, 0x300].includes(ver) || size > b.length + 16 || size < 118) bad('This is not a Windows font.'); const note = clean(r.text(60, 'latin1')), type = r.u16(), pt = r.u16(); r.skip(4); const up = r.u16(); r.skip(4); const italic = r.u8(); r.skip(2); const weight = r.u16(), cs = r.u8(), pw = r.u16(), h = r.u16(); r.skip(5); const first = r.u8(), last = r.u8(); r.skip(2); const wb = r.u16(); r.skip(4); const face = r.u32(); r.skip(4); const at = r.u32(), name = face && face < b.length ? clean(r.seek(face).text(Math.min(64, b.length - face), 'latin1')) : ''; if (last < first || !h || h > 512) bad('This font is damaged.');
+  const page = windows(cs), n = last - first + 1, title = [name || file.replace(/\.\w+$/, ''), weight > 550 ? 'Bold' : '', italic ? 'Italic' : ''].filter(Boolean).join(' ').replace(/(Bold|Italic) \1/, '$1'), facts = { Size: `${pt} pt`, Height: `${h} px`, Letters: n, Copyright: rights(note) };
+  if (type & 1) {   // drawn with a pen
+    const fixed = pw > 0, tab = ver === 0x300 ? 148 : 117 + (ver === 0x200 ? 1 : 0), out: Drawn[] = [], P: [number, number][] = []; r.seek(tab); for (let i = 0; i <= n; i++) P.push(fixed && ver === 0x100 ? [r.u16(), pw] : [r.u16(), r.u16()]);
+    for (let i = 0; i < n; i++) { const lines: number[][] = []; let x = 0, y = 0, p = at + P[i][0]; const e = Math.min(b.length, i < n ? at + P[i + 1][0] : b.length); let cur: number[] | null = null; y = up; while (p < e) { let v = b[p++], lift = false; if (v === 0x80) { lift = true; v = b[p++]; } x += v << 24 >> 24; y -= (b[p++] ?? 0) << 24 >> 24; if (lift || !cur) lines.push(cur = [x, y]); else cur.push(x, y); } out.push({ d: penned(lines), w: P[i][1], code: page(first + i) }); }
+    return { name: `${title} ${h}`, view: shapes(title, out, h), size: h, facts };
+  }
+  const out: Dots[] = []; r.seek(ver === 0x300 ? 148 : ver === 0x200 ? 118 : 117); if (ver === 0x100) { const row = wb, all = (x: number, y: number) => b[at + y * row + (x >> 3)] << (x & 7) & 128, X = pw ? Array.from({ length: n + 1 }, (_, i) => i * pw) : Array.from({ length: n + 1 }, () => r.u16()); if (at + row * h > b.length) bad('The end of this font is missing.'); for (let i = 0; i < n; i++) { const w = X[i + 1] - X[i]; if (w < 0 || w > 1024) bad('This font is damaged.'); const ink = new Uint8Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (all(X[i] + x, y)) ink[y * w + x] = 255; out.push({ code: page(first + i), w, h, ink }); } }
+  else for (let i = 0; i < n; i++) { const w = r.u16(), o = ver === 0x300 ? r.u32() : r.u16(); if (w > 1024 || o + (w + 7 >> 3) * h > b.length) bad('This font is damaged.'); const ink = new Uint8Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (b[o + (x >> 3) * h + y] << (x & 7) & 128) ink[y * w + x] = 255; out.push({ code: page(first + i), w, h, ink }); }
+  return { name: `${title} ${h}`, view: pixels(title, out, h), size: h, facts };
+}
+/** A .fon file is a small Windows program that holds fonts and nothing else. */
+export function fon(b: Bytes, file: string): Opened {
+  const r = new Reader(b, true); if (r.u16() !== 0x5a4d) bad('This is not a Windows font.'); const ne = r.seek(60).u32(), sig = r.seek(ne).str(2), parts: Bytes[] = [];
+  if (sig === 'NE') { r.seek(ne + 36); const rt = ne + r.u16(); r.seek(rt); const sh = r.u16(); if (sh > 15) bad('This font is damaged.'); for (let g = 0; g < 200; g++) { const t = r.u16(); if (!t) break; const n = r.u16(); r.skip(4); for (let i = 0; i < n; i++) { const o = r.u16() * 2 ** sh, l = r.u16() * 2 ** sh; r.skip(8); if (t === 0x8008 && o < b.length) parts.push(b.subarray(o, o + l)); } } }
+  else if (sig === 'PE') { const n = r.seek(ne + 6).u16(), oh = r.seek(ne + 20).u16(), opt = ne + 24, plus = r.seek(opt).u16() === 0x20b, rv = r.seek(opt + (plus ? 128 : 112)).u32(), sec = Array.from({ length: Math.min(n, 96) }, (_, i) => { r.seek(opt + oh + i * 40 + 8); return [r.u32(), r.u32(), r.u32(), r.u32()]; }), at = (v: number) => { const s = sec.find(s => v >= s[1] && v < s[1] + Math.max(s[0], s[2])); return s ? v - s[1] + s[3] : bad('This font is damaged.'); }, base = at(rv); const dir = (o: number, depth: number, take: boolean): void => { r.seek(base + o + 12); const k = Math.min(r.u16() + r.u16(), 4096); for (let i = 0; i < k; i++) { r.seek(base + o + 16 + i * 8); const id = r.u32(), q = r.u32(); if (depth === 0 && id !== 8) continue; if (q >>> 31) { if (depth < 4) dir(q & 0x7fffffff, depth + 1, take); } else { r.seek(base + q); const v = r.u32(), l = r.u32(), p = at(v); if (parts.length < 500) parts.push(b.subarray(p, p + l)); } } }; dir(0, 0, true); }
+  else bad('This kind of Windows font cannot be read yet.');
+  const fonts = parts.flatMap(p => { try { return [fnt(p, file)]; } catch { return []; } }).sort((a, z) => z.size - a.size); if (!fonts.length) bad('There are no letters in this font.'); return many(fonts, fonts[0].facts);
+}
+
+/** The screen fonts DOS loaded for each code page. */
+export function cpi(b: Bytes, file: string): Opened {
+  const r = new Reader(b, true), id = ascii(b, 1, 7), dr = id === 'DRFONT ', nt = id === 'FONT.NT'; if (!/^(FONT {3}|FONT\.NT|DRFONT )$/.test(id)) bad('This is not a DOS font file.'); const lin = (v: number) => v > 0x40000 ? (v >>> 16) * 16 + (v & 65535) : v; let at = lin(r.seek(19).u32()); const sizes: number[] = [], offs: number[] = []; if (dr) { const n = r.seek(23).u8(); for (let i = 0; i < n; i++) sizes.push(r.u8()); for (let i = 0; i < n; i++) offs.push(r.u32()); }
+  const n = Math.min(r.seek(at).u16(), 200), fonts: { name: string; view: View; h: number; cp: number }[] = [], pages = new Set<number>(); at += 2;
+  for (let i = 0; i < n; i++) try {
+    r.seek(at); r.skip(2); const next = lin(r.u32()), dev = r.u16(); r.skip(8); const cp = r.u16(); r.skip(6); let info = lin(r.u32()); if (nt) info += at; pages.add(cp); r.seek(info); r.skip(2); const k = Math.min(r.u16(), 64); r.skip(2); let p = r.pos; const page = dos(cp), index = dr ? info + 6 + k * 6 : 0;
+    if (dev === 1) for (let j = 0; j < k; j++) { r.seek(p); const h = r.u8(), w = r.u8(); r.skip(2); const c = r.u16(), row = w + 7 >> 3; p += 6; if (!h || !w || c > 512 || h > 64) break; const out: Dots[] = []; for (let g = 0; g < c; g++) { const o = dr ? offs[sizes.indexOf(h)] + r.seek(index + g * 2).u16() * h : p + g * row * h; out.push({ code: page(g), w, h, ink: bits(b, o, w, h) }); } if (!dr) p += c * row * h; fonts.push({ name: `${cp}, ${w} × ${h}`, view: pixels(`Code page ${cp}`, out, h), h, cp }); }
+    if (next <= at && !nt || next === 0xffffffff || !next) break; at = nt ? at + next : next;
+  } catch { break; }
+  if (!fonts.length) bad(`There are no letters in ${file}.`); const first = fonts[0].cp, big = Math.max(0, ...fonts.map((f, i) => f.cp === first && f.h >= 16 ? i + 1 : 0)) - 1; return many(fonts, { 'Code pages': [...pages].join(', '), Sizes: [...new Set(fonts.map(f => f.h))].join(', ') }, Math.max(0, big));
+}
+
+/** Bare screen memory: 256 letters, eight dots wide, nothing else. */
+export function screen(b: Bytes, name: string): Opened { const h = +(/\.f(\d+)$/i.exec(name)?.[1] ?? 0) || b.length / 256; if (h < 6 || h > 32 || ![256, 512].some(n => b.length === h * n)) bad('This is not a screen font.'); const n = b.length / h, p = dos(437); return { view: pixels(name.replace(/\.\w+$/, ''), Array.from({ length: n }, (_, i) => ({ code: i < 256 ? p(i) : undefined, w: 8, h, ink: bits(b, i * h, 8, h) })), h), facts: { Letters: n, Size: `8 × ${h}` } }; }
+
+/** The bitmap fonts of Japanese DOS. */
+export function fontx(b: Bytes, file: string): Opened {
+  const r = new Reader(b, true); if (r.str(6) !== 'FONTX2') bad('This is not a DOS font.'); const name = clean(r.str(8)), w = r.u8(), h = r.u8(), two = r.u8(), size = (w + 7 >> 3) * h, out: Dots[] = []; if (!w || !h || w > 128 || h > 128) bad('This font is damaged.'); const kana = (c: number) => c < 127 && c > 31 ? c === 92 ? 0xa5 : c : c > 160 && c < 224 ? 0xff61 + c - 161 : undefined;
+  if (!two) for (let i = 0; i < 256 && r.left >= size; i++) { out.push({ code: kana(i), w, h, ink: bits(b, r.pos, w, h) }); r.skip(size); } else { const n = r.u8(), blocks = Array.from({ length: n }, () => [r.u16(), r.u16()]); const uni = blocks.some(([a]) => a < 0x8100); for (const [a, z] of blocks) for (let c = a; c <= z && r.left >= size; c++) { out.push({ code: uni ? c : wide('shift_jis', c >> 8, c & 255), w, h, ink: bits(b, r.pos, w, h) }); r.skip(size); } }
+  return { view: pixels(name || file, out, h), facts: { Letters: out.length, Size: `${w} × ${h}` } };
+}
+
+/** Borland's stroked fonts, drawn by every school program of 1990. */
+export function chr(b: Bytes, file: string): Opened {
+  if (ascii(b, 0, 4) !== 'PK\b\b') bad('This is not a Borland font.'); const z = b.indexOf(0x1a), r = new Reader(b, true, z + 1); if (z < 0 || z > 1000) bad('This font is damaged.'); const note = clean(ascii(b, 4, z - 4).replace(/^BGI\s*/, '')), at = r.u16(), id = clean(r.str(4)); r.seek(at); if (r.u8() !== 0x2b) bad('This font is damaged.'); const n = r.u16(); r.skip(1); const first = r.u8(), strokes = at + r.u16(); r.skip(1); const top = r.i8(), base = r.i8(), low = r.i8(); if (!n || n > 256) bad('This font is damaged.'); const offs = at + 16, ws = offs + n * 2, page = dos(437), out: Drawn[] = [];
+  for (let i = 0; i < n; i++) { const lines: number[][] = []; let cur: number[] | null = null; r.seek(strokes + r.seek(offs + i * 2).u16()); for (let k = 0; k < 4000 && r.left >= 2; k++) { const a = r.u8(), c = r.u8(), op = a >> 7 << 1 | c >> 7, x = (a & 127) << 25 >> 25, y = (c & 127) << 25 >> 25; if (op === 0) break; if (op === 2) lines.push(cur = [x, y]); else if (op === 3) { if (!cur) lines.push(cur = [0, 0]); cur.push(x, y); } } out.push({ d: penned(lines), w: b[ws + i], code: page(first + i) }); }
+  const real: Record<string, string> = { TRIP: 'Triplex', LITT: 'Small', SANS: 'Sans Serif', GOTH: 'Gothic', SCRI: 'Script', SIMP: 'Simplex', TSCR: 'Triplex Script', LCOM: 'Complex', EURO: 'European', BOLD: 'Bold' }; return { view: shapes(real[id] ?? (id || file.replace(/\.\w+$/, '')), out, Math.max(8, top - low)), facts: { Letters: n, Note: note.slice(0, 120) || undefined, Baseline: base || undefined } };
+}
+
+/** What a printer driver was told about a Type 1 font: widths and pairs, no drawings. */
+export function pfm(b: Bytes, name: string): Opened {
+  const r = new Reader(b, true); if (r.u16() !== 0x100 || Math.abs(r.u32() - b.length) > 128) bad('This is not a font measure file.'); const note = clean(r.text(60, 'latin1')); if (!(r.seek(66).u16() & 128)) bad('This is not a font measure file.'); r.seek(83); const weight = r.u16(), cs = r.u8(); r.seek(95); const first = r.u8(), last = r.u8(), face = r.seek(105).u32(), page = windows(cs), text = (o: number) => o && o < b.length ? clean(r.seek(o).cstr()) : ''; const family = text(face); r.seek(117); r.skip(2); r.skip(4); const ext = r.u32(); r.skip(4); const pk = r.u32(); r.skip(4); const ps = text(r.u32()), ch = (c: number) => { const u = page(c); return u && u > 32 ? String.fromCodePoint(u) : ''; };
+  const rows: Cell[][] = [['Letter', 'Number', 'Width']]; if (!ext || ext + (last - first + 1) * 2 > b.length) bad('The end of this file is missing.'); r.seek(ext); for (let c = first; c <= last; c++) { const w = r.u16(); if (w) rows.push([ch(c), c, w]); } const kern: Cell[][] = [['First', 'Second', 'Moves']]; if (pk && pk + 2 < b.length) { const n = r.seek(pk).u16(); for (let i = 0; i < n && r.left >= 4; i++) { const a = r.u8(), z = r.u8(); kern.push([ch(a) || a, ch(z) || z, r.i16()]); } }
+  return { view: { kind: 'table', sheets: [{ name: 'Letters', rows, header: true }, ...kern.length > 1 ? [{ name: 'Kerning', rows: kern, header: true }] : []] }, facts: { Font: ps || family || name, Family: family || undefined, Weight: weight || undefined, Pairs: kern.length - 1 || undefined, Copyright: rights(note) } };
+}
+
+export function afm(s: string, name: string): Opened {
+  const get = (k: string) => new RegExp(`^${k}\\s+(.*)$`, 'm').exec(s)?.[1].trim() ?? '', rows: Cell[][] = [['Letter', 'Name', 'Number', 'Width', 'Left', 'Bottom', 'Right', 'Top']], kern: Cell[][] = [['First', 'Second', 'Moves']]; if (!/^\s*StartFontMetrics/.test(s)) bad('This is not a font measure file.');
+  for (const m of s.matchAll(/^(C|CH)\s+(-?\d+|<[\dA-Fa-f]+>)\s*;([^\r\n]*)/gm)) { const t = m[3], q = (k: string) => new RegExp(`(?:^|;)\\s*${k}\\s+([^;]+)`).exec(t)?.[1].trim() ?? '', bb = q('B').split(/\s+/).map(Number), n = q('N'), c = m[2][0] === '<' ? parseInt(m[2].slice(1), 16) : +m[2], u = named(n); rows.push([u, n, c < 0 ? null : c, parseFloat(q('WX') || q('W0X') || q('W')) || 0, bb[0] ?? null, bb[1] ?? null, bb[2] ?? null, bb[3] ?? null]); }
+  for (const m of s.matchAll(/^KPX?\s+(\S+)\s+(\S+)\s+(-?[\d.]+)/gm)) kern.push([named(m[1]) || m[1], named(m[2]) || m[2], +m[3]]); if (rows.length < 2) bad('There are no letters in this file.');
+  return { view: { kind: 'table', sheets: [{ name: 'Letters', rows, header: true }, ...kern.length > 1 ? [{ name: 'Kerning', rows: kern, header: true }] : []] }, facts: { Font: get('FullName') || get('FontName') || name, Letters: rows.length - 1, Weight: get('Weight') || undefined, 'Height of x': get('XHeight') || undefined, 'Height of capitals': get('CapHeight') || undefined, Pairs: kern.length - 1 || undefined } };
+}
+const named = (n: string) => { const u = byName(n); return u && u > 32 ? String.fromCodePoint(u) : ''; };
+/** Measures say little next to the letters themselves, so when the font is beside them it is what people see. */
+export async function beside(i: Input, o: Opened): Promise<Opened> {
+  const stem = i.name.replace(/\.[^.]+$/, ''); for (const e of ['pfb', 'pfa', 'PFB']) { const b = await i.sibling(`${stem}.${e}`).catch(() => null); if (b) try { const f = (await import('./type1.ts')).readType1(b, i.name); return { ...o, also: [{ name: 'Letters drawn', view: f.view }] }; } catch { /* the measures are enough */ } } return o;
+}

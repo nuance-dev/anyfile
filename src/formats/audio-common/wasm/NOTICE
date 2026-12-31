@@ -1,0 +1,8 @@
+These three files are builds of FFmpeg's libavcodec under the GNU Lesser General Public License 2.1 or later (COPYING.LGPL), made without its GPL parts.
+They are loaded as separate files, so each can be replaced by another build with the same exports.
+
+wma.wasm   Windows Media Audio. Taken unchanged out of the npm package @audio/decode-wma 1.4.0.
+eac3.wasm  Dolby Digital and Dolby Digital Plus. Taken unchanged out of @audio/decode-eac3 1.0.0.
+           Source of both: FFmpeg release/7.1 and the build scripts at https://github.com/audiojs/decode
+dts.wasm   DTS. Taken unchanged out of @mediabunny/dts 1.66.8 (glue code MPL-2.0).
+           Source: https://github.com/Vanilagy/mediabunny, folder packages/dts

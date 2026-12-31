@@ -1,0 +1,9 @@
+// Field numbers and names from sentencepiece_model.proto (Apache-2.0), made short: "number name type", * for many, % for a map.
+export default {
+  ModelProto: "1 pieces ModelProto.SentencePiece*;2 trainer_spec TrainerSpec;3 normalizer_spec NormalizerSpec;5 denormalizer_spec NormalizerSpec",
+  "ModelProto.SentencePiece": "1 piece s;2 score f;3 type @ModelProto.SentencePiece.Type",
+  "@ModelProto.SentencePiece.Type": "1 NORMAL;2 UNKNOWN;3 CONTROL;4 USER_DEFINED;6 BYTE;5 UNUSED",
+  TrainerSpec: "1 input s*;7 input_format s;2 model_prefix s;3 model_type @TrainerSpec.ModelType;4 vocab_size i;10 character_coverage f;11 input_sentence_size u;19 shuffle_input_sentence b;14 seed_sentencepiece_size i;15 shrinking_factor f;18 max_sentence_length i;16 num_threads i;17 num_sub_iterations i;20 max_sentencepiece_length i;21 split_by_unicode_script b;23 split_by_number b;22 split_by_whitespace b;24 treat_whitespace_as_suffix b;26 allow_whitespace_only_pieces b;25 split_digits b;53 pretokenization_delimiter s;30 control_symbols s*;31 user_defined_symbols s*;36 required_chars s;35 byte_fallback b;32 vocabulary_output_piece_score b;33 hard_vocab_limit b;34 use_all_vocab b;40 unk_id i;41 bos_id i;42 eos_id i;43 pad_id i;45 unk_piece s;46 bos_piece s;47 eos_piece s;48 pad_piece s;44 unk_surface s;54 seed_sentencepieces_file s;55 auto_character_coverage b;5 accept_language s*;6 self_test_sample_size i;12 mining_sentence_size i;13 training_sentence_size i;49 train_extremely_large_corpus b;50 enable_differential_privacy b;51 differential_privacy_noise_level f;52 differential_privacy_clipping_threshold u",
+  "@TrainerSpec.ModelType": "1 UNIGRAM;2 BPE;3 WORD;4 CHAR",
+  NormalizerSpec: "1 name s;2 precompiled_charsmap y;3 add_dummy_prefix b;4 remove_extra_whitespaces b;5 escape_whitespaces b;6 normalization_rule_tsv s",
+} as Record<string, string>;

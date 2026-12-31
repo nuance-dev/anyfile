@@ -1,0 +1,16 @@
+// Shortest way between two airports, and what it costs
+LET start = DOCUMENT("airports/MVD")
+LET finish = DOCUMENT("airports/HEL")
+
+LET path = (
+  FOR v, e IN OUTBOUND SHORTEST_PATH start TO finish flights
+    OPTIONS { weightAttribute: "minutes" }
+    RETURN { airport: v._key, city: v.city, minutes: e.minutes, price: e.price }
+)
+
+RETURN {
+  stops: LENGTH(path) - 2,
+  hours: ROUND(SUM(path[*].minutes) / 6) / 10,
+  price: SUM(path[*].price),
+  via: SLICE(path, 1, -1)[*].city
+}

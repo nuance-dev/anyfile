@@ -1,0 +1,28 @@
+# Letters from a small island
+
+A capsule about weather, bread and radio. Updated when the wind allows.
+
+## This week
+
+=> gemini://example.org/log/storm.gmi 2024-03-01 The storm took the hen house, not the hens
+=> gemini://example.org/log/bread.gmi 2024-02-24 Bread at sea level
+=> gemini://example.org/log/radio.gmi 2024-02-17 Hearing Reykjavik on 189 kHz
+
+## Things that work here
+
+* A coat with one pocket
+* Rye flour
+* Asking the ferry, not the timetable
+
+> The sea is never late. You are early or you are wet.
+
+```The harbour in the evening
+          |
+         /|\          .
+        / | \      ~    ~
+   ____/__|__\____
+   \_____________/  ~~  ~~~
+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```
+
+=> https://example.org/map.png A map, for those who insist

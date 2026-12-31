@@ -1,0 +1,55 @@
+ID;PWXL;N;E
+P;PGeneral
+P;P#,##0.0
+P;Pd\-mmm\-yyyy
+P;P"$"#,##0.0"M"
+F;W1 1 18
+F;W2 2 16
+F;P0;DG0G8;M255
+B;Y8;X5;D0 0 7 4
+C;Y1;X1;K"Long bridges and what they cost"
+C;Y3;X1;K"Bridge"
+C;X2;K"City"
+C;X3;K"Main span m"
+C;X4;K"Opened"
+C;X5;K"Cost"
+C;Y4;X1;K"Golden Gate"
+C;X2;K"San Francisco"
+F;P1;FG0G;X3
+C;K1280
+F;P2;FG0G;X4
+C;K13662
+F;P3;FG0G;X5
+C;K35
+C;Y5;X1;K"Akashi Kaikyo"
+C;X2;K"Kobe"
+F;P1;FG0G;X3
+C;K1991
+F;P2;FG0G;X4
+C;K35890
+F;P3;FG0G;X5
+C;K500
+C;Y6;X1;K"Great Belt East"
+C;X2;K"Korsor"
+F;P1;FG0G;X3
+C;K1624
+F;P2;FG0G;X4
+C;K35960
+C;X5;K"Unknown"
+C;Y7;X1;K"Sydney Harbour"
+C;X2;K"Sydney"
+F;P1;FG0G;X3
+C;K502.9
+F;P2;FG0G;X4
+C;K11767
+F;P3;FG0G;X5
+C;K13.5
+C;Y8;X1;K"25 de Abril"
+C;X2;K"Lisbon"
+F;P1;FG0G;X3
+C;K1013
+F;P2;FG0G;X4
+C;K24325
+F;P3;FG0G;X5
+C;K32
+E

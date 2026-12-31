@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="watches"><title>How the watches work</title><shortdesc>The day is cut into watches so that somebody is always awake.</shortdesc><conbody>
+<table frame="all"><title>The day in watches</title><tgroup cols="3"><colspec colname="a"/><colspec colname="b"/><colspec colname="c"/><thead><row><entry>Watch</entry><entry>From</entry><entry>To</entry></row></thead><tbody><row><entry>Middle</entry><entry>00:00</entry><entry>04:00</entry></row><row><entry>Morning</entry><entry>04:00</entry><entry>08:00</entry></row><row><entry>First dog</entry><entry>16:00</entry><entry>18:00</entry></row></tbody></tgroup></table>
+<section><title>Why dogs</title><p>The two <term>dog watches</term> are short, so nobody gets the same hours every day.</p></section></conbody></concept>

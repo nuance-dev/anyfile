@@ -1,0 +1,17 @@
+cheats = 4
+
+cheat0_desc = "Always 99 points"
+cheat0_code = "0163A2C0"
+cheat0_enable = false
+
+cheat1_desc = "Start on the last floor"
+cheat1_code = "010CA1C0"
+cheat1_enable = true
+
+cheat2_desc = "Never tired"
+cheat2_code = "01FFB0C0+0101B1C0"
+cheat2_enable = false
+
+cheat3_desc = "Open every door"
+cheat3_code = "0101C4C0"
+cheat3_enable = false

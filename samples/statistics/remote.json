@@ -1,0 +1,9 @@
+[
+  { "file": "productsales.sas7bdat", "url": "https://raw.githubusercontent.com/pandas-dev/pandas/main/pandas/tests/io/sas/data/productsales.sas7bdat", "license": "BSD-3-Clause" },
+  { "file": "load_log.sas7bdat", "url": "https://raw.githubusercontent.com/pandas-dev/pandas/main/pandas/tests/io/sas/data/load_log.sas7bdat", "license": "BSD-3-Clause" },
+  { "file": "paxraw_d_short.xpt", "url": "https://raw.githubusercontent.com/pandas-dev/pandas/main/pandas/tests/io/sas/data/paxraw_d_short.xpt", "license": "BSD-3-Clause" },
+  { "file": "stata14_118.dta", "url": "https://raw.githubusercontent.com/pandas-dev/pandas/main/pandas/tests/io/data/stata/stata14_118.dta", "license": "BSD-3-Clause" },
+  { "file": "stata7_111.dta", "url": "https://raw.githubusercontent.com/pandas-dev/pandas/main/pandas/tests/io/data/stata/stata7_111.dta", "license": "BSD-3-Clause" },
+  { "file": "stata-compat-102.dta", "url": "https://raw.githubusercontent.com/pandas-dev/pandas/main/pandas/tests/io/data/stata/stata-compat-102.dta", "license": "BSD-3-Clause" },
+  { "file": "labelled-num.sav", "url": "https://raw.githubusercontent.com/pandas-dev/pandas/main/pandas/tests/io/data/spss/labelled-num.sav", "license": "BSD-3-Clause" }
+]

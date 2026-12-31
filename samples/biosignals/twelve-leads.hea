@@ -1,0 +1,13 @@
+twelve-leads 12 500 5000
+twelve-leads.dat 16 1000.0(0)/mV 16 0 -115 13047 0 I
+twelve-leads.dat 16 1000.0(0)/mV 16 0 -50 11561 0 II
+twelve-leads.dat 16 1000.0(0)/mV 16 0 65 64050 0 III
+twelve-leads.dat 16 1000.0(0)/mV 16 0 82 53190 0 AVR
+twelve-leads.dat 16 1000.0(0)/mV 16 0 -90 7539 0 AVL
+twelve-leads.dat 16 1000.0(0)/mV 16 0 7 5145 0 AVF
+twelve-leads.dat 16 1000.0(0)/mV 16 0 -65 59817 0 V1
+twelve-leads.dat 16 1000.0(0)/mV 16 0 -40 44027 0 V2
+twelve-leads.dat 16 1000.0(0)/mV 16 0 -5 64232 0 V3
+twelve-leads.dat 16 1000.0(0)/mV 16 0 -35 50309 0 V4
+twelve-leads.dat 16 1000.0(0)/mV 16 0 -35 4821 0 V5
+twelve-leads.dat 16 1000.0(0)/mV 16 0 -75 12159 0 V6

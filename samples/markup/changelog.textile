@@ -1,0 +1,23 @@
+h1. A short history of the bicycle
+
+It took *seventy years* to put the pedals in the right place.
+
+|_. Year |_. Machine |_. Trouble |
+| 1817 | Running machine | No pedals |
+| 1863 | Boneshaker | _See name_ |
+| 1871 | High wheeler | A long way down |
+| 1885 | Safety bicycle | None. This is the one |
+
+h2. Why it stays up
+
+# It leans
+# The front wheel turns into the lean
+# The wheels move back under you
+
+bq. Everybody rides it before anybody can explain it.
+
+bc. angle = atan(v^2 / (g * r))
+
+Read "the longer story":https://example.org/bicycle or don't[1].
+
+fn1. The bicycle does not mind.

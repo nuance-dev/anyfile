@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Graphic version="2.0" viewWidth="900" viewHeight="600" xmlns="http://ns.adobe.com/fxg/2008">
+  <Rect width="900" height="600"><fill><LinearGradient x="0" y="0" scaleX="600" rotation="90"><GradientEntry color="#3E8EDE" ratio="0"/><GradientEntry color="#A9DBFF" ratio="0.6"/><GradientEntry color="#FFF1D6" ratio="1"/></LinearGradient></fill></Rect>
+  <Group x="80" y="120" scaleX="1.1" scaleY="1.1" alpha="0.8"><Ellipse x="0" y="30" width="110" height="44"><fill><SolidColor color="#FFFFFF"/></fill></Ellipse><Ellipse x="50" y="6" width="90" height="70"><fill><SolidColor color="#FFFFFF"/></fill></Ellipse><Ellipse x="105" y="24" width="100" height="50"><fill><SolidColor color="#FFFFFF"/></fill></Ellipse></Group>
+  <Group x="600" y="70" scaleX="0.9" scaleY="0.9" alpha="0.65"><Ellipse x="0" y="30" width="110" height="44"><fill><SolidColor color="#FFFFFF"/></fill></Ellipse><Ellipse x="50" y="6" width="90" height="70"><fill><SolidColor color="#FFFFFF"/></fill></Ellipse><Ellipse x="105" y="24" width="100" height="50"><fill><SolidColor color="#FFFFFF"/></fill></Ellipse></Group>
+  <Group x="360" y="330" scaleX="0.8" scaleY="0.8" alpha="0.7"><Ellipse x="0" y="30" width="110" height="44"><fill><SolidColor color="#FFFFFF"/></fill></Ellipse><Ellipse x="50" y="6" width="90" height="70"><fill><SolidColor color="#FFFFFF"/></fill></Ellipse><Ellipse x="105" y="24" width="100" height="50"><fill><SolidColor color="#FFFFFF"/></fill></Ellipse></Group>
+  <Group x="690" y="300" scaleX="1.25" scaleY="1.25" rotation="3">
+   <Path data="M 0 118 C -30 84 -70 56 -70 0 C -70 -40 -38 -70 0 -70 C 38 -70 70 -40 70 0 C 70 56 30 84 0 118 Z" winding="nonZero"><fill><RadialGradient x="-20" y="-25" scaleX="210" scaleY="230"><GradientEntry color="#FFFFFF" ratio="0"/><GradientEntry color="#FF7A59" ratio="0.35"/><GradientEntry color="#C2185B" ratio="1"/></RadialGradient></fill></Path>
+   <Path data="M 0 -70 C -54.0 -50 -54.0 50 0 118" alpha="0.35"><stroke><SolidColorStroke color="#FFFFFF" weight="2.5"/></stroke></Path>
+   <Path data="M 0 -70 C 0.0 -50 0.0 50 0 118" alpha="0.35"><stroke><SolidColorStroke color="#FFFFFF" weight="2.5"/></stroke></Path>
+   <Path data="M 0 -70 C 54.0 -50 54.0 50 0 118" alpha="0.35"><stroke><SolidColorStroke color="#FFFFFF" weight="2.5"/></stroke></Path>
+   <Line xFrom="-10" yFrom="110" xTo="-9" yTo="140"><stroke><SolidColorStroke color="#5B4636" weight="1.5"/></stroke></Line>
+   <Line xFrom="10" yFrom="110" xTo="9" yTo="140"><stroke><SolidColorStroke color="#5B4636" weight="1.5"/></stroke></Line>
+   <Rect x="-13" y="138" width="26" height="20" radiusX="5" radiusY="5"><fill><LinearGradient rotation="90"><GradientEntry color="#C58B4E"/><GradientEntry color="#8A5A2B"/></LinearGradient></fill></Rect>
+  </Group>
+  <Group x="300" y="210" scaleX="1" scaleY="1" rotation="-4">
+   <Path data="M 0 118 C -30 84 -70 56 -70 0 C -70 -40 -38 -70 0 -70 C 38 -70 70 -40 70 0 C 70 56 30 84 0 118 Z" winding="nonZero"><fill><RadialGradient x="-20" y="-25" scaleX="210" scaleY="230"><GradientEntry color="#FFFFFF" ratio="0"/><GradientEntry color="#FFD54F" ratio="0.35"/><GradientEntry color="#EF6C00" ratio="1"/></RadialGradient></fill></Path>
+   <Path data="M 0 -70 C -54.0 -50 -54.0 50 0 118" alpha="0.35"><stroke><SolidColorStroke color="#FFFFFF" weight="2.5"/></stroke></Path>
+   <Path data="M 0 -70 C 0.0 -50 0.0 50 0 118" alpha="0.35"><stroke><SolidColorStroke color="#FFFFFF" weight="2.5"/></stroke></Path>
+   <Path data="M 0 -70 C 54.0 -50 54.0 50 0 118" alpha="0.35"><stroke><SolidColorStroke color="#FFFFFF" weight="2.5"/></stroke></Path>
+   <Line xFrom="-10" yFrom="110" xTo="-9" yTo="140"><stroke><SolidColorStroke color="#5B4636" weight="1.5"/></stroke></Line>
+   <Line xFrom="10" yFrom="110" xTo="9" yTo="140"><stroke><SolidColorStroke color="#5B4636" weight="1.5"/></stroke></Line>
+   <Rect x="-13" y="138" width="26" height="20" radiusX="5" radiusY="5"><fill><LinearGradient rotation="90"><GradientEntry color="#C58B4E"/><GradientEntry color="#8A5A2B"/></LinearGradient></fill></Rect>
+  </Group>
+  <Group x="480" y="140" scaleX="0.5" scaleY="0.5" rotation="0">
+   <Path data="M 0 118 C -30 84 -70 56 -70 0 C -70 -40 -38 -70 0 -70 C 38 -70 70 -40 70 0 C 70 56 30 84 0 118 Z" winding="nonZero"><fill><RadialGradient x="-20" y="-25" scaleX="210" scaleY="230"><GradientEntry color="#FFFFFF" ratio="0"/><GradientEntry color="#81E6D9" ratio="0.35"/><GradientEntry color="#0F766E" ratio="1"/></RadialGradient></fill></Path>
+   <Path data="M 0 -70 C -54.0 -50 -54.0 50 0 118" alpha="0.35"><stroke><SolidColorStroke color="#FFFFFF" weight="2.5"/></stroke></Path>
+   <Path data="M 0 -70 C 0.0 -50 0.0 50 0 118" alpha="0.35"><stroke><SolidColorStroke color="#FFFFFF" weight="2.5"/></stroke></Path>
+   <Path data="M 0 -70 C 54.0 -50 54.0 50 0 118" alpha="0.35"><stroke><SolidColorStroke color="#FFFFFF" weight="2.5"/></stroke></Path>
+   <Line xFrom="-10" yFrom="110" xTo="-9" yTo="140"><stroke><SolidColorStroke color="#5B4636" weight="1.5"/></stroke></Line>
+   <Line xFrom="10" yFrom="110" xTo="9" yTo="140"><stroke><SolidColorStroke color="#5B4636" weight="1.5"/></stroke></Line>
+   <Rect x="-13" y="138" width="26" height="20" radiusX="5" radiusY="5"><fill><LinearGradient rotation="90"><GradientEntry color="#C58B4E"/><GradientEntry color="#8A5A2B"/></LinearGradient></fill></Rect>
+  </Group>
+  <Group x="120" y="360" scaleX="0.42" scaleY="0.42" rotation="5">
+   <Path data="M 0 118 C -30 84 -70 56 -70 0 C -70 -40 -38 -70 0 -70 C 38 -70 70 -40 70 0 C 70 56 30 84 0 118 Z" winding="nonZero"><fill><RadialGradient x="-20" y="-25" scaleX="210" scaleY="230"><GradientEntry color="#FFFFFF" ratio="0"/><GradientEntry color="#C4B5FD" ratio="0.35"/><GradientEntry color="#5B21B6" ratio="1"/></RadialGradient></fill></Path>
+   <Path data="M 0 -70 C -54.0 -50 -54.0 50 0 118" alpha="0.35"><stroke><SolidColorStroke color="#FFFFFF" weight="2.5"/></stroke></Path>
+   <Path data="M 0 -70 C 0.0 -50 0.0 50 0 118" alpha="0.35"><stroke><SolidColorStroke color="#FFFFFF" weight="2.5"/></stroke></Path>
+   <Path data="M 0 -70 C 54.0 -50 54.0 50 0 118" alpha="0.35"><stroke><SolidColorStroke color="#FFFFFF" weight="2.5"/></stroke></Path>
+   <Line xFrom="-10" yFrom="110" xTo="-9" yTo="140"><stroke><SolidColorStroke color="#5B4636" weight="1.5"/></stroke></Line>
+   <Line xFrom="10" yFrom="110" xTo="9" yTo="140"><stroke><SolidColorStroke color="#5B4636" weight="1.5"/></stroke></Line>
+   <Rect x="-13" y="138" width="26" height="20" radiusX="5" radiusY="5"><fill><LinearGradient rotation="90"><GradientEntry color="#C58B4E"/><GradientEntry color="#8A5A2B"/></LinearGradient></fill></Rect>
+  </Group>
+  <Path data="M 0 520 C 150 470 300 540 460 510 S 760 460 900 505 L 900 600 L 0 600 Z"><fill><SolidColor color="#5DAA68"/></fill></Path>
+  <Path data="M 0 560 C 200 520 360 580 560 550 S 820 530 900 556 L 900 600 L 0 600 Z"><fill><SolidColor color="#3C8450"/></fill></Path>
+  <RichText x="40" y="34" fontFamily="Georgia" fontSize="38" color="#FFFFFF"><content><p><span>Up, up and </span><span fontStyle="italic">away</span></p></content></RichText>
+</Graphic>

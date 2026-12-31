@@ -1,0 +1,114 @@
+{
+ "name": "Mei Tanaka",
+ "type": "personal_chat",
+ "id": 100200,
+ "messages": [
+  {
+   "id": 1,
+   "type": "service",
+   "date": "2026-10-08T18:00:00",
+   "actor": "Mei Tanaka",
+   "actor_id": "user100200",
+   "action": "joined_telegram",
+   "text": ""
+  },
+  {
+   "id": 2,
+   "type": "message",
+   "date": "2026-10-08T18:02:00",
+   "date_unixtime": "0",
+   "from": "Mei Tanaka",
+   "from_id": "user100200",
+   "text": "Are we still on for the hut tomorrow?"
+  },
+  {
+   "id": 3,
+   "type": "message",
+   "date": "2026-10-08T18:03:00",
+   "date_unixtime": "0",
+   "from": "Clara Winter",
+   "from_id": "user100100",
+   "text": [
+    "Yes! Train at ",
+    {
+     "type": "bold",
+     "text": "7:40"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "type": "message",
+   "date": "2026-10-08T18:03:00",
+   "date_unixtime": "0",
+   "from": "Clara Winter",
+   "from_id": "user100100",
+   "text": "I have the tickets 🎟️"
+  },
+  {
+   "id": 5,
+   "type": "message",
+   "date": "2026-10-08T18:05:00",
+   "date_unixtime": "0",
+   "from": "Mei Tanaka",
+   "from_id": "user100200",
+   "text": "I am bringing bread. Two rye, one with walnuts.",
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "❤"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "type": "message",
+   "date": "2026-10-08T18:06:00",
+   "date_unixtime": "0",
+   "from": "Clara Winter",
+   "from_id": "user100100",
+   "text": "❤️"
+  },
+  {
+   "id": 7,
+   "type": "message",
+   "date": "2026-10-09T14:31:00",
+   "date_unixtime": "0",
+   "from": "Clara Winter",
+   "from_id": "user100100",
+   "photo": "(File not included. Change data exporting settings to download.)",
+   "width": 600,
+   "height": 700,
+   "text": ""
+  },
+  {
+   "id": 8,
+   "type": "message",
+   "date": "2026-10-09T14:31:00",
+   "date_unixtime": "0",
+   "from": "Clara Winter",
+   "from_id": "user100100",
+   "text": "We made it. Look at this light"
+  },
+  {
+   "id": 9,
+   "type": "message",
+   "date": "2026-10-09T14:40:00",
+   "date_unixtime": "0",
+   "from": "Mei Tanaka",
+   "from_id": "user100200",
+   "text": "I am ten minutes behind you, save me some soup",
+   "reply_to_message_id": 5
+  },
+  {
+   "id": 10,
+   "type": "message",
+   "date": "2026-10-09T14:41:00",
+   "date_unixtime": "0",
+   "from": "Clara Winter",
+   "from_id": "user100100",
+   "text": "No promises 😄 https://example.org/hut"
+  }
+ ]
+}

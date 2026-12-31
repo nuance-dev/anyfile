@@ -1,0 +1,93 @@
+BABYL OPTIONS:
+Version: 5
+Labels:
+
+1,,
+From: Clara Winter <clara@example.org>
+To: =?utf-8?q?Tom=C3=A1s_Pe=C3=B1a?= <tomas@example.org>
+Subject: Keys for the hut
+Date: Tue, 01 Sep 2026 09:05:00 -0300
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+*** EOOH ***
+From: Clara Winter <clara@example.org>
+To: =?utf-8?q?Tom=C3=A1s_Pe=C3=B1a?= <tomas@example.org>
+Subject: Keys for the hut
+Date: Tue, 01 Sep 2026 09:05:00 -0300
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+The keys are under the blue pot.
+
+From the road it is twenty minutes on foot.
+
+
+1,,
+From: =?utf-8?q?Tom=C3=A1s_Pe=C3=B1a?= <tomas@example.org>
+To: Clara Winter <clara@example.org>
+Subject: Re: Keys for the hut
+Date: Tue, 01 Sep 2026 18:40:00 -0300
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+*** EOOH ***
+From: =?utf-8?q?Tom=C3=A1s_Pe=C3=B1a?= <tomas@example.org>
+To: Clara Winter <clara@example.org>
+Subject: Re: Keys for the hut
+Date: Tue, 01 Sep 2026 18:40:00 -0300
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Found them. The pot is green now.
+
+On Tue, 1 Sep 2026 at 09:05, Clara Winter wrote:
+> The keys are under the blue pot.
+
+
+1,,
+From: Mei Tanaka <mei@example.org>
+To: Clara Winter <clara@example.org>
+Subject: Bread for Saturday
+Date: Thu, 03 Sep 2026 07:12:00 -0300
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+*** EOOH ***
+From: Mei Tanaka <mei@example.org>
+To: Clara Winter <clara@example.org>
+Subject: Bread for Saturday
+Date: Thu, 03 Sep 2026 07:12:00 -0300
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Eight loaves, two of them rye?
+
+
+1,,
+From: Ivo Marsh <ivo@example.org>
+To: Clara Winter <clara@example.org>
+Subject: Weather
+Date: Fri, 04 Sep 2026 12:00:00 -0300
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+*** EOOH ***
+From: Ivo Marsh <ivo@example.org>
+To: Clara Winter <clara@example.org>
+Subject: Weather
+Date: Fri, 04 Sep 2026 12:00:00 -0300
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Clear until Sunday. Bring a hat anyway.
+
+

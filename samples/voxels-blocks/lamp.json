@@ -1,0 +1,182 @@
+{
+ "credit": "made for the test",
+ "textures": {
+  "base": "block/anvil",
+  "arm": "block/oak_planks",
+  "shade": "block/red_wool",
+  "bulb": "block/glowstone",
+  "particle": "block/oak_planks"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    0,
+    4
+   ],
+   "to": [
+    12,
+    1,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#base"
+    },
+    "south": {
+     "texture": "#base"
+    },
+    "east": {
+     "texture": "#base"
+    },
+    "west": {
+     "texture": "#base"
+    },
+    "up": {
+     "texture": "#base"
+    },
+    "down": {
+     "texture": "#base"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    1,
+    9
+   ],
+   "to": [
+    9,
+    10,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#arm"
+    },
+    "south": {
+     "texture": "#arm"
+    },
+    "east": {
+     "texture": "#arm"
+    },
+    "west": {
+     "texture": "#arm"
+    },
+    "up": {
+     "texture": "#arm"
+    },
+    "down": {
+     "texture": "#arm"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    9,
+    3
+   ],
+   "to": [
+    9,
+    11,
+    10
+   ],
+   "rotation": {
+    "angle": 22.5,
+    "axis": "x",
+    "origin": [
+     8,
+     10,
+     10
+    ]
+   },
+   "faces": {
+    "north": {
+     "texture": "#arm"
+    },
+    "south": {
+     "texture": "#arm"
+    },
+    "east": {
+     "texture": "#arm"
+    },
+    "west": {
+     "texture": "#arm"
+    },
+    "up": {
+     "texture": "#arm"
+    },
+    "down": {
+     "texture": "#arm"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    9,
+    1
+   ],
+   "to": [
+    11,
+    12,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#shade"
+    },
+    "south": {
+     "texture": "#shade"
+    },
+    "east": {
+     "texture": "#shade"
+    },
+    "west": {
+     "texture": "#shade"
+    },
+    "up": {
+     "texture": "#shade"
+    },
+    "down": {
+     "texture": "#shade"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    8,
+    2
+   ],
+   "to": [
+    10,
+    9,
+    5
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#bulb"
+    },
+    "south": {
+     "texture": "#bulb"
+    },
+    "east": {
+     "texture": "#bulb"
+    },
+    "west": {
+     "texture": "#bulb"
+    },
+    "up": {
+     "texture": "#bulb"
+    },
+    "down": {
+     "texture": "#bulb"
+    }
+   }
+  }
+ ]
+}

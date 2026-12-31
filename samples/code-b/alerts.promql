@@ -1,0 +1,16 @@
+# Share of requests that failed, by service, over five minutes
+sum by (service) (rate(http_requests_total{status=~"5.."}[5m]))
+  /
+sum by (service) (rate(http_requests_total[5m])) > 0.01
+
+# The slowest one percent
+histogram_quantile(0.99,
+  sum by (le, service) (rate(http_request_duration_seconds_bucket{job="shop"}[10m]))
+)
+
+# Disks that will be full within four hours
+predict_linear(node_filesystem_avail_bytes{mountpoint="/"}[1h], 4 * 3600) < 0
+  and on (instance) node_filesystem_readonly == 0
+
+# Machines that went quiet
+absent_over_time(up{job="node"}[15m])

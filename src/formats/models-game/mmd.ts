@@ -1,0 +1,26 @@
+import { Reader } from '../../core/bytes.ts';
+import type { Input, Mesh, Opened } from '../../core/types.ts';
+import { bad, bones, count, model, Skins, type V3 } from './kit.ts';
+
+// MikuMikuDance is left-handed and looks along -z: turning z over makes it ours. The outline and toon shading of the program are left out.
+const lit = (d: number[], a: number[], pic: boolean): V3 => pic ? [1, 1, 1] : [0, 1, 2].map(i => Math.min(1, Math.max(0, d[i] * .6 + a[i]))) as V3;
+const slice = (ix: Uint32Array, from: number, n: number) => { const o = new Uint32Array(n); for (let i = 0; i + 2 < n; i += 3) { o[i] = ix[from + i]; o[i + 1] = ix[from + i + 2]; o[i + 2] = ix[from + i + 1]; } return o; };
+
+export async function pmd(input: Input): Promise<Opened> {
+  const b = input.bytes, L = b.length, r = new Reader(b, true, 7), sj = (n: number) => r.text(n, 'shift_jis').trim(), name = sj(20); r.skip(256);
+  const nv = count(r.u32(), 38, L), p = new Float32Array(nv * 3), n = new Float32Array(nv * 3), t = new Float32Array(nv * 2); for (let i = 0; i < nv; i++) { for (const a of [p, n]) { a[i * 3] = r.f32(); a[i * 3 + 1] = r.f32(); a[i * 3 + 2] = -r.f32(); } t[i * 2] = r.f32(); t[i * 2 + 1] = r.f32(); r.skip(6); }
+  const ni = count(r.u32(), 2, L), ix = new Uint32Array(ni); for (let i = 0; i < ni; i++) if ((ix[i] = r.u16()) >= nv) bad(); const nm = count(r.u32(), 70, L), skins = new Skins(input, ['bmp', 'png', 'tga']), out: Mesh[] = []; let from = 0;
+  for (let i = 0; i < nm; i++) { const d = [r.f32(), r.f32(), r.f32()], alpha = r.f32(); r.skip(16); const a = [r.f32(), r.f32(), r.f32()]; r.skip(2); const c = r.u32(), tex = sj(20).split('*').find(x => x && !/\.sp[ha]$/i.test(x)) ?? ''; if (from + c > ni) bad(); const texture = tex ? await skins.first([tex]) : undefined; out.push({ positions: p, normals: n, uvs: t, indices: slice(ix, from, c), color: lit(d, a, !!texture), opacity: alpha, texture }); from += c; }
+  const places: V3[] = [], parents: number[] = []; if (r.left > 2) { const nb = r.u16(); for (let i = 0; i < nb && r.left >= 39; i++) { r.skip(20); parents.push(r.i16()); r.skip(5); places.push([r.f32(), r.f32(), -r.f32()]); } }
+  return model(out, 'y', { Name: name || undefined, Materials: nm, Joints: places.length || undefined, 'Picture not found': skins.note }, places.length > 2 ? [{ name: 'Skeleton', view: { kind: 'mesh', up: 'y', meshes: bones(places, parents) } }] : []);
+}
+
+export async function pmx(input: Input): Promise<Opened> {
+  const b = input.bytes, L = b.length, r = new Reader(b, true, 4), ver = r.f32(), ng = r.u8(), g = Array.from(r.bytes(ng)), [enc, extra, vi, ti, mi, bi] = g; if (ng < 8 || extra > 4 || ![vi, ti, mi, bi].every(x => x === 1 || x === 2 || x === 4)) bad(); const dec = new TextDecoder(enc ? 'utf-8' : 'utf-16le'), text = () => { const n = r.i32(); return dec.decode(r.bytes(n)); }, id = (n: number) => n === 1 ? r.i8() : n === 2 ? r.i16() : r.i32(), vid = () => vi === 1 ? r.u8() : vi === 2 ? r.u16() : r.i32();
+  const name = text(), english = text(); text(); text(); const nv = count(r.i32(), 38, L), p = new Float32Array(nv * 3), n = new Float32Array(nv * 3), t = new Float32Array(nv * 2);
+  for (let i = 0; i < nv; i++) { for (const a of [p, n]) { a[i * 3] = r.f32(); a[i * 3 + 1] = r.f32(); a[i * 3 + 2] = -r.f32(); } t[i * 2] = r.f32(); t[i * 2 + 1] = r.f32(); r.skip(extra * 16); const w = r.u8(); r.skip(w === 0 ? bi : w === 1 ? bi * 2 + 4 : w === 2 || w === 4 ? bi * 4 + 16 : w === 3 ? bi * 2 + 40 : bad()); r.skip(4); }
+  const ni = count(r.i32(), vi, L), ix = new Uint32Array(ni); for (let i = 0; i < ni; i++) if ((ix[i] = vid()) >= nv) bad(); const tex = Array.from({ length: count(r.i32(), 4, L) }, text), nm = count(r.i32(), 60, L), skins = new Skins(input, ['png', 'tga', 'bmp']), out: Mesh[] = []; let from = 0;
+  for (let i = 0; i < nm; i++) { const title = text(); text(); const d = [r.f32(), r.f32(), r.f32()], alpha = r.f32(); r.skip(16); const a = [r.f32(), r.f32(), r.f32()]; r.skip(21); const k = id(ti); id(ti); r.skip(1); if (r.u8()) r.skip(1); else id(ti); text(); const c = r.i32(); if (c < 0 || from + c > ni) bad(); const texture = tex[k] ? await skins.first([tex[k]]) : undefined; if (alpha > 0) out.push({ name: title, positions: p, normals: n, uvs: t, indices: slice(ix, from, c), color: lit(d, a, !!texture), opacity: alpha, texture }); from += c; }
+  const places: V3[] = [], parents: number[] = []; try { const nb = count(r.i32(), 20, L); for (let i = 0; i < nb; i++) { text(); text(); places.push([r.f32(), r.f32(), -r.f32()]); parents.push(id(bi)); r.skip(4); const f = r.u16(); f & 1 ? id(bi) : r.skip(12); if (f & 0x300) { id(bi); r.skip(4); } if (f & 0x400) r.skip(12); if (f & 0x800) r.skip(24); if (f & 0x2000) r.skip(4); if (f & 0x20) { id(bi); r.skip(8); const l = count(r.i32(), bi, L); for (let j = 0; j < l; j++) { id(bi); if (r.u8()) r.skip(24); } } } } catch { /* the shape is already whole */ }
+  return model(out, 'y', { Name: english || name || undefined, Version: ver.toFixed(1), Materials: nm, Joints: places.length || undefined, 'Picture not found': skins.note }, places.length > 2 && places.length === parents.length ? [{ name: 'Skeleton', view: { kind: 'mesh', up: 'y', meshes: bones(places, parents) } }] : []);
+}

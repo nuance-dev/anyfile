@@ -1,0 +1,15 @@
+[
+  {"file": "hornedlizard.spz", "url": "https://raw.githubusercontent.com/nianticlabs/spz/main/samples/hornedlizard.spz", "license": "MIT"},
+  {"file": "racoonfamily.spz", "url": "https://raw.githubusercontent.com/nianticlabs/spz/main/samples/racoonfamily.spz", "license": "MIT"},
+  {"file": "skull.sog", "url": "https://raw.githubusercontent.com/playcanvas/engine/main/examples/assets/splats/skull.sog", "license": "not stated (the repository is MIT)"},
+  {"file": "guitar.compressed.ply", "url": "https://raw.githubusercontent.com/playcanvas/engine/main/examples/assets/splats/guitar.compressed.ply", "license": "not stated (the repository is MIT)"},
+  {"file": "biker.compressed.ply", "url": "https://raw.githubusercontent.com/playcanvas/engine/main/examples/assets/splats/biker.compressed.ply", "license": "not stated (the repository is MIT)"},
+  {"file": "lone-star.copc.laz", "url": "https://raw.githubusercontent.com/PDAL/PDAL/master/test/data/copc/lone-star.copc.laz", "license": "BSD-3-Clause"},
+  {"file": "autzen-trim.laz", "url": "https://raw.githubusercontent.com/PDAL/PDAL/master/test/data/laz/autzen_trim.laz", "license": "BSD-3-Clause"},
+  {"file": "pipes.e57", "url": "https://raw.githubusercontent.com/davidcaron/pye57/master/tests/test_data/test.e57", "license": "MIT"},
+  {"file": "bust.pcd", "url": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/pcd/binary/Zaghetto.pcd", "license": "MIT"},
+  {"file": "table_scene_lms400.pcd", "url": "https://raw.githubusercontent.com/PointCloudLibrary/data/master/tutorials/table_scene_lms400.pcd", "license": "BSD-3-Clause"},
+  {"file": "table_scene_mug_stereo_textured.pcd", "url": "https://raw.githubusercontent.com/PointCloudLibrary/data/master/tutorials/table_scene_mug_stereo_textured.pcd", "license": "BSD-3-Clause"},
+  {"file": "street.bin", "url": "https://raw.githubusercontent.com/open-mmlab/mmdetection3d/main/demo/data/kitti/000008.bin", "license": "CC BY-NC-SA 3.0, KITTI, for tests only"},
+  {"file": "shipwreck-lake.gsf", "url": "https://noaa-dcdb-bathymetry-pds.s3.amazonaws.com/mb/ships/echo/ISROKamloops2018/multibeam/level_01/ISROKamloops2018_PROCESSED_RESON7125_NPS/20180714_163317_1_ECHO_-R20201103-170226.gsf", "license": "public domain, US Government"}
+]

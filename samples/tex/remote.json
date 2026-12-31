@@ -1,0 +1,9 @@
+[
+  { "file": "btxdoc.tex", "url": "https://mirrors.ctan.org/biblio/bibtex/base/btxdoc.tex", "license": "Free to copy unmodified" },
+  { "file": "diagrams-manual.dvi", "url": "https://mirrors.ctan.org/macros/generic/diagrams/taylor/manual.dvi", "license": "Published with the package, terms not stated in the file" },
+  { "file": "mathspic.dvi", "url": "https://mirrors.ctan.org/graphics/mathspic/dos/mpicm21.dvi", "license": "LPPL" },
+  { "file": "dvi-standard.dvi", "url": "https://mirrors.ctan.org/dviware/driv-standard/level-0/dvistd0.dvi", "license": "Published by the TeX Users Group, terms not stated in the file" },
+  { "file": "apa.csl", "url": "https://raw.githubusercontent.com/citation-style-language/styles/master/apa.csl", "license": "CC BY-SA 3.0" },
+  { "file": "nature.csl", "url": "https://raw.githubusercontent.com/citation-style-language/styles/master/nature.csl", "license": "CC BY-SA 3.0" },
+  { "file": "typesetting-maths.tm", "url": "https://raw.githubusercontent.com/texmacs/notes/HEAD/src/texmacs-math-typesetting.tm", "license": "GPL-3.0 project" }
+]

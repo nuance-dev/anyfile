@@ -1,0 +1,41 @@
+--------- beginning of main
+03-01 09:10:00.000  1200  1310 D WifiStateMachine: rssi=-58 link=433Mbps
+03-01 09:10:11.137  1201  1311 D WifiStateMachine: rssi=-58 link=433Mbps
+03-01 09:10:22.274  1202  1312 D WifiStateMachine: rssi=-58 link=433Mbps
+03-01 09:10:33.411  1203  1313 E AndroidRuntime: java.lang.IllegalStateException: Fragment not attached
+03-01 09:10:44.548  1200  1314 V AudioFlinger: standby: output 13
+03-01 09:10:55.685  1201  1315 V AudioFlinger: standby: output 13
+03-01 09:11:06.822  1202  1316 V AudioFlinger: standby: output 13
+03-01 09:11:17.959  1203  1317 D WifiStateMachine: rssi=-58 link=433Mbps
+03-01 09:11:28.096  1200  1318 E AndroidRuntime: java.lang.IllegalStateException: Fragment not attached
+03-01 09:11:39.233  1201  1310 W InputDispatcher: Slow delivery: 120 ms
+03-01 09:11:50.370  1202  1311 D WifiStateMachine: rssi=-58 link=433Mbps
+03-01 09:11:01.507  1203  1312 I ActivityManager: Start proc 4211:org.example.notes/u0a102 for top-activity
+03-01 09:12:12.644  1200  1313 I ActivityManager: Start proc 4211:org.example.notes/u0a102 for top-activity
+03-01 09:12:23.781  1201  1314 V AudioFlinger: standby: output 13
+03-01 09:12:34.918  1202  1315 V AudioFlinger: standby: output 13
+03-01 09:12:45.055  1203  1316 E AndroidRuntime: java.lang.IllegalStateException: Fragment not attached
+03-01 09:12:56.192  1200  1317 E AndroidRuntime: FATAL EXCEPTION: main
+03-01 09:12:07.329  1201  1318 V AudioFlinger: standby: output 13
+03-01 09:13:18.466  1202  1310 I ActivityManager: Start proc 4211:org.example.notes/u0a102 for top-activity
+03-01 09:13:29.603  1203  1311 E AndroidRuntime: java.lang.IllegalStateException: Fragment not attached
+03-01 09:13:40.740  1200  1312 W InputDispatcher: Slow delivery: 120 ms
+03-01 09:13:51.877  1201  1313 W InputDispatcher: Slow delivery: 120 ms
+03-01 09:13:02.014  1202  1314 W InputDispatcher: Slow delivery: 120 ms
+03-01 09:13:13.151  1203  1315 V AudioFlinger: standby: output 13
+03-01 09:14:24.288  1200  1316 E AndroidRuntime: FATAL EXCEPTION: main
+03-01 09:14:35.425  1201  1317 I ActivityManager: Start proc 4211:org.example.notes/u0a102 for top-activity
+03-01 09:14:46.562  1202  1318 I ActivityManager: Start proc 4211:org.example.notes/u0a102 for top-activity
+03-01 09:14:57.699  1203  1310 E AndroidRuntime: FATAL EXCEPTION: main
+03-01 09:14:08.836  1200  1311 E AndroidRuntime: FATAL EXCEPTION: main
+03-01 09:14:19.973  1201  1312 D WifiStateMachine: rssi=-58 link=433Mbps
+03-01 09:15:30.110  1202  1313 V AudioFlinger: standby: output 13
+03-01 09:15:41.247  1203  1314 W InputDispatcher: Slow delivery: 120 ms
+03-01 09:15:52.384  1200  1315 D WifiStateMachine: rssi=-58 link=433Mbps
+03-01 09:15:03.521  1201  1316 D WifiStateMachine: rssi=-58 link=433Mbps
+03-01 09:15:14.658  1202  1317 E AndroidRuntime: java.lang.IllegalStateException: Fragment not attached
+03-01 09:15:25.795  1203  1318 W InputDispatcher: Slow delivery: 120 ms
+03-01 09:16:36.932  1200  1310 I ActivityManager: Start proc 4211:org.example.notes/u0a102 for top-activity
+03-01 09:16:47.069  1201  1311 D WifiStateMachine: rssi=-58 link=433Mbps
+03-01 09:16:58.206  1202  1312 V AudioFlinger: standby: output 13
+03-01 09:16:09.343  1203  1313 W InputDispatcher: Slow delivery: 120 ms

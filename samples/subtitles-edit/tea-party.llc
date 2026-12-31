@@ -1,0 +1,26 @@
+{
+  version: 1,
+  mediaFileName: 'garden-wide.mp4',
+  cutSegments: [
+    {
+      start: 2.04,
+      end: 11.52,
+      name: 'The table',
+    },
+    {
+      start: 14,
+      end: 18.36,
+      name: 'No room! No room!',
+    },
+    {
+      start: 21.2,
+      end: 29.8,
+      name: 'Alice\'s chair',
+    },
+    {
+      start: 31,
+      end: 38.4,
+      name: '',
+    },
+  ],
+}

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 5f1d2c3b4a59687766554433221100ff
+TextureImporter:
+  internalIDToNameTable: []
+  serializedVersion: 12
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+  isReadable: 0
+  spriteMode: 1
+  spritePixelsToUnits: 18
+  spritePivot: {x: 0.5, y: 0.5}
+  userData: 
+  assetBundleName: 

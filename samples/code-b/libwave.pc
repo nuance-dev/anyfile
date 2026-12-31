@@ -1,0 +1,13 @@
+prefix=/usr/local
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: libwave
+Description: Reads and writes sound waves
+URL: https://example.org/libwave
+Version: 2.4.1
+Requires: zlib >= 1.2
+Libs: -L${libdir} -lwave
+Libs.private: -lm
+Cflags: -I${includedir}/wave

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<database version="1.0" source="made for a test" type="RenjuNet Interchange Format">
+<countries><country id="1" name="Nowhere" abbr="NW"/></countries>
+<cities><city id="1" country="1" name="Testville"/></cities>
+<rules><rule id="1" name="Gomoku"><info/></rule></rules>
+<openings><opening id="1" name="Direct 1" abbr="d1"/></openings>
+<players><player id="1" name="First" surname="Player" country="1" city="1"/><player id="2" name="Second" surname="Player" country="1" city="1"/></players>
+<tournaments><tournament id="1" name="Paper cup" country="1" city="1" year="2026" month="1" start="2026-01-01" end="2026-01-01" rule="1" rated="0"><organizer/><referee/><info/></tournament></tournaments>
+<games><game id="1" publisher="1" tournament="1" round="1" rule="1" black="1" white="2" bresult="1" btime="0" wtime="0" opening="1" alt="5" swap=""><move>h8 i8 i7 g9 h7 j7 h9 h6 g8 i10 j8 f8 g7 f6 f7 e7 i9 f10 j10</move><info/></game></games>
+</database>

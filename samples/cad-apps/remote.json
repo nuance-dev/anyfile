@@ -1,0 +1,13 @@
+[
+  { "file": "villa.skp", "url": "https://raw.githubusercontent.com/iamahsanmehmood/openskp/main/examples/web-viewer/samples/villa.skp", "license": "MIT" },
+  { "file": "digger.fcstd", "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/main/data/examples/AssemblyExample.FCStd", "license": "CC BY 4.0" },
+  { "file": "building.fcstd", "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/main/data/examples/BIMExample.FCStd", "license": "CC BY 4.0" },
+  { "file": "bit.fcstd", "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/main/data/examples/PartDesignExample.FCStd", "license": "Public domain" },
+  { "file": "engine.fcstd", "url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD/main/data/examples/EngineBlock.FCStd", "license": "CC BY-SA" },
+  { "file": "controller.f3d", "url": "https://raw.githubusercontent.com/cadmpeg/cadmpeg/main/corpus/f3d/1WireRGBWController.f3d", "license": "CC0" },
+  { "file": "shapes.ics", "url": "https://raw.githubusercontent.com/cadmpeg/cadmpeg/main/corpus/ironcad/Ironcad_2025_simple_test_parts.ics", "license": "CC0" },
+  { "file": "circle.vwx", "url": "https://raw.githubusercontent.com/rgm/marionette/ef6d5a4e75a18d0f63befdab187a90210d4ad53e/1-a-parametric-circle/circle.vwx", "license": "MIT" },
+  { "file": "table.rfa", "url": "https://media.githubusercontent.com/media/phi-ag/rvt/main/examples/Autodesk/racbasicsamplefamily-2020.rfa", "license": "Autodesk sample file, licence not stated" },
+  { "file": "empty.rvt", "url": "https://raw.githubusercontent.com/DynamoDS/DynamoRevit/master/test/System/empty.rvt", "license": "Apache-2.0" },
+  { "file": "chair.gsm", "url": "https://raw.githubusercontent.com/runxel/archicad-objects/master/Objects/Gartenstuhl/Gartenstuhl.gsm", "license": "Not stated for this object" }
+]

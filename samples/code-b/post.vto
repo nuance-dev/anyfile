@@ -1,0 +1,26 @@
+---
+layout: layouts/base.vto
+---
+{{ set minutes = Math.ceil(content.split(/\s+/).length / 220) }}
+{{ import { figure } from "./figure.vto" }}
+
+<article>
+  <h1>{{ title }}</h1>
+  <p>{{ date |> date("HUMAN_DATE") }}, {{ minutes }} min</p>
+
+  {{ content |> md }}
+
+  {{ if photos?.length }}
+    {{ for i, photo of photos }}
+      {{ await figure({ photo, index: i }) }}
+    {{ /for }}
+  {{ /if }}
+
+  {{# Links to the posts before and after #}}
+  {{ set next = search.nextPage(url, "type=post") }}
+  {{ if next }}
+    <a href="{{ next.url }}">Next: {{ next.title }}</a>
+  {{ else }}
+    <a href="/">Back to the start</a>
+  {{ /if }}
+</article>

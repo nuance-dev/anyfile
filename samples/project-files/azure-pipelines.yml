@@ -1,0 +1,32 @@
+trigger:
+  branches:
+    include: [main]
+pool:
+  vmImage: ubuntu-24.04
+stages:
+  - stage: Build
+    jobs:
+      - job: Site
+        steps:
+          - task: NodeTool@0
+            displayName: Use Node 22
+            inputs: { versionSpec: 22.x }
+          - script: npm ci
+          - script: npm run build
+            displayName: Build
+          - publish: dist
+      - job: Tests
+        steps:
+          - script: npm ci && npm test
+            displayName: Test
+  - stage: Release
+    dependsOn: Build
+    jobs:
+      - deployment: Live
+        environment: live
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - script: ./scripts/publish.sh live
+                  displayName: Publish

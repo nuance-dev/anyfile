@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<martif type="TBX" xml:lang="en">
+  <martifHeader><fileDesc><sourceDesc><p>Words used on sailing boats</p></sourceDesc></fileDesc></martifHeader>
+  <text><body>
+    <termEntry id="1"><descrip type="subjectField">Sailing</descrip><descrip type="definition">The left side of a boat, looking forward.</descrip><langSet xml:lang="en"><tig><term>port</term></tig></langSet><langSet xml:lang="nl"><tig><term>bakboord</term></tig></langSet><langSet xml:lang="es"><tig><term>babor</term></tig></langSet></termEntry>
+    <termEntry id="2"><descrip type="subjectField">Sailing</descrip><descrip type="definition">The right side of a boat, looking forward.</descrip><langSet xml:lang="en"><tig><term>starboard</term></tig></langSet><langSet xml:lang="nl"><tig><term>stuurboord</term></tig></langSet><langSet xml:lang="es"><tig><term>estribor</term></tig></langSet></termEntry>
+    <termEntry id="3"><descrip type="subjectField">Rigging</descrip><descrip type="definition">The pole along the bottom of the mainsail.</descrip><langSet xml:lang="en"><tig><term>boom</term></tig></langSet><langSet xml:lang="nl"><tig><term>giek</term></tig></langSet><langSet xml:lang="es"><tig><term>botavara</term></tig></langSet></termEntry>
+    <termEntry id="4"><descrip type="subjectField">Rigging</descrip><descrip type="definition">A rope that controls a sail.</descrip><langSet xml:lang="en"><tig><term>sheet</term></tig></langSet><langSet xml:lang="nl"><tig><term>schoot</term></tig></langSet><langSet xml:lang="es"><tig><term>escota</term></tig></langSet></termEntry>
+  </body></text>
+</martif>

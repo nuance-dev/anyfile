@@ -1,0 +1,34 @@
+PROGRAM_NAME='Projector'
+
+DEFINE_DEVICE
+dvPROJECTOR = 5001:1:0      (* RS-232 port 1 *)
+dvPANEL     = 10001:1:0     (* touch panel   *)
+
+DEFINE_CONSTANT
+BTN_ON  = 1
+BTN_OFF = 2
+LONG TL_WARMUP = 1
+
+DEFINE_VARIABLE
+VOLATILE INTEGER nPower
+LONG lWarmup[] = { 30000 }
+
+DEFINE_EVENT
+DATA_EVENT[dvPROJECTOR]
+{
+    ONLINE: { SEND_COMMAND dvPROJECTOR, 'SET BAUD 9600,N,8,1' }
+}
+
+BUTTON_EVENT[dvPANEL, BTN_ON]
+{
+    PUSH:
+    {
+        SEND_STRING dvPROJECTOR, "'PWR ON', $0D"
+        nPower = 1
+        TIMELINE_CREATE(TL_WARMUP, lWarmup, 1, TIMELINE_ABSOLUTE, TIMELINE_ONCE)
+    }
+}
+
+DEFINE_PROGRAM
+[dvPANEL, BTN_ON]  = (nPower == 1)
+[dvPANEL, BTN_OFF] = (nPower == 0)

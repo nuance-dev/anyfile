@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+<channel>
+<title>Low Water</title>
+<link>https://tides.example/podcast</link>
+<description>A short programme about the sea, recorded twice a day.</description>
+<item><title>Why there are two tides</title><pubDate>Thu, 10 Dec 2026 06:00:00 +0000</pubDate><itunes:duration>00:24:10</itunes:duration><description>The Moon pulls the near side of the ocean, and leaves the far side behind.</description><enclosure url="https://tides.example/0.mp3" length="18230000" type="audio/mpeg"/><guid>0</guid></item>
+<item><title>The highest tide in the world</title><pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate><itunes:duration>31:45</itunes:duration><description>Sixteen metres, twice a day, in the Bay of Fundy.</description><enclosure url="https://tides.example/1.mp3" length="18230000" type="audio/mpeg"/><guid>1</guid></item>
+<item><title>Neaps</title><pubDate>Thu, 26 Nov 2026 06:00:00 +0000</pubDate><itunes:duration>1108</itunes:duration><description>When the Sun and the Moon disagree, the beach stays small.</description><enclosure url="https://tides.example/2.mp3" length="18230000" type="audio/mpeg"/><guid>2</guid></item>
+</channel>
+</rss>

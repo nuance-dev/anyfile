@@ -1,0 +1,40 @@
+---
+title: "How long is a pendulum's swing?"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+library(ggplot2)
+g <- 9.81
+```
+
+For small swings the period depends only on the length $L$:
+
+$$T = 2\pi\sqrt{\frac{L}{g}}$$
+
+For larger ones it grows with the angle $\theta_0$, and the exact period is an elliptic integral.
+
+## Measurements
+
+```{r data}
+swings <- data.frame(
+  length = c(0.25, 0.50, 0.75, 1.00, 1.50),
+  period = c(1.01, 1.42, 1.74, 2.01, 2.46)
+)
+fit <- lm(period ~ sqrt(length), data = swings)
+coef(fit)
+```
+
+| Length (m) | Period (s) | Expected (s) |
+|-----------:|-----------:|-------------:|
+| 0.25 | 1.01 | 1.00 |
+| 0.50 | 1.42 | 1.42 |
+| 1.00 | 2.01 | 2.01 |
+
+```{r plot, echo=FALSE, fig.width=6}
+ggplot(swings, aes(sqrt(length), period)) +
+  geom_point(size = 3) +
+  geom_smooth(method = "lm", se = FALSE)
+```
+
+The slope is `r round(coef(fit)[2], 2)`, close to $2\pi/\sqrt{g} \approx 2.01$.

@@ -1,0 +1,1758 @@
+[
+ {
+  "startTime": "2026-03-02T07:40:00.000+00:00",
+  "endTime": "2026-03-02T08:05:00.000+00:00",
+  "timelinePath": [
+   {
+    "point": "geo:38.711000,-9.129000",
+    "durationMinutesOffsetFromStartTime": "0"
+   },
+   {
+    "point": "geo:38.711256,-9.129693",
+    "durationMinutesOffsetFromStartTime": "2"
+   },
+   {
+    "point": "geo:38.710729,-9.130819",
+    "durationMinutesOffsetFromStartTime": "4"
+   },
+   {
+    "point": "geo:38.709749,-9.133300",
+    "durationMinutesOffsetFromStartTime": "6"
+   },
+   {
+    "point": "geo:38.709469,-9.134944",
+    "durationMinutesOffsetFromStartTime": "8"
+   },
+   {
+    "point": "geo:38.710467,-9.134334",
+    "durationMinutesOffsetFromStartTime": "10"
+   },
+   {
+    "point": "geo:38.711942,-9.134053",
+    "durationMinutesOffsetFromStartTime": "12"
+   },
+   {
+    "point": "geo:38.712505,-9.136437",
+    "durationMinutesOffsetFromStartTime": "15"
+   },
+   {
+    "point": "geo:38.711682,-9.139424",
+    "durationMinutesOffsetFromStartTime": "17"
+   },
+   {
+    "point": "geo:38.710390,-9.140245",
+    "durationMinutesOffsetFromStartTime": "19"
+   },
+   {
+    "point": "geo:38.709847,-9.140039",
+    "durationMinutesOffsetFromStartTime": "21"
+   },
+   {
+    "point": "geo:38.710219,-9.141099",
+    "durationMinutesOffsetFromStartTime": "23"
+   },
+   {
+    "point": "geo:38.710600,-9.142700",
+    "durationMinutesOffsetFromStartTime": "25"
+   }
+  ]
+ },
+ {
+  "startTime": "2026-03-02T07:40:00.000+00:00",
+  "endTime": "2026-03-02T08:05:00.000+00:00",
+  "activity": {
+   "start": "geo:38.711000,-9.129000",
+   "end": "geo:38.710600,-9.142700",
+   "distanceMeters": "1000.0",
+   "topCandidate": {
+    "type": "walking",
+    "probability": "0.9"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-02T08:05:00.000+00:00",
+  "endTime": "2026-03-02T08:35:00.000+00:00",
+  "visit": {
+   "hierarchyLevel": "0",
+   "probability": "0.9",
+   "topCandidate": {
+    "placeID": "invented",
+    "semanticType": "Unknown",
+    "probability": "0.9",
+    "placeLocation": "geo:38.710600,-9.142700"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-02T08:35:00.000+00:00",
+  "endTime": "2026-03-02T08:55:00.000+00:00",
+  "timelinePath": [
+   {
+    "point": "geo:38.710600,-9.142700",
+    "durationMinutesOffsetFromStartTime": "0"
+   },
+   {
+    "point": "geo:38.712832,-9.142328",
+    "durationMinutesOffsetFromStartTime": "1"
+   },
+   {
+    "point": "geo:38.714125,-9.142469",
+    "durationMinutesOffsetFromStartTime": "3"
+   },
+   {
+    "point": "geo:38.714848,-9.144265",
+    "durationMinutesOffsetFromStartTime": "4"
+   },
+   {
+    "point": "geo:38.716390,-9.145084",
+    "durationMinutesOffsetFromStartTime": "6"
+   },
+   {
+    "point": "geo:38.719554,-9.143037",
+    "durationMinutesOffsetFromStartTime": "7"
+   },
+   {
+    "point": "geo:38.723461,-9.141252",
+    "durationMinutesOffsetFromStartTime": "9"
+   },
+   {
+    "point": "geo:38.726300,-9.143052",
+    "durationMinutesOffsetFromStartTime": "10"
+   },
+   {
+    "point": "geo:38.727168,-9.146032",
+    "durationMinutesOffsetFromStartTime": "11"
+   },
+   {
+    "point": "geo:38.727023,-9.145895",
+    "durationMinutesOffsetFromStartTime": "13"
+   },
+   {
+    "point": "geo:38.727676,-9.143522",
+    "durationMinutesOffsetFromStartTime": "14"
+   },
+   {
+    "point": "geo:38.729957,-9.142969",
+    "durationMinutesOffsetFromStartTime": "16"
+   },
+   {
+    "point": "geo:38.733018,-9.144555",
+    "durationMinutesOffsetFromStartTime": "17"
+   },
+   {
+    "point": "geo:38.735475,-9.145353",
+    "durationMinutesOffsetFromStartTime": "19"
+   },
+   {
+    "point": "geo:38.737000,-9.145000",
+    "durationMinutesOffsetFromStartTime": "20"
+   }
+  ]
+ },
+ {
+  "startTime": "2026-03-02T08:35:00.000+00:00",
+  "endTime": "2026-03-02T08:55:00.000+00:00",
+  "activity": {
+   "start": "geo:38.710600,-9.142700",
+   "end": "geo:38.737000,-9.145000",
+   "distanceMeters": "1000.0",
+   "topCandidate": {
+    "type": "cycling",
+    "probability": "0.9"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-02T08:55:00.000+00:00",
+  "endTime": "2026-03-02T15:55:00.000+00:00",
+  "visit": {
+   "hierarchyLevel": "0",
+   "probability": "0.9",
+   "topCandidate": {
+    "placeID": "invented",
+    "semanticType": "Work",
+    "probability": "0.9",
+    "placeLocation": "geo:38.737000,-9.145000"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-02T15:55:00.000+00:00",
+  "endTime": "2026-03-02T16:45:00.000+00:00",
+  "timelinePath": [
+   {
+    "point": "geo:38.737000,-9.145000",
+    "durationMinutesOffsetFromStartTime": "0"
+   },
+   {
+    "point": "geo:38.735473,-9.144487",
+    "durationMinutesOffsetFromStartTime": "2"
+   },
+   {
+    "point": "geo:38.734454,-9.143790",
+    "durationMinutesOffsetFromStartTime": "5"
+   },
+   {
+    "point": "geo:38.733858,-9.142075",
+    "durationMinutesOffsetFromStartTime": "8"
+   },
+   {
+    "point": "geo:38.732917,-9.140694",
+    "durationMinutesOffsetFromStartTime": "10"
+   },
+   {
+    "point": "geo:38.730990,-9.141106",
+    "durationMinutesOffsetFromStartTime": "12"
+   },
+   {
+    "point": "geo:38.728360,-9.141787",
+    "durationMinutesOffsetFromStartTime": "15"
+   },
+   {
+    "point": "geo:38.726132,-9.140201",
+    "durationMinutesOffsetFromStartTime": "18"
+   },
+   {
+    "point": "geo:38.725241,-9.137192",
+    "durationMinutesOffsetFromStartTime": "20"
+   },
+   {
+    "point": "geo:38.725506,-9.136129",
+    "durationMinutesOffsetFromStartTime": "22"
+   },
+   {
+    "point": "geo:38.725688,-9.137576",
+    "durationMinutesOffsetFromStartTime": "25"
+   },
+   {
+    "point": "geo:38.724566,-9.138175",
+    "durationMinutesOffsetFromStartTime": "28"
+   },
+   {
+    "point": "geo:38.722029,-9.135870",
+    "durationMinutesOffsetFromStartTime": "30"
+   },
+   {
+    "point": "geo:38.719149,-9.133054",
+    "durationMinutesOffsetFromStartTime": "32"
+   },
+   {
+    "point": "geo:38.717191,-9.132649",
+    "durationMinutesOffsetFromStartTime": "35"
+   },
+   {
+    "point": "geo:38.716507,-9.133689",
+    "durationMinutesOffsetFromStartTime": "38"
+   },
+   {
+    "point": "geo:38.716342,-9.133342",
+    "durationMinutesOffsetFromStartTime": "40"
+   },
+   {
+    "point": "geo:38.715674,-9.131430",
+    "durationMinutesOffsetFromStartTime": "42"
+   },
+   {
+    "point": "geo:38.714180,-9.130010",
+    "durationMinutesOffsetFromStartTime": "45"
+   },
+   {
+    "point": "geo:38.712399,-9.129630",
+    "durationMinutesOffsetFromStartTime": "48"
+   },
+   {
+    "point": "geo:38.711000,-9.129000",
+    "durationMinutesOffsetFromStartTime": "50"
+   }
+  ]
+ },
+ {
+  "startTime": "2026-03-02T15:55:00.000+00:00",
+  "endTime": "2026-03-02T16:45:00.000+00:00",
+  "activity": {
+   "start": "geo:38.737000,-9.145000",
+   "end": "geo:38.711000,-9.129000",
+   "distanceMeters": "1000.0",
+   "topCandidate": {
+    "type": "walking",
+    "probability": "0.9"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-02T16:45:00.000+00:00",
+  "endTime": "2026-03-03T02:45:00.000+00:00",
+  "visit": {
+   "hierarchyLevel": "0",
+   "probability": "0.9",
+   "topCandidate": {
+    "placeID": "invented",
+    "semanticType": "Home",
+    "probability": "0.9",
+    "placeLocation": "geo:38.711000,-9.129000"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-03T07:40:00.000+00:00",
+  "endTime": "2026-03-03T08:05:00.000+00:00",
+  "timelinePath": [
+   {
+    "point": "geo:38.711000,-9.129000",
+    "durationMinutesOffsetFromStartTime": "0"
+   },
+   {
+    "point": "geo:38.710816,-9.129794",
+    "durationMinutesOffsetFromStartTime": "2"
+   },
+   {
+    "point": "geo:38.710085,-9.131682",
+    "durationMinutesOffsetFromStartTime": "4"
+   },
+   {
+    "point": "geo:38.709821,-9.133675",
+    "durationMinutesOffsetFromStartTime": "6"
+   },
+   {
+    "point": "geo:38.710692,-9.133696",
+    "durationMinutesOffsetFromStartTime": "8"
+   },
+   {
+    "point": "geo:38.712065,-9.133077",
+    "durationMinutesOffsetFromStartTime": "10"
+   },
+   {
+    "point": "geo:38.712588,-9.134797",
+    "durationMinutesOffsetFromStartTime": "12"
+   },
+   {
+    "point": "geo:38.711681,-9.138078",
+    "durationMinutesOffsetFromStartTime": "15"
+   },
+   {
+    "point": "geo:38.710205,-9.139566",
+    "durationMinutesOffsetFromStartTime": "17"
+   },
+   {
+    "point": "geo:38.709494,-9.139105",
+    "durationMinutesOffsetFromStartTime": "19"
+   },
+   {
+    "point": "geo:38.709912,-9.139525",
+    "durationMinutesOffsetFromStartTime": "21"
+   },
+   {
+    "point": "geo:38.710589,-9.141374",
+    "durationMinutesOffsetFromStartTime": "23"
+   },
+   {
+    "point": "geo:38.710600,-9.142700",
+    "durationMinutesOffsetFromStartTime": "25"
+   }
+  ]
+ },
+ {
+  "startTime": "2026-03-03T07:40:00.000+00:00",
+  "endTime": "2026-03-03T08:05:00.000+00:00",
+  "activity": {
+   "start": "geo:38.711000,-9.129000",
+   "end": "geo:38.710600,-9.142700",
+   "distanceMeters": "1000.0",
+   "topCandidate": {
+    "type": "walking",
+    "probability": "0.9"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-03T08:05:00.000+00:00",
+  "endTime": "2026-03-03T08:35:00.000+00:00",
+  "visit": {
+   "hierarchyLevel": "0",
+   "probability": "0.9",
+   "topCandidate": {
+    "placeID": "invented",
+    "semanticType": "Unknown",
+    "probability": "0.9",
+    "placeLocation": "geo:38.710600,-9.142700"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-03T08:35:00.000+00:00",
+  "endTime": "2026-03-03T08:55:00.000+00:00",
+  "timelinePath": [
+   {
+    "point": "geo:38.710600,-9.142700",
+    "durationMinutesOffsetFromStartTime": "0"
+   },
+   {
+    "point": "geo:38.712306,-9.142449",
+    "durationMinutesOffsetFromStartTime": "1"
+   },
+   {
+    "point": "geo:38.713349,-9.143509",
+    "durationMinutesOffsetFromStartTime": "3"
+   },
+   {
+    "point": "geo:38.714935,-9.144724",
+    "durationMinutesOffsetFromStartTime": "4"
+   },
+   {
+    "point": "geo:38.717924,-9.143520",
+    "durationMinutesOffsetFromStartTime": "6"
+   },
+   {
+    "point": "geo:38.721625,-9.141409",
+    "durationMinutesOffsetFromStartTime": "7"
+   },
+   {
+    "point": "geo:38.724335,-9.142260",
+    "durationMinutesOffsetFromStartTime": "9"
+   },
+   {
+    "point": "geo:38.725115,-9.145413",
+    "durationMinutesOffsetFromStartTime": "10"
+   },
+   {
+    "point": "geo:38.724859,-9.146255",
+    "durationMinutesOffsetFromStartTime": "11"
+   },
+   {
+    "point": "geo:38.725437,-9.143878",
+    "durationMinutesOffsetFromStartTime": "13"
+   },
+   {
+    "point": "geo:38.727817,-9.142407",
+    "durationMinutesOffsetFromStartTime": "14"
+   },
+   {
+    "point": "geo:38.731194,-9.143889",
+    "durationMinutesOffsetFromStartTime": "16"
+   },
+   {
+    "point": "geo:38.734010,-9.145516",
+    "durationMinutesOffsetFromStartTime": "17"
+   },
+   {
+    "point": "geo:38.735666,-9.145288",
+    "durationMinutesOffsetFromStartTime": "19"
+   },
+   {
+    "point": "geo:38.737000,-9.145000",
+    "durationMinutesOffsetFromStartTime": "20"
+   }
+  ]
+ },
+ {
+  "startTime": "2026-03-03T08:35:00.000+00:00",
+  "endTime": "2026-03-03T08:55:00.000+00:00",
+  "activity": {
+   "start": "geo:38.710600,-9.142700",
+   "end": "geo:38.737000,-9.145000",
+   "distanceMeters": "1000.0",
+   "topCandidate": {
+    "type": "in subway",
+    "probability": "0.9"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-03T08:55:00.000+00:00",
+  "endTime": "2026-03-03T15:55:00.000+00:00",
+  "visit": {
+   "hierarchyLevel": "0",
+   "probability": "0.9",
+   "topCandidate": {
+    "placeID": "invented",
+    "semanticType": "Work",
+    "probability": "0.9",
+    "placeLocation": "geo:38.737000,-9.145000"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-03T15:55:00.000+00:00",
+  "endTime": "2026-03-03T16:45:00.000+00:00",
+  "timelinePath": [
+   {
+    "point": "geo:38.737000,-9.145000",
+    "durationMinutesOffsetFromStartTime": "0"
+   },
+   {
+    "point": "geo:38.735758,-9.144460",
+    "durationMinutesOffsetFromStartTime": "2"
+   },
+   {
+    "point": "geo:38.734947,-9.143207",
+    "durationMinutesOffsetFromStartTime": "5"
+   },
+   {
+    "point": "geo:38.733930,-9.141693",
+    "durationMinutesOffsetFromStartTime": "8"
+   },
+   {
+    "point": "geo:38.732095,-9.141538",
+    "durationMinutesOffsetFromStartTime": "10"
+   },
+   {
+    "point": "geo:38.729649,-9.142244",
+    "durationMinutesOffsetFromStartTime": "12"
+   },
+   {
+    "point": "geo:38.727582,-9.141322",
+    "durationMinutesOffsetFromStartTime": "15"
+   },
+   {
+    "point": "geo:38.726758,-9.138494",
+    "durationMinutesOffsetFromStartTime": "18"
+   },
+   {
+    "point": "geo:38.726986,-9.136763",
+    "durationMinutesOffsetFromStartTime": "20"
+   },
+   {
+    "point": "geo:38.727064,-9.137784",
+    "durationMinutesOffsetFromStartTime": "22"
+   },
+   {
+    "point": "geo:38.725815,-9.138923",
+    "durationMinutesOffsetFromStartTime": "25"
+   },
+   {
+    "point": "geo:38.723164,-9.137232",
+    "durationMinutesOffsetFromStartTime": "28"
+   },
+   {
+    "point": "geo:38.720230,-9.134103",
+    "durationMinutesOffsetFromStartTime": "30"
+   },
+   {
+    "point": "geo:38.718318,-9.133019",
+    "durationMinutesOffsetFromStartTime": "32"
+   },
+   {
+    "point": "geo:38.717784,-9.134135",
+    "durationMinutesOffsetFromStartTime": "35"
+   },
+   {
+    "point": "geo:38.717810,-9.134412",
+    "durationMinutesOffsetFromStartTime": "38"
+   },
+   {
+    "point": "geo:38.717259,-9.132584",
+    "durationMinutesOffsetFromStartTime": "40"
+   },
+   {
+    "point": "geo:38.715717,-9.130652",
+    "durationMinutesOffsetFromStartTime": "42"
+   },
+   {
+    "point": "geo:38.713735,-9.130126",
+    "durationMinutesOffsetFromStartTime": "45"
+   },
+   {
+    "point": "geo:38.712103,-9.129929",
+    "durationMinutesOffsetFromStartTime": "48"
+   },
+   {
+    "point": "geo:38.711000,-9.129000",
+    "durationMinutesOffsetFromStartTime": "50"
+   }
+  ]
+ },
+ {
+  "startTime": "2026-03-03T15:55:00.000+00:00",
+  "endTime": "2026-03-03T16:45:00.000+00:00",
+  "activity": {
+   "start": "geo:38.737000,-9.145000",
+   "end": "geo:38.711000,-9.129000",
+   "distanceMeters": "1000.0",
+   "topCandidate": {
+    "type": "walking",
+    "probability": "0.9"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-03T16:45:00.000+00:00",
+  "endTime": "2026-03-04T02:45:00.000+00:00",
+  "visit": {
+   "hierarchyLevel": "0",
+   "probability": "0.9",
+   "topCandidate": {
+    "placeID": "invented",
+    "semanticType": "Home",
+    "probability": "0.9",
+    "placeLocation": "geo:38.711000,-9.129000"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-04T07:40:00.000+00:00",
+  "endTime": "2026-03-04T08:05:00.000+00:00",
+  "timelinePath": [
+   {
+    "point": "geo:38.711000,-9.129000",
+    "durationMinutesOffsetFromStartTime": "0"
+   },
+   {
+    "point": "geo:38.710514,-9.130215",
+    "durationMinutesOffsetFromStartTime": "2"
+   },
+   {
+    "point": "geo:38.710221,-9.132178",
+    "durationMinutesOffsetFromStartTime": "4"
+   },
+   {
+    "point": "geo:38.710884,-9.132901",
+    "durationMinutesOffsetFromStartTime": "6"
+   },
+   {
+    "point": "geo:38.712076,-9.132329",
+    "durationMinutesOffsetFromStartTime": "8"
+   },
+   {
+    "point": "geo:38.712531,-9.133320",
+    "durationMinutesOffsetFromStartTime": "10"
+   },
+   {
+    "point": "geo:38.711589,-9.136510",
+    "durationMinutesOffsetFromStartTime": "12"
+   },
+   {
+    "point": "geo:38.710017,-9.138721",
+    "durationMinutesOffsetFromStartTime": "15"
+   },
+   {
+    "point": "geo:38.709214,-9.138391",
+    "durationMinutesOffsetFromStartTime": "17"
+   },
+   {
+    "point": "geo:38.709706,-9.138122",
+    "durationMinutesOffsetFromStartTime": "19"
+   },
+   {
+    "point": "geo:38.710671,-9.139831",
+    "durationMinutesOffsetFromStartTime": "21"
+   },
+   {
+    "point": "geo:38.711000,-9.141818",
+    "durationMinutesOffsetFromStartTime": "23"
+   },
+   {
+    "point": "geo:38.710600,-9.142700",
+    "durationMinutesOffsetFromStartTime": "25"
+   }
+  ]
+ },
+ {
+  "startTime": "2026-03-04T07:40:00.000+00:00",
+  "endTime": "2026-03-04T08:05:00.000+00:00",
+  "activity": {
+   "start": "geo:38.711000,-9.129000",
+   "end": "geo:38.710600,-9.142700",
+   "distanceMeters": "1000.0",
+   "topCandidate": {
+    "type": "walking",
+    "probability": "0.9"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-04T08:05:00.000+00:00",
+  "endTime": "2026-03-04T08:35:00.000+00:00",
+  "visit": {
+   "hierarchyLevel": "0",
+   "probability": "0.9",
+   "topCandidate": {
+    "placeID": "invented",
+    "semanticType": "Unknown",
+    "probability": "0.9",
+    "placeLocation": "geo:38.710600,-9.142700"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-04T08:35:00.000+00:00",
+  "endTime": "2026-03-04T08:55:00.000+00:00",
+  "timelinePath": [
+   {
+    "point": "geo:38.710600,-9.142700",
+    "durationMinutesOffsetFromStartTime": "0"
+   },
+   {
+    "point": "geo:38.711946,-9.142952",
+    "durationMinutesOffsetFromStartTime": "1"
+   },
+   {
+    "point": "geo:38.713513,-9.144106",
+    "durationMinutesOffsetFromStartTime": "3"
+   },
+   {
+    "point": "geo:38.716238,-9.143776",
+    "durationMinutesOffsetFromStartTime": "4"
+   },
+   {
+    "point": "geo:38.719659,-9.141806",
+    "durationMinutesOffsetFromStartTime": "6"
+   },
+   {
+    "point": "geo:38.722228,-9.141723",
+    "durationMinutesOffsetFromStartTime": "7"
+   },
+   {
+    "point": "geo:38.722983,-9.144579",
+    "durationMinutesOffsetFromStartTime": "9"
+   },
+   {
+    "point": "geo:38.722722,-9.146336",
+    "durationMinutesOffsetFromStartTime": "10"
+   },
+   {
+    "point": "geo:38.723310,-9.144418",
+    "durationMinutesOffsetFromStartTime": "11"
+   },
+   {
+    "point": "geo:38.725813,-9.142138",
+    "durationMinutesOffsetFromStartTime": "13"
+   },
+   {
+    "point": "geo:38.729466,-9.143072",
+    "durationMinutesOffsetFromStartTime": "14"
+   },
+   {
+    "point": "geo:38.732568,-9.145377",
+    "durationMinutesOffsetFromStartTime": "16"
+   },
+   {
+    "point": "geo:38.734284,-9.145701",
+    "durationMinutesOffsetFromStartTime": "17"
+   },
+   {
+    "point": "geo:38.735350,-9.144808",
+    "durationMinutesOffsetFromStartTime": "19"
+   },
+   {
+    "point": "geo:38.737000,-9.145000",
+    "durationMinutesOffsetFromStartTime": "20"
+   }
+  ]
+ },
+ {
+  "startTime": "2026-03-04T08:35:00.000+00:00",
+  "endTime": "2026-03-04T08:55:00.000+00:00",
+  "activity": {
+   "start": "geo:38.710600,-9.142700",
+   "end": "geo:38.737000,-9.145000",
+   "distanceMeters": "1000.0",
+   "topCandidate": {
+    "type": "cycling",
+    "probability": "0.9"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-04T08:55:00.000+00:00",
+  "endTime": "2026-03-04T15:55:00.000+00:00",
+  "visit": {
+   "hierarchyLevel": "0",
+   "probability": "0.9",
+   "topCandidate": {
+    "placeID": "invented",
+    "semanticType": "Work",
+    "probability": "0.9",
+    "placeLocation": "geo:38.737000,-9.145000"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-04T15:55:00.000+00:00",
+  "endTime": "2026-03-04T16:45:00.000+00:00",
+  "timelinePath": [
+   {
+    "point": "geo:38.737000,-9.145000",
+    "durationMinutesOffsetFromStartTime": "0"
+   },
+   {
+    "point": "geo:38.735990,-9.144195",
+    "durationMinutesOffsetFromStartTime": "2"
+   },
+   {
+    "point": "geo:38.734937,-9.142802",
+    "durationMinutesOffsetFromStartTime": "5"
+   },
+   {
+    "point": "geo:38.733239,-9.142145",
+    "durationMinutesOffsetFromStartTime": "8"
+   },
+   {
+    "point": "geo:38.731002,-9.142623",
+    "durationMinutesOffsetFromStartTime": "10"
+   },
+   {
+    "point": "geo:38.729090,-9.142238",
+    "durationMinutesOffsetFromStartTime": "12"
+   },
+   {
+    "point": "geo:38.728292,-9.139825",
+    "durationMinutesOffsetFromStartTime": "15"
+   },
+   {
+    "point": "geo:38.728434,-9.137619",
+    "durationMinutesOffsetFromStartTime": "18"
+   },
+   {
+    "point": "geo:38.728376,-9.138023",
+    "durationMinutesOffsetFromStartTime": "20"
+   },
+   {
+    "point": "geo:38.727001,-9.139454",
+    "durationMinutesOffsetFromStartTime": "22"
+   },
+   {
+    "point": "geo:38.724273,-9.138502",
+    "durationMinutesOffsetFromStartTime": "25"
+   },
+   {
+    "point": "geo:38.721335,-9.135340",
+    "durationMinutesOffsetFromStartTime": "28"
+   },
+   {
+    "point": "geo:38.719506,-9.133528",
+    "durationMinutesOffsetFromStartTime": "30"
+   },
+   {
+    "point": "geo:38.719125,-9.134438",
+    "durationMinutesOffsetFromStartTime": "32"
+   },
+   {
+    "point": "geo:38.719311,-9.135313",
+    "durationMinutesOffsetFromStartTime": "35"
+   },
+   {
+    "point": "geo:38.718829,-9.133836",
+    "durationMinutesOffsetFromStartTime": "38"
+   },
+   {
+    "point": "geo:38.717202,-9.131473",
+    "durationMinutesOffsetFromStartTime": "40"
+   },
+   {
+    "point": "geo:38.715009,-9.130562",
+    "durationMinutesOffsetFromStartTime": "42"
+   },
+   {
+    "point": "geo:38.713166,-9.130677",
+    "durationMinutesOffsetFromStartTime": "45"
+   },
+   {
+    "point": "geo:38.711989,-9.130110",
+    "durationMinutesOffsetFromStartTime": "48"
+   },
+   {
+    "point": "geo:38.711000,-9.129000",
+    "durationMinutesOffsetFromStartTime": "50"
+   }
+  ]
+ },
+ {
+  "startTime": "2026-03-04T15:55:00.000+00:00",
+  "endTime": "2026-03-04T16:45:00.000+00:00",
+  "activity": {
+   "start": "geo:38.737000,-9.145000",
+   "end": "geo:38.711000,-9.129000",
+   "distanceMeters": "1000.0",
+   "topCandidate": {
+    "type": "walking",
+    "probability": "0.9"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-04T16:45:00.000+00:00",
+  "endTime": "2026-03-05T02:45:00.000+00:00",
+  "visit": {
+   "hierarchyLevel": "0",
+   "probability": "0.9",
+   "topCandidate": {
+    "placeID": "invented",
+    "semanticType": "Home",
+    "probability": "0.9",
+    "placeLocation": "geo:38.711000,-9.129000"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-05T07:40:00.000+00:00",
+  "endTime": "2026-03-05T08:05:00.000+00:00",
+  "timelinePath": [
+   {
+    "point": "geo:38.711000,-9.129000",
+    "durationMinutesOffsetFromStartTime": "0"
+   },
+   {
+    "point": "geo:38.710628,-9.130568",
+    "durationMinutesOffsetFromStartTime": "2"
+   },
+   {
+    "point": "geo:38.711012,-9.131851",
+    "durationMinutesOffsetFromStartTime": "4"
+   },
+   {
+    "point": "geo:38.711962,-9.131689",
+    "durationMinutesOffsetFromStartTime": "6"
+   },
+   {
+    "point": "geo:38.712348,-9.132100",
+    "durationMinutesOffsetFromStartTime": "8"
+   },
+   {
+    "point": "geo:38.711436,-9.134839",
+    "durationMinutesOffsetFromStartTime": "10"
+   },
+   {
+    "point": "geo:38.709865,-9.137616",
+    "durationMinutesOffsetFromStartTime": "12"
+   },
+   {
+    "point": "geo:38.709042,-9.137773",
+    "durationMinutesOffsetFromStartTime": "15"
+   },
+   {
+    "point": "geo:38.709620,-9.136979",
+    "durationMinutesOffsetFromStartTime": "17"
+   },
+   {
+    "point": "geo:38.710833,-9.138199",
+    "durationMinutesOffsetFromStartTime": "19"
+   },
+   {
+    "point": "geo:38.711426,-9.140676",
+    "durationMinutesOffsetFromStartTime": "21"
+   },
+   {
+    "point": "geo:38.711074,-9.142024",
+    "durationMinutesOffsetFromStartTime": "23"
+   },
+   {
+    "point": "geo:38.710600,-9.142700",
+    "durationMinutesOffsetFromStartTime": "25"
+   }
+  ]
+ },
+ {
+  "startTime": "2026-03-05T07:40:00.000+00:00",
+  "endTime": "2026-03-05T08:05:00.000+00:00",
+  "activity": {
+   "start": "geo:38.711000,-9.129000",
+   "end": "geo:38.710600,-9.142700",
+   "distanceMeters": "1000.0",
+   "topCandidate": {
+    "type": "walking",
+    "probability": "0.9"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-05T08:05:00.000+00:00",
+  "endTime": "2026-03-05T08:35:00.000+00:00",
+  "visit": {
+   "hierarchyLevel": "0",
+   "probability": "0.9",
+   "topCandidate": {
+    "placeID": "invented",
+    "semanticType": "Unknown",
+    "probability": "0.9",
+    "placeLocation": "geo:38.710600,-9.142700"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-05T08:35:00.000+00:00",
+  "endTime": "2026-03-05T08:55:00.000+00:00",
+  "timelinePath": [
+   {
+    "point": "geo:38.710600,-9.142700",
+    "durationMinutesOffsetFromStartTime": "0"
+   },
+   {
+    "point": "geo:38.712082,-9.143374",
+    "durationMinutesOffsetFromStartTime": "1"
+   },
+   {
+    "point": "geo:38.714466,-9.143713",
+    "durationMinutesOffsetFromStartTime": "3"
+   },
+   {
+    "point": "geo:38.717558,-9.142291",
+    "durationMinutesOffsetFromStartTime": "4"
+   },
+   {
+    "point": "geo:38.720000,-9.141518",
+    "durationMinutesOffsetFromStartTime": "6"
+   },
+   {
+    "point": "geo:38.720809,-9.143691",
+    "durationMinutesOffsetFromStartTime": "7"
+   },
+   {
+    "point": "geo:38.720649,-9.146077",
+    "durationMinutesOffsetFromStartTime": "9"
+   },
+   {
+    "point": "geo:38.721319,-9.144974",
+    "durationMinutesOffsetFromStartTime": "10"
+   },
+   {
+    "point": "geo:38.723945,-9.142210",
+    "durationMinutesOffsetFromStartTime": "11"
+   },
+   {
+    "point": "geo:38.727806,-9.142274",
+    "durationMinutesOffsetFromStartTime": "13"
+   },
+   {
+    "point": "geo:38.731107,-9.144906",
+    "durationMinutesOffsetFromStartTime": "14"
+   },
+   {
+    "point": "geo:38.732816,-9.146066",
+    "durationMinutesOffsetFromStartTime": "16"
+   },
+   {
+    "point": "geo:38.733587,-9.144939",
+    "durationMinutesOffsetFromStartTime": "17"
+   },
+   {
+    "point": "geo:38.734817,-9.144353",
+    "durationMinutesOffsetFromStartTime": "19"
+   },
+   {
+    "point": "geo:38.737000,-9.145000",
+    "durationMinutesOffsetFromStartTime": "20"
+   }
+  ]
+ },
+ {
+  "startTime": "2026-03-05T08:35:00.000+00:00",
+  "endTime": "2026-03-05T08:55:00.000+00:00",
+  "activity": {
+   "start": "geo:38.710600,-9.142700",
+   "end": "geo:38.737000,-9.145000",
+   "distanceMeters": "1000.0",
+   "topCandidate": {
+    "type": "in subway",
+    "probability": "0.9"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-05T08:55:00.000+00:00",
+  "endTime": "2026-03-05T15:55:00.000+00:00",
+  "visit": {
+   "hierarchyLevel": "0",
+   "probability": "0.9",
+   "topCandidate": {
+    "placeID": "invented",
+    "semanticType": "Work",
+    "probability": "0.9",
+    "placeLocation": "geo:38.737000,-9.145000"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-05T15:55:00.000+00:00",
+  "endTime": "2026-03-05T16:45:00.000+00:00",
+  "timelinePath": [
+   {
+    "point": "geo:38.737000,-9.145000",
+    "durationMinutesOffsetFromStartTime": "0"
+   },
+   {
+    "point": "geo:38.735955,-9.143934",
+    "durationMinutesOffsetFromStartTime": "2"
+   },
+   {
+    "point": "geo:38.734433,-9.142946",
+    "durationMinutesOffsetFromStartTime": "5"
+   },
+   {
+    "point": "geo:38.732420,-9.143015",
+    "durationMinutesOffsetFromStartTime": "8"
+   },
+   {
+    "point": "geo:38.730642,-9.142951",
+    "durationMinutesOffsetFromStartTime": "10"
+   },
+   {
+    "point": "geo:38.729827,-9.141094",
+    "durationMinutesOffsetFromStartTime": "12"
+   },
+   {
+    "point": "geo:38.729837,-9.138673",
+    "durationMinutesOffsetFromStartTime": "15"
+   },
+   {
+    "point": "geo:38.729619,-9.138382",
+    "durationMinutesOffsetFromStartTime": "18"
+   },
+   {
+    "point": "geo:38.728133,-9.139814",
+    "durationMinutesOffsetFromStartTime": "20"
+   },
+   {
+    "point": "geo:38.725373,-9.139603",
+    "durationMinutesOffsetFromStartTime": "22"
+   },
+   {
+    "point": "geo:38.722481,-9.136700",
+    "durationMinutesOffsetFromStartTime": "25"
+   },
+   {
+    "point": "geo:38.720761,-9.134239",
+    "durationMinutesOffsetFromStartTime": "28"
+   },
+   {
+    "point": "geo:38.720524,-9.134675",
+    "durationMinutesOffsetFromStartTime": "30"
+   },
+   {
+    "point": "geo:38.720829,-9.136006",
+    "durationMinutesOffsetFromStartTime": "32"
+   },
+   {
+    "point": "geo:38.720368,-9.135100",
+    "durationMinutesOffsetFromStartTime": "35"
+   },
+   {
+    "point": "geo:38.718625,-9.132492",
+    "durationMinutesOffsetFromStartTime": "38"
+   },
+   {
+    "point": "geo:38.716224,-9.131030",
+    "durationMinutesOffsetFromStartTime": "40"
+   },
+   {
+    "point": "geo:38.714200,-9.131243",
+    "durationMinutesOffsetFromStartTime": "42"
+   },
+   {
+    "point": "geo:38.712995,-9.131158",
+    "durationMinutesOffsetFromStartTime": "45"
+   },
+   {
+    "point": "geo:38.712161,-9.130005",
+    "durationMinutesOffsetFromStartTime": "48"
+   },
+   {
+    "point": "geo:38.711000,-9.129000",
+    "durationMinutesOffsetFromStartTime": "50"
+   }
+  ]
+ },
+ {
+  "startTime": "2026-03-05T15:55:00.000+00:00",
+  "endTime": "2026-03-05T16:45:00.000+00:00",
+  "activity": {
+   "start": "geo:38.737000,-9.145000",
+   "end": "geo:38.711000,-9.129000",
+   "distanceMeters": "1000.0",
+   "topCandidate": {
+    "type": "walking",
+    "probability": "0.9"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-05T16:45:00.000+00:00",
+  "endTime": "2026-03-06T02:45:00.000+00:00",
+  "visit": {
+   "hierarchyLevel": "0",
+   "probability": "0.9",
+   "topCandidate": {
+    "placeID": "invented",
+    "semanticType": "Home",
+    "probability": "0.9",
+    "placeLocation": "geo:38.711000,-9.129000"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-06T07:40:00.000+00:00",
+  "endTime": "2026-03-06T08:05:00.000+00:00",
+  "timelinePath": [
+   {
+    "point": "geo:38.711000,-9.129000",
+    "durationMinutesOffsetFromStartTime": "0"
+   },
+   {
+    "point": "geo:38.711054,-9.130529",
+    "durationMinutesOffsetFromStartTime": "2"
+   },
+   {
+    "point": "geo:38.711730,-9.131003",
+    "durationMinutesOffsetFromStartTime": "4"
+   },
+   {
+    "point": "geo:38.712064,-9.131154",
+    "durationMinutesOffsetFromStartTime": "6"
+   },
+   {
+    "point": "geo:38.711258,-9.133219",
+    "durationMinutesOffsetFromStartTime": "8"
+   },
+   {
+    "point": "geo:38.709787,-9.136238",
+    "durationMinutesOffsetFromStartTime": "10"
+   },
+   {
+    "point": "geo:38.709001,-9.137098",
+    "durationMinutesOffsetFromStartTime": "12"
+   },
+   {
+    "point": "geo:38.709652,-9.136107",
+    "durationMinutesOffsetFromStartTime": "15"
+   },
+   {
+    "point": "geo:38.711050,-9.136628",
+    "durationMinutesOffsetFromStartTime": "17"
+   },
+   {
+    "point": "geo:38.711837,-9.139265",
+    "durationMinutesOffsetFromStartTime": "19"
+   },
+   {
+    "point": "geo:38.711483,-9.141282",
+    "durationMinutesOffsetFromStartTime": "21"
+   },
+   {
+    "point": "geo:38.710743,-9.141802",
+    "durationMinutesOffsetFromStartTime": "23"
+   },
+   {
+    "point": "geo:38.710600,-9.142700",
+    "durationMinutesOffsetFromStartTime": "25"
+   }
+  ]
+ },
+ {
+  "startTime": "2026-03-06T07:40:00.000+00:00",
+  "endTime": "2026-03-06T08:05:00.000+00:00",
+  "activity": {
+   "start": "geo:38.711000,-9.129000",
+   "end": "geo:38.710600,-9.142700",
+   "distanceMeters": "1000.0",
+   "topCandidate": {
+    "type": "walking",
+    "probability": "0.9"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-06T08:05:00.000+00:00",
+  "endTime": "2026-03-06T08:35:00.000+00:00",
+  "visit": {
+   "hierarchyLevel": "0",
+   "probability": "0.9",
+   "topCandidate": {
+    "placeID": "invented",
+    "semanticType": "Unknown",
+    "probability": "0.9",
+    "placeLocation": "geo:38.710600,-9.142700"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-06T08:35:00.000+00:00",
+  "endTime": "2026-03-06T08:55:00.000+00:00",
+  "timelinePath": [
+   {
+    "point": "geo:38.710600,-9.142700",
+    "durationMinutesOffsetFromStartTime": "0"
+   },
+   {
+    "point": "geo:38.712589,-9.143327",
+    "durationMinutesOffsetFromStartTime": "1"
+   },
+   {
+    "point": "geo:38.715332,-9.142691",
+    "durationMinutesOffsetFromStartTime": "3"
+   },
+   {
+    "point": "geo:38.717682,-9.141636",
+    "durationMinutesOffsetFromStartTime": "4"
+   },
+   {
+    "point": "geo:38.718634,-9.142921",
+    "durationMinutesOffsetFromStartTime": "6"
+   },
+   {
+    "point": "geo:38.718673,-9.145503",
+    "durationMinutesOffsetFromStartTime": "7"
+   },
+   {
+    "point": "geo:38.719478,-9.145376",
+    "durationMinutesOffsetFromStartTime": "9"
+   },
+   {
+    "point": "geo:38.722198,-9.142578",
+    "durationMinutesOffsetFromStartTime": "10"
+   },
+   {
+    "point": "geo:38.726181,-9.141661",
+    "durationMinutesOffsetFromStartTime": "11"
+   },
+   {
+    "point": "geo:38.729583,-9.144161",
+    "durationMinutesOffsetFromStartTime": "13"
+   },
+   {
+    "point": "geo:38.731231,-9.146222",
+    "durationMinutesOffsetFromStartTime": "14"
+   },
+   {
+    "point": "geo:38.731709,-9.145321",
+    "durationMinutesOffsetFromStartTime": "16"
+   },
+   {
+    "point": "geo:38.732561,-9.143932",
+    "durationMinutesOffsetFromStartTime": "17"
+   },
+   {
+    "point": "geo:38.734558,-9.144342",
+    "durationMinutesOffsetFromStartTime": "19"
+   },
+   {
+    "point": "geo:38.737000,-9.145000",
+    "durationMinutesOffsetFromStartTime": "20"
+   }
+  ]
+ },
+ {
+  "startTime": "2026-03-06T08:35:00.000+00:00",
+  "endTime": "2026-03-06T08:55:00.000+00:00",
+  "activity": {
+   "start": "geo:38.710600,-9.142700",
+   "end": "geo:38.737000,-9.145000",
+   "distanceMeters": "1000.0",
+   "topCandidate": {
+    "type": "cycling",
+    "probability": "0.9"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-06T08:55:00.000+00:00",
+  "endTime": "2026-03-06T15:55:00.000+00:00",
+  "visit": {
+   "hierarchyLevel": "0",
+   "probability": "0.9",
+   "topCandidate": {
+    "placeID": "invented",
+    "semanticType": "Work",
+    "probability": "0.9",
+    "placeLocation": "geo:38.737000,-9.145000"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-06T15:55:00.000+00:00",
+  "endTime": "2026-03-06T16:45:00.000+00:00",
+  "timelinePath": [
+   {
+    "point": "geo:38.737000,-9.145000",
+    "durationMinutesOffsetFromStartTime": "0"
+   },
+   {
+    "point": "geo:38.735686,-9.143918",
+    "durationMinutesOffsetFromStartTime": "2"
+   },
+   {
+    "point": "geo:38.733899,-9.143508",
+    "durationMinutesOffsetFromStartTime": "5"
+   },
+   {
+    "point": "geo:38.732226,-9.143504",
+    "durationMinutesOffsetFromStartTime": "8"
+   },
+   {
+    "point": "geo:38.731347,-9.142221",
+    "durationMinutesOffsetFromStartTime": "10"
+   },
+   {
+    "point": "geo:38.731183,-9.139863",
+    "durationMinutesOffsetFromStartTime": "12"
+   },
+   {
+    "point": "geo:38.730796,-9.138925",
+    "durationMinutesOffsetFromStartTime": "15"
+   },
+   {
+    "point": "geo:38.729224,-9.140081",
+    "durationMinutesOffsetFromStartTime": "18"
+   },
+   {
+    "point": "geo:38.726481,-9.140488",
+    "durationMinutesOffsetFromStartTime": "20"
+   },
+   {
+    "point": "geo:38.723679,-9.138094",
+    "durationMinutesOffsetFromStartTime": "22"
+   },
+   {
+    "point": "geo:38.722085,-9.135174",
+    "durationMinutesOffsetFromStartTime": "25"
+   },
+   {
+    "point": "geo:38.721970,-9.134941",
+    "durationMinutesOffsetFromStartTime": "28"
+   },
+   {
+    "point": "geo:38.722347,-9.136488",
+    "durationMinutesOffsetFromStartTime": "30"
+   },
+   {
+    "point": "geo:38.721862,-9.136281",
+    "durationMinutesOffsetFromStartTime": "32"
+   },
+   {
+    "point": "geo:38.719983,-9.133691",
+    "durationMinutesOffsetFromStartTime": "35"
+   },
+   {
+    "point": "geo:38.717387,-9.131615",
+    "durationMinutesOffsetFromStartTime": "38"
+   },
+   {
+    "point": "geo:38.715224,-9.131663",
+    "durationMinutesOffsetFromStartTime": "40"
+   },
+   {
+    "point": "geo:38.714035,-9.132067",
+    "durationMinutesOffsetFromStartTime": "42"
+   },
+   {
+    "point": "geo:38.713381,-9.131125",
+    "durationMinutesOffsetFromStartTime": "45"
+   },
+   {
+    "point": "geo:38.712460,-9.129712",
+    "durationMinutesOffsetFromStartTime": "48"
+   },
+   {
+    "point": "geo:38.711000,-9.129000",
+    "durationMinutesOffsetFromStartTime": "50"
+   }
+  ]
+ },
+ {
+  "startTime": "2026-03-06T15:55:00.000+00:00",
+  "endTime": "2026-03-06T16:45:00.000+00:00",
+  "activity": {
+   "start": "geo:38.737000,-9.145000",
+   "end": "geo:38.711000,-9.129000",
+   "distanceMeters": "1000.0",
+   "topCandidate": {
+    "type": "walking",
+    "probability": "0.9"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-06T16:45:00.000+00:00",
+  "endTime": "2026-03-07T02:45:00.000+00:00",
+  "visit": {
+   "hierarchyLevel": "0",
+   "probability": "0.9",
+   "topCandidate": {
+    "placeID": "invented",
+    "semanticType": "Home",
+    "probability": "0.9",
+    "placeLocation": "geo:38.711000,-9.129000"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-07T09:00:00.000+00:00",
+  "endTime": "2026-03-07T09:40:00.000+00:00",
+  "timelinePath": [
+   {
+    "point": "geo:38.706000,-9.144000",
+    "durationMinutesOffsetFromStartTime": "0"
+   },
+   {
+    "point": "geo:38.705000,-9.156000",
+    "durationMinutesOffsetFromStartTime": "4"
+   },
+   {
+    "point": "geo:38.703000,-9.175000",
+    "durationMinutesOffsetFromStartTime": "8"
+   },
+   {
+    "point": "geo:38.696500,-9.206000",
+    "durationMinutesOffsetFromStartTime": "12"
+   },
+   {
+    "point": "geo:38.699500,-9.230000",
+    "durationMinutesOffsetFromStartTime": "16"
+   },
+   {
+    "point": "geo:38.701000,-9.266000",
+    "durationMinutesOffsetFromStartTime": "20"
+   },
+   {
+    "point": "geo:38.688000,-9.297000",
+    "durationMinutesOffsetFromStartTime": "24"
+   },
+   {
+    "point": "geo:38.685000,-9.334000",
+    "durationMinutesOffsetFromStartTime": "28"
+   },
+   {
+    "point": "geo:38.693000,-9.368000",
+    "durationMinutesOffsetFromStartTime": "32"
+   },
+   {
+    "point": "geo:38.701000,-9.398000",
+    "durationMinutesOffsetFromStartTime": "36"
+   },
+   {
+    "point": "geo:38.697000,-9.421000",
+    "durationMinutesOffsetFromStartTime": "40"
+   }
+  ]
+ },
+ {
+  "startTime": "2026-03-07T09:00:00.000+00:00",
+  "endTime": "2026-03-07T09:40:00.000+00:00",
+  "activity": {
+   "start": "geo:38.706000,-9.144000",
+   "end": "geo:38.697000,-9.421000",
+   "distanceMeters": "1000.0",
+   "topCandidate": {
+    "type": "in train",
+    "probability": "0.9"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-07T09:40:00.000+00:00",
+  "endTime": "2026-03-07T13:40:00.000+00:00",
+  "visit": {
+   "hierarchyLevel": "0",
+   "probability": "0.9",
+   "topCandidate": {
+    "placeID": "invented",
+    "semanticType": "Unknown",
+    "probability": "0.9",
+    "placeLocation": "geo:38.697000,-9.421000"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-07T13:40:00.000+00:00",
+  "endTime": "2026-03-07T14:15:00.000+00:00",
+  "timelinePath": [
+   {
+    "point": "geo:38.697000,-9.421000",
+    "durationMinutesOffsetFromStartTime": "0"
+   },
+   {
+    "point": "geo:38.696809,-9.408538",
+    "durationMinutesOffsetFromStartTime": "2"
+   },
+   {
+    "point": "geo:38.695778,-9.397717",
+    "durationMinutesOffsetFromStartTime": "4"
+   },
+   {
+    "point": "geo:38.695404,-9.387132",
+    "durationMinutesOffsetFromStartTime": "6"
+   },
+   {
+    "point": "geo:38.696845,-9.373436",
+    "durationMinutesOffsetFromStartTime": "8"
+   },
+   {
+    "point": "geo:38.699338,-9.358404",
+    "durationMinutesOffsetFromStartTime": "10"
+   },
+   {
+    "point": "geo:38.700640,-9.347307",
+    "durationMinutesOffsetFromStartTime": "12"
+   },
+   {
+    "point": "geo:38.699211,-9.339738",
+    "durationMinutesOffsetFromStartTime": "14"
+   },
+   {
+    "point": "geo:38.695931,-9.329066",
+    "durationMinutesOffsetFromStartTime": "16"
+   },
+   {
+    "point": "geo:38.693509,-9.312967",
+    "durationMinutesOffsetFromStartTime": "18"
+   },
+   {
+    "point": "geo:38.694028,-9.297653",
+    "durationMinutesOffsetFromStartTime": "19"
+   },
+   {
+    "point": "geo:38.697008,-9.288120",
+    "durationMinutesOffsetFromStartTime": "21"
+   },
+   {
+    "point": "geo:38.699896,-9.280363",
+    "durationMinutesOffsetFromStartTime": "23"
+   },
+   {
+    "point": "geo:38.700470,-9.268214",
+    "durationMinutesOffsetFromStartTime": "25"
+   },
+   {
+    "point": "geo:38.698782,-9.252895",
+    "durationMinutesOffsetFromStartTime": "27"
+   },
+   {
+    "point": "geo:38.696790,-9.239840",
+    "durationMinutesOffsetFromStartTime": "29"
+   },
+   {
+    "point": "geo:38.696230,-9.229629",
+    "durationMinutesOffsetFromStartTime": "31"
+   },
+   {
+    "point": "geo:38.696990,-9.218566",
+    "durationMinutesOffsetFromStartTime": "33"
+   },
+   {
+    "point": "geo:38.697600,-9.206000",
+    "durationMinutesOffsetFromStartTime": "35"
+   }
+  ]
+ },
+ {
+  "startTime": "2026-03-07T13:40:00.000+00:00",
+  "endTime": "2026-03-07T14:15:00.000+00:00",
+  "activity": {
+   "start": "geo:38.697000,-9.421000",
+   "end": "geo:38.697600,-9.206000",
+   "distanceMeters": "1000.0",
+   "topCandidate": {
+    "type": "in passenger vehicle",
+    "probability": "0.9"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-07T14:15:00.000+00:00",
+  "endTime": "2026-03-07T16:15:00.000+00:00",
+  "visit": {
+   "hierarchyLevel": "0",
+   "probability": "0.9",
+   "topCandidate": {
+    "placeID": "invented",
+    "semanticType": "Unknown",
+    "probability": "0.9",
+    "placeLocation": "geo:38.697600,-9.206000"
+   }
+  }
+ },
+ {
+  "startTime": "2026-03-07T16:15:00.000+00:00",
+  "endTime": "2026-03-07T17:00:00.000+00:00",
+  "timelinePath": [
+   {
+    "point": "geo:38.697600,-9.206000",
+    "durationMinutesOffsetFromStartTime": "0"
+   },
+   {
+    "point": "geo:38.698232,-9.201463",
+    "durationMinutesOffsetFromStartTime": "2"
+   },
+   {
+    "point": "geo:38.698444,-9.197747",
+    "durationMinutesOffsetFromStartTime": "5"
+   },
+   {
+    "point": "geo:38.698985,-9.194149",
+    "durationMinutesOffsetFromStartTime": "8"
+   },
+   {
+    "point": "geo:38.700434,-9.188996",
+    "durationMinutesOffsetFromStartTime": "10"
+   },
+   {
+    "point": "geo:38.702408,-9.183174",
+    "durationMinutesOffsetFromStartTime": "12"
+   },
+   {
+    "point": "geo:38.703787,-9.179320",
+    "durationMinutesOffsetFromStartTime": "15"
+   },
+   {
+    "point": "geo:38.703800,-9.177230",
+    "durationMinutesOffsetFromStartTime": "18"
+   },
+   {
+    "point": "geo:38.702888,-9.173589",
+    "durationMinutesOffsetFromStartTime": "20"
+   },
+   {
+    "point": "geo:38.702405,-9.167234",
+    "durationMinutesOffsetFromStartTime": "22"
+   },
+   {
+    "point": "geo:38.703392,-9.161271",
+    "durationMinutesOffsetFromStartTime": "25"
+   },
+   {
+    "point": "geo:38.705610,-9.158199",
+    "durationMinutesOffsetFromStartTime": "28"
+   },
+   {
+    "point": "geo:38.707781,-9.156015",
+    "durationMinutesOffsetFromStartTime": "30"
+   },
+   {
+    "point": "geo:38.708796,-9.151635",
+    "durationMinutesOffsetFromStartTime": "32"
+   },
+   {
+    "point": "geo:38.708680,-9.145670",
+    "durationMinutesOffsetFromStartTime": "35"
+   },
+   {
+    "point": "geo:38.708412,-9.140837",
+    "durationMinutesOffsetFromStartTime": "38"
+   },
+   {
+    "point": "geo:38.708859,-9.137426",
+    "durationMinutesOffsetFromStartTime": "40"
+   },
+   {
+    "point": "geo:38.709967,-9.133589",
+    "durationMinutesOffsetFromStartTime": "42"
+   },
+   {
+    "point": "geo:38.711000,-9.129000",
+    "durationMinutesOffsetFromStartTime": "45"
+   }
+  ]
+ },
+ {
+  "startTime": "2026-03-07T16:15:00.000+00:00",
+  "endTime": "2026-03-07T17:00:00.000+00:00",
+  "activity": {
+   "start": "geo:38.697600,-9.206000",
+   "end": "geo:38.711000,-9.129000",
+   "distanceMeters": "1000.0",
+   "topCandidate": {
+    "type": "cycling",
+    "probability": "0.9"
+   }
+  }
+ }
+]

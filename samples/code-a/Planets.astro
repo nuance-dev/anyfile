@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface Props { title?: string }
+const { title = 'Planets' } = Astro.props;
+
+const planets = [
+  { name: 'Mercury', moons: 0 },
+  { name: 'Earth', moons: 1 },
+  { name: 'Mars', moons: 2 },
+];
+const total = planets.reduce((sum, p) => sum + p.moons, 0);
+---
+<Layout title={title}>
+  <h1>{title}</h1>
+  <ul>
+    {planets.map(({ name, moons }) => (
+      <li class:list={[{ lonely: moons === 0 }]}>
+        <b>{name}</b> {moons} {moons === 1 ? 'moon' : 'moons'}
+      </li>
+    ))}
+  </ul>
+  <p>{total} moons in all.</p>
+</Layout>
+
+<style>
+  li { display: flex; gap: 1rem; }
+  .lonely { opacity: 0.5; }
+</style>

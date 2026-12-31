@@ -1,0 +1,43 @@
+{smcl}
+{com}{sf}{ul off}{txt}{.-}
+      name:  {res}<unnamed>
+       {txt}log:  {res}penguins.smcl
+  {txt}log type:  {res}smcl
+ {txt}opened on:  {res} 1 Jan 2026, 09:00:00
+{txt}
+{com}. use penguins, clear
+{txt}(Palmer penguins)
+
+{com}. summarize bill_length_mm bill_depth_mm flipper_length_mm body_mass_g
+
+{txt}    Variable {c |}        Obs        Mean    Std. dev.       Min        Max
+{hline 13}{c +}{hline 57}
+{txt}{ralign 12:bill_lengt~m} {c |}{res}{ralign 11:342}{ralign 12:43.922}{ralign 13:5.45958}{ralign 11:32.1}{ralign 11:59.6}
+{txt}{ralign 12:bill_depth~m} {c |}{res}{ralign 11:342}{ralign 12:17.151}{ralign 13:1.97479}{ralign 11:13.1}{ralign 11:21.5}
+{txt}{ralign 12:flipper_le~m} {c |}{res}{ralign 11:342}{ralign 12:200.92}{ralign 13:14.0617}{ralign 11:172}{ralign 11:231}
+{txt}{ralign 12:body_mass_g} {c |}{res}{ralign 11:342}{ralign 12:4201.8}{ralign 13:801.955}{ralign 11:2700}{ralign 11:6300}
+{txt}
+{com}. tabulate species island
+
+{txt}           {c |}              island
+   species {c |}    Biscoe      Dream  Torgersen {c |}     Total
+{hline 11}{c +}{hline 33}{c +}{hline 10}
+{txt}{ralign 10:Adelie} {c |}{res}{ralign 11:44}{ralign 11:56}{ralign 11:52}{txt} {c |}{res}{ralign 10:152}
+{txt}{ralign 10:Chinstrap} {c |}{res}{ralign 11:0}{ralign 11:68}{ralign 11:0}{txt} {c |}{res}{ralign 10:68}
+{txt}{ralign 10:Gentoo} {c |}{res}{ralign 11:124}{ralign 11:0}{ralign 11:0}{txt} {c |}{res}{ralign 10:124}
+{txt}{hline 11}{c +}{hline 33}{c +}{hline 10}
+{txt}     Total {c |}{res}{ralign 11:168}{ralign 11:124}{ralign 11:52}{txt} {c |}{res}{ralign 10:344}
+{txt}
+{com}. count if body_mass_g > 9000
+{res}  0
+{txt}
+{com}. tabulate island if year == "2007"
+{err}type mismatch
+{search r(109), local:r(109);}
+
+{com}. log close
+      {txt}name:  {res}<unnamed>
+ {txt}closed on:  {res} 1 Jan 2026, 09:02:10
+{txt}{.-}
+{smcl}
+{txt}{sf}{ul off}

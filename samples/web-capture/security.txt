@@ -1,0 +1,8 @@
+Contact: mailto:security@plates.example
+Contact: https://plates.example/security
+Expires: 2027-12-31T23:59:00.000Z
+Encryption: https://plates.example/pgp-key.txt
+Acknowledgments: https://plates.example/thanks
+Preferred-Languages: en, es
+Canonical: https://plates.example/.well-known/security.txt
+Policy: https://plates.example/disclosure

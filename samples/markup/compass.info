@@ -1,0 +1,70 @@
+This is compass.info, made for the test.
+
+INFO-DIR-SECTION Outdoors
+START-INFO-DIR-ENTRY
+* Compass: (compass).    Finding north.
+END-INFO-DIR-ENTRY
+
+
+File: compass.info,  Node: Top,  Next: Needle,  Up: (dir)
+
+Finding North
+*************
+
+This manual is about one small needle and what it knows.
+
+* Menu:
+
+* Needle::         What it points at.
+* Declination::    Why it is wrong.
+* Without One::    Sun, stars and moss.
+
+
+File: compass.info,  Node: Needle,  Next: Declination,  Prev: Top,  Up: Top
+
+1 The Needle
+************
+
+The needle points at a place in northern Canada that moves about 40 km a
+year.  Hold it flat, away from keys and bridges.
+
+   * Red end: north, more or less.
+
+   * White end: also useful.
+
+
+File: compass.info,  Node: Declination,  Next: Without One,  Prev: Needle,  Up: Top
+
+2 Declination
+*************
+
+The map means one north and the needle another.  Add the difference:
+
+     true = magnetic + declination
+
+   *Note Without One:: if you dropped the compass.
+
+
+File: compass.info,  Node: Without One,  Prev: Declination,  Up: Top
+
+3 Without One
+*************
+
+3.1 By the Sun
+==============
+
+At noon it stands south, if you do.
+
+3.2 By Moss
+===========
+
+Moss grows wherever it likes.
+
+
+Tag Table:
+Node: Top170
+Node: Needle420
+Node: Declination760
+Node: Without One1010
+
+End Tag Table

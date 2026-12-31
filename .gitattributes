@@ -1,0 +1,4 @@
+samples/** -text linguist-vendored
+public/licences.txt linguist-generated
+*.wasm binary
+*.bin binary

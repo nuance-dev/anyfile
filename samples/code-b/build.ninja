@@ -1,0 +1,30 @@
+ninja_required_version = 1.10
+builddir = build
+
+cc = clang
+cflags = -std=c17 -Wall -O2
+ldflags = -lm
+
+rule cc
+  command = $cc -MMD -MF $out.d $cflags -c $in -o $out
+  description = CC $out
+  depfile = $out.d
+  deps = gcc
+
+rule link
+  command = $cc $in $ldflags -o $out
+  description = LINK $out
+
+rule configure
+  command = python3 configure.py
+  generator = 1
+
+build $builddir/main.o: cc src/main.c
+build $builddir/planets.o: cc src/planets.c
+build $builddir/draw.o: cc src/draw.c | generated/colours.h
+  cflags = $cflags -DWITH_CAIRO
+
+build $builddir/orrery: link $builddir/main.o $builddir/planets.o $builddir/draw.o
+build build.ninja: configure | configure.py
+
+default $builddir/orrery

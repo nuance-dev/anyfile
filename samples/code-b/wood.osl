@@ -1,0 +1,21 @@
+#include "stdosl.h"
+
+shader wood(
+    float Rings = 12.0 [[ string label = "Rings", float min = 0 ]],
+    float Turbulence = 0.15,
+    color Light = color(0.72, 0.48, 0.27),
+    color Dark = color(0.35, 0.18, 0.08),
+    point Position = P,
+    output color Col = 0,
+    output float Height = 0)
+{
+    point p = Position + Turbulence * (vector) noise("perlin", Position * 3.0);
+    float r = hypot(p[0], p[1]) * Rings;
+    float ring = r - floor(r);
+
+    ring = smoothstep(0.0, 0.8, ring) - smoothstep(0.83, 1.0, ring);
+    float grain = noise("uperlin", point(p[0] * 60, p[1] * 60, p[2] * 2));
+
+    Col = mix(Light, Dark, ring) * mix(0.85, 1.05, grain);
+    Height = ring * 0.4 + grain * 0.1;
+}

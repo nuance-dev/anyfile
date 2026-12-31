@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metalink xmlns="urn:ietf:params:xml:ns:metalink">
+  <file name="plates-high.zip">
+    <size>734003200</size>
+    <hash type="sha-256">425019d5bdc0b638de7b7a0da1633c3c3cec5d920179dbf32bd55c842857aa97</hash>
+    <url location="de" priority="1">https://mirror-a.example/plates-high.zip</url>
+    <url location="uy" priority="2">https://mirror-b.example/plates-high.zip</url>
+  </file>
+  <file name="plates-low.zip">
+    <size>48211904</size>
+    <hash type="sha-256">7c561007ba2f01760b40a680f37e6a04adc51988a8685d59545427f00798f463</hash>
+    <url location="de" priority="1">https://mirror-a.example/plates-low.zip</url>
+    <url location="uy" priority="2">https://mirror-b.example/plates-low.zip</url>
+  </file>
+</metalink>

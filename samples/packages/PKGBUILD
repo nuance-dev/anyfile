@@ -1,0 +1,18 @@
+# Maintainer: Harbour Works <hello@example.org>
+pkgname=tide
+pkgver=2.1.0
+pkgrel=1
+pkgdesc="Tide times for the beach you are on"
+arch=('any')
+url="https://example.org/tide"
+license=('MIT')
+depends=('python' 'inter-font')
+source=("https://example.org/$pkgname/$pkgname-$pkgver.tar.xz")
+sha256sums=('SKIP')
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm755 tide "$pkgdir/usr/bin/tide"
+  install -Dm644 harbours.json -t "$pkgdir/usr/share/tide"
+  install -Dm644 tide.desktop -t "$pkgdir/usr/share/applications"
+}

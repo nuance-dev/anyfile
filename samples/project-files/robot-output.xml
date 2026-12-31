@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.0.1 (Python 3.12.3 on linux)" generated="2026-12-01T10:20:31.412000" rpa="false" schemaversion="5">
+<suite id="s1" name="Harbour" source="/home/tide/harbour.robot">
+<test id="s1-t1" name="Boat finds a berth" line="8">
+<kw name="Open Harbour" owner="Harbour"><arg>North</arg><status status="PASS" start="2026-12-01T10:20:30.100000" elapsed="0.120"/></kw>
+<kw name="Berth Should Be Free" owner="Harbour"><arg>12</arg><status status="PASS" start="2026-12-01T10:20:30.220000" elapsed="0.031"/></kw>
+<status status="PASS" start="2026-12-01T10:20:30.100000" elapsed="0.152"/>
+</test>
+<test id="s1-t2" name="Boat too deep is turned away" line="13">
+<kw name="Open Harbour" owner="Harbour"><arg>North</arg><status status="PASS" start="2026-12-01T10:20:30.300000" elapsed="0.110"/></kw>
+<kw name="Bring Boat" owner="Harbour"><arg>draught=4.2</arg><status status="PASS" start="2026-12-01T10:20:30.410000" elapsed="0.048"/></kw>
+<kw name="Entry Should Be Refused" owner="Harbour"><msg time="2026-12-01T10:20:30.470000" level="FAIL">The boat was let in with 0.3 m under the keel</msg><status status="FAIL" start="2026-12-01T10:20:30.458000" elapsed="0.022">The boat was let in with 0.3 m under the keel</status></kw>
+<status status="FAIL" start="2026-12-01T10:20:30.300000" elapsed="0.181">The boat was let in with 0.3 m under the keel</status>
+</test>
+<status status="FAIL" start="2026-12-01T10:20:30.000000" elapsed="0.512"/>
+</suite>
+<statistics><total><stat pass="1" fail="1" skip="0">All Tests</stat></total><tag></tag><suite><stat pass="1" fail="1" skip="0" id="s1" name="Harbour">Harbour</stat></suite></statistics>
+<errors></errors>
+</robot>

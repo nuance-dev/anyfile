@@ -1,0 +1,72 @@
+Name: Caffeine
+Formula: C8H10N4O2
+MW: 194
+Comments: Rounded values, made for the test
+Num Peaks: 10
+42 120
+55 380
+67 420
+82 260
+109 560
+136 30
+165 40
+193 110
+194 999
+195 100
+
+Name: Toluene
+Formula: C7H8
+MW: 92
+Comments: Rounded values, made for the test
+Num Peaks: 7
+39 100
+51 60
+63 70
+65 120
+91 999
+92 720
+93 50
+
+Name: Limonene
+Formula: C10H16
+MW: 136
+Comments: Rounded values, made for the test
+Num Peaks: 11
+39 280
+41 260
+53 250
+67 610
+68 999
+79 300
+93 640
+94 260
+107 200
+121 200
+136 210
+
+Name: Ethanol
+Formula: C2H6O
+MW: 46
+Comments: Rounded values, made for the test
+Num Peaks: 6
+27 220
+29 290
+31 999
+43 110
+45 510
+46 210
+
+Name: Vanillin
+Formula: C8H8O3
+MW: 152
+Comments: Rounded values, made for the test
+Num Peaks: 9
+52 130
+53 180
+65 90
+81 260
+109 210
+123 160
+151 999
+152 940
+153 90

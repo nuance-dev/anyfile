@@ -1,0 +1,36 @@
+/* Three dots that wait with you. */
+:root {
+  --ink: oklch(25% 0.02 260);
+  --accent: oklch(68% 0.19 35);
+  --beat: 900ms;
+}
+
+.loader {
+  display: inline-flex;
+  gap: 0.5rem;
+  padding: 1rem clamp(1rem, 4vw, 2.5rem);
+
+  & > i {
+    width: 0.75rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #ffd166);
+    animation: hop var(--beat) ease-in-out infinite;
+
+    &:nth-child(2) { animation-delay: calc(var(--beat) * 0.15); }
+    &:nth-child(3) { animation-delay: calc(var(--beat) * 0.3); }
+  }
+}
+
+@keyframes hop {
+  0%, 60%, 100% { transform: none; }
+  30% { transform: translateY(-120%) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader > i { animation: none; opacity: 0.6; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #f4f4f5; }
+}

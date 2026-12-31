@@ -1,0 +1,17 @@
+language: python
+dist: jammy
+python:
+  - "3.10"
+  - "3.11"
+  - "3.12"
+install:
+  - pip install -e .[test]
+script:
+  - ruff check .
+  - pytest --cov=tide
+after_success:
+  - coverage xml
+deploy:
+  provider: pypi
+  on:
+    tags: true

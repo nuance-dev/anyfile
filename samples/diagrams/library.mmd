@@ -1,0 +1,15 @@
+C4Container
+  title Library, containers
+  Person(reader, "Reader", "Borrows books")
+  System_Boundary(lib, "Library") {
+    Container(web, "Web app", "TypeScript", "Search and reserve")
+    Container(api, "API", "Go", "Loans, returns, fines")
+    ContainerDb(db, "Database", "Postgres", "Books and loans")
+    ContainerQueue(q, "Reminders", "RabbitMQ", "Due dates")
+  }
+  System_Ext(mail, "Mail service", "Sends reminders")
+  Rel(reader, web, "Uses", "HTTPS")
+  Rel(web, api, "Calls", "JSON")
+  Rel(api, db, "Reads and writes")
+  Rel(api, q, "Queues")
+  Rel(q, mail, "Delivers")

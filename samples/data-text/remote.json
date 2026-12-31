@@ -1,0 +1,27 @@
+[
+ {
+  "file": "pizza.owl",
+  "url": "https://raw.githubusercontent.com/owlcs/pizza-ontology/master/pizza.owl",
+  "license": "not stated"
+ },
+ {
+  "file": "eco.obo",
+  "url": "https://raw.githubusercontent.com/evidenceontology/evidenceontology/master/eco.obo",
+  "license": "CC0"
+ },
+ {
+  "file": "kan_test.hjson",
+  "url": "https://raw.githubusercontent.com/hjson/hjson-js/master/test/assets/kan_test.hjson",
+  "license": "MIT"
+ },
+ {
+  "file": "bitcoin_ga.ts",
+  "url": "https://raw.githubusercontent.com/bitcoin/bitcoin/master/src/qt/locale/bitcoin_ga.ts",
+  "license": "MIT"
+ },
+ {
+  "file": "manifest.ttl",
+  "url": "https://raw.githubusercontent.com/w3c/rdf-tests/main/rdf/rdf11/rdf-turtle/manifest.ttl",
+  "license": "W3C test suite"
+ }
+]

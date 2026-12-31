@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%d shells found</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key><string>You found %#@shells@ today</string>
+		<key>shells</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key><string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key><string>d</string>
+			<key>zero</key><string>no shells</string>
+			<key>one</key><string>one shell</string>
+			<key>other</key><string>%d shells</string>
+		</dict>
+	</dict>
+	<key>%d days left</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key><string>%#@days@</string>
+		<key>days</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key><string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key><string>d</string>
+			<key>one</key><string>Last day</string>
+			<key>other</key><string>%d days left</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

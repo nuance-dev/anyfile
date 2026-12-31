@@ -1,0 +1,27 @@
+# Builds with b2
+import testing ;
+import os ;
+
+local cairo = [ os.environ CAIRO_ROOT ] ;
+
+project orrery
+    : requirements
+        <cxxstd>17
+        <include>include
+        <toolset>msvc:<cxxflags>/W4
+        <toolset>gcc:<cxxflags>-Wextra
+    : default-build release
+    ;
+
+lib m ;
+lib cairo : : <search>$(cairo)/lib : : <include>$(cairo)/include ;
+
+lib planets : [ glob src/planets*.cpp ] : <link>static ;
+exe orrery : src/main.cpp src/draw.cpp planets cairo m ;
+
+for local t in kepler dates
+{
+    run tests/$(t).cpp planets : : : <variant>debug : test-$(t) ;
+}
+
+install stage : orrery : <location>bin ;

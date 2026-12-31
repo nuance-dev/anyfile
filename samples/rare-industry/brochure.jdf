@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<JDF xmlns="http://www.CIP4.org/JDFSchema_1_1" ID="n0" Type="Product" JobID="2026-1042" JobPartID="0" Status="InProgress" Version="1.5" DescriptiveName="Garden fair brochure, 16 pages">
+  <AuditPool><Created AgentName="Made for testing" TimeStamp="2026-10-20T09:00:00+02:00"/></AuditPool>
+  <CustomerInfo CustomerID="C-77" CustomerOrderID="GF-26"><Contact ContactTypes="Customer"><Company OrganizationName="Example Garden Fair"/></Contact></CustomerInfo>
+  <NodeInfo LastEnd="2026-10-28T17:00:00+02:00"/>
+  <ResourcePool>
+    <Component ID="C0" Class="Quantity" Status="Unavailable" ComponentType="FinalProduct" DescriptiveName="Brochure, stitched" Dimensions="595.28 841.89 4" Amount="5000"/>
+    <RunList ID="R1" Class="Parameter" Status="Available" DescriptiveName="Print files"><LayoutElement><FileSpec URL="file:///jobs/2026-1042/garden%20fair.pdf"/></LayoutElement></RunList>
+    <Media ID="M1" Class="Consumable" Status="Available" MediaType="Paper" DescriptiveName="Silk coated" Dimension="1984.25 1417.32" Weight="135"/>
+    <Media ID="M2" Class="Consumable" Status="Available" MediaType="Plate" DescriptiveName="Aluminium plate" Dimension="2154.33 1757.48"/>
+    <ExposedMedia ID="X1" Class="Handling" Status="Available" DescriptiveName="Plates, 8"/>
+    <Component ID="C1" Class="Quantity" Status="Unavailable" ComponentType="Sheet" DescriptiveName="Printed sheets" Amount="5250"/>
+    <Component ID="C2" Class="Quantity" Status="Unavailable" ComponentType="Block" DescriptiveName="Folded sections" Amount="5100"/>
+    <ColorantControl ID="CC" Class="Parameter" Status="Available"><ColorantParams><SeparationSpec Name="Cyan"/><SeparationSpec Name="Magenta"/><SeparationSpec Name="Yellow"/><SeparationSpec Name="Black"/></ColorantParams></ColorantControl>
+  </ResourcePool>
+  <ResourceLinkPool><ComponentLink rRef="C0" Usage="Output" Amount="5000"/></ResourceLinkPool>
+  <JDF ID="n1" Type="ProcessGroup" Types="Imposition ImageSetting" Status="Completed" DescriptiveName="Make the plates"><ResourceLinkPool><RunListLink rRef="R1" Usage="Input"/><MediaLink rRef="M2" Usage="Input"/><ExposedMediaLink rRef="X1" Usage="Output"/></ResourceLinkPool></JDF>
+  <JDF ID="n2" Type="ConventionalPrinting" Status="InProgress" DescriptiveName="Print, four colours both sides"><ResourceLinkPool><ExposedMediaLink rRef="X1" Usage="Input"/><MediaLink rRef="M1" Usage="Input"/><ComponentLink rRef="C1" Usage="Output"/></ResourceLinkPool></JDF>
+  <JDF ID="n3" Type="Folding" Status="Waiting" DescriptiveName="Fold"><ResourceLinkPool><ComponentLink rRef="C1" Usage="Input"/><ComponentLink rRef="C2" Usage="Output"/></ResourceLinkPool></JDF>
+  <JDF ID="n4" Type="Stitching" Status="Waiting" DescriptiveName="Stitch and trim"><ResourceLinkPool><ComponentLink rRef="C2" Usage="Input"/><ComponentLink rRef="C0" Usage="Output"/></ResourceLinkPool></JDF>
+</JDF>

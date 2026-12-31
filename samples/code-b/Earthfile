@@ -1,0 +1,29 @@
+VERSION 0.8
+FROM golang:1.22-alpine
+WORKDIR /src
+
+deps:
+    COPY go.mod go.sum ./
+    RUN go mod download
+    SAVE ARTIFACT go.mod AS LOCAL go.mod
+
+build:
+    FROM +deps
+    COPY --dir cmd internal .
+    ARG version = dev
+    RUN CGO_ENABLED=0 go build -ldflags "-X main.version=$version" -o out/tide ./cmd/tide
+    SAVE ARTIFACT out/tide AS LOCAL bin/tide
+
+test:
+    FROM +build
+    RUN go test ./...
+
+image:
+    FROM scratch
+    COPY +build/tide /tide
+    ENTRYPOINT ["/tide"]
+    SAVE IMAGE --push example/tide:latest
+
+all:
+    BUILD +test
+    BUILD --platform=linux/amd64 --platform=linux/arm64 +image

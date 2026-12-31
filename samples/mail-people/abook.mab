@@ -1,0 +1,53 @@
+// <!-- <mdb:mork:z v="1.4"/> -->
+< <(a=c)> // (f=iso-8859-1)
+  (80=ns:addrbk:db:row:scope:card:all)(81=ns:addrbk:db:table:kind:pab)
+  (82=FirstName)(83=LastName)(84=DisplayName)(85=Company)(86=JobTitle)(87=CellularNumber)(88=PrimaryEmail)(89=HomeAddress)(8A=HomeCity)(8B=RecordKey)>
+
+<(90=Clara)
+  (91=Winter)
+  (92=Clara Winter)
+  (93=Winter & Pe$C3$B1a)
+  (94=Architect)
+  (95=+598 99 555 010)
+  (96=clara@example.org)
+  (97=Rambla 1200)
+  (98=Montevideo)
+  (99=Tom$C3$A1s)
+  (9A=Pe$C3$B1a)
+  (9B=Tom$C3$A1s Pe$C3$B1a)
+  (9C=Carpenter)
+  (9D=+598 99 555 011)
+  (9E=tomas@example.org)
+  (9F=Mei)
+  (A0=Tanaka)
+  (A1=Mei Tanaka)
+  (A2=Rye & Sons)
+  (A3=Baker)
+  (A4=+81 90 5550 0112)
+  (A5=mei@example.org)
+  (A6=Teramachi 8)
+  (A7=Kyoto)
+  (A8=Ivo)
+  (A9=Marsh)
+  (AA=Ivo Marsh)
+  (AB=North Weather)
+  (AC=Forecaster)
+  (AD=+44 7700 900113)
+  (AE=ivo@example.org)
+  (AF=3 Mill Lane)
+  (B0=Leeds)
+  (B1=Amara)
+  (B2=Okafor)
+  (B3=Amara Okafor)
+  (B4=City Library)
+  (B5=Librarian)
+  (B6=+234 802 555 0114)
+  (B7=amara@example.org)
+  (B8=12 Palm Street)
+  (B9=Lagos)>
+{1:^80 {(k^81:c)(s=9)}
+  [1(^82^90)(^83^91)(^84^92)(^85^93)(^86^94)(^87^95)(^88^96)(^89^97)(^8A^98)(^8B=1)]
+  [2(^82^99)(^83^9A)(^84^9B)(^85^93)(^86^9C)(^87^9D)(^88^9E)(^89^97)(^8A^98)(^8B=2)]
+  [3(^82^9F)(^83^A0)(^84^A1)(^85^A2)(^86^A3)(^87^A4)(^88^A5)(^89^A6)(^8A^A7)(^8B=3)]
+  [4(^82^A8)(^83^A9)(^84^AA)(^85^AB)(^86^AC)(^87^AD)(^88^AE)(^89^AF)(^8A^B0)(^8B=4)]
+  [5(^82^B1)(^83^B2)(^84^B3)(^85^B4)(^86^B5)(^87^B6)(^88^B7)(^89^B8)(^8A^B9)(^8B=5)]}

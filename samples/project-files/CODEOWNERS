@@ -1,0 +1,6 @@
+# Everyone reads what nobody owns
+*                 @tide/keepers
+
+/server/          @tide/server
+*.css             @tide/looks
+/docs/            docs@tide.example

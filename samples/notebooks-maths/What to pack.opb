@@ -1,0 +1,6 @@
+* #variable= 5 #constraint= 3
+* What to pack: five things, 15 kilos at most.
+min: -4 x1 -2 x2 -10 x3 -1 x4 -2 x5 ;
+-12 x1 -2 x2 -4 x3 -1 x4 -1 x5 >= -15 ;
++1 x1 +1 x3 >= 1 ;
++1 x2 +1 ~x5 >= 1 ;

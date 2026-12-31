@@ -1,0 +1,15 @@
+# Art forms in nature
+
+> Five lithographs of living things from 1904, with a short note on each.
+
+Everything here is in the public domain. Link to the page of a plate, not to the image.
+
+## Plates
+
+- [Jellyfish](https://plates.example/jellyfish.html): Discomedusae, plate 8
+- [Sea anemones](https://plates.example/anemones.html): Actiniae, plate 49
+- [Orchids](https://plates.example/orchids.html): Orchideae, plate 74
+
+## Optional
+
+- [Sitemap](https://plates.example/sitemap.xml)

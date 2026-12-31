@@ -1,0 +1,15 @@
+% Notes in the margin and a quiet box. Made for the test.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{quietnotes}[2026/03/04 v1.2 Notes that do not shout]
+\RequirePackage{xcolor}
+\DeclareOption{draft}{\let\qn@hide\@undefined}
+\DeclareOption{final}{\def\qn@hide{}}
+\ExecuteOptions{draft}
+\ProcessOptions\relax
+\definecolor{quiet}{HTML}{7A8794}
+\newcommand{\aside}[2][]{%
+  \ifdefined\qn@hide\else
+    \marginpar{\raggedright\footnotesize\color{quiet}#2\ifx\relax#1\relax\else\\\textit{#1}\fi}%
+  \fi}
+\newenvironment{quietbox}{\par\medskip\begin{quote}\color{quiet}}{\end{quote}\medskip}
+\endinput

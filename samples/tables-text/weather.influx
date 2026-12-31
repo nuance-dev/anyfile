@@ -1,0 +1,49 @@
+# station readings
+weather,station=harbour\ east,city=Montevideo temperature=12.0,humidity=80i,rain=true 1717200000000000000
+wind,station=harbour\ east speed=3.5,gust=9i,from="S W" 1717200000000000000
+weather,station=harbour\ east,city=Montevideo temperature=12.3,humidity=79i,rain=false 1717200600000000000
+wind,station=harbour\ east speed=4.5,gust=10i,from="S W" 1717200600000000000
+weather,station=harbour\ east,city=Montevideo temperature=12.6,humidity=78i,rain=false 1717201200000000000
+wind,station=harbour\ east speed=5.5,gust=11i,from="S W" 1717201200000000000
+weather,station=harbour\ east,city=Montevideo temperature=12.9,humidity=77i,rain=false 1717201800000000000
+wind,station=harbour\ east speed=6.5,gust=12i,from="S W" 1717201800000000000
+weather,station=harbour\ east,city=Montevideo temperature=13.2,humidity=76i,rain=false 1717202400000000000
+wind,station=harbour\ east speed=7.5,gust=13i,from="S W" 1717202400000000000
+weather,station=harbour\ east,city=Montevideo temperature=13.5,humidity=75i,rain=true 1717203000000000000
+wind,station=harbour\ east speed=8.5,gust=9i,from="S W" 1717203000000000000
+weather,station=harbour\ east,city=Montevideo temperature=13.8,humidity=74i,rain=false 1717203600000000000
+wind,station=harbour\ east speed=9.5,gust=10i,from="S W" 1717203600000000000
+weather,station=harbour\ east,city=Montevideo temperature=14.1,humidity=73i,rain=false 1717204200000000000
+wind,station=harbour\ east speed=3.5,gust=11i,from="S W" 1717204200000000000
+weather,station=harbour\ east,city=Montevideo temperature=14.4,humidity=72i,rain=false 1717204800000000000
+wind,station=harbour\ east speed=4.5,gust=12i,from="S W" 1717204800000000000
+weather,station=harbour\ east,city=Montevideo temperature=14.7,humidity=71i,rain=false 1717205400000000000
+wind,station=harbour\ east speed=5.5,gust=13i,from="S W" 1717205400000000000
+weather,station=harbour\ east,city=Montevideo temperature=15.0,humidity=70i,rain=true 1717206000000000000
+wind,station=harbour\ east speed=6.5,gust=9i,from="S W" 1717206000000000000
+weather,station=harbour\ east,city=Montevideo temperature=15.3,humidity=69i,rain=false 1717206600000000000
+wind,station=harbour\ east speed=7.5,gust=10i,from="S W" 1717206600000000000
+weather,station=harbour\ east,city=Montevideo temperature=15.6,humidity=68i,rain=false 1717207200000000000
+wind,station=harbour\ east speed=8.5,gust=11i,from="S W" 1717207200000000000
+weather,station=harbour\ east,city=Montevideo temperature=15.9,humidity=67i,rain=false 1717207800000000000
+wind,station=harbour\ east speed=9.5,gust=12i,from="S W" 1717207800000000000
+weather,station=harbour\ east,city=Montevideo temperature=16.2,humidity=66i,rain=false 1717208400000000000
+wind,station=harbour\ east speed=3.5,gust=13i,from="S W" 1717208400000000000
+weather,station=harbour\ east,city=Montevideo temperature=16.5,humidity=65i,rain=true 1717209000000000000
+wind,station=harbour\ east speed=4.5,gust=9i,from="S W" 1717209000000000000
+weather,station=harbour\ east,city=Montevideo temperature=16.8,humidity=64i,rain=false 1717209600000000000
+wind,station=harbour\ east speed=5.5,gust=10i,from="S W" 1717209600000000000
+weather,station=harbour\ east,city=Montevideo temperature=17.1,humidity=63i,rain=false 1717210200000000000
+wind,station=harbour\ east speed=6.5,gust=11i,from="S W" 1717210200000000000
+weather,station=harbour\ east,city=Montevideo temperature=17.4,humidity=62i,rain=false 1717210800000000000
+wind,station=harbour\ east speed=7.5,gust=12i,from="S W" 1717210800000000000
+weather,station=harbour\ east,city=Montevideo temperature=17.7,humidity=61i,rain=false 1717211400000000000
+wind,station=harbour\ east speed=8.5,gust=13i,from="S W" 1717211400000000000
+weather,station=harbour\ east,city=Montevideo temperature=18.0,humidity=60i,rain=true 1717212000000000000
+wind,station=harbour\ east speed=9.5,gust=9i,from="S W" 1717212000000000000
+weather,station=harbour\ east,city=Montevideo temperature=18.3,humidity=59i,rain=false 1717212600000000000
+wind,station=harbour\ east speed=3.5,gust=10i,from="S W" 1717212600000000000
+weather,station=harbour\ east,city=Montevideo temperature=18.6,humidity=58i,rain=false 1717213200000000000
+wind,station=harbour\ east speed=4.5,gust=11i,from="S W" 1717213200000000000
+weather,station=harbour\ east,city=Montevideo temperature=18.9,humidity=57i,rain=false 1717213800000000000
+wind,station=harbour\ east speed=5.5,gust=12i,from="S W" 1717213800000000000

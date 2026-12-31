@@ -1,0 +1,15 @@
+# Four planets
+<http://example.org/planet/mercury> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Planet> .
+<http://example.org/planet/mercury> <http://www.w3.org/2000/01/rdf-schema#label> "Mercury"@en .
+<http://example.org/planet/mercury> <http://www.w3.org/2000/01/rdf-schema#label> "Merkur"@de .
+<http://example.org/planet/mercury> <http://example.org/moons> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/planet/earth> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Planet> .
+<http://example.org/planet/earth> <http://www.w3.org/2000/01/rdf-schema#label> "Earth"@en .
+<http://example.org/planet/earth> <http://www.w3.org/2000/01/rdf-schema#label> "\u5730\u7403"@zh .
+<http://example.org/planet/earth> <http://example.org/moons> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/planet/earth> <http://example.org/orbit> _:o1 .
+_:o1 <http://example.org/days> "365.256"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+_:o1 <http://example.org/shape> "nearly a circle" .
+<http://example.org/planet/mars> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Planet> .
+<http://example.org/planet/mars> <http://www.w3.org/2000/01/rdf-schema#label> "Mars"@en .
+<http://example.org/planet/mars> <http://example.org/moons> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .

@@ -1,0 +1,36 @@
+; Example webcam driver
+[Version]
+Signature="$WINDOWS NT$"
+Class=Camera
+ClassGuid={ca3e7ab9-b4c3-4ae6-8251-579ef933890f}
+Provider=%Maker%
+DriverVer=02/14/2026,1.8.0.12
+CatalogFile=webcam.cat
+
+[Manufacturer]
+%Maker%=Cameras,NTamd64,NTarm64
+
+[Cameras.NTamd64]
+%Cam1%=Install,USB\VID_1209&PID_0001&MI_00
+%Cam2%=Install,USB\VID_1209&PID_0002&MI_00,USB\VID_1209&PID_0012&MI_00
+%Cam3%=Install,USB\VID_1209&PID_0003&MI_00
+
+[Cameras.NTarm64]
+%Cam1%=Install,USB\VID_1209&PID_0001&MI_00
+
+[SourceDisksFiles]
+webcam.sys=1
+webcam.dll=1
+
+[Install]
+CopyFiles=Files
+
+[Files]
+webcam.sys
+webcam.dll
+
+[Strings]
+Maker="Example Cameras"
+Cam1="Example Webcam 720"
+Cam2="Example Webcam 1080"
+Cam3="Example Document Camera"

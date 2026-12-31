@@ -1,0 +1,32 @@
+# The little observatory on the hill
+name = "Hilltop"
+opened = 1987-05-14
+altitude = 1_240
+public = true
+
+[telescope]
+model = "Refractor 150"
+aperture = { value = 150, unit = "mm" }
+eyepieces = [25, 12.5, 6]
+
+[dome]
+opens = 19:30:00
+last_serviced = 2025-03-02T10:15:00Z
+motto = """
+Close the roof
+before the rain."""
+
+[[nights]]
+date = 2025-01-04
+target = "Orion Nebula"
+exposures = 48
+
+[[nights]]
+date = 2025-01-11
+target = "Andromeda Galaxy"
+exposures = 96
+
+[[nights]]
+date = 2025-02-02
+target = "Pleiades"
+exposures = 30

@@ -1,0 +1,108 @@
+1
+00:00:02,000 --> 00:00:04,200
+<i>There was a table set out under a tree in front of the house.</i>
+
+2
+00:00:04,600 --> 00:00:07,400
+<i>The March Hare and the Hatter were having tea at it;
+a Dormouse was sitting between them, fast asleep.</i>
+
+3
+00:00:08,200 --> 00:00:09,600
+No room! No room!
+
+4
+00:00:10,000 --> 00:00:12,100
+There's plenty of room!
+
+5
+00:00:13,000 --> 00:00:14,800
+Have some wine.
+
+6
+00:00:15,600 --> 00:00:17,400
+I don't see any wine.
+
+7
+00:00:17,800 --> 00:00:19,000
+There isn't any.
+
+8
+00:00:19,400 --> 00:00:21,800
+Then it wasn't very civil of you to offer it.
+
+9
+00:00:22,200 --> 00:00:25,000
+It wasn't very civil of you to sit down
+without being invited.
+
+10
+00:00:25,600 --> 00:00:28,600
+I didn't know it was your table.
+It's laid for a great many more than three.
+
+11
+00:00:34,200 --> 00:00:36,000
+Your hair wants cutting.
+
+12
+00:00:36,600 --> 00:00:39,600
+You should learn not to make personal remarks.
+It's very rude.
+
+13
+00:00:42,400 --> 00:00:45,200
+Why is a raven like a writing-desk?
+
+14
+00:00:46,000 --> 00:00:48,800
+I'm glad they've begun asking riddles.
+I believe I can guess that.
+
+15
+00:00:49,200 --> 00:00:52,000
+Do you mean that you think
+you can find out the answer to it?
+
+16
+00:00:52,300 --> 00:00:53,300
+Exactly so.
+
+17
+00:00:53,700 --> 00:00:56,200
+Then you should say what you mean.
+
+18
+00:00:56,600 --> 00:01:00,400
+I do. At least, at least I mean what I say.
+That's the same thing, you know.
+
+19
+00:01:00,800 --> 00:01:02,200
+Not the same thing a bit!
+
+20
+00:01:02,600 --> 00:01:07,000
+You might just as well say that "I see what I eat"
+is the same thing as "I eat what I see"!
+
+21
+00:01:10,000 --> 00:01:12,400
+<i>I breathe when I sleep...</i>
+
+22
+00:01:18,000 --> 00:01:20,000
+What day of the month is it?
+
+23
+00:01:22,400 --> 00:01:23,800
+The fourth.
+
+24
+00:01:24,400 --> 00:01:28,000
+Two days wrong!
+I told you butter wouldn't suit the works!
+
+25
+00:01:28,800 --> 00:01:31,000
+<i>It was the best butter.</i>

@@ -1,0 +1,38 @@
+version: 2.1
+jobs:
+  build:
+    docker:
+      - image: cimg/node:22.11
+    steps:
+      - checkout
+      - run: npm ci
+      - run:
+          name: Build the site
+          command: npm run build
+      - persist_to_workspace:
+          root: .
+          paths: [dist]
+  test:
+    docker:
+      - image: cimg/node:22.11
+    steps:
+      - checkout
+      - run: npm ci
+      - run: npm test
+  publish:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - attach_workspace:
+          at: .
+      - run: ./scripts/publish.sh live
+workflows:
+  ship:
+    jobs:
+      - build
+      - test
+      - hold:
+          type: approval
+          requires: [build, test]
+      - publish:
+          requires: [hold]

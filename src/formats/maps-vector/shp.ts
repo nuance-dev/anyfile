@@ -1,0 +1,46 @@
+import { decodeText, Reader, Zip } from '../../core/bytes.ts';
+import type { Bytes, Cell, Input, Opened } from '../../core/types.ts';
+import { crs } from './crs.ts';
+import { atlas, beside, stem, type Facts, type Feat, type Layer, type Props, type Pt } from './kit.ts';
+
+const PAGES: Record<number, string> = { 0x57: 'windows-1252', 0x58: 'windows-1252', 0x03: 'windows-1252', 0xc8: 'windows-1250', 0xc9: 'windows-1251', 0xca: 'windows-1254', 0xcb: 'windows-1253', 0xcc: 'windows-1257', 0x7d: 'windows-1255', 0x7e: 'windows-1256', 0x4d: 'gbk', 0x4e: 'euc-kr', 0x4f: 'big5', 0x7a: 'gbk', 0x79: 'euc-kr', 0x78: 'big5', 0x7b: 'shift_jis', 0x13: 'shift_jis', 0x7c: 'windows-874', 0x26: 'ibm866', 0x65: 'ibm866' };
+export const charset = (s: string | undefined): string | undefined => { const t = s?.trim().toLowerCase().replace(/[_ ]/g, '-') ?? ''; if (!t) return; const m = /^(?:cp|ansi-?|windows-?|windowslatin|ibm)?-?(\d{3,5})$/.exec(t), c = m ? +m[1] === 65001 ? 'utf-8' : +m[1] === 936 ? 'gbk' : +m[1] === 932 ? 'shift_jis' : +m[1] === 949 ? 'euc-kr' : +m[1] === 950 ? 'big5' : +m[1] === 866 ? 'ibm866' : /^8859/.test(m[1]) ? `iso-8859-${m[1].slice(4) || 1}` : `windows-${m[1]}` : /^utf-?8$/.test(t) ? 'utf-8' : t; try { new TextDecoder(c); return c; } catch { return; } };
+/** The table that comes with the shapes: one row per shape. */
+export function dbase(b: Bytes, said?: string): { fields: string[]; rows: Props[]; dead: Set<number> } {
+  const r = new Reader(b), n = r.seek(4).u32(), start = r.u16(), size = r.u16(), fields: { name: string; type: string; at: number; len: number }[] = []; if (size < 1 || start < 33 || start > b.length) throw new Error('This table is damaged.'); const rows: Props[] = [], dead = new Set<number>(), count = Math.min(n, Math.floor((b.length - start + 1) / size));
+  const sample = b.subarray(start, start + Math.min(count * size, 3e5)); let enc = charset(said) ?? PAGES[b[29]]; if (!enc) { try { new TextDecoder('utf-8', { fatal: true }).decode(sample.subarray(0, sample.length - sample.length % size)); enc = 'utf-8'; } catch { enc = 'windows-1252'; } } const dec = new TextDecoder(enc), clean = (x: Bytes) => { let e = x.indexOf(0); if (e < 0) e = x.length; return dec.decode(x.subarray(0, e)).trim(); };
+  let at = 1; for (let p = 32; p + 32 <= start && b[p] !== 0x0d; p += 32) { const type = String.fromCharCode(b[p + 11]), len = b[p + 16] + (type === 'C' ? b[p + 17] << 8 : 0); let name = clean(b.subarray(p, p + 11)) || `field ${fields.length + 1}`; while (fields.some(f => f.name === name)) name += '_'; fields.push({ name, type, at, len }); at += len; } if (at > size + 1) { at = 1; for (const f of fields) { f.len &= 255; f.at = at; at += f.len; } }
+  const val = (f: typeof fields[number], p: number): Cell => { const x = b.subarray(p + f.at, p + f.at + f.len); if ((f.type === 'I' || f.type === '+') && f.len === 4) return new DataView(x.buffer, x.byteOffset).getInt32(0, true); if ((f.type === 'B' || f.type === 'O') && f.len === 8) return new DataView(x.buffer, x.byteOffset).getFloat64(0, true); const s = clean(x); if (!s) return null; if (f.type === 'N' || f.type === 'F') { if (/^\*+$/.test(s)) return null; const v = +s; return Number.isFinite(v) ? (Number.isInteger(v) && !Number.isSafeInteger(v) && !/[e.]/i.test(s) ? s : v) : s; } if (f.type === 'D') return /^\d{8}$/.test(s) ? s === '00000000' ? null : `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6)}` : s; if (f.type === 'L') return /[YyTt1]/.test(s) ? true : /[NnFf0]/.test(s) ? false : null; return s; };
+  for (let i = 0; i < count; i++) { const p = start + i * size, o: Props = {}; if (b[p] === 0x2a) dead.add(i); for (const f of fields) if (p + f.at + f.len <= b.length) o[f.name] = val(f, p); rows.push(o); } return { fields: fields.map(f => f.name), rows, dead };
+}
+/** Shapes in file order. The place in the list is the row in the table. */
+export function shapes(b: Bytes): { list: (Feat | null)[]; kind: string; hurt: boolean } {
+  const r = new Reader(b, false); if (r.u32() !== 9994) throw new Error('This is not a shapefile.'); const kind = r.seek(32).u32(true), list: (Feat | null)[] = []; let hurt = false; r.seek(100);
+  while (r.left >= 12 && list.length < 2e6) {
+    r.le = false; const no = r.u32(), len = r.u32() * 2, end = r.pos + len; if (no > 0 && no !== list.length + 1 && no < 5e6 && no > list.length) while (list.length < no - 1) list.push(null); if (len < 4 || end > b.length + 1) { hurt = true; break; } r.le = true; let f: Feat | null = null;
+    try { const t = r.u32(), k = t % 10; if (t === 31) { r.skip(32); const parts = r.u32(), n = r.u32(); if (parts * 8 + n * 16 > len) throw new Error('damaged'); const s = Array.from({ length: parts }, () => r.u32()), kinds = Array.from({ length: parts }, () => r.u32()), p = row(r, n), c: Pt[][] = []; s.forEach((a, i) => { const q = p.slice(a, s[i + 1] ?? n); if (kinds[i] === 0) for (let j = 0; j + 2 < q.length; j++) c.push([q[j], q[j + 1], q[j + 2], q[j]]); else if (kinds[i] === 1) for (let j = 1; j + 1 < q.length; j++) c.push([q[0], q[j], q[j + 1], q[0]]); else c.push(q); }); f = { type: 'polygon', coords: c }; }
+      else if (k === 1 && t < 30) { const x = r.f64(), y = r.f64(); f = { type: 'point', coords: [[[x, y]]] }; } else if (k === 8 && t < 30) { r.skip(32); const n = r.u32(); if (n * 16 > len) throw new Error('damaged'); f = { type: 'point', coords: [row(r, n)] }; }
+      else if ((k === 3 || k === 5) && t < 30) { r.skip(32); const parts = r.u32(), n = r.u32(); if (parts * 4 + n * 16 > len) throw new Error('damaged'); const s = Array.from({ length: parts }, () => r.u32()), p = row(r, n); f = { type: k === 3 ? 'line' : 'polygon', coords: s.map((a, i) => p.slice(a, s[i + 1] ?? n)).filter(c => c.length) }; } } catch { hurt = true; }
+    list.push(f); r.seek(end);
+  } return { list, kind: { 1: 'Points', 3: 'Lines', 5: 'Areas', 8: 'Points', 31: 'Surfaces' }[kind === 31 ? 31 : kind % 10] ?? 'Empty', hurt };
+}
+const row = (r: Reader, n: number): Pt[] => { const p: Pt[] = new Array(n); for (let i = 0; i < n; i++) p[i] = [r.f64(), r.f64()]; return p; };
+type Get = (ext: string) => Promise<Bytes | null>;
+export async function layer(shp: Bytes, name: string, get: Get): Promise<Layer & { hurt: boolean; bare: boolean }> {
+  const { list, hurt } = shapes(shp), db = await get('dbf').catch(() => null), cpg = await get('cpg').catch(() => null), prj = await get('prj').catch(() => null); let rows: Props[] = [], dead = new Set<number>(); if (db) try { ({ rows, dead } = dbase(db, cpg ? decodeText(cpg) : undefined)); } catch { /* the shapes still stand */ }
+  const feats: Feat[] = []; list.forEach((f, i) => { if (f && !dead.has(i)) { f.props = rows[i]; feats.push(f); } }); return { name, feats, total: list.length - dead.size, rows: rows.length ? rows.filter((_, i) => !dead.has(i)).map(props => ({ props })) : undefined, crs: prj ? await crs(decodeText(prj)) : null, hurt, bare: !db };
+}
+export async function shapefile(i: Input): Promise<Opened> {
+  const shp = i.ext === 'shx' ? await beside(i, 'shp') : i.bytes; if (!shp) throw new Error('This is only the index of a shapefile. The shapes are in the .shp file.'); const l = await layer(shp, stem(i.name), e => beside(i, e)); return atlas([l], { facts: { Damage: l.hurt ? 'Some of it could not be read' : undefined, Table: l.bare ? 'Not next to this file' : undefined }, keep: !l.feats.length && !l.hurt });
+}
+export async function shapeZip(b: Bytes): Promise<Opened> {
+  const z = new Zip(b), all = z.list().filter(e => !e.dir && !/__MACOSX|(^|\/)\._/.test(e.path)), shps = all.filter(e => /\.shp$/i.test(e.path)); if (!shps.length) throw new Error('There is no shapefile inside.'); const layers: Layer[] = [], facts: Facts = {}; let left = 4e8;
+  for (const e of shps.slice(0, 80)) { if ((left -= e.size) < 0) break; const base = e.path.replace(/\.[^.]*$/, '').toLowerCase(); try { layers.push(await layer(await z.read(e.path), stem(e.path), async x => { const f = all.find(q => q.path.toLowerCase() === `${base}.${x}`); return f ? z.read(f.path) : null; })); } catch { facts.Damage = `${stem(e.path)} could not be read`; } }
+  const rank = (l: Layer) => ({ polygon: 0, line: 1, point: 2 })[l.feats[0]?.type ?? 'point']; return atlas(layers.sort((a, b) => rank(a) - rank(b)), { facts });
+}
+/** The small text beside a map that says which projection it is in. */
+export async function prj(b: Bytes): Promise<Opened> {
+  const t = decodeText(b).trim(); if (!/^(PROJCS|GEOGCS|GEOCCS|COMPD_CS|VERT_CS|LOCAL_CS|PROJCRS|GEOGCRS|GEODCRS|BOUNDCRS|COMPOUNDCRS|Projection\s)/i.test(t)) throw new Error('This is not a projection.'); const c = await crs(t); let d = 0, q = false, out = '';
+  if (!/\n/.test(t) && t.includes('[')) for (let i = 0; i < t.length; i++) { const x = t[i]; if (x === '"') q = !q; if (q) { out += x; continue; } if (x === '[') { d++; out += x; } else if (x === ']') { d--; out += x; } else if (x === ',') { const rest = /^,\s*([A-Za-z_]\w*)\s*\[/.exec(t.slice(i, i + 60)); out += rest ? `,\n${'  '.repeat(d)}` : ', '; while (t[i + 1] === ' ') i++; } else out += x; } else out = t;
+  const unit = [...t.matchAll(/UNIT\s*\[\s*"([^"]+)"/gi)].at(-1)?.[1].replace(/_/g, ' '); return { view: { kind: 'text', text: out }, facts: { Projection: c?.name, Method: /PROJECTION\s*\[\s*"([^"]+)"/i.exec(t)?.[1].replace(/_/g, ' '), Unit: unit } };
+}

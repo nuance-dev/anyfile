@@ -1,0 +1,31 @@
+Process:         Old Reader [412]
+Path:            /Applications/Old Reader.app/Contents/MacOS/Old Reader
+Identifier:      com.example.oldreader
+Version:         2.1 (210)
+Code Type:       X86-64 (Native)
+Parent Process:  launchd [1]
+
+Date/Time:       2014-05-06 11:42:10.004 +0100
+OS Version:      Mac OS X 10.9.2 (13C64)
+Report Version:  11
+
+Crashed Thread:  0  Dispatch queue: com.apple.main-thread
+
+Exception Type:  EXC_BAD_ACCESS (SIGSEGV)
+Exception Codes: KERN_INVALID_ADDRESS at 0x0000000000000018
+
+Thread 0 Crashed:: Dispatch queue: com.apple.main-thread
+0   libobjc.A.dylib               	0x00007fff8d0a1097 objc_msgSend + 23
+1   Old Reader                    	0x000000010000a3c1 -[PageView turnTo:] + 145
+2   Old Reader                    	0x0000000100004b20 -[Book open:] + 312
+3   com.apple.AppKit              	0x00007fff8b2e1a4e -[NSApplication run] + 646
+4   com.apple.AppKit              	0x00007fff8b2cc3a3 NSApplicationMain + 940
+5   libdyld.dylib                 	0x00007fff8f5e85fd start + 1
+
+Thread 1:: Dispatch queue: com.apple.libdispatch-manager
+0   libsystem_kernel.dylib        	0x00007fff8a6cc662 kevent64 + 10
+1   libdispatch.dylib             	0x00007fff8f1d143d _dispatch_mgr_invoke + 239
+
+Binary Images:
+       0x100000000 -        0x10001ffff +com.example.oldreader (2.1 - 210) <00000000-0000-0000-0000-000000000001> /Applications/Old Reader.app/Contents/MacOS/Old Reader
+    0x7fff8b27d000 -     0x7fff8bdf1ff7  com.apple.AppKit (6.9 - 1265.19) <00000000-0000-0000-0000-000000000002> /System/Library/Frameworks/AppKit.framework/Versions/C/AppKit

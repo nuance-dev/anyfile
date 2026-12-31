@@ -1,0 +1,48 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "@language": "en"
+    }
+  ],
+  "url": "trees.csv",
+  "dc:title": "Trees along the street",
+  "tableSchema": {
+    "columns": [
+      {
+        "name": "GID",
+        "titles": [
+          "GID"
+        ],
+        "dc:description": "A number for each tree",
+        "datatype": "integer"
+      },
+      {
+        "name": "on_street",
+        "titles": "On Street",
+        "dc:description": "The street the tree is on",
+        "datatype": "string"
+      },
+      {
+        "name": "species",
+        "titles": "Species",
+        "datatype": "string"
+      },
+      {
+        "name": "trim_cycle",
+        "titles": "Trim Cycle",
+        "dc:description": "How often it is pruned",
+        "datatype": "string"
+      },
+      {
+        "name": "planted",
+        "titles": "Planted",
+        "datatype": {
+          "base": "date",
+          "format": "yyyy-MM-dd"
+        }
+      }
+    ],
+    "primaryKey": "GID"
+  }
+}

@@ -1,0 +1,28 @@
+// Cabinets as OneNote packs them: stored or LZX, one folder after another.
+import { Reader } from '../../core/bytes.ts';
+import type { Bytes } from '../../core/types.ts';
+
+export function cab(b: Bytes): { name: string; data: Bytes }[] {
+  const r = new Reader(b, true, 16), first = r.u32(); r.skip(6); const nf = r.u16(), n = r.u16(), flags = r.u16(); r.skip(4); let fr = 0, dr = 0; if (flags & 4) { const h = r.u16(); fr = r.u8(); dr = r.u8(); r.skip(h); } for (let i = 0; i < 2 * ((flags & 1) + (flags >> 1 & 1)); i++) while (r.u8());
+  const folders = Array.from({ length: nf }, () => { const f = { at: r.u32(), blocks: r.u16(), how: r.u16() }; r.skip(fr); return f; }), files: { name: string; size: number; at: number; folder: number }[] = []; r.seek(first); for (let i = 0; i < n; i++) { const size = r.u32(), at = r.u32(), folder = r.u16(); r.skip(4); const a = r.u16(), s = r.pos; while (r.u8()); files.push({ size, at, folder, name: new TextDecoder(a & 128 ? 'utf-8' : 'latin1').decode(b.subarray(s, r.pos - 1)) }); }
+  const open = folders.map((f, i) => { const total = files.filter(x => x.folder === i).reduce((m, x) => Math.max(m, x.at + x.size), 0); if (total > 6e8 || total > f.blocks * 32768) throw new Error('bad cabinet'); const blocks: { d: Bytes; n: number }[] = []; r.seek(f.at); for (let k = 0; k < f.blocks; k++) { r.skip(4); const c = r.u16(), u = r.u16(); r.skip(dr); blocks.push({ d: r.bytes(c), n: u }); } const out = new Uint8Array(blocks.reduce((a, x) => a + x.n, 0)), kind = f.how & 15; if (kind === 0) { let p = 0; for (const x of blocks) { out.set(x.d.subarray(0, x.n), p); p += x.n; } } else if (kind === 3) lzx(blocks, f.how >> 8 & 31, out); else throw new Error('compression not known here'); return out; });
+  return files.filter(f => open[f.folder]).map(f => ({ name: f.name.replace(/\\/g, '/'), data: open[f.folder].subarray(f.at, f.at + f.size) }));
+}
+
+function lzx(blocks: { d: Bytes; n: number }[], win: number, out: Bytes) {
+  if (win < 15 || win > 21) throw new Error('bad window'); const slots = win === 20 ? 42 : win === 21 ? 50 : win * 2, main = 256 + slots * 8, base: number[] = [], extra: number[] = []; for (let i = 0, v = 0; i < 52; i++) { const e = i < 4 ? 0 : Math.min(17, (i >> 1) - 1); base.push(v); extra.push(e); v += 2 ** e; }
+  let d = blocks[0].d, p = 0, bits = 0, have = 0; const need = (n: number) => { while (have < n) { bits = bits << 16 | (d[p] ?? 0) | (d[p + 1] ?? 0) << 8; p += 2; have += 16; if (p > d.length + 8) throw new Error('cut'); } }, get = (n: number): number => { if (n > 16) { const h = get(n - 16); return h * 65536 + get(16); } if (!n) return 0; need(n); have -= n; return bits >>> have & (1 << n) - 1; };
+  // Codes are kept as first code and first index per length.
+  const tree = (len: Uint8Array) => { const c = new Uint16Array(17), at = new Uint16Array(18), sym = new Uint16Array(len.length); for (const l of len) c[l]++; c[0] = 0; for (let i = 1; i < 17; i++) at[i + 1] = at[i] + c[i]; const w = at.slice(); len.forEach((l, i) => { if (l) sym[w[l]++] = i; }); return () => { let code = 0, first = 0; for (let l = 1; l < 17; l++) { code = code << 1 | get(1); if (code - first < c[l]) return sym[at[l] + code - first]; first = first + c[l] << 1; } throw new Error('bad code'); }; };
+  const lens = (l: Uint8Array, a: number, b: number) => { const pre = new Uint8Array(20); for (let i = 0; i < 20; i++) pre[i] = get(4); const t = tree(pre); for (let i = a; i < b;) { const s = t(); let n = 1, v = 0; if (s === 17) n = get(4) + 4; else if (s === 18) n = get(5) + 20; else if (s === 19) { n = get(1) + 4; v = (l[i] + 17 - t()) % 17; } else v = (l[i] + 17 - s) % 17; while (n-- && i < b) l[i++] = v; } };
+  const ml = new Uint8Array(main), ll = new Uint8Array(249); let R = [1, 1, 1], kind = 0, left = 0, size = 0, o = 0, mt = tree(ml), lt = mt, at = mt, x86 = 0, started = false;
+  for (const blk of blocks) { d = blk.d; p = 0; bits = have = 0; const end = o + blk.n; if (!started) { started = true; if (get(1)) x86 = get(16) * 65536 + get(16); }
+    while (o < end) {
+      if (!left) { if (kind === 3 && size & 1 && p < d.length) p++; kind = get(3); left = size = get(24); if (kind === 1 || kind === 2) { if (kind === 2) { const a = new Uint8Array(8); for (let i = 0; i < 8; i++) a[i] = get(3); at = tree(a); } lens(ml, 0, 256); lens(ml, 256, main); mt = tree(ml); lens(ll, 0, 249); lt = tree(ll); } else if (kind === 3) { if (have === 0) p += 2; have = 0; bits = 0; const v = new Reader(d, true, p); R = [v.u32(), v.u32(), v.u32()]; p += 12; } else throw new Error('bad block'); if (!left) throw new Error('empty block'); }
+      if (kind === 3) { const n = Math.min(left, end - o); out.set(d.subarray(p, p + n), o); p += n; o += n; left -= n; continue; }
+      const s = mt(); if (s < 256) { out[o++] = s; left--; continue; } const m = s - 256; let n = m & 7; const slot = m >> 3; if (n === 7) n += lt(); n += 2; let off: number;
+      if (slot < 3) { off = R[slot]; R[slot] = R[0]; R[0] = off; } else { const e = extra[slot]; off = base[slot] - 2 + (kind === 2 && e >= 3 ? get(e - 3) * 8 + at() : get(e)); R = [off, R[0], R[1]]; }
+      if (off > o || off < 1 || n > left) throw new Error('bad match'); left -= n; const stop = Math.min(o + n, out.length); while (o < stop) { out[o] = out[o - off]; o++; }
+    } }
+  if (x86) { const v = new DataView(out.buffer); for (let f = 0; f < out.length && f < 32768 * 32768; f += 32768) { const e = Math.min(out.length, f + 32768) - 10; for (let i = f; i < e;) { if (out[i] !== 0xe8) { i++; continue; } const a = v.getInt32(i + 1, true); if (a >= -i && a < x86) v.setInt32(i + 1, a >= 0 ? a - i : a + x86, true); i += 5; } } }
+}

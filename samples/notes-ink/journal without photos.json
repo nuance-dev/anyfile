@@ -1,0 +1,76 @@
+{
+  "metadata": {
+    "version": "1.0"
+  },
+  "entries": [
+    {
+      "uuid": "7AD52EA4F028CF85498659E57B168058",
+      "creationDate": "2026-05-18T04:41:00Z",
+      "modifiedDate": "2026-05-18T04:41:00Z",
+      "creationDeviceType": "iPhone",
+      "isAllDay": false,
+      "starred": true,
+      "tags": [
+        "lighthouse"
+      ],
+      "photos": [],
+      "location": {
+        "placeName": "Harbour",
+        "localityName": "Skerry Point",
+        "latitude": 0,
+        "longitude": 0
+      },
+      "weather": {
+        "temperatureCelsius": 9,
+        "conditionsDescription": "Clear"
+      },
+      "text": "# The boat\n\nThe boat leaves at six and does not wait\\. Three crates of books, one of oranges, and the good lamp\\.\n\n- [x] Oil for the lamp\n- [x] Charts, 1:25 000\n- [ ] A new wick, **two** if they have them\n\n> The sea is never the same colour twice before breakfast\\."
+    },
+    {
+      "uuid": "A6AFEF2493B427DA09BE5C348CA3D9F8",
+      "creationDate": "2026-05-19T12:05:00Z",
+      "modifiedDate": "2026-05-19T12:05:00Z",
+      "creationDeviceType": "iPhone",
+      "isAllDay": false,
+      "starred": false,
+      "tags": [
+        "lighthouse"
+      ],
+      "photos": [],
+      "location": {
+        "placeName": "North gallery",
+        "localityName": "Skerry Point",
+        "latitude": 0,
+        "longitude": 0
+      },
+      "weather": {
+        "temperatureCelsius": 14,
+        "conditionsDescription": "Clear"
+      },
+      "text": "# Forty-one ships\n\nCounted *forty-one* ships between noon and four\\. The keeper says that is nothing, and that in June they pass like cows\\.\n\n## What the flags said\n\n1\\. Pilot on board\n2\\. Require assistance, then never mind\n3\\. Something in yellow nobody could read"
+    },
+    {
+      "uuid": "6322D664231550F5962D1063544F0D6B",
+      "creationDate": "2026-05-20T19:58:00Z",
+      "modifiedDate": "2026-05-20T19:58:00Z",
+      "creationDeviceType": "iPhone",
+      "isAllDay": false,
+      "starred": false,
+      "tags": [
+        "lighthouse"
+      ],
+      "photos": [],
+      "location": {
+        "placeName": "Kitchen",
+        "localityName": "Skerry Point",
+        "latitude": 0,
+        "longitude": 0
+      },
+      "weather": {
+        "temperatureCelsius": 11,
+        "conditionsDescription": "Clear"
+      },
+      "text": "# Fog\n\nFog until ten\\. We sounded the horn every ninety seconds, and I learned to sleep between two of them\\.\n\nThe recipe for the soup:\n\n- One onion, sliced thin\n- Four potatoes\n- Whatever the net brought in"
+    }
+  ]
+}

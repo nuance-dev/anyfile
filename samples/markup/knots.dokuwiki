@@ -1,0 +1,24 @@
+====== Five knots for life ======
+You can forget **every other knot** if you //really// know these five.
+
+===== The list =====
+  * Bowline, a loop that will not slip
+  * Clove hitch, to a post
+  * Sheet bend, two ropes of different sizes
+    * works on bed sheets, hence the escape films
+  * Figure eight, a stopper
+  * Round turn and two half hitches, a boat to a ring
+
+===== Strength =====
+^ Knot          ^ Strength left  ^ Easy to undo  ^
+| Bowline       |           70 % | yes           |
+| Clove hitch   |           65 % | too easy      |
+| Figure eight  |           77 % | no            |
+
+<code python>
+load = rope_strength * 0.70   # the bowline takes its share
+</code>
+
+> Tie it wet, tie it dark, tie it behind your back.
+
+The rope shop is [[https://example.org/rope|down by the pier]].((Closed on Mondays.))

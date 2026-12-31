@@ -1,0 +1,9 @@
+[
+  {"file": "wild-horse.xqf", "url": "https://raw.githubusercontent.com/walker8088/cchess/master/tests/data/WildHouse.xqf", "license": "GPL-3.0 project, used only as a test"},
+  {"file": "WTH_2001.wtb", "url": "https://www.ffothello.org/wthor/base/WTH_2001.wtb", "license": "not stated"},
+  {"file": "lotv.SC2Replay", "url": "https://raw.githubusercontent.com/icza/mpq/master/reps/lotv.SC2Replay", "license": "Apache-2.0"},
+  {"file": "standard_129_obs.w3g", "url": "https://raw.githubusercontent.com/PBug90/w3gjs/master/test/replays/129/standard_129_obs.w3g", "license": "MIT"},
+  {"file": "accelfunctest.ulx", "url": "https://raw.githubusercontent.com/erkyrath/glk-dev/master/unittests/accelfunctest.ulx", "license": "not stated"},
+  {"file": "imagetest.gblorb", "url": "https://raw.githubusercontent.com/erkyrath/glk-dev/master/unittests/imagetest.gblorb", "license": "not stated"},
+  {"file": "photopia.z5", "url": "https://www.ifarchive.org/if-archive/games/zcode/photopia.z5", "license": "not stated"}
+]

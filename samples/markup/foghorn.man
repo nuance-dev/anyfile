@@ -1,0 +1,47 @@
+.\" made for the test
+.TH FOGHORN 1 "March 2024" "harbour 4.2" "Harbour Commands"
+.SH NAME
+foghorn \- warn ships, politely or not
+.SH SYNOPSIS
+.B foghorn
+[\fB\-q\fR]
+[\fB\-n\fR \fIblasts\fR]
+[\fB\-\-pitch\fR=\fIhertz\fR]
+.I harbour ...
+.SH DESCRIPTION
+.B foghorn
+sounds the horn of each
+.I harbour
+until the fog lifts or the neighbours complain, whichever comes first.
+.SH OPTIONS
+.TP
+.BR \-n ", " \-\-blasts =\fIn\fR
+Blasts a minute. The default is 2.
+.TP
+.B \-\-pitch\fR=\fIhertz\fR
+Lower carries further. Cows answer below 150.
+.TP
+.B \-q
+Quiet. Has no effect in fog.
+.SH EXAMPLES
+Three blasts a minute at two harbours:
+.PP
+.RS 4
+.nf
+foghorn \-n 3 farewell skerries
+.fi
+.RE
+.SH EXIT STATUS
+.TS
+tab(|) box;
+l l.
+Code|Meaning
+_
+0|The fog lifted
+1|The fog did not lift
+2|There was no fog
+.TE
+.SH SEE ALSO
+.BR lamp (1),
+.BR kettle (1),
+.BR tide (7)

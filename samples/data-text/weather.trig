@@ -1,0 +1,18 @@
+@prefix ex: <http://example.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# What we know about the two reports
+{
+  ex:monday prov:wasAttributedTo ex:stationA ; prov:generatedAtTime "2025-04-07T06:00:00Z"^^xsd:dateTime .
+  ex:tuesday prov:wasAttributedTo ex:stationB .
+}
+
+ex:monday {
+  ex:Harbour ex:temperature 11.5 ; ex:wind [ ex:from "west" ; ex:knots 14 ] .
+  ex:Hill ex:temperature 7.0 ; ex:cloudy true .
+}
+
+GRAPH ex:tuesday {
+  ex:Harbour ex:temperature 13.0 ; ex:wind [ ex:from "south" ; ex:knots 6 ] .
+}

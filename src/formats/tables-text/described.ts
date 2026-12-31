@@ -1,0 +1,77 @@
+// Data that carries its own description: statistical cubes, data packages, CSV with a preface.
+import type { Cell, Input, Json, Opened } from '../../core/types.ts';
+import { cut, headed, rows as cutRows, sniff } from './delimited.ts';
+import { json as parse } from './records.ts';
+import { lines, notes, source, table, type Facts, type Sheet, type Source } from './text.ts';
+
+interface Dim { name: string; items: string[] }
+/** Lays a cube flat: some dimensions down the side, the rest across the top. */
+function flat(side: Dim[], top: Dim[], at: (i: number) => Cell): Cell[][] {
+  const across = top.reduce((a, d) => a * d.items.length, 1), down = side.reduce((a, d) => a * d.items.length, 1); if (across * down > 2e7 || !across || !down) throw new Error('This table is too big to lay out');
+  const label = (ds: Dim[], i: number) => { const o: string[] = new Array(ds.length); for (let k = ds.length - 1; k >= 0; k--) { const n = ds[k].items.length; o[k] = ds[k].items[i % n]; i = Math.floor(i / n); } return o; }, many = top.filter(d => d.items.length > 1), one = (i: number) => label(top, i).filter((_, k) => !many.length || top[k].items.length > 1).join(', ');
+  const max = Math.min(down, Math.ceil(6e6 / (across + side.length))), rows: Cell[][] = [[...side.map(d => d.name), ...Array.from({ length: across }, (_, i) => top.length ? one(i) : 'Value')]]; for (let r = 0; r < max; r++) { const row: Cell[] = label(side, r); for (let c = 0; c < across; c++) row.push(at(r * across + c)); rows.push(row); } return rows;
+}
+
+export function px(src: Source): Opened {
+  const t = src.text, key = new Map<string, { sub: string[]; val: string[] }[]>(); let i = 0, data = -1; const n = t.length;
+  // Keywords are KEY[language]("variable","value")="text"; with quoted strings that may run on over lines.
+  const str = () => { const e = t.indexOf('"', i + 1), s = t.slice(i + 1, e < 0 ? n : e); i = e < 0 ? n : e + 1; return s.replace(/[\r\n]+/g, ''); }, sp = () => { while (i < n && /\s/.test(t[i])) i++; };
+  while (i < n) {
+    sp(); let a = i; while (i < n && !/[=([\s;]/.test(t[i])) i++; const k = t.slice(a, i).toUpperCase(); let lang = ''; sp(); if (t[i] === '[') { const e = t.indexOf(']', i); if (e < 0) break; lang = t.slice(i + 1, e); i = e + 1; } sp(); const sub: string[] = []; if (t[i] === '(') { i++; while (i < n && t[i] !== ')') { if (t[i] === '"') sub.push(str()); else i++; } i++; sp(); } if (t[i] !== '=') { if (i >= n) break; i++; continue; } i++;
+    if (k === 'DATA') { data = i; break; } const val: string[] = []; let glue = false; for (;;) { sp(); if (i >= n || t[i] === ';') { i++; break; } if (t[i] === '"') { const s = str(); if (glue) { const p = val[val.length - 1]; val[val.length - 1] = p + (/^(TITLE|DESCRIPTION|NOTEX?)$/.test(k) && p.length < 160 && /[\p{L},)]$/u.test(p) && /^[\p{L}(]/u.test(s) ? ' ' : '') + s; } else val.push(s); glue = true; continue; } if (t[i] === ',') { i++; glue = false; continue; } a = i; while (i < n && !/[",;\s]/.test(t[i])) i++; if (i === a) i++; else { const s = t.slice(a, i); if (/^TLIST\(/i.test(s)) { while (i < n && t[i - 1] !== ')') i++; } val.push(s); } glue = false; }
+    if (!lang) { let l = key.get(k); if (!l) key.set(k, l = []); l.push({ sub, val }); }
+  }
+  if (data < 0) throw new Error('This table has no data'); const get = (k: string) => key.get(k)?.[0]?.val.join(' ') || undefined, of = (k: string, v: string) => key.get(k)?.find(x => x.sub[0] === v)?.val, dim = (v: string): Dim => ({ name: v, items: (of('VALUES', v) ?? of('CODES', v) ?? []).filter(x => !/^TLIST\(/i.test(x)) });
+  const side = (key.get('STUB')?.[0].val ?? []).map(dim), top = (key.get('HEADING')?.[0].val ?? []).map(dim); for (const d of [...side, ...top]) if (!d.items.length) throw new Error(`The values of ${d.name} are missing`);
+  const cells: string[] = [], end = t.lastIndexOf(';'), re = /"([^"]*)"|([^\s,;"]+)/g; re.lastIndex = data; let m: RegExpExecArray | null; const keys = key.get('KEYS'); while ((m = re.exec(t)) && m.index < (end > data ? end : n)) { cells.push(m[1] ?? m[2]); if (cells.length > 2e7) break; }
+  let rows: Cell[][]; if (keys) { // Only the rows that exist are written, each led by its keys.
+    const across = top.reduce((a, d) => a * d.items.length, 1), w = side.length + across, code = side.map(d => { const c = of('CODES', d.name) ?? []; return new Map(c.map((x, j) => [x, d.items[j]])); }), h = flat([], top, () => null)[0]; rows = [[...side.map(d => d.name), ...h]]; for (let r = 0; r + w <= cells.length; r += w) rows.push(cells.slice(r, r + w).map((c, j) => j < side.length ? code[j].get(c) ?? c : c));
+  } else { const want = [...side, ...top].reduce((a, d) => a * d.items.length, 1); rows = flat(side, top, j => cells[j] ?? null); if (cells.length < want * .5) throw new Error('Most of the numbers are missing'); }
+  const said = ['NOTE', 'NOTEX', 'CELLNOTE', 'CELLNOTEX', 'VALUENOTE', 'VALUENOTEX'].flatMap(k => (key.get(k) ?? []).flatMap(x => { const s = x.val.join('').replace(/#+/g, '\n').trim(); return s ? (x.sub.length ? `${x.sub.filter(y => y !== '*').join(', ')}: ${s}` : s).split('\n') : []; })), date = get('LAST-UPDATED') ?? get('CREATION-DATE');
+  return table([{ name: 'Table', header: true, rows }, ...notes(said)], { Title: (get('DESCRIPTION') || get('TITLE'))?.slice(0, 160), Unit: get('UNITS'), Source: get('SOURCE'), Updated: date?.replace(/^(\d{4})(\d\d)(\d\d)( .*)?$/, '$1-$2-$3$4') }, src);
+}
+
+const json = (s: string): Json => { try { return parse(s); } catch { throw new Error('This file is damaged: its JSON cannot be read'); } };
+type Obj = { [k: string]: Json }; const obj = (v: Json | undefined): Obj => v && typeof v === 'object' && !Array.isArray(v) ? v : {}, txt = (v: Json | undefined): string | undefined => typeof v === 'string' ? v : typeof v === 'number' ? String(v) : undefined, arr = (v: Json | undefined): Json[] => Array.isArray(v) ? v : [];
+export function jsonstat(src: Source): Opened {
+  const root = obj(json(src.text)), sheets: Sheet[] = [], said: string[] = []; let first: Obj | undefined;
+  const cube = (d: Obj, name: string) => {
+    const dims = obj(d.dimension), id = arr(d.id ?? dims.id).map(String), size = arr(d.size ?? dims.size).map(Number), v = d.value, st = d.status; if (!id.length || id.length !== size.length || !v || typeof v !== 'object') return; const units: string[] = [];
+    const ds = id.map((k, j): Dim => { const x = obj(dims[k]), c = obj(x.category), l = obj(c.label), ix = c.index, codes: string[] = Array.isArray(ix) ? ix.map(String) : ix ? Object.entries(obj(ix)).sort((a, b) => Number(a[1]) - Number(b[1])).map(e => e[0]) : Object.keys(l), un = obj(c.unit); return { name: txt(x.label) ?? k, items: Array.from({ length: Math.min(size[j], 1e6) }, (_, q) => { const u = obj(un[codes[q]]), t = txt(u.label) ?? txt(u.symbol); if (t) units.push(t); return (txt(l[codes[q]]) ?? codes[q] ?? String(q + 1)) + (t && size[j] > 1 ? ` (${t})` : ''); }) }; });
+    // The last dimensions go across, as long as a reader can still follow the names.
+    let across = 1, k = ds.length; while (k > 1 && across * ds[k - 1].items.length <= (across === 1 ? 80 : 24)) across *= ds[--k].items.length; if (ds.length === 1) k = 1; const at = (j: number): Cell => { const x = Array.isArray(v) ? v[j] : v[j]; if (x === null || x === undefined) { const s = Array.isArray(st) ? st[j] : typeof st === 'string' ? st : obj(st)[j]; return txt(s) ?? null; } return x as Cell; };
+    first ??= d; sheets.push({ name: name.slice(0, 40), header: true, rows: flat(ds.slice(0, k), ds.slice(k), at) }); for (const n of arr(d.note)) if (typeof n === 'string') said.push(n);
+  };
+  if (root.class === 'collection') { for (const it of arr(obj(root.link).item)) if (obj(it).class === 'dataset' && obj(it).value) cube(obj(it), txt(obj(it).label) ?? `Table ${sheets.length + 1}`); } else if (root.value) cube(root, 'Table'); else for (const k in root) if (obj(root[k]).value) cube(obj(root[k]), txt(obj(root[k]).label) ?? k);
+  if (!sheets.length || !first) throw new Error('This file only points to tables kept elsewhere'); return table([...sheets, ...notes(said)], { Title: sheets.length > 1 ? txt(root.label) : txt(first.label), Source: txt(first.source), Updated: txt(first.updated) }, src, 'json');
+}
+
+const about = (f: Json[]): Sheet[] => { const l = f.map(obj); if (!l.length) return []; const text = l.some(x => txt(x.description) || txt(x.title)); return [{ name: 'Columns', header: true, rows: [['Name', 'Kind', ...(text ? ['About'] : [])], ...l.map(x => { const e = arr(obj(x.constraints).enum); return [txt(x.name) ?? '', (e.length ? e.join(', ') : txt(x.type)) ?? null, ...(text ? [txt(x.description) ?? txt(x.title) ?? null] : [])]; })] }]; };
+/** Any table a description points to, when it lies next to it. */
+async function beside(input: Input, path: string, d: Obj, names: string[]): Promise<{ rows: Cell[][]; header: boolean; total?: number } | null> {
+  if (/^[a-z]+:\/\//i.test(path)) return null; const b = await input.sibling(path).catch(() => null) ?? (path.includes('/') ? await input.sibling(path.slice(path.lastIndexOf('/') + 1)).catch(() => null) : null); if (!b) return null; const s = await source(b, txt(d.encoding)), t = s.text, from = t.charCodeAt(0) === 0xfeff ? 1 : 0; let q = txt(d.quoteChar) ?? '"', del = txt(d.delimiter); if (d.quoteChar === null) q = ''; const look = del ? { d: del, q } : sniff(t, [/\.tsv|\.tab/i.test(path) ? '\t' : ','], from), { rows: r } = cutRows(t, look, from);
+  if (!r.length) return null; const h = typeof d.header === 'boolean' ? d.header : names.length ? names.filter(n => r[0].some(x => x.trim() === n)).length > names.length / 2 || headed(r) : headed(r); if (!h && names.length) r.unshift(names); return { rows: r, header: h || names.length > 0 };
+}
+export async function frictionless(src: Source, input: Input): Promise<Opened> {
+  const root = obj(json(src.text)), list = arr(root.resources).length ? arr(root.resources).map(obj) : root.path || root.data ? [root] : []; if (!list.length) throw new Error('This package lists no tables'); const sheets: Sheet[] = [], cols: Cell[][] = []; let missing = 0, n = 0;
+  for (const r of list.slice(0, 60)) {
+    const f = arr(obj(r.schema).fields), names = f.map(x => txt(obj(x).name) ?? ''), name = txt(r.title) ?? txt(r.name) ?? `Table ${sheets.length + 1}`; for (const x of f.map(obj)) cols.push([txt(r.name) ?? name, txt(x.name) ?? '', txt(x.type) ?? null, txt(x.description) ?? txt(x.title) ?? null]); let got = null as Awaited<ReturnType<typeof beside>>;
+    if (Array.isArray(r.data)) { const o = r.data.map(x => x); got = o.length && !Array.isArray(o[0]) ? { header: true, rows: [names.length ? names : Object.keys(obj(o[0])), ...o.map(x => (names.length ? names : Object.keys(obj(o[0]))).map(k => { const v = obj(x)[k]; return v !== null && typeof v === 'object' ? JSON.stringify(v) : v ?? null; }))] } : { header: true, rows: o.map(x => arr(x).map(v => v !== null && typeof v === 'object' ? JSON.stringify(v) : v)) }; } else for (const p of typeof r.path === 'string' ? [r.path] : arr(r.path).map(String)) { const g = await beside(input, p, { ...obj(r.dialect), encoding: r.encoding }, names); if (g) if (!got) got = g; else got.rows.push(...g.rows.slice(g.header ? 1 : 0)); }
+    if (got?.rows.length) { n += got.rows.length; sheets.push({ name: name.slice(0, 40), ...got }); } else missing++;
+  }
+  const many = list.length > 1; if (cols.length) sheets.push({ name: 'Columns', header: true, rows: [['Table', 'Name', 'Kind', 'About'], ...cols].map(r => many ? r : r.slice(1)) }); if (!n || missing) sheets.push({ name: 'Files', header: true, rows: [['Name', 'File', 'About'], ...list.map(r => [txt(r.title) ?? txt(r.name) ?? null, typeof r.path === 'string' ? r.path : arr(r.path).join(', ') || null, txt(r.description) ?? null])] });
+  const lic = obj(arr(root.licenses)[0]); return table(sheets, { Title: txt(root.title) ?? txt(root.name), Tables: list.length, Licence: txt(lic.name) ?? txt(lic.title), 'Not next to it': missing || undefined }, src, 'json');
+}
+const word = (v: Json | undefined): string | undefined => typeof v === 'string' ? v : Array.isArray(v) ? word(v[0]) : v && typeof v === 'object' ? word(v['@value'] ?? v.en ?? Object.values(v)[0]) : undefined;
+export async function csvw(src: Source, input: Input): Promise<Opened> {
+  const root = obj(json(src.text)), list = arr(root.tables).length ? arr(root.tables).map(obj) : [root], sheets: Sheet[] = [], cols: Cell[][] = []; let missing = 0, n = 0;
+  for (const t of list.slice(0, 60)) { const url = txt(t.url) ?? input.name.replace(/-metadata\.json$/i, ''), c = arr(obj(t.tableSchema ?? root.tableSchema).columns).map(obj).filter(x => x.virtual !== true), names = c.map(x => word(x.titles) ?? txt(x.name) ?? ''); for (const x of c) cols.push([url, word(x.titles) ?? txt(x.name) ?? '', typeof x.datatype === 'string' ? x.datatype : txt(obj(x.datatype).base) ?? null, word(x['dc:description'] ?? x['rdfs:comment'] ?? x['schema:description']) ?? null]); const g = await beside(input, url, obj(t.dialect ?? root.dialect), names); if (g) { n += g.rows.length; sheets.push({ name: url.split('/').pop()!.replace(/\.[ct]sv$/i, ''), ...g }); } else missing++; }
+  if (!n && !cols.length) throw new Error('This file describes no columns'); const used = [list.length > 1, true, true, cols.some(x => x[3])]; if (cols.length) sheets.push({ name: 'Columns', header: true, rows: [['Table', 'Name', 'Kind', 'About'], ...cols].map(r => r.filter((_, i) => used[i])) }); return table(sheets, { Title: word(root['dc:title'] ?? root['dcterms:title'] ?? root['schema:name']), Tables: list.length > 1 ? list.length : undefined, 'Not next to it': missing || undefined }, src, 'json');
+}
+
+export async function csvy(src: Source): Promise<Opened> {
+  const t = src.text.replace(/^\ufeff/, ''), hash = t[0] === '#'; let i = 0, y = '', open = /^#?\s*[\w-]+:(\s|$)/.test(t), seen = 0; for (const l of lines(t)) { const s = hash ? l.replace(/^#/, '') : l; i = t.indexOf(l, i) + l.length; if (t[i] === '\r') i++; if (t[i] === '\n') i++; if (/^\s*---\s*$/.test(s)) { if (open && y) { open = false; break; } open = true; continue; } if (!open || ++seen > 5000) break; y += s + '\n'; }
+  if (open || !y) throw new Error('The preface of this table never ends'); const { load } = await import('js-yaml'); let m: Obj = {}, broken: string[] = []; try { m = obj(load(y) as Json); } catch { broken = y.split('\n'); } const schema = obj(m.schema), f = arr(schema.fields ?? m.fields), names = f.map(x => txt(obj(x).name) ?? ''), dia = obj(m.dialect ?? m.csv), hint = txt(dia.delimiter) ?? txt(dia.sep), rest: Source = { ...src, text: t.slice(i) };
+  const facts: Facts = { Title: txt(m.title) ?? txt(m.name), Source: txt(m.source), Date: txt(m.date) }, first = cutRows(rest.text, hint ? { d: hint } : sniff(rest.text, [',']), 0, 1e5, 2).rows[0] ?? [], known = names.length > 0 && names.filter(n => first.some(x => x.trim() === n)).length >= names.length / 2; if (typeof m.description === 'string') facts.About = m.description.slice(0, 200);
+  const o = cut(rest, [','], undefined, { dialect: hint ? { d: hint } : undefined, header: known || undefined, facts, extra: about(f), notes: broken }); if (src.text.length < 4e6) o.also = [{ name: 'Source', view: { kind: 'text', text: t } }]; if (names.length && !known && o.view.kind === 'table' && !o.view.sheets[0].header) { o.view.sheets[0].rows.unshift(names); o.view.sheets[0].header = true; } return o;
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xml:base="http://example.org/garden" ontologyIRI="http://example.org/garden">
+  <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+  <Declaration><Class IRI="#Plant"/></Declaration>
+  <Declaration><Class IRI="#Tree"/></Declaration>
+  <Declaration><Class IRI="#Shrub"/></Declaration>
+  <Declaration><Class IRI="#Herb"/></Declaration>
+  <Declaration><Class IRI="#Oak"/></Declaration>
+  <Declaration><Class IRI="#Apple"/></Declaration>
+  <Declaration><Class IRI="#Lavender"/></Declaration>
+  <Declaration><Class IRI="#Mint"/></Declaration>
+  <Declaration><Class IRI="#Bed"/></Declaration>
+  <Declaration><ObjectProperty IRI="#growsIn"/></Declaration>
+  <SubClassOf><Class IRI="#Tree"/><Class IRI="#Plant"/></SubClassOf>
+  <SubClassOf><Class IRI="#Shrub"/><Class IRI="#Plant"/></SubClassOf>
+  <SubClassOf><Class IRI="#Herb"/><Class IRI="#Plant"/></SubClassOf>
+  <SubClassOf><Class IRI="#Oak"/><Class IRI="#Tree"/></SubClassOf>
+  <SubClassOf><Class IRI="#Apple"/><Class IRI="#Tree"/></SubClassOf>
+  <SubClassOf><Class IRI="#Lavender"/><Class IRI="#Shrub"/></SubClassOf>
+  <SubClassOf><Class IRI="#Mint"/><Class IRI="#Herb"/></SubClassOf>
+  <ObjectPropertyDomain><ObjectProperty IRI="#growsIn"/><Class IRI="#Plant"/></ObjectPropertyDomain>
+  <ObjectPropertyRange><ObjectProperty IRI="#growsIn"/><Class IRI="#Bed"/></ObjectPropertyRange>
+  <AnnotationAssertion><AnnotationProperty abbreviatedIRI="rdfs:comment"/><IRI>#Mint</IRI><Literal>Spreads quickly, best kept in a pot.</Literal></AnnotationAssertion>
+</Ontology>

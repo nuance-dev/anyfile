@@ -1,0 +1,7 @@
+[submodule "almanac"]
+	path = vendor/almanac
+	url = https://git.example/almanac.git
+	branch = main
+[submodule "charts"]
+	path = vendor/charts
+	url = ../charts.git

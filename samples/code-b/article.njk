@@ -1,0 +1,24 @@
+{% extends "layouts/page.njk" %}
+{% import "macros/figure.njk" as fig %}
+{% set reading = content | wordcount / 220 %}
+
+{% block main %}
+<article>
+  <header>
+    <h1>{{ title | safe }}</h1>
+    <p>{{ date | readableDate }}, {{ [1, reading | round] | max }} min</p>
+  </header>
+
+  {{ content | safe }}
+
+  {% if pictures.length %}
+    {{ fig.gallery(pictures, columns = 3) }}
+  {% endif %}
+
+  <footer>
+    {%- asyncEach post in related -%}
+      <a href="{{ post.url | url }}">{{ post.title }}</a>{{ ", " if not loop.last }}
+    {%- endeach -%}
+  </footer>
+</article>
+{% endblock %}

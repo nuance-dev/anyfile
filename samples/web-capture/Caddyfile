@@ -1,0 +1,10 @@
+plates.example {
+	root * /srv/plates
+	encode zstd gzip
+	file_server
+
+	@prints path /plates/*
+	header @prints Cache-Control "public, max-age=31536000"
+
+	redir /medusas /jellyfish.html permanent
+}

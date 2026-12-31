@@ -1,0 +1,62 @@
+#+title: A Field Guide to Clouds
+
+#+author: The Weather Hut
+#+date: 1 March 2024
+
+* Low clouds
+:PROPERTIES:
+:CUSTOM_ID: low-clouds
+:END:
+A cloud is water that has not decided yet. The low ones live *below two
+kilometres* and do most of the raining.
+
+** Cumulus
+:PROPERTIES:
+:CUSTOM_ID: cumulus
+:END:
+The cloud that children draw. Flat underneath, busy on top.[fn:1]
+
+- Small and scattered: fine weather
+- Tall before noon: take a coat
+  - taller than wide: take a roof
+
+** Stratus
+:PROPERTIES:
+:CUSTOM_ID: stratus
+:END:
+A grey sheet. /Fog/ is a stratus that came down to see you.
+
+* High clouds
+:PROPERTIES:
+:CUSTOM_ID: high-clouds
+:END:
+| Name         | Height (km) | What it says        |
+|--------------+-------------+---------------------|
+| Cirrus       | 6 to 12     | Change within a day |
+| Cirrocumulus | 6 to 12     | Fish weather        |
+| Cumulonimbus | up to 16    | Go inside           |
+
+** Reading the sky
+:PROPERTIES:
+:CUSTOM_ID: reading-the-sky
+:END:
+1. Look west.
+2. Look again in twenty minutes.
+3. Compare.
+
+#+begin_quote
+Mackerel sky, not twenty-four hours dry.
+
+#+end_quote
+
+The base of a cumulus is easy to work out from the temperature \(T\) and
+the dew point \(T_d\):
+
+\[h = 125\,(T - T_d)\]
+
+#+begin_src python
+def cloud_base(temp, dew):
+    return 125 * (temp - dew)   # metres
+#+end_src
+
+[fn:1] The flat base marks the height at which the air is full.

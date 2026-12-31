@@ -1,0 +1,100 @@
+!!!COM: Petzold, Christian
+!!!OTL: Minuet in G
+**kern	**kern
+*part1	*part1
+*staff2	*staff1
+*Ipiano	*Ipiano
+*clefF4	*clefG2
+*k[f#]	*k[f#]
+*M3/4	*M3/4
+*MM112	*MM112
+=1	=1
+*^	*
+2G	4B 4d	4dd
+.	.	8gL
+4A	.	8a
+.	.	8b
+.	.	8ccJ
+*v	*v	*
+=2	=2
+2.B	4dd
+.	4g'
+.	4g'
+=3	=3
+2.c	4ee
+.	8ccL
+.	8dd
+.	8ee
+.	8ff#J
+=4	=4
+2.B	4gg
+.	4g'
+.	4g'
+=5	=5
+2.A	4cc
+.	8ddL
+.	8cc
+.	8b
+.	8aJ
+=6	=6
+2.G	4b
+.	8ccL
+.	8b
+.	8a
+.	8gJ
+=7	=7
+4d	4f#
+4B	8gL
+.	8a
+4G	8b
+.	8gJ
+=8	=8
+4d	2.a
+8DL	.
+8c	.
+8B	.
+8AJ	.
+=9	=9
+2B	4dd
+.	8gL
+.	8a
+4A	8b
+.	8ccJ
+=10	=10
+4G	4dd
+4B	4g'
+4G	4g'
+=11	=11
+2.c	4ee
+.	8ccL
+.	8dd
+.	8ee
+.	8ff#J
+=12	=12
+4B	4gg
+8cL	4g'
+8B	.
+8A	4g'
+8GJ	.
+=13	=13
+2A	4cc
+.	8ddL
+.	8cc
+4F#	8b
+.	8aJ
+=14	=14
+2G	4b
+.	8ccL
+.	8b
+4B	8a
+.	8gJ
+=15	=15
+4c	4a
+4d	8bL
+.	8a
+4D	8g
+.	8f#J
+=16:|!	=16:|!
+2.GG 2.G	2.g
+==	==
+*-	*-

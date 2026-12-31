@@ -1,0 +1,19 @@
+-- A small part with boundary scan, written for the test
+entity QUAD_BUFFER is
+  generic (PHYSICAL_PIN_MAP : string := "DIP_16");
+  port (A : in bit_vector(1 to 4); Y : out bit_vector(1 to 4); OE : in bit; GND, VCC : linkage bit;
+        TDI, TCK, TMS : in bit; TDO : out bit);
+  use STD_1149_1_1994.all;
+  attribute COMPONENT_CONFORMANCE of QUAD_BUFFER : entity is "STD_1149_1_1993";
+  attribute PIN_MAP of QUAD_BUFFER : entity is PHYSICAL_PIN_MAP;
+  constant DIP_16 : PIN_MAP_STRING := "A : (1, 2, 3, 4), Y : (15, 14, 13, 12), " & "OE : 5, GND : 8, VCC : 16, " & "TDI : 6, TCK : 7, TMS : 9, TDO : 10";
+  attribute TAP_SCAN_IN of TDI : signal is true;
+  attribute TAP_SCAN_MODE of TMS : signal is true;
+  attribute TAP_SCAN_OUT of TDO : signal is true;
+  attribute TAP_SCAN_CLOCK of TCK : signal is (10.0e6, BOTH);
+  attribute INSTRUCTION_LENGTH of QUAD_BUFFER : entity is 4;
+  attribute INSTRUCTION_OPCODE of QUAD_BUFFER : entity is "BYPASS (1111), EXTEST (0000), SAMPLE (0001), IDCODE (0010)";
+  attribute INSTRUCTION_CAPTURE of QUAD_BUFFER : entity is "0001";
+  attribute IDCODE_REGISTER of QUAD_BUFFER : entity is "0001" & "0000000000000001" & "00000000000" & "1";
+  attribute BOUNDARY_LENGTH of QUAD_BUFFER : entity is 9;
+end QUAD_BUFFER;

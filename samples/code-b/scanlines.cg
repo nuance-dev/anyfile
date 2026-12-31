@@ -1,0 +1,30 @@
+// Makes a sharp picture look like an old television
+struct input
+{
+    float2 video_size;
+    float2 texture_size;
+    float2 output_size;
+    float  frame_count;
+};
+
+void main_vertex(float4 position : POSITION, float2 tex : TEXCOORD0,
+                 uniform float4x4 modelViewProj,
+                 out float4 oPosition : POSITION, out float2 oTex : TEXCOORD0)
+{
+    oPosition = mul(modelViewProj, position);
+    oTex = tex;
+}
+
+float4 main_fragment(float2 tex : TEXCOORD0, uniform input IN, uniform sampler2D s_p : TEXUNIT0) : COLOR
+{
+    float3 c = tex2D(s_p, tex).rgb;
+    c = pow(c, float3(2.2));
+
+    float line = frac(tex.y * IN.texture_size.y);
+    c *= 0.6 + 0.4 * sin(line * 3.14159);
+
+    float x = frac(tex.x * IN.output_size.x / 3.0);
+    float3 mask = x < 0.33 ? float3(1.15, 0.9, 0.9) : x < 0.66 ? float3(0.9, 1.15, 0.9) : float3(0.9, 0.9, 1.15);
+
+    return float4(pow(c * mask, float3(1.0 / 2.2)), 1.0);
+}

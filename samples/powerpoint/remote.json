@@ -1,0 +1,7 @@
+[
+  { "file": "themes.pptx", "url": "https://raw.githubusercontent.com/apache/poi/trunk/test-data/slideshow/themes.pptx", "license": "Apache-2.0" },
+  { "file": "keyframes.pptx", "url": "https://raw.githubusercontent.com/apache/poi/trunk/test-data/slideshow/keyframes.pptx", "license": "Apache-2.0" },
+  { "file": "customGeo.pptx", "url": "https://raw.githubusercontent.com/apache/poi/trunk/test-data/slideshow/customGeo.pptx", "license": "Apache-2.0" },
+  { "file": "shapes.pptx", "url": "https://raw.githubusercontent.com/apache/poi/trunk/test-data/slideshow/shapes.pptx", "license": "Apache-2.0" },
+  { "file": "chart-picture-bg.pptx", "url": "https://raw.githubusercontent.com/apache/poi/trunk/test-data/slideshow/chart-picture-bg.pptx", "license": "Apache-2.0" }
+]

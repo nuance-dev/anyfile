@@ -1,0 +1,15 @@
+(lang dune 3.16)
+(name chess)
+(using menhir 3.0)
+
+(generate_opam_files true)
+(source (github example/chess))
+(license MIT)
+
+(package
+ (name chess)
+ (synopsis "Plays chess, badly")
+ (depends
+  (ocaml (>= 5.1))
+  (alcotest :with-test)
+  cmdliner))

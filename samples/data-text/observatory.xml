@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<observatory name="Hilltop" altitude="1240">
+  <telescope id="t1"><model>Refractor 150</model><aperture unit="mm">150</aperture></telescope>
+  <nights year="2025">
+    <night date="2025-01-04"><target>Orion Nebula</target><seeing>3.2</seeing><exposures>48</exposures><clear>yes</clear></night>
+    <night date="2025-01-11"><target>Andromeda Galaxy</target><seeing>2.4</seeing><exposures>96</exposures><clear>yes</clear></night>
+    <night date="2025-02-02"><target>Pleiades</target><seeing>4.1</seeing><exposures>30</exposures><clear>partly</clear></night>
+    <night date="2025-02-19"><target>Jupiter</target><seeing>1.9</seeing><exposures>1200</exposures><clear>yes</clear></night>
+    <night date="2025-03-08"><target>Whirlpool Galaxy</target><seeing>2.7</seeing><exposures>64</exposures><clear>yes</clear></night>
+  </nights>
+  <note>Mirror cleaned in March &amp; realigned.</note>
+</observatory>

@@ -1,0 +1,10 @@
+[Flatpak Ref]
+Name=org.example.Tide
+Branch=stable
+Title=Tide
+Description=Tide times for the beach you are on
+IsRuntime=false
+Url=https://example.org/repo/
+Homepage=https://example.org/tide
+SuggestRemoteName=harbour
+RuntimeRepo=https://dl.flathub.org/repo/flathub.flatpakrepo

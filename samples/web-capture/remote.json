@@ -1,0 +1,10 @@
+[
+  { "file": "first-website.html", "url": "http://info.cern.ch/hypertext/WWW/TheProject.html", "license": "not stated, tests only" },
+  { "file": "nasa.rss", "url": "https://www.nasa.gov/rss/dyn/breaking_news.rss", "license": "public domain (US government), changes daily" },
+  { "file": "jsonfeed-org.json", "url": "https://www.jsonfeed.org/feed.json", "license": "not stated, tests only" },
+  { "file": "wikibooks-be.zim", "url": "https://raw.githubusercontent.com/openzim/zim-testing-suite/main/data/withns/wikibooks_be_all_nopic_2017-02.zim", "license": "CC BY-SA 3.0" },
+  { "file": "climate-change.zim", "url": "https://raw.githubusercontent.com/openzim/zim-testing-suite/main/data/nons/wikipedia_en_climate_change_mini_2024-06.zim", "license": "CC BY-SA 4.0" },
+  { "file": "crouton.webarchive", "url": "https://raw.githubusercontent.com/ticky/webarchive/develop/fixtures/crouton.webarchive", "license": "page not stated, tests only" },
+  { "file": "playstation-list.webarchive", "url": "https://raw.githubusercontent.com/ticky/webarchive/develop/fixtures/psxdatacenter.webarchive", "license": "page not stated, tests only" },
+  { "file": "iana-chunked.warc", "url": "https://raw.githubusercontent.com/webrecorder/warcio/master/test/data/example-iana.org-chunked.warc", "license": "Apache-2.0" }
+]

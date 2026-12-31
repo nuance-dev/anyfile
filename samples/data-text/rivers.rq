@@ -1,0 +1,18 @@
+# The ten longest rivers and the countries they cross
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wd:  <http://www.wikidata.org/entity/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?name (MAX(?km) AS ?length) (GROUP_CONCAT(DISTINCT ?land; separator=", ") AS ?countries)
+WHERE {
+  ?river wdt:P31/wdt:P279* wd:Q4022 ;
+         wdt:P2043 ?km ;
+         wdt:P17 ?country ;
+         rdfs:label ?name .
+  ?country rdfs:label ?land .
+  FILTER (LANG(?name) = "en" && LANG(?land) = "en")
+  OPTIONAL { ?river wdt:P403 ?mouth }
+}
+GROUP BY ?name
+ORDER BY DESC(?length)
+LIMIT 10

@@ -1,0 +1,12 @@
+SIZE 60 mm,40 mm
+GAP 2 mm,0 mm
+DIRECTION 1
+CLS
+BOX 12,12,468,308,4
+BAR 12,86,456,4
+TEXT 30,30,"4",0,1,1,"Shelf B-17"
+TEXT 30,104,"3",0,1,1,"Brass screws"
+TEXT 30,136,"2",0,1,1,"4 x 30 mm, box of 200"
+BARCODE 30,180,"128",70,1,0,2,4,"BR-430-200"
+QRCODE 330,110,M,5,A,0,"https://example.com/b17"
+PRINT 1,1

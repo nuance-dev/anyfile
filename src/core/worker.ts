@@ -1,0 +1,35 @@
+// Files are read here, away from the window: a broken or hostile file can only break this worker, never the app.
+import { detect, looksText } from './detect.ts';
+import { decodeText } from './bytes.ts';
+import { checked } from './possible.ts';
+import { all, load } from './registry.ts';
+import type { Bytes, Input, Opened } from './types.ts';
+
+/** The page's rules do not reach into a worker, and some libraries fetch what a file asks for. Only our own parts may be fetched. */
+const ours = (u: unknown) => { const x = new URL(String((u as Request)?.url ?? u), location.href); return x.protocol === 'blob:' || x.protocol === 'data:' || (x.protocol === location.protocol && x.host === location.host); };
+const scope = self as unknown as Record<string, unknown>, get = self.fetch.bind(self), ask = self.XMLHttpRequest?.prototype.open;
+self.fetch = async (u, o) => { if (!ours(u)) throw new TypeError('not from here'); return get(u, o); };
+if (ask) self.XMLHttpRequest.prototype.open = function (this: XMLHttpRequest, ...a: unknown[]) { if (!ours(a[1])) throw new TypeError('not from here'); return (ask as (...a: unknown[]) => void).apply(this, a); };
+for (const k of ['WebSocket', 'WebSocketStream', 'EventSource', 'WebTransport']) if (k in scope) scope[k] = undefined;
+
+let live: Opened | null = null; const asks = new Map<number, (b: Bytes | null) => void>(); let n = 0;
+const post = (m: unknown, t: Transferable[] = []) => (self as unknown as Worker).postMessage(m, t);
+const buffers = (v: unknown, seen = new Set<ArrayBufferLike>(), d = 0): Set<ArrayBufferLike> => { if (d > 6 || !v || typeof v !== 'object') return seen; if (ArrayBuffer.isView(v)) { if (v.buffer instanceof ArrayBuffer && v.byteLength > 65536 && v.byteLength === v.buffer.byteLength) seen.add(v.buffer); return seen; } const o = v as Record<string, unknown>; for (const k in o) buffers(o[k], seen, d + 1); return seen; };
+
+async function open(name: string, bytes: Bytes, first?: string) {
+  const input: Input = { name, bytes, ext: name.toLowerCase().split('.').pop() ?? '', sibling: s => new Promise(r => { asks.set(++n, r); post({ ask: n, name: s }); }) };
+  let found = detect(all, name, bytes.subarray(0, 65536)); if (first) found = found.sort((a, b) => +(b.meta.id === first) - +(a.meta.id === first));
+  let why = ''; const kept = bytes.buffer;
+  for (const f of found.slice(0, 6)) {
+    try { const o = await (await load(f.family))(f.meta.id, input); if (!o?.view) continue; checked(o); live = o; const t = [...buffers(o.view)].filter(b => b !== kept) as ArrayBuffer[]; return post({ ok: true, id: f.meta.id, format: f.meta.name, group: f.meta.group, view: o.view, facts: Object.fromEntries(Object.entries(o.facts ?? {}).filter(([, v]) => v !== undefined && v !== '')), also: o.also, can: { read: !!o.read, page: !!o.page } }, t); }
+    catch (e) { why ||= `${f.meta.name}: ${(e as Error).message}`; }
+  }
+  if (looksText(bytes)) return post({ ok: true, id: 'text', format: 'Text', group: 'code', view: { kind: 'text', text: decodeText(bytes) }, facts: {}, why, can: {} });
+  post({ ok: true, id: 'unknown', format: found[0]?.meta.name ?? 'Unknown', group: 'other', view: { kind: 'hex' }, facts: {}, why, can: {} });
+}
+
+self.onmessage ??= async ({ data: m }) => {
+  if (m.open) return open(m.name, m.bytes, m.first).catch(e => post({ ok: false, why: String(e) }));
+  if (m.answer) { asks.get(m.answer)?.(m.bytes); asks.delete(m.answer); return; }
+  if (m.call) { try { const r = await (m.fn === 'read' ? live!.read!(m.arg) : live!.page!(m.arg)); post({ call: m.call, r }); } catch (e) { post({ call: m.call, e: (e as Error).message }); } }
+};

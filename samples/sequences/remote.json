@@ -1,0 +1,5 @@
+[
+  { "file": "chad100.scf", "url": "https://raw.githubusercontent.com/bioperl/bioperl-live/master/t/data/chad100.scf", "license": "Perl 5 licence, tests only" },
+  { "file": "version2.scf", "url": "https://raw.githubusercontent.com/bioperl/bioperl-live/master/t/data/version2.scf", "license": "Perl 5 licence, tests only" },
+  { "file": "volvox-sorted.bam", "url": "https://raw.githubusercontent.com/GMOD/jbrowse-components/main/test_data/volvox/volvox-sorted.bam", "license": "Apache-2.0" }
+]

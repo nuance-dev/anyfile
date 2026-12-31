@@ -1,0 +1,33 @@
+// Colours and type for the whole site
+ink = #1b1f24
+paper = #fdfcf9
+accent = hsl(204, 70%, 45%)
+scale = 1.25
+
+size(step)
+  font-size (scale ** step)rem
+
+fade(time = .2s)
+  transition opacity time, transform time
+
+body
+  background paper
+  color ink
+  font 1rem/1.6 Georgia, serif
+
+for level in (1..4)
+  h{level}
+    size(5 - level)
+    margin-top (2 / level)em
+
+a
+  color accent
+  fade()
+  &:hover
+    color darken(accent, 15%)
+  &[href^="http"]:after
+    content " ↗"
+
+@media (max-width: 600px)
+  body
+    padding 0 1rem

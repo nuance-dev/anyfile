@@ -1,0 +1,47 @@
+[
+  {
+    "file": "penguin.af",
+    "url": "https://media.githubusercontent.com/media/jimmckeeth/Linux4Delphi/d9e427bc83b0f6d41801d7d7ee384f38541e0e45/images/Linux4Delphi-Logo.af",
+    "license": "MIT"
+  },
+  {
+    "file": "passthrough.afpub",
+    "url": "https://media.githubusercontent.com/media/Magnetar-aec/Affinity_AEC/0d18181e8b251985ead90c09a5c84ec64867ba70/201%20Sessions%201_9/201-%20New%20Features/Publisher/201_New%20Features_PDF_PassThrough.afpub",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "phone-screens.afdesign",
+    "url": "https://media.githubusercontent.com/media/cupcakearmy/cryptgeon/f6ea6376e18a91ac1b72aa44fcaeea34a207ee70/design/Screens.afdesign",
+    "license": "MIT"
+  },
+  {
+    "file": "rhino.afphoto",
+    "url": "https://media.githubusercontent.com/media/mcneel/Rhino.Testing/aef6b0a27907190e021246e07dff264e7197e77d/art/icon.afphoto",
+    "license": "MIT"
+  },
+  {
+    "file": "graduation.afphoto",
+    "url": "https://media.githubusercontent.com/media/solunian/graphics/ba55c5f499e4c2ca122e4f505dafc862f5bab43d/misc/grad.afphoto",
+    "license": "CC-BY-SA-4.0"
+  },
+  {
+    "file": "presentation.indd",
+    "url": "https://media.githubusercontent.com/media/carlosbaraza/web-assembly-logo-presentation/4c950f928981a8954d32af0210b5f479a9199e9b/src/presentation.indd",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "board.indd",
+    "url": "https://media.githubusercontent.com/media/dwbzen/careers/da80a75fc48b75fdce15ba9d0f88dbeb3c5f667a/docs/Hi-Tech_Edition_layout_v1.indd",
+    "license": "MIT"
+  },
+  {
+    "file": "rulebook.idml",
+    "url": "https://media.githubusercontent.com/media/OWASP/www-project-dungeons-and-daemons/7544b38f2ddc0491833d8c3d2279b65f61d399cc/static/downloads/deepleak/DeepLeak-rulebook.idml",
+    "license": "CC-BY-SA-4.0"
+  },
+  {
+    "file": "leaflet.idml",
+    "url": "https://media.githubusercontent.com/media/OWASP/cornucopia/8212927c6e10cee0f0b2bd70511403c8a672f270/resources/originals/OWASP%20CORNUCOPIA%20Folded%20Leaflet%20v1.20-EN.idml",
+    "license": "CC-BY-SA-4.0"
+  }
+]

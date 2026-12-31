@@ -1,0 +1,25 @@
+;; Line types for the test
+*BORDER,Border __ __ . __ __ . __ __ .
+A,.5,-.25,.5,-.25,0,-.25
+*CENTER,Center ____ _ ____ _ ____ _ ____
+A,1.25,-.25,.25,-.25
+*DASHDOT,Dash dot __ . __ . __ . __ .
+A,.5,-.25,0,-.25
+*DASHED,Dashed __ __ __ __ __ __ __
+A,.5,-.25
+*DIVIDE,Divide ____ . . ____ . . ____
+A,.5,-.25,0,-.25,0,-.25
+*DOT,Dot . . . . . . . . . . . .
+A,0,-.25
+*HIDDEN,Hidden __ __ __ __ __ __ __
+A,.25,-.125
+*PHANTOM,Phantom ______  __  __  ______
+A,1.25,-.25,.25,-.25,.25,-.25
+*GAS,Gas line ----GAS----GAS----
+A,.5,-.2,["GAS",STANDARD,S=.1,U=0.0,X=-0.1,Y=-.05],-.25
+*WATER,Hot water ---- HW ---- HW ----
+A,.5,-.2,["HW",STANDARD,S=.1,U=0.0,X=-0.1,Y=-.05],-.2
+*FIBRE,Fibre in the ground
+A,1,-.2,["FO",STANDARD,S=.1,U=0.0,X=-0.1,Y=-.05],-.2,0,-.15
+*FENCE,Fence ----[]-----[]----
+A,.25,-.1,[BOX,symbols.shx,x=-.1,s=.1],-.1,1

@@ -1,0 +1,40 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+
+group = 'org.example'
+version = '1.4.0'
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.17.1'
+    implementation platform('org.slf4j:slf4j-bom:2.0.13')
+    runtimeOnly 'org.slf4j:slf4j-simple'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+}
+
+application {
+    mainClass = 'org.example.orrery.Main'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    testLogging { events 'passed', 'failed' }
+}
+
+tasks.register('planets', JavaExec) {
+    group = 'data'
+    description = 'Fetches the table of planets'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.example.orrery.Fetch'
+    outputs.file layout.buildDirectory.file('planets.json')
+}

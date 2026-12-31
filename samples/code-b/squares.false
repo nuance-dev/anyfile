@@ -1,0 +1,4 @@
+{ the squares of 1 to 10, one on each line }
+[$*]s:
+1i:
+[i;10>~][i;s;!.10, i;1+i:]#

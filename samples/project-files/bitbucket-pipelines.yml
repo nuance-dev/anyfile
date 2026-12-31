@@ -1,0 +1,28 @@
+image: node:22
+pipelines:
+  default:
+    - step:
+        name: Build
+        caches: [node]
+        script:
+          - npm ci
+          - npm run build
+    - parallel:
+        - step:
+            name: Unit tests
+            script:
+              - npm test
+        - step:
+            name: Style
+            script:
+              - npm run lint
+  branches:
+    main:
+      - step:
+          name: Publish
+          deployment: production
+          trigger: manual
+          script:
+            - pipe: atlassian/aws-s3-deploy:1.6.0
+              variables:
+                S3_BUCKET: tides

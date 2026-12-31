@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<SokobanLevels xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Title>Two rooms</Title>
+  <Description>Made for the test</Description>
+  <LevelCollection Copyright="Public domain" MaxWidth="13" MaxHeight="9">
+    <Level Id="Doorway" Width="13" Height="9">
+      <L>######  #####</L>
+      <L>#    ####   #</L>
+      <L># $$      . #</L>
+      <L># @  # #  . #</L>
+      <L>#  $ ####   #</L>
+      <L>##  ##  # . #</L>
+      <L> #   #  ##  #</L>
+      <L> #   #   #  #</L>
+      <L> #####   ####</L>
+    </Level>
+  </LevelCollection>
+</SokobanLevels>

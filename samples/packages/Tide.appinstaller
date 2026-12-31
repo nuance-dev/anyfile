@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AppInstaller xmlns="http://schemas.microsoft.com/appx/appinstaller/2018" Version="2.1.0.0" Uri="https://example.org/tide/Tide.appinstaller">
+  <MainBundle Name="HarbourWorks.Tide" Publisher="CN=Harbour Works" Version="2.1.0.0" Uri="https://example.org/tide/Tide_2.1.0.0.msixbundle"/>
+  <Dependencies>
+    <Package Name="Microsoft.VCLibs.140.00.UWPDesktop" Publisher="CN=Microsoft Corporation" Version="14.0.33728.0" ProcessorArchitecture="x64" Uri="https://example.org/tide/VCLibs.appx"/>
+  </Dependencies>
+  <UpdateSettings>
+    <OnLaunch HoursBetweenUpdateChecks="12"/>
+  </UpdateSettings>
+</AppInstaller>

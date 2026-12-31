@@ -1,0 +1,1904 @@
+format-version: 1.2
+data-version: releases/2026-12-15
+date: 15:12:2026 12:31
+subsetdef: go_groupings "Grouping classes used by GO"
+subsetdef: valid_with_biological_process "GO biological process terms should be used in the GO with/from field"
+subsetdef: valid_with_cellular_component "GO cellular component terms should be used in the GO with/from field"
+subsetdef: valid_with_chemical_entity "Chemical entity IDs should be used in the GO with/from field"
+subsetdef: valid_with_gene "Gene IDs should be used in the GO with/from field"
+subsetdef: valid_with_molecular_function "GO molecular function terms should be used in the GO with/from field"
+subsetdef: valid_with_protein "Protein IDs should be used in the GO with/from field"
+subsetdef: valid_with_protein_complex "Protein complex IDs should be used in the GO with/from field"
+subsetdef: valid_with_transcript "Transcript IDs should be used in the GO with/from field"
+default-namespace: eco
+idspace: dc http://purl.org/dc/elements/1.1/ 
+idspace: dcterms http://purl.org/dc/terms/ 
+idspace: oboInOwl http://www.geneontology.org/formats/oboInOwl# 
+remark: ECO (https://github.com/evidenceontology/evidenceontology) is released into the public domain under CC0 1.0 Universal (CC0 1.0). Anyone is free to copy, modify, or distribute the work, even for commercial purposes, without asking permission. Please see the Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/) for an easy-to-read description of CC0 1.0 or the full legal code (https://creativecommons.org/publicdomain/zero/1.0/legalcode) for more detailed information. To get a sense of why ECO is CC0 as opposed to licensed under CC-BY, please read this thoughtful discussion (https://github.com/OBOFoundry/OBOFoundry.github.io/issues/285) on the OBO Foundry GitHub site.
+ontology: eco
+property_value: dc:description "The Evidence & Conclusion Ontology (ECO) describes types of scientific evidence within the biological research domain that arise from laboratory experiments, computational methods, literature curation, or other means." xsd:string
+property_value: dc:title "Evidence & Conclusion Ontology (ECO)" xsd:string
+property_value: dcterms:license https://creativecommons.org/publicdomain/zero/1.0/
+
+[Term]
+id: ECO:0000000
+name: evidence
+def: "A type of information that is used to support an assertion." [ECO:MCC]
+synonym: "evidence code" RELATED []
+synonym: "evidence_code" RELATED []
+disjoint_from: ECO:0000217 ! assertion method
+
+[Term]
+id: ECO:0000001
+name: inference from background scientific knowledge
+def: "A type of curator inference where conclusions are drawn based on the background scientific knowledge of the curator." [ECO:SN]
+is_a: ECO:0000205 ! curator inference
+
+[Term]
+id: ECO:0000002
+name: direct assay evidence
+alt_id: ECO:0005006
+def: "A type of experimental evidence resulting from the direct measurement of some aspect of a biological feature." [ECO:SN]
+is_a: ECO:0000006 ! experimental evidence
+
+[Term]
+id: ECO:0000003
+name: reconstitution assay evidence
+def: "A type of direct assay evidence based on reconstructing a biological sample from its disassociated state to its original state." [ECO:KAV, PMID:26029343]
+is_a: ECO:0000002 ! direct assay evidence
+
+[Term]
+id: ECO:0000004
+name: cell fractionation evidence
+def: "A type of fractionation evidence where sub-cellular components are separated based on their physical properties such as density in a sucrose density gradient." [ECO:KIM, TAIR:TED]
+comment: If using this term for Gene Ontology annotation, it would be used most typically for annotations to the cellular component ontology.
+synonym: "cell fractionation" RELATED []
+is_a: ECO:0000100 ! fractionation evidence
+
+[Term]
+id: ECO:0000005
+name: enzymatic activity assay evidence
+alt_id: ECO:0005001
+def: "A type of protein assay evidence where the catalytic activity of an enzyme is determined." [url:http\://www.sciencedirect.com/science/article/pii/S2213020914000068]
+synonym: "enzyme assay evidence" EXACT []
+synonym: "enzyme assays" RELATED []
+xref: MI:0415 "enzymatic study"
+is_a: ECO:0000002 ! direct assay evidence
+
+[Term]
+id: ECO:0000006
+name: experimental evidence
+alt_id: ECO:0005023
+def: "A type of evidence that is the output of a scientific procedure performed to make a discovery, test a hypothesis, or demonstrate a known fact." [OED:experiment]
+subset: go_groupings
+is_a: ECO:0000000 ! evidence
+
+[Term]
+id: ECO:0000007
+name: immunofluorescence evidence
+def: "A type of protein detection assay evidence where a fluorescently labeled antibody is used to detect the presence or localization of a biomolecule within a cell." [ECO:MCC, TAIR:TED]
+synonym: "immunofluorescence" RELATED []
+is_a: ECO:0005517 ! protein detection assay evidence
+
+[Term]
+id: ECO:0000008
+name: expression pattern evidence
+def: "A type of experimental evidence that is based on characterization of gene expression." [ECO:MCC, GO:IEP]
+comment: Use this evidence type when the annotation is inferred from the timing or location of expression of a gene. It may be difficult to determine whether the expression pattern truly indicates that a gene plays a role in a given process.
+is_a: ECO:0000006 ! experimental evidence
+property_value: IAO:0000112 "The 10 previously identified GlnR-regulated genes were all confirmed to be under GlnR control during nitrogen stress (i.e. differential expression in the wild type compared to the DeltaglnR mutant), but in addition a total of 392 genes were significantly up-regulated and 291 significantly down regulated (Additional file 1: Table S1). This indicates that GlnR mediates (directly or indirectly) the expression of over 680 genes." xsd:string {xref="PMID:23642041"}
+
+[Term]
+id: ECO:0000009
+name: transcript expression evidence
+alt_id: ECO:0000048
+def: "A type of expression pattern evidence where abundance of a transcript is analyzed." [ECO:RCT]
+synonym: "transcript expression level evidence" EXACT []
+synonym: "transcriptomics evidence" EXACT []
+is_a: ECO:0000008 ! expression pattern evidence
+
+[Term]
+id: ECO:0000010
+name: protein expression evidence
+alt_id: ECO:0000046
+def: "A type of expression pattern evidence resulting from protein abundance quantification techniques." [NBK:22011, PMC:PMC4029002, url:http\://www.informatics.jax.org/glossary/gain-of-function, url:https\://www.thermofisher.com/us/en/home/life-science/protein-biology/protein-biology-learning-center/protein-biology-resource-library/pierce-protein-methods/overview-protein-expression-systems.html]
+synonym: "protein expression level evidence" EXACT []
+is_a: ECO:0000008 ! expression pattern evidence
+property_value: IAO:0000112 "In the BL21(DE3)(pJS429) cells, the levels of ClpP2s and VapC10 remained unchanged over a 2-hour period of translation arrest, but the VapB10 level showed to be decreased with a half-life (Figure 7C) similar to that observed in the strain BL21(DE3)(pJS883) (Figure 7B). These indicate that ClpXP2s could degrade VapB10 regardless of the presence or absence of VapC10." xsd:string {xref="PMID:24260461"}
+
+[Term]
+id: ECO:0000011
+name: genetic interaction evidence
+def: "A type of experimental phenotypic evidence resulting from the effect that a given gene has on another gene or genes, and the products." [ECO:RCT, PMID:11822023]
+xref: TAIR:TED
+is_a: ECO:0000059 ! experimental phenotypic evidence
+
+[Term]
+id: ECO:0000012
+name: functional complementation evidence
+def: "A type of genetic interaction evidence where a wild-type copy of the gene in question is inserted into a mutant cell to see if it restores the wild-type phenotype in the mutant background." [PMID:27403640]
+synonym: "functional complementation" RELATED []
+is_a: ECO:0000011 ! genetic interaction evidence
+property_value: IAO:0000112 "In addition, complementation of the ompR mutation in strain AR6 with plasmid pBR3 resulted in an increase in beta-galactosidase activity (1303 +- 80 Miller units), indicating that the His-tagged OmpR protein, expressed from the gene introduced in trans, was able to positively regulate flhDC expression." xsd:string {xref="PMID:20830609"}
+property_value: IAO:0000112 "Trans-complementation of fimR on pDL276 (pHR6) in strain DeltafimR harboring pfim(445 b)-cat restored wild-type pfim expression (Figure S1). Taken together, pfim is negatively regulated by FimR." xsd:string {xref="PMID:23823757"}
+
+[Term]
+id: ECO:0000013
+name: transgenic rescue experiment evidence
+def: "A type of functional complementation evidence resulting from the introduction of a transgene to prevent, or \"rescue\" an organism from a condition." [url:http\://www.mdpi.com/1420-3049/19/9/13932/pdf, url:http\://www.nature.com/gt/journal/v11/n15/full/3302282a.html]
+is_a: ECO:0000012 ! functional complementation evidence
+
+[Term]
+id: ECO:0000015
+name: mutant phenotype evidence
+def: "A type of experimental phenotypic evidence in which an observable phenotypic difference results from a change or mutation in DNA." [GO:IMP]
+comment: Note that mutations need not be negative.  Changes to DNA sequence (mutations) may be detrimental, have no impact, or be beneficial.
+comment: The allele that encodes the phenotype most common in a particular natural population is referred to as the wild type allele, while any other form of that allele is known as the mutant form.
+is_a: ECO:0000059 ! experimental phenotypic evidence
+property_value: IAO:0000112 "Indeed, the GroEL protein appears to be more abundant in the LM3 wild type strain compared to the LM3-2 mutant strain, suggesting the involvement of the CcpA protein in the positive regulation of its expression." xsd:string {xref="PMID:17129387"}
+
+[Term]
+id: ECO:0000016
+name: loss-of-function mutant phenotype evidence
+def: "A type of mutant phenotype evidence where a phenotype is associated with altered gene product which lacks the molecular function of the wild-type gene." [SO:0002054]
+is_a: ECO:0000015 ! mutant phenotype evidence
+
+[Term]
+id: ECO:0000017
+name: ectopic expression evidence
+def: "A type of experimental phenotypic evidence where a transgenic strain carrying the construct of a promoter cDNA fusion in which a gene of interest is driven by a defined promoter or enhancer is ectopically expressed in the defined pattern to characterize potential cellular properties and functions of a protein of interest." [PMID:10948520, PMID:19301619]
+synonym: "analysis of overexpression/ectopic expression phenotype" RELATED []
+is_a: ECO:0000059 ! experimental phenotypic evidence
+
+[Term]
+id: ECO:0000018
+name: anti-sense experiment evidence
+def: "A type of mutant phenotype evidence where a phenotype is observed while expressing an anti-sense version of a gene product in a wild-type (for that gene product) background." [ECO:SN]
+synonym: "anti-sense experiments" RELATED []
+is_a: ECO:0000015 ! mutant phenotype evidence
+
+[Term]
+id: ECO:0000019
+name: RNAi evidence
+def: "A type of mutant phenotype evidence where an RNA construct is introduced into a cell and the expression of the gene bearing its complementary sequence is suppressed." [ECO:MCC]
+synonym: "RNAi experiment" RELATED []
+is_a: ECO:0000015 ! mutant phenotype evidence
+
+[Term]
+id: ECO:0000020
+name: protein inhibition evidence
+def: "A type of direct assay evidence based on the inhibition of the molecular function of a protein." [ECO:MCC]
+synonym: "specific protein inhibition evidence" NARROW []
+is_a: ECO:0000002 ! direct assay evidence
+
+[Term]
+id: ECO:0000021
+name: physical interaction evidence
+alt_id: ECO:0005025
+def: "A type of experimental evidence that is based on characterization of an interaction between a gene product and another molecule." [ECO:SN]
+comment: Molecules interacted with might include protein, nucleic acid, ion, or complex.
+xref: MI:0045 "experimental interaction detection"
+is_a: ECO:0000002 ! direct assay evidence
+
+[Term]
+id: ECO:0000022
+name: co-purification evidence
+def: "A type of physical interaction evidence where a cellular component subunit is isolated as part of purification of its larger complex." [TAIR:TED]
+synonym: "co-purification" RELATED []
+xref: MI:0025 "copurification"
+is_a: ECO:0000021 ! physical interaction evidence
+
+[Term]
+id: ECO:0000023
+name: affinity evidence
+def: "A type of physical interaction evidence that depends on the strength of the interaction between two entities." [ECO:MCC, MI:0400]
+synonym: "ligand binding evidence" NARROW []
+xref: MI:0400 "affinity technology"
+is_a: ECO:0000021 ! physical interaction evidence
+
+[Term]
+id: ECO:0000024
+name: protein binding evidence
+def: "A type of affinity evidence resulting from the binding of a molecule to a protein or protein complex." [GO:0005515, url:https\://en.wikipedia.org/wiki/Mutation]
+is_a: ECO:0000023 ! affinity evidence
+
+[Term]
+id: ECO:0000025
+name: bait-prey hybrid interaction evidence
+def: "A type of protein binding evidence where proteins of interest (bait and prey) are covalently linked to incomplete fragments of a third protein (reporter) and expressed in vivo, at which time interaction between bait and prey proteins brings reporter fragments in close enough proximity to allow them to reform and become a functional reporter protein." [ECO:MCC, MI:0090]
+comment: Typically enzymes which confer resistance to antibiotics, such as Dihydrofolate reductase or Beta-lactamase, or proteins that give colorimetric or fluorescent signals are used. The Bait protein is generally the protein under study and the methods are readily adaptable to highthroughput mode.
+synonym: "bait-prey protein pull-down evidence" EXACT []
+xref: MI:0090 "protein complementation assay"
+is_a: ECO:0006351 ! bait-prey interaction evidence
+property_value: IAO:0000234 "DisProt:FedericaQuaglia" xsd:string
+
+[Term]
+id: ECO:0000027
+name: structural similarity evidence
+def: "A type of similarity evidence based on structural similarity of an annotated gene or gene product to another gene or group of genes." [ECO:MCC, TAIR:TED]
+comment: For GO annotation, in the case of a single gene, an accession for the related gene's sequence is entered in the evidence_with field.
+is_a: ECO:0000057 ! phenotypic similarity evidence
+property_value: IAO:0000112 "The secondary structure of VapC10 (Figure S2), predicted with the 3DJIGSAW prediction tool [36] and the DALI server [37], exhibited homology with several well studied VapC toxins, such as the first PIN domain structure for the protein PAE2754 from the archae bacterium Pyrobaculum aerophilum (30)." xsd:string {xref="PMID:24260461"}
+
+[Term]
+id: ECO:0000028
+name: motif similarity evidence
+def: "A type of match to sequence model evidence that is based on the presence of a recognized domain or motif in a gene product's (usually protein) primary sequence." [ECO:SN]
+synonym: "recognized domains" RELATED []
+is_a: ECO:0000202 ! match to sequence model evidence
+property_value: IAO:0000112 "A CRP box-like sequence was found in the promoter-proximate region of sycO-ypkA-yopJ [4], indicating the direct association of CRP with the sycO-ypkA-yopJ promoter region." xsd:string {xref="PMID:19703315"}
+property_value: IAO:0000112 "To identify further CopR target genes, the binding motif TGAAGATTTnnTGAAGATTT was used to search for similar sequences in the whole C. glutamicum genome using the ERGO (TM) bioinformatics suite (Integrated Genomics, Illinois, USA) allowing four mutations, no deletions and no insertions. 46 hits were found, but only in six cases the putative CopR binding site was located in intergenic regions up to 200 bp upstream of the start codon of the neighbouring gene (cg1336, cg2976, cg3187, cg3337, cg3357 and cg0414)." xsd:string {xref="PMID:21799779"}
+
+[Term]
+id: ECO:0000029
+name: match to InterPro member signature evidence
+def: "A type of match to sequence model evidence resulting from a positive match of a protein, or set of proteins to a predictive model (signature) in the InterPro database." [PMC:PMC2686546, url:http\://www.ncbi.nlm.nih.gov/mesh?term=Nucleic+Acid+Hybridization]
+is_a: ECO:0000202 ! match to sequence model evidence
+
+[Term]
+id: ECO:0000030
+name: BLAST evidence used in manual assertion
+def: "A type of BLAST evidence that is used in a manual assertion." [ECO:MCC]
+synonym: "curated BLAST analysis" RELATED []
+is_a: ECO:0000206 ! BLAST evidence
+is_a: ECO:0005560 {is_inferred="true"} ! pairwise sequence alignment evidence used in manual assertion
+intersection_of: ECO:0000206 ! BLAST evidence
+intersection_of: used_in ECO:0000218 ! manual assertion
+property_value: ECO:9000002 "ISA" xsd:string
+
+[Term]
+id: ECO:0000031
+name: protein BLAST evidence used in manual assertion
+def: "A type of protein BLAST evidence that is used in a manual assertion." [ECO:SN]
+synonym: "curated protein BLAST analysis" RELATED []
+is_a: ECO:0000030 {is_inferred="true"} ! BLAST evidence used in manual assertion
+is_a: ECO:0000208 ! protein BLAST evidence
+intersection_of: ECO:0000208 ! protein BLAST evidence
+intersection_of: used_in ECO:0000218 ! manual assertion
+property_value: ECO:9000002 "ISA" xsd:string
+
+[Term]
+id: ECO:0000032
+name: nucleotide BLAST evidence used in manual assertion
+def: "A type of nucleotide BLAST evidence that is used in a manual assertion." [ECO:SN]
+synonym: "curated nucleic acid BLAST analysis" RELATED []
+is_a: ECO:0000030 {is_inferred="true"} ! BLAST evidence used in manual assertion
+is_a: ECO:0000207 ! nucleotide BLAST evidence
+intersection_of: ECO:0000207 ! nucleotide BLAST evidence
+intersection_of: used_in ECO:0000218 ! manual assertion
+property_value: ECO:9000002 "ISA" xsd:string
+
+[Term]
+id: ECO:0000033
+name: author statement supported by traceable reference
+def: "A type of author statement in which the author makes a statement that is not supported by information in that particular publication, but rather can be traced to a reference cited by that publication." [ECO:RCT, GO:TAS]
+synonym: "traceable author statement" RELATED []
+is_a: ECO:0000204 ! author statement
+disjoint_from: ECO:0000034 ! author statement without traceable support
+
+[Term]
+id: ECO:0000034
+name: author statement without traceable support
+def: "A type of author statement that is not associated with results presented or a cited reference." [ECO:SN]
+synonym: "non-traceable author statement" RELATED []
+is_a: ECO:0000204 ! author statement
+
+[Term]
+id: ECO:0000035
+name: no evidence data found
+def: "A type of curator inference that results when research finds no evidence information in the scientific literature, at reference databases, or from other resources." [ECO:SN]
+comment: An assertion of "no evidence data found" carries the assumption that a more-or-less exhaustive search has been conducted.
+is_a: ECO:0000205 ! curator inference
+
+[Term]
+id: ECO:0000038
+name: transient rescue experiment evidence
+def: "A type of functional complementation evidence resulting from the introduction of nucleic acids, which are not permanently incorporated into the genome, to temporarily prevent, or \"rescue\" an organism from a condition." []
+is_a: ECO:0000012 ! functional complementation evidence
+
+[Term]
+id: ECO:0000040
+name: immunological assay evidence
+alt_id: ECO:0005018
+def: "A type of affinity evidence resulting from quantitation of the analyte which depends on the reaction of an antigen (analyte) and an antibody." [ERO:0001362, url:http\://www.ncbi.nlm.nih.gov/books/NBK21589/\,http\://cores.ucsf.edu/protein-assay.html]
+is_a: ECO:0000023 ! affinity evidence
+
+[Term]
+id: ECO:0000041
+name: similarity evidence
+def: "A type of evidence resulting from comparing likeness of distinct biological entities." [ECO:SN]
+synonym: "inferred from similarity" RELATED []
+synonym: "IS" EXACT []
+is_a: ECO:0000000 ! evidence
+
+[Term]
+id: ECO:0000042
+name: gain-of-function mutant phenotypic evidence
+def: "A type of mutant phenotype evidence resulting from an altered gene product which possesses a new molecular function or a new pattern of gene expression." [SO:0002053, url:http\://www.ncbi.nlm.nih.gov/pmc/articles/PMC3614608/]
+synonym: "gain-of-function mutant phenotype evidence" EXACT []
+is_a: ECO:0000015 ! mutant phenotype evidence
+
+[Term]
+id: ECO:0000044
+name: sequence similarity evidence
+def: "A type of similarity based on biomolecular sequence." [ECO:MCC, TAIR:TED]
+comment: A sequence similarity analysis may involve a gene or a gene product, and it could be based on similarity to a single other gene or to a group of other genes.
+is_a: ECO:0000041 ! similarity evidence
+is_a: ECO:0007672 ! computational evidence
+
+[Term]
+id: ECO:0000045
+name: spatial pattern of protein expression evidence
+def: "A type of protein expression evidence that accounts for the position of RNA translation to a protein product ranging in scale from differing tissues to regions of an anatomical structure." []
+is_a: ECO:0000010 ! protein expression evidence
+
+[Term]
+id: ECO:0000047
+name: spatial pattern of transcript expression evidence
+def: "A type of transcript expression evidence that accounts for the position of transcription ranging in scale from the position of genes on the chromosome to differing tissues to regions of an anatomical structure." []
+is_a: ECO:0000009 ! transcript expression evidence
+
+[Term]
+id: ECO:0000049
+name: reporter gene assay evidence
+def: "A type of expression pattern evidence that is based on the expression pattern of a reporter gene." [TAIR:TED]
+synonym: "expression of a reporter gene" RELATED []
+is_a: ECO:0000008 ! expression pattern evidence
+
+[Term]
+id: ECO:0000050
+name: voucher specimen phenotypic analysis evidence
+def: "A type of experimental phenotypic evidence based on an authors phenotypic description of a species (or higher-level group), which explicitly references an observation made of a voucher specimen (a specimen with a permanent museum catalog)." [TAIR:TED]
+synonym: "IVS" EXACT []
+synonym: "voucher specimen analysis evidence" EXACT []
+is_a: ECO:0000059 ! experimental phenotypic evidence
+
+[Term]
+id: ECO:0000051
+name: genetic similarity evidence
+def: "A type of similarity based on genotype without respect to expression." [ECO:MCC, PhenoScape:IGTS]
+comment: A genetic similarity analysis might consider genetic markers, polymorphisms, alleles, or other characteristics sometimes considered as part of the field of traditional genetics. Although an attempt has been made to treat as distinct the concepts of "genetic", "genotypic", "genomic", and "sequence", there is considerable overlap in usage throughout the field of biology.
+synonym: "IGTS" EXACT []
+synonym: "inferred from genetic similarity" RELATED []
+is_a: ECO:0000041 ! similarity evidence
+
+[Term]
+id: ECO:0000052
+name: suppressor/enhancer interaction phenotypic evidence
+def: "A type of genetic interaction evidence resulting from a second mutation that either suppresses or enhances the phenotype expressed from an original mutation." [url:http\://biorxiv.org/content/early/2015/10/03/021592, url:http\://www.wormbook.org/chapters/www\:geneticsuppression/geneticsuppression.html]
+synonym: "'traditional' genetic interactions (e.g. suppressors, synthetic lethals)" RELATED []
+synonym: "suppressor/enhancer interaction evidence" EXACT []
+xref: TAIR:TED
+is_a: ECO:0000011 ! genetic interaction evidence
+
+[Term]
+id: ECO:0000053
+name: automatically integrated combinatorial evidence used in automatic assertion
+alt_id: ECO:0000246
+def: "A type of automatically integrated combinatorial evidence that is used in an automatic assertion." [ECO:MCC, ECO:RCT]
+comment: Combinatorial analyses could include experimental or computational results. Examples include: (i) large-scale experiment such as a genome-wide two-hybrid or genome-wide synthetic interactions; (ii) integration of large-scale data sets of various types; and (iii) text-based-computation, e.g. text-mining. For simple sequence comparisons, one should use the sequence similarity analysis evidence type. For microarray results alone, expression pattern analysis is appropriate; whereas, large-scale computational analysis should be used when microarray results are combined with the results of other types of large-scale experiments.
+xref: TAIR:TED
+is_a: ECO:0000213 {is_inferred="true"} ! combinatorial evidence used in automatic assertion
+is_a: ECO:0007673 {is_inferred="true"} ! automatically integrated combinatorial evidence
+intersection_of: ECO:0007673 ! automatically integrated combinatorial evidence
+intersection_of: used_in ECO:0000203 ! automatic assertion
+property_value: ECO:9000002 "IEA" xsd:string
+
+[Term]
+id: ECO:0000054
+name: double mutant phenotypic evidence
+def: "A type of mutant phenotype evidence resulting from an experiment typically constructed to determine if two different genes have an observable genetic interaction (functional connection) as the result of a mutation occurring in the alleles of the two genes of interest." [ECO:RCT, PMID:18305163]
+synonym: "double mutant analysis" RELATED []
+synonym: "double mutant phenotype evidence" EXACT []
+is_a: ECO:0000015 ! mutant phenotype evidence
+property_value: IAO:0000112 "In the hns slyA double mutant, hlyE expression was twofold greater than in the parent, and slightly higher than the hns single mutant, suggesting that slyA has a small negative effect on hlyE expressionin the absence of H-NS." xsd:string {xref="PMID:17892462"}
+
+[Term]
+id: ECO:0000056
+name: epistatic interaction phenotypic evidence
+def: "A type of genetic interaction evidence resulting from the suppression of one allelic effect by an allele at another genetic locus." [PMID:18852697]
+comment: Epistasis' can be used in different contexts in different areas of genetics. It is sometimes used to mean 'genetic interaction', whereas other times it may be specific to mutations that block the effects of other mutations.
+synonym: "epistatic interaction evidence" EXACT []
+synonym: "epistatic interactions" RELATED []
+is_a: ECO:0000011 ! genetic interaction evidence
+
+[Term]
+id: ECO:0000057
+name: phenotypic similarity evidence
+def: "A type of similarity based on the expression of a genotype in an environment." [ECO:MCC, PhenoScape:IPTS]
+comment: Phenotype is defined as the outcome of the expression of a genotype in a given environment. A comparison might involve whole organisms or sub-parts of organisms.
+synonym: "inferred from phenotypic similarity" RELATED []
+synonym: "IPTS" EXACT []
+synonym: "phenotype similarity evidence" EXACT []
+is_a: ECO:0000041 ! similarity evidence
+
+[Term]
+id: ECO:0000058
+name: expression microarray evidence
+alt_id: ECO:0000356
+def: "A type of transcript expression evidence resulting from simultaneous profiling of the expression levels of thousands of genes in a single experiment allowing analysis of genes and their networks." [url:http\://www.illumina.com/techniques/microarrays/gene-expression-arrays.html, url:http\://www.ncbi.nlm.nih.gov/pmc/articles/PMC2435252/]
+synonym: "differential gene expression evidence from microarray experiment" NARROW []
+is_a: ECO:0000009 ! transcript expression evidence
+property_value: IAO:0000112 "S. lividans AdpA directly regulates at least the six AdpA-dependent genes listed above and identified by microarrays and qRT-PCR analysis." xsd:string {xref="PMID:24694298"}
+property_value: IAO:0000112 "To identify the regulon of the response regulator CopR, the transcriptome of the DeltacopRS deletion mutant was compared to that of the wild type using DNA microarrays. For cells grown in standard CGXII medium (1.25 microM CuSO4), no significant gene expression differences were observed, indicating that the CopRS two-component system is not active under this condition (data not shown)." xsd:string {xref="PMID:21799779"}
+
+[Term]
+id: ECO:0000059
+name: experimental phenotypic evidence
+alt_id: ECO:0000014
+alt_id: ECO:0005017
+def: "A type of experimental evidence that is based on an observable characteristic trait, which is the result of the expression of an organisms genotype in an environment." [ECO:SN]
+comment: Observable characteristic traits can be morphology, development, behavior, biochemical or physiological properties, etc.
+synonym: "inferred from phenotype" RELATED []
+is_a: ECO:0000006 ! experimental evidence
+
+[Term]
+id: ECO:0000060
+name: positional similarity evidence
+def: "A type of phenotypic similarity evidence based on the similarity of stucture locations or arrangements." [TAIR:TED]
+synonym: "IPS" EXACT []
+is_a: ECO:0000057 ! phenotypic similarity evidence
+
+[Term]
+id: ECO:0000061
+name: quantitative trait analysis evidence
+def: "A type of phenotypic evidence that is based on a gene product that is associated with a quantitative trait locus, but has not been cloned." [TAIR:TED]
+synonym: "QTL analysis evidence" EXACT []
+synonym: "quantitative trait analysis" RELATED []
+is_a: ECO:0000059 ! experimental phenotypic evidence
+
+[Term]
+id: ECO:0000062
+name: cRNA to DNA expression microarray evidence
+def: "A type of expression microarray evidence where expression level is quantified by sample biotin-labeled cRNA (transcribed from an unknown RNA sample) hybridized to DNA oligonuclotides immoblized on a solid surface." [url:https\://link.springer.com/chapter/10.1007/978-94-017-9716-0_30]
+synonym: "genomic microarray evidence" EXACT []
+is_a: ECO:0000058 ! expression microarray evidence
+
+[Term]
+id: ECO:0000063
+name: compositional similarity evidence
+def: "A type of phenotypic similarity evidence based on the similarity of the histological makeup of structures." [TAIR:TED]
+synonym: "ICS" EXACT []
+is_a: ECO:0000057 ! phenotypic similarity evidence
+
+[Term]
+id: ECO:0000064
+name: functional complementation in heterologous system evidence
+def: "A type of functional complementation evidence that is based on the insertion of a wild-type copy of a gene into a heterologous organism, with the mutation occurring in a homologous gene." [TAIR:TED]
+synonym: "functional complementation in heterologous system" RELATED []
+is_a: ECO:0000012 ! functional complementation evidence
+
+[Term]
+id: ECO:0000066
+name: yeast one-hybrid evidence
+def: "A type of bait-prey hybrid interaction evidence that is based on a protein-DNA complementation assay where a single promoter acts as bait and is screened against a library of prey transcription factors." [ECO:MCC, MI:0432, TAIR:TED]
+comment: The assay involves screening a library of candidate proteins for the ability bind to a target, cis-regulatory element or any other short, DNA binding sequence placed 5' to a yeast reporter gene (TAIR:TED).
+synonym: "yeast one-hybrid assay" RELATED []
+xref: MI:0432 "one hybrid"
+is_a: ECO:0000025 ! bait-prey hybrid interaction evidence
+
+[Term]
+id: ECO:0000067
+name: developmental similarity evidence
+def: "A type of phenotypic similarity evidence based on the similarity of embryological or post-embryonic orgin of structures." [TAIR:TED]
+synonym: "IDS" EXACT []
+is_a: ECO:0000057 ! phenotypic similarity evidence
+
+[Term]
+id: ECO:0000068
+name: yeast 2-hybrid evidence
+def: "A type of bait-prey hybrid interaction evidence that is based on detection of protein-protein interaction by activation of a yeast reporter gene after a bait protein fused to a DNA-binding domain (which has been transfected into a yeast cell) is used to screen a cDNA library of clones fused to an activation domain." [PMID:12734586]
+synonym: "yeast two-hybrid assay" RELATED []
+is_a: ECO:0000025 ! bait-prey hybrid interaction evidence
+
+[Term]
+id: ECO:0000069
+name: differential methylation hybridization evidence
+alt_id: ECO:0000065
+def: "A type of in vitro methylation assay evidence where methylation-sensitive restriction enzymes are utilized to compare differential methylation between two samples by first shearing DNA, followed by end-blunting, ligation of linkers, methylation sensitive restriction, PCR using linker primers, dye labeling and relative quantification of methylated DNA fragments by two-colored array hybridization to a CpG island microarray for visual assessment." [PMID:18987809]
+comment: Color is indicative of methylation status - be it hypo- (pseudo-green), hyper- (pseudo-red), or equal methylation (pseudo-yellow).
+synonym: "CpG island microarray evidence" EXACT []
+is_a: ECO:0001065 ! in vitro methylation assay evidence
+
+[Term]
+id: ECO:0000070
+name: co-immunoprecipitation evidence
+def: "A type of immunoprecipitation evidence that involves precipitating two or more proteins via binding to an antibody specific to a single protein, followed by protein identification." [ECO:MCC]
+comment: If performing GO annotation, the interacting protein is referenced in the evidence_with column.
+synonym: "co-immunoprecipitation" RELATED []
+xref: MI:0019 "coimmunoprecipitation"
+is_a: ECO:0000085 ! immunoprecipitation evidence
+
+[Term]
+id: ECO:0000071
+name: morphological similarity evidence
+def: "A type of phenotypic similarity evidence based on the similarity of shape, structure, or configuration in structures." [TAIR:TED]
+synonym: "IMS" EXACT []
+is_a: ECO:0000057 ! phenotypic similarity evidence
+
+[Term]
+id: ECO:0000074
+name: split-ubiquitin functional complementation evidence
+def: "A type of protein fragment functional complementation evidence that is based on detection of protein-protein interaction between a bait and prey protein by in vivo reconstitution of split-ubiquitin (when bait and prey interact) and release of a reporter protein." [PMID:15064465]
+comment: The bait protein is fused to the C-terminal ubiquitin (Cub) domain followed by a reporter protein, and the prey protein is fused to a mutated N terminal ubiquitin (NubG) domain. If bait and prey interact, their interaction brings the NubG and Cub domains close enough to reconstitute.TAIR:TED
+synonym: "split-ubiquitin assay" RELATED []
+xref: MI:0112 "ubiquitin reconstruction"
+is_a: ECO:0006256 ! protein fragment functional complementation evidence
+
+[Term]
+id: ECO:0000075
+name: gene expression similarity evidence
+def: "A type of phenotypic similarity evidence that is based on the categorization of genes by the similarity of expression profiles." [PMID:19958477]
+synonym: "IGES" EXACT []
+is_a: ECO:0000057 ! phenotypic similarity evidence
+
+[Term]
+id: ECO:0000076
+name: far-Western blotting evidence
+def: "A type of physical interaction evidence that is based on detection of protein-protein interactions by separation of target proteins by SDS-PAGE which are blotted to a membrane, followed by denaturation and renaturation, probing with purified bait proteins, and detection of the target-bait complexes." [PMID:18079728]
+comment: The interacting protein is referenced in the evidence_with column.
+synonym: "far-Western analysis" RELATED []
+xref: MI:0047
+is_a: ECO:0000021 ! physical interaction evidence
+
+[Term]
+id: ECO:0000077
+name: methylation-specific polymerase chain reaction evidence
+def: "A type of in vitro methylation assay evidence resulting from initial modification of DNA by sodium bisulfite, converting all unmethylated cytosines to uracil, and subsequent amplification with primers specific for methylated versus unmethylated DNA." [PMC:PMC38513, PMID:8790415]
+comment: The product is the amplification of existing sequences - i.e. more DNA that can be further processed e.g. sequenced, DNA fingerprinting.
+synonym: "methylation-specific PCR evidence" EXACT []
+synonym: "MS-PCR" EXACT []
+synonym: "MSP" EXACT []
+is_a: ECO:0001065 ! in vitro methylation assay evidence
+
+[Term]
+id: ECO:0000078
+name: southern hybridization evidence
+def: "A type of DNA detection assay evidence that is based on detection of a specific DNA sequence by hybridization of labeled probes to any immobilized DNA fragment with sequence similarity." [PMID:18432697]
+comment: The DNA fragments are prepared through gel electrophoresis then transferred to a filter membrane.
+synonym: "Southern blot" EXACT []
+synonym: "Southern blotting" RELATED []
+is_a: ECO:0005519 ! DNA detection assay evidence
+
+[Term]
+id: ECO:0000079
+name: affinity chromatography evidence
+def: "A type of affinity evidence that results from separation of biochemical mixtures by selective binding of a compound to an immobilized compound on a polymeric matrix, subsequent removal of unattached components, and then displacement of the bound compound." [ECO:MCC, TAIR:TED]
+comment: "Used when an annotation is made based on affinity chromatography, which is a selective separation technique by which a compound (e.g., an antibody) is immobilized on a polymeric matrix and used to bind selectively other compounds. Following removal of the unattached components, the bound compound is displaced by changing the concentration of protons, salts, or cofactors in the eluent" (from original definition by TAIR:TED). Types of highly specific interaction might include those of antigen and antibody, enzyme and substrate, or receptor and ligand.
+synonym: "affinity chromatography" RELATED []
+xref: MI:0004 "affinity chromatography technology"
+is_a: ECO:0000023 ! affinity evidence
+
+[Term]
+id: ECO:0000080
+name: phylogenetic evidence
+def: "A type of similarity that indicates common ancestry." [ECO:MCC, PhenoScape:IP]
+synonym: "IP" EXACT [PhenoScape:IP]
+is_a: ECO:0000041 ! similarity evidence
+property_value: IAO:0000112 "Comparative phylogenomics along with MLST (multilocus sequence typing) and whole genome sequecing has shown that ribotype 078 lineage is different than other C. difficile lineages [22]." xsd:string {xref="PMID:24713082"}
+
+[Term]
+id: ECO:0000081
+name: targeting sequence prediction evidence
+def: "A type of motif similarity evidence that is based on detection of a targeting sequence in the primary sequence of a protein through computational prediction and/or a manual examination of the sequence." [ECO:RCT, TAIR:TED]
+synonym: "targeting sequence prediction" RELATED []
+is_a: ECO:0000028 ! motif similarity evidence
+
+[Term]
+id: ECO:0000083
+name: transmembrane domain prediction evidence
+def: "A type of motif similarity evidence that is based on detection of one, or more, transmembrane domains in the primary sequence of a protein through computational prediction and/or a manual examination of the sequence." [ECO:RCT, TAIR:TED]
+synonym: "transmembrane domain prediction" RELATED []
+is_a: ECO:0000028 ! motif similarity evidence
+
+[Term]
+id: ECO:0000084
+name: gene neighbors evidence
+def: "A type of genomic context evidence in which a gene product's identity is supported on the basis of the identity of neighboring genes." [ECO:MCC, GOC:MG]
+comment: Genomic cluster analyses include synteny and operon structure.
+synonym: "ICL" RELATED []
+synonym: "inferred from genome cluster" EXACT []
+is_a: ECO:0000177 ! genomic context evidence
+created_by: mgiglio
+creation_date: 2009-03-20T11:55:18Z
+
+[Term]
+id: ECO:0000085
+name: immunoprecipitation evidence
+def: "A type of protein binding evidence where an antibody specific for a target protein is used to precipitate the target protein along with any other molecules (e.g. protein, nucleic acid) that are bound to the target protein." [ECO:MCC, ECO:SW, TAIR:TED]
+comment: Transcription factors isolated in this way can be incubated with a radiolabeled probe to demonstrate binding.
+synonym: "immunoprecipitation" RELATED []
+is_a: ECO:0000024 ! protein binding evidence
+property_value: IAO:0000234 "CollecTF" xsd:string
+
+[Term]
+id: ECO:0000086
+name: amplification of intermethylated sites evidence
+def: "A type of in vitro methylation assay evidence resulting from a genome-wide estimate of DNA methylation by differential enzymatic digestion of genomic DNA with methylation-sensitive and methylation-insensitive isoschizomers, followed by restrained PCR amplification of sequences methylated at both ends and resolving the PCR products in a denaturing polyacrylamide-sequencing gel to generate fingerprints that consist of multiple anonymous bands that represent the DNA methylome of the cell." [PMID:18987810, url:https\://www.ncbi.nlm.nih.gov/probe/docs/techpcr/]
+comment: The bands can be individually isolated and characterized which leads to the identification of hypo- and hypermethylation events.
+synonym: "AIMS" EXACT []
+is_a: ECO:0001065 ! in vitro methylation assay evidence
+
+[Term]
+id: ECO:0000087
+name: immunolocalization evidence
+def: "A type of microscopy evidence where antibodies are used to detect the location of molecules or other structures within cells or tissues." [ECO:MCC, ECO:SN]
+synonym: "immunolocalization" RELATED []
+is_a: ECO:0001098 ! microscopy evidence
+is_a: ECO:0005593 ! immunodetection assay evidence
+
+[Term]
+id: ECO:0000088
+name: biological system reconstruction evidence
+def: "A type of curator inference that is based on a combination of experimental evidences or existing models of that system in a related species used for the reconstruction of a biological system." [ECO:MCC, GOC:mg]
+comment: The biological system in question might be a multi-step process or pathway or a physical complex comprising several components. The components in the experimental evidence can come from the same species or a mix of species. The experimental evidences may be only partial or weak.
+synonym: "inferred from system reconstruction" RELATED []
+synonym: "ISR" RELATED []
+is_a: ECO:0000205 ! curator inference
+created_by: mgiglio
+creation_date: 2009-03-20T12:00:17Z
+
+[Term]
+id: ECO:0000089
+name: restriction landmark genomic scanning evidence
+alt_id: ECO:0001125
+def: "A type of DNA detection assay evidence resulting from the use of restriction enzymes for direct end-labeling of DNA (creating landmarks), followed by high-resolution two-dimensional electrophoresis to visualize the landmarks." [PMID:8388788]
+synonym: "restriction landmark genome scanning evidence" EXACT []
+synonym: "RLGS evidence" EXACT []
+is_a: ECO:0005519 ! DNA detection assay evidence
+property_value: IAO:0000234 "SIB:PG" xsd:string
+
+[Term]
+id: ECO:0000090
+name: immunogold labelling evidence
+def: "A type of immunolocalization evidence where the antibodies are labeled with colloidal gold particles whose location is then detected via microscopy." [ECO:MCC]
+synonym: "immunogold labelling" RELATED []
+is_a: ECO:0000087 ! immunolocalization evidence
+
+[Term]
+id: ECO:0000092
+name: epitope-tagged protein immunolocalization evidence
+def: "A type of immunolocalization evidence in which recombinant proteins fused with epitopes are recognized by antibodies." [TAIR:TED]
+synonym: "immunolocalization of epitope-tagged protein" RELATED []
+is_a: ECO:0000087 ! immunolocalization evidence
+
+[Term]
+id: ECO:0000093
+name: array-based sequence capture evidence
+def: "A type of DNA detection assay evidence evidence where gene sequence or variation is determined or detected by fluorescently-labeled DNA fragments hybridized to sequence-specific oligonucleotides immobilized on an array." [PMID:21049075]
+synonym: "DNA microarray" BROAD []
+synonym: "oligonucleotide microarray evidence" BROAD []
+synonym: "single nucleotide polymorphism array evidence" NARROW []
+synonym: "SNP array evidence" NARROW []
+is_a: ECO:0005519 ! DNA detection assay evidence
+
+[Term]
+id: ECO:0000095
+name: cell growth regulation assay evidence
+def: "A type of cell growth assay evidence that measures one or more aspects of cell growth over a specified time period to indicate an induced or repressed regulatory effect." [ECO:SW, PomBase:MAH]
+comment: Cell growth aspects can include growth rate and extent of growth. A cell growth curve acts as a natural reporter.
+synonym: "growth curve analysis" RELATED []
+is_a: ECO:0001563 ! cell growth assay evidence
+created_by: mchibucos
+creation_date: 2014-10-15T00:58:50Z
+
+[Term]
+id: ECO:0000096
+name: electrophoretic mobility shift assay evidence
+def: "A type of affinity evidence based on an electrophoretic mobility shift of macromolecules, where proteins, nucleic acids, or both, are combined and the resulting mixtures are electrophoresed under native conditions through polyacrylamide or agarose gel to detect interactions/complexes between proteins and/or nucleic acid." [ECO:KIM, ECO:SW, PMID:17703195, TAIR:TED]
+comment: EMSA is often used for assessing TF-binding with fluorophore labelling. Protein-nucleic acid complexes generally migrate at a slower rate than the corresponding non-bonded nucleic acid.
+synonym: "electrophoretic mobility shift assay" RELATED []
+synonym: "EMSA: electrophoretic mobility shift assay" EXACT []
+synonym: "Gel retardation assay" RELATED [PMID:17703195]
+xref: MI:0413 "electrophoretic mobility shift assay"
+is_a: ECO:0000021 ! physical interaction evidence
+property_value: IAO:0000112 "Each of the promoter-proximal regions of qrr2 - 4 was subjected to EMSA with the purified His-OpaR protein (Fig. 6b). The results showed that His-OpaR was able to bind to each of the three DNA fragments tested in a dose-dependent manner in vitro." xsd:string {xref="PMID:22506036"}
+property_value: IAO:0000234 "CollecTF" xsd:string
+
+[Term]
+id: ECO:0000097
+name: cDNA to DNA expression microarray evidence
+alt_id: ECO:0001041
+alt_id: ECO:0005524
+def: "A type of expression microarray evidence where expression level is quantified by fluroescently-labeled cDNA (reverse transcribed from an unknown RNA sample) hybridized to DNA immobilized on a solid surface." [ECO:RCT]
+synonym: "DNA microarray" RELATED []
+synonym: "RNA microarray" RELATED []
+is_a: ECO:0000058 ! expression microarray evidence
+property_value: IAO:0000234 "CollecTF" xsd:string
+
+[Term]
+id: ECO:0000100
+name: fractionation evidence
+def: "A type of direct assay evidence resulting from the separation of various cell components while preserving their individual functions." [NBK:26936, url:https\://www.ncbi.nlm.nih.gov/books/NBK26936/]
+is_a: ECO:0000002 ! direct assay evidence
+
+[Term]
+id: ECO:0000101
+name: Affymetrix GeneChip evidence
+def: "A type of cRNA to DNA expression microarray evidence resulting from the use of a proprietary Affymetrix GeneChip System for analyzing complex genetic information." [ERO:0001265]
+synonym: "Affymetrix array experiment evidence" EXACT []
+is_a: ECO:0000062 ! cRNA to DNA expression microarray evidence
+
+[Term]
+id: ECO:0000102
+name: co-fractionation evidence
+def: "A type of fractionation evidence resulting from a protein fractionated with other compounds, factors, or macromolecules." [TAIR:TED]
+synonym: "co-fractionation" RELATED []
+is_a: ECO:0000100 ! fractionation evidence
+
+[Term]
+id: ECO:0000104
+name: DNA to cDNA expression microarray evidence
+def: "A type of expression microarray evidence where expression levels are quantified by hybridization of fluorescently-labeled DNA to cDNA (reverse transcribed from an unknown RNA sample) immobilized on a solid surface." [ECO:RCT, PMID:15329382]
+comment: REM is a 'reverse-format' microarray, where the unknown sample is immoblized to a surface and known DNA is hybridized to that. {xref="PMID:15329382"}
+synonym: "microarray RNA expression level evidence" EXACT []
+synonym: "REM evidence" EXACT []
+synonym: "RNA expression microarray evidence" EXACT []
+synonym: "transcript levels (e.g. microarray data)" RELATED []
+is_a: ECO:0000058 ! expression microarray evidence
+
+[Term]
+id: ECO:0000105
+name: Nimblegen array evidence
+def: "A type of cDNA to DNA expression microarray evidence resulting from the use of a proprietary NimbleGen array to measure expression levels." [PMID:15607417, url:https\://roche-biochem.jp/pdf/products/microarray/user_guide/SeqCap/SeqCap_UserGuide_Delivery_ver3.0.pdf]
+is_a: ECO:0000097 ! cDNA to DNA expression microarray evidence
+
+[Term]
+id: ECO:0000106
+name: northern blot evidence
+def: "A type of transcript expression evidence based on electrophoresis and probing to determine levels of RNA expression using a complementary hybridization probe on the separated RNA samples." [ECO:SW, TAIR:TED]
+synonym: "northern assay evidence" EXACT []
+synonym: "RNA blot evidence" EXACT []
+synonym: "transcript levels (e.g. Northerns)" RELATED []
+is_a: ECO:0000009 ! transcript expression evidence
+property_value: IAO:0000112 "Northern blot analysis indicated that there was one major band of 1.5-kb (which was used for the stability determination) and two other minor bands of approximately 3.0- and 6.0-kb, which constituted less than 5% of the total signal (Fig. 1C), suggesting that other genes may be cotranscribed along with SMU.1882." xsd:string {xref="PMID:21124877"}
+property_value: IAO:0000234 "CollecTF" xsd:string
+
+[Term]
+id: ECO:0000109
+name: reverse transcription polymerase chain reaction evidence
+alt_id: ECO:0000108
+def: "A type of RNA detection assay evidence where an RNA transcript is reverse transcribed into cDNA and amplified to qualitatively detect gene expression." [ECO:SW, PMID:11013345, PMID:12901609]
+comment: The starting product for PCR, and therefore amplification volume, is directly correlated to the transcription rate.
+synonym: "reverse transcription polymerase chain reaction transcription evidence" BROAD []
+synonym: "RT-PCR" EXACT []
+synonym: "transcript levels (e.g. RT-PCR)" RELATED []
+is_a: ECO:0005518 ! RNA detection assay evidence
+property_value: IAO:0000112 "Taken together, the results of the RT-PCR analyses and the reporter fusion assays indicate that expression of SMU.1882 is up regulated in the presence of CovR." xsd:string {xref="PMID:21124877"}
+property_value: IAO:0000112 "The RT-PCR assay indicated that the sycO, ypkA and yopJ genes (designated as pCD12, pCD13 and pCD14 in Y. pestis 91001 [19], respectively) were transcribed as a single primary RNA (Fig. 1), and thereby these three genes constituted a single operon in Y. pestis Microtus strain 201." xsd:string {xref="PMID:19703315"}
+property_value: IAO:0000112 "Using reverse transcription-PCR, we found that primers designed to span the intergenic regions between zur and the znuC homolog, as well as znuC and znuB homolog each generated a PCR product (Figure 2A). This indicated that these genes were transcribed on the same mRNA." xsd:string {xref="PMID:24086521"}
+property_value: IAO:0000234 "CollecTF" xsd:string
+
+[Term]
+id: ECO:0000110
+name: RNA protection assay evidence
+def: "A type of nuclease protection assay evidence where mRNA is hybridized with radiolabeled RNA probes after which RNAse is added to digest the unbound, nonresistant single-stranded overhang regions, later the remaining probe target hybrids are purified and resolved on denaturing polyacrylamide gel, and quantified by autoradiography." [ECO:SW, PMID:23457339, TAIR:TED]
+synonym: "ribonuclease protection assay" EXACT []
+synonym: "RNA protection assay" RELATED []
+synonym: "RNAse protection assay" RELATED []
+synonym: "RPA" NARROW []
+is_a: ECO:0001106 ! nuclease protection assay evidence
+property_value: IAO:0000112 "fur RPAs were performed on RNA isolated from each strain, and an increase in fur expression was seen for G27, 26695, and the Fur swap strain under iron-depletion shock conditions while little to no increase was seen under iron-limited growth conditions (Fig. 4D and data not shown). This data shows that Fur autoregulation is consistent in each strain and further supports the notion that the AA difference in Fur is not responsible for the difference in sodB regulation between G27 and 26695." xsd:string {xref="PMID:19399190"}
+property_value: IAO:0000234 "CollecTF" xsd:string
+
+[Term]
+id: ECO:0000112
+name: qualitative western immunoblotting evidence
+alt_id: ECO:0005602
+def: "A type of protein expression evidence where proteins are separated using gel electrophoresis, blotted onto a membrane, and probed with an antibody that can be detected via light or radioactive emission." [ECO:SW, PMID:23050259, TAIR:TED]
+comment: Western blot is used for protein detection and analysis. A mixed protein sample is separated through polyacrylamide gel electrophoresis then transferred to a membrane, such as polyvinylidene fluoride (PVDF), and labeled with protein-specific antibodies.
+synonym: "protein expression level evidence based on western blot" EXACT []
+synonym: "protein immunoblot" RELATED []
+synonym: "protein levels (e.g. Western blots)" RELATED []
+synonym: "Western blot expression analysis" RELATED []
+is_a: ECO:0000010 ! protein expression evidence
+is_a: ECO:0000333 ! sodium dodecyl sulfate polyacrylamide gel electrophoresis evidence
+is_a: ECO:0005593 ! immunodetection assay evidence
+property_value: IAO:0000112 "When we determined the proteolysis role of Lons in VapBC10 proteins by Western blot analysis using the strains BL21(DE3)(pJS882) and BL21(DE3)(pJS427), the levels of VapB10 and VapC10 remained stable over the course of translation inhibition (Figure 7D and E). Thus, Lon could not degrade VapBC10 proteins, consistent with our drop growth evidence (Figure 6B)." xsd:string {xref="PMID:24260461"}
+property_value: IAO:0000234 "CollecTF" xsd:string
+
+[Term]
+id: ECO:0000114
+name: expression library screen evidence
+def: "A type of protein expression evidence where a protein of interest is isolated on the basis of its hybridization to an antibody raised to a homologous protein." [ECO:MCC, TAIR:TED]
+synonym: "expression library screening" RELATED []
+is_a: ECO:0000010 ! protein expression evidence
+
+[Term]
+id: ECO:0000116
+name: differential hybridization evidence
+def: "A type of nucleic acid hybridization evidence in which preferential or exclusive expression of genes in one cell type or tissue is compared to another cell type or tissue when mRNA from each sample is reverse transcribed, labeled, and hybridized to a cDNA library to compare hybridization patterns." [PMID:14668817]
+comment: Differential hybridization identifies differentially expressed cloned genes. Two different mRNA-derived probes are used to demonstrate RNA expression under a specific condition.
+synonym: "differential hybridization" RELATED []
+is_a: ECO:0000009 ! transcript expression evidence
+
+[Term]
+id: ECO:0000118
+name: subtractive hybridization evidence
+def: "A type of nucleic acid hybridization evidence in which preferential or exclusive expression of genes in one cell type or tissue are compared to another cell type or tissue when denatured ds-cDNA from the two samples are hybridized, and the common sequences are 'subtracted'." [PMID:11298187]
+comment: Subtractive hybridization is used for isolation and identification of transcripts involving the removal of any sequences present in the control from the test probe to detect only transcripts present in the sample. The method is PCR-based for the comparison of two cDNA libraries.
+synonym: "subtractive hybridization" RELATED []
+is_a: ECO:0000009 ! transcript expression evidence
+
+[Term]
+id: ECO:0000120
+name: over expression analysis evidence
+def: "A type of experimental phenotypic evidence in which a gene and/or gene product is investigated in a transgenic organism that has been engineered to overexpress that gene product." [PMID:22419077]
+synonym: "analysis of overexpression/ectopic expression phenotype" RELATED []
+is_a: ECO:0005027 ! genetic transformation evidence
+property_value: IAO:0000112 "In contrast, when RpoQ was overexpressed in either the wild type or the DeltalitR mutant, both were essentially nonmotile (Fig. 7), suggesting that quorum signaling regulates motility, at least in part, through an RpoQ mechanism downstream of LitR." xsd:string {xref="PMID:22233679"}
+
+[Term]
+id: ECO:0000122
+name: protein localization evidence
+def: "A type of localization evidence where sub-cellular localization of a protein is determined." [GO:0008104, url:http\://journals.plos.org/plosone/article?id=10.1371/journal.pone.0019937]
+is_a: ECO:0001533 ! localization evidence
+
+[Term]
+id: ECO:0000124
+name: fusion protein localization evidence
+def: "A type of protein localization evidence resulting from the fusion of a protein of interest to a labeling protein which has enzymatic activity or fluorescence properties." [MI:0240]
+is_a: ECO:0000122 ! protein localization evidence
+
+[Term]
+id: ECO:0000126
+name: green fluorescent protein fusion protein localization evidence
+def: "A type of fusion protein localization evidence resulting from the labeling of a protein of interest with green fluorescent protein (GFP) from the jellyfish Aequorea victoria." [PMID:9759496]
+synonym: "GFP fusion protein localization evidence" EXACT []
+synonym: "localization of GFP/YFP fusion protein" RELATED []
+is_a: ECO:0000124 ! fusion protein localization evidence
+
+[Term]
+id: ECO:0000128
+name: yellow fluorescent protein fusion protein localization evidence
+def: "A type of fusion protein localization evidence resulting from the labeling of a protein of interest with yellow fluorescent protein (YFP), which was created by mutating green fluorescent protein (GFP) of the Aequorea victoria." [MI:0368, url:http\://www.jbc.org/content/276/31/29188.long]
+synonym: "localization of GFP/YFP fusion protein" RELATED []
+synonym: "YFP fusion protein localization evidence" EXACT []
+is_a: ECO:0000124 ! fusion protein localization evidence
+
+[Term]
+id: ECO:0000130
+name: beta-glucuronidase fusion protein localization evidence
+def: "A type of fusion protein localization evidence resulting from the targeted insertion of the beta-glucuronidase (GUS) coding gene as a reporter gene for the localization of a particular gene product." [ECO:RCT]
+synonym: "GUS fusion protein localization evidence" EXACT []
+synonym: "GUS staining evidence" NARROW []
+synonym: "localization of GUS fusion protein" RELATED []
+is_a: ECO:0000124 ! fusion protein localization evidence
+
+[Term]
+id: ECO:0000132
+name: beta-galactosidase fusion protein localization evidence
+def: "A type of fusion protein localization evidence resulting from the targeted insertion of the beta-galactosidase coding gene (lacZ) into a specific gene to create a beta-galactosidase-tagged fusion protein." [PMID:23681629]
+synonym: "LacZ fusion protein localization evidence" EXACT []
+is_a: ECO:0000124 ! fusion protein localization evidence
+
+[Term]
+id: ECO:0000134
+name: transport assay evidence
+def: "A type of direct assay evidence resulting from the activity assessment of transport proteins." [PMID:18401524]
+synonym: "transport assay" RELATED []
+is_a: ECO:0000002 ! direct assay evidence
+
+[Term]
+id: ECO:0000136
+name: nucleic acid binding evidence
+def: "A type of affinity evidence resulting from the binding of a molecule to a nucleic acid." [GO:0003676]
+is_a: ECO:0000023 ! affinity evidence
+
+[Term]
+id: ECO:0000138
+name: ribohomopolymer binding assay evidence
+def: "A type of nucleic acid binding evidence resulting from an enzyme displaying binding activity to specific ribohomopolymer." [PMC:PMC102612]
+synonym: "ribohomopolymer binding assay" RELATED []
+is_a: ECO:0000136 ! nucleic acid binding evidence
+
+[Term]
+id: ECO:0000140
+name: thin layer chromatography evidence
+def: "A type of chromatography evidence that uses a thin layer of adsorbent (such as silica gel, alumina, or cellulose) on a flat, inert substrate." [ECO:MCC]
+synonym: "thin layer chromatography" RELATED []
+synonym: "TLC evidence" EXACT []
+is_a: ECO:0000325 ! chromatography evidence
+
+[Term]
+id: ECO:0000142
+name: protein:ion binding evidence
+def: "A type of protein binding evidence resulting from a metal ion binding to a protein at a specific binding site." [PMID:2377604]
+is_a: ECO:0000024 ! protein binding evidence
+
+[Term]
+id: ECO:0000144
+name: Southwestern blot evidence
+def: "A type of nucleic acid binding evidence in which DNA-protein binding is detected using labeled DNA as probes, hybridized to electrophoretically separated proteins." [ECO:RCT, TAIR:TED]
+synonym: "Southwestern analysis" RELATED []
+is_a: ECO:0000136 ! nucleic acid binding evidence
+
+[Term]
+id: ECO:0000146
+name: Northwestern blot evidence
+def: "A type of nucleic acid binding evidence in which RNA-protein binding is detected using labeled RNA as probes, hybridized to electrophoretically separated proteins." [ECO:RCT, TAIR:TED]
+synonym: "Northwestern analysis" RELATED []
+is_a: ECO:0000136 ! nucleic acid binding evidence
+
+[Term]
+id: ECO:0000150
+name: in vitro transcription reconstitution assay evidence
+def: "A type of reconstitution assay evidence resulting from the use of reconstituted polymerase transcription systems to investigate RNA synthesis." [PMID:9237163]
+synonym: "in vitro reconstitution assay with recombinant protein" RELATED []
+is_a: ECO:0000003 ! reconstitution assay evidence
+property_value: IAO:0000112 "As shown in Fig. 5, addition of reconstituted RNA polymerase holoenzyme, but not the core enzyme, generated expected size bands of 193-nt and 158-nt when P1882 and Pami, respectively, were used as template (lanes 2 and 7). However, the addition of CovR did not lead to any observable increase in transcription from P1882." xsd:string {xref="PMID:21124877"}
+
+[Term]
+id: ECO:0000152
+name: in vitro recombinant protein transcription reconstitution assay evidence
+def: "A type of in vitro transcription reconstitution assay evidence resulting from the use of recombinant proteins in preparation of a fully-defined transcription system." [PMID:9237165]
+synonym: "in vitro reconstitution assay with recombinant protein" RELATED []
+is_a: ECO:0000150 ! in vitro transcription reconstitution assay evidence
+
+[Term]
+id: ECO:0000154
+name: heterologous protein expression evidence
+def: "A type of protein expression evidence where a gene from one cell is inserted into a cell that does not typically contain that gene and heterologous protein expression is assessed." [ECO:KAV]
+synonym: "protein expression in heterologous system" RELATED []
+is_a: ECO:0000010 ! protein expression evidence
+
+[Term]
+id: ECO:0000156
+name: protein separation evidence
+def: "A type of fractionation evidence resulting from the isolation of a single type of protein from a complex mixture." [ERO:0000526]
+is_a: ECO:0000100 ! fractionation evidence
+
+[Term]
+id: ECO:0000158
+name: protein separation followed by direct sequencing evidence
+def: "A type of protein separation evidence that is followed by direct protein sequencing whereby a protein's amino acid sequence is determined experimentally by Edman degradation or by mass spectrometry." []
+synonym: "protein separation and direct sequencing" RELATED []
+is_a: ECO:0000156 ! protein separation evidence
+
+[Term]
+id: ECO:0000160
+name: protein separation followed by fragment identification evidence
+def: "A type of protein separation evidence which then utilizes the screening and identification of small-molecules that bind to proteins." [https://pubs.acs.org/doi/10.1021/bi3005126, https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5632530/]
+synonym: "protein separation and fragment identification" RELATED []
+is_a: ECO:0000156 ! protein separation evidence
+
+[Term]
+id: ECO:0000162
+name: heterologous system uptake evidence
+def: "A type of transport assay evidence in which the uptake mechanism of a transporter is investigated in a cell that does not normally express that protein." [doi:10.1146/annurev.pp.46.060195.002223, ECO:RCT]
+comment: The transporter is a recombinant protein.
+synonym: "uptake assay in heterologous system" RELATED []
+is_a: ECO:0000134 ! transport assay evidence
+
+[Term]
+id: ECO:0000164
+name: electrophysiology assay evidence
+def: "A type of direct assay evidence where electrical properties of cells or tissues are studied." [ECO:KAV]
+comment: The scale of electrophysiology assays can range from small, e.g. a single ion channel, to large, e.g. an entire organ such as a heart.
+is_a: ECO:0000002 ! direct assay evidence
+
+[Term]
+id: ECO:0000166
+name: two-electrode voltage clamp recording evidence
+def: "A type of voltage clamp recording evidence which involves using two electrodes inserted into a large cell (often a xenopus oocyte) where one electrode is used to measure the internal potential (voltage) of the cell and the other electrode is used to clamp the current." [ECO:SN, PMID:23529422]
+synonym: "two-electrode voltage clamp technique" RELATED []
+is_a: ECO:0005576 ! voltage clamp recording evidence
+
+[Term]
+id: ECO:0000168
+name: transcription assay evidence
+def: "A type of direct assay evidence resulting from the detection and quantification of transcribed RNA." [MeSH:D014158, url:https\://bmcmolbiol.biomedcentral.com/articles/10.1186/1471-2199-15-7]
+is_a: ECO:0000002 ! direct assay evidence
+
+[Term]
+id: ECO:0000170
+name: transcriptional activation assay evidence
+def: "A type of transcription assay evidence in which sequence-specific binding proteins that increase transcription of a specific target gene or genes are identified, quantified, and/or analyzed." [url:http\://smcg.ccg.unam.mx/enp-unam/05-TranscripYRegulacion/transcription.pdf]
+synonym: "transcriptional activation assay" RELATED []
+is_a: ECO:0000168 ! transcription assay evidence
+
+[Term]
+id: ECO:0000172
+name: biochemical trait analysis evidence
+def: "A type of experimental phenotypic evidence in which the biochemical aspect of a mutation is analyzed." [ECO:RCT]
+comment: For example, the accumulation of a biosynthetic intermediate.
+synonym: "analysis of biochemical trait" RELATED []
+is_a: ECO:0000059 ! experimental phenotypic evidence
+
+[Term]
+id: ECO:0000174
+name: mutant physiological response evidence
+def: "A type of mutant phenotype evidence in which the physiological response of a mutant when presented with an external stimulus is determined." [ECO:RCT]
+comment: Examples include: abnormal growth of the root in response to gravity, delay in flowering in response to varying light conditions.
+synonym: "analysis of physiological response" RELATED []
+is_a: ECO:0000015 ! mutant phenotype evidence
+
+[Term]
+id: ECO:0000176
+name: mutant visible phenotype evidence
+def: "A type of mutant phenotype evidence in which traits arising from a mutation are visually examined." [ECO:RCT]
+synonym: "analysis of visible trait" RELATED []
+is_a: ECO:0000015 ! mutant phenotype evidence
+
+[Term]
+id: ECO:0000177
+name: genomic context evidence
+def: "A type of similarity evidence in which the location of the gene within the genome provides insight into the gene's function or evolutionary insight." [PMID:10958625, PMID:21609955]
+comment: This type of evidence might include identity of neighboring genes, operon structure, synteny, phylogenetic analysis, or other whole-genome analysis.
+is_a: ECO:0000041 ! similarity evidence
+
+[Term]
+id: ECO:0000178
+name: in vivo assay evidence
+def: "A type of direct assay evidence resulting from a sample of microorganisms or living tissue grown in a medium." [ECO:RCT, url:https\://www.cancer.gov/publications/dictionaries/cancer-terms?cdrid=46352]
+is_a: ECO:0000002 ! direct assay evidence
+
+[Term]
+id: ECO:0000179
+name: animal model system study evidence
+def: "A type of experimental evidence arising from the investigation of an animal model system." [ECO:MCC]
+is_a: ECO:0000006 ! experimental evidence
+
+[Term]
+id: ECO:0000180
+name: clinical study evidence
+def: "A type of experimental evidence arising from a controlled investigation that uses human subjects." [ECO:MCC]
+is_a: ECO:0000006 ! experimental evidence
+
+[Term]
+id: ECO:0000181
+name: in vitro assay evidence
+alt_id: ECO:0005013
+def: "A type of direct assay evidence resulting from a process performed outside the living organism, where the components of an organism have been isolated from their usual biological context, to permit a more detailed or more convenient analysis in an artificial setting." [ECO:RCT, url:https\://www.cancer.gov/publications/dictionaries/cancer-terms?cdrid=45733]
+is_a: ECO:0000002 ! direct assay evidence
+
+[Term]
+id: ECO:0000183
+name: cell-free assay evidence
+def: "A type of direct assay evidence resulting from studies in which cytoplasmic and/or nuclear cellular components from resting, nonstimulated cells, are isolated by ultracentrifugation to provide molecular machinery that can be used in reactions in the absence of many of the other cellular components for the purpose of in vitro protein synthesis, transcription, DNA replication, etc." [PMID:18453125]
+synonym: "in vitro assay" BROAD []
+is_a: ECO:0000002 ! direct assay evidence
+
+[Term]
+id: ECO:0000184
+name: enzyme inhibition evidence
+def: "A type of protein inhibition evidence and enzymatic acitivty evidence where the protein under study is an enzyme." [ECO:MCC]
+is_a: ECO:0000005 ! enzymatic activity assay evidence
+is_a: ECO:0000020 ! protein inhibition evidence
+
+[Term]
+id: ECO:0000200
+name: sequence alignment evidence
+alt_id: ECO:00000057
+def: "A type of sequence similarity evidence in which an annotation is made based on a manually-reviewed or published sequence alignment" [url:http\://www.geneontology.org/GO.evidence.shtml]
+comment: Such alignments may be pairwise alignments or multiple alignments.
+is_a: ECO:0000044 ! sequence similarity evidence
+created_by: mchibucos
+creation_date: 2010-03-18T12:21:31Z
+
+[Term]
+id: ECO:0000201
+name: sequence orthology evidence
+alt_id: ECO:00000060
+def: "A type of sequence similarity evidence in which orthology is established by multiple criteria, including amino acid and/or nucleotide sequence comparisons and one or more of the following: phylogenetic analysis, coincident expression, conserved map location, functional complementation, immunological cross-reaction, similarity in subcellular localization, subunit structure, substrate specificity, and response to specific inhibitors." [url:http\://www.geneontology.org/GO.evidence.shtml]
+comment: Orthology is a relationship between genes in different species indicating that the genes derive from a common ancestor.
+synonym: "ortholog evidence" RELATED []
+is_a: ECO:0000044 ! sequence similarity evidence
+created_by: mchibucos
+creation_date: 2010-03-18T12:30:06Z
+
+[Term]
+id: ECO:0000202
+name: match to sequence model evidence
+alt_id: ECO:00000063
+def: "A type of sequence similarity evidence in which the function of a gene product is predicted based on a sequence-based statistical model." [ECO:MCC] {comment="url:http://www.geneontology.org/GO.evidence.shtml"}
+comment: Used when evidence from any kind of statistical model of a sequence or group of sequences is used to make a prediction about the function of a protein or RNA. Examples of relevant evidence are: Hidden Markov Models, PROSITE motifs, and tools such as tRNASCAN.
+is_a: ECO:0000044 ! sequence similarity evidence
+property_value: IAO:0000112 "A putative rho-independent terminator sequence (GCCTGACTACATAGATGTCAGGC) was identified at position 402-bp downstream of SMU.1882 by TransTerm (transterm.dev.java.net) program." xsd:string {xref="PMID:21124877"}
+created_by: mchibucos
+creation_date: 2010-03-18T12:32:30Z
+
+[Term]
+id: ECO:0000203
+name: automatic assertion
+alt_id: ECO:00000067
+def: "An assertion method that does not involve human review." [ECO:MCC]
+comment: An automatic assertion is based on computationally generated information that is not reviewed by a person prior to making the assertion. For example, one common type of automatic assertion involves creating an association of evidence with an entity based on commonness of attributes of that entity and another entity for which an assertion already exists. The commonness is determined algorithmically.
+is_a: ECO:0000217 ! assertion method
+disjoint_from: ECO:0000218 ! manual assertion
+created_by: mchibucos
+creation_date: 2010-03-18T12:36:04Z
+
+[Term]
+id: ECO:0000204
+name: author statement
+alt_id: ECO:0007010
+def: "A type of documented statement evidence that is based on an assertion by the author of a paper, which is read by a curator." [ECO:MCC]
+is_a: ECO:0006151 ! documented statement evidence
+union_of: ECO:0000033 ! author statement supported by traceable reference
+union_of: ECO:0000034 ! author statement without traceable support
+created_by: mchibucos
+creation_date: 2010-06-21T11:17:21Z
+
+[Term]
+id: ECO:0000205
+name: curator inference
+def: "A type of inferential evidence that is based on a conclusion drawn by a curator." [ECO:MCC]
+is_a: ECO:0000361 ! inferential evidence
+created_by: mchibucos
+creation_date: 2010-08-18T05:55:12Z
+
+[Term]
+id: ECO:0000206
+name: BLAST evidence
+def: "A type of pairwise sequence alignment evidence obtained with basic local alignment search tool (BLAST)." [ECO:MCC]
+is_a: ECO:0005554 ! pairwise sequence alignment evidence
+created_by: mchibucos
+creation_date: 2010-08-06T04:48:24Z
+
+[Term]
+id: ECO:0000207
+name: nucleotide BLAST evidence
+def: "A type of BLAST evidence in which nucleotide sequences are aligned." [ECO:MCC]
+is_a: ECO:0000206 ! BLAST evidence
+created_by: mchibucos
+creation_date: 2010-08-06T04:49:58Z
+
+[Term]
+id: ECO:0000208
+name: protein BLAST evidence
+def: "A type of BLAST evidence in which amino acid or translated nucleotide sequences are aligned." [ECO:MCC]
+is_a: ECO:0000206 ! BLAST evidence
+property_value: IAO:0000112 "Blast search of S. meliloti genome for homologues of X. campestris Ohr protein revealed two paralogues, SMa2389 and SMc00040, showing 52 and 57% identity respectively with Ohr of X. campestris." xsd:string {xref="PMID:21569462"}
+created_by: mchibucos
+creation_date: 2010-08-06T04:50:45Z
+
+[Term]
+id: ECO:0000209
+name: BLAST evidence used in automatic assertion
+def: "A type of BLAST evidence that is used in an automatic assertion." [ECO:MCC]
+is_a: ECO:0000206 ! BLAST evidence
+is_a: ECO:0005561 {is_inferred="true"} ! pairwise sequence alignment evidence used in automatic assertion
+intersection_of: ECO:0000206 ! BLAST evidence
+intersection_of: used_in ECO:0000203 ! automatic assertion
+property_value: ECO:9000002 "IEA" xsd:string
+created_by: mchibucos
+creation_date: 2010-08-06T04:55:21Z
+
+[Term]
+id: ECO:0000210
+name: nucleotide BLAST evidence used in automatic assertion
+def: "A type of nucleotide BLAST evidence that is used in an automatic assertion." [ECO:RCT]
+is_a: ECO:0000207 ! nucleotide BLAST evidence
+is_a: ECO:0000209 {is_inferred="true"} ! BLAST evidence used in automatic assertion
+intersection_of: ECO:0000207 ! nucleotide BLAST evidence
+intersection_of: used_in ECO:0000203 ! automatic assertion
+property_value: ECO:9000002 "IEA" xsd:string
+created_by: mchibucos
+creation_date: 2010-08-06T05:09:51Z
+
+[Term]
+id: ECO:0000211
+name: protein BLAST evidence used in automatic assertion
+def: "A type of protein BLAST evidence that is used in an automatic assertion." [ECO:RCT]
+is_a: ECO:0000208 ! protein BLAST evidence
+is_a: ECO:0000209 {is_inferred="true"} ! BLAST evidence used in automatic assertion
+intersection_of: ECO:0000208 ! protein BLAST evidence
+intersection_of: used_in ECO:0000203 ! automatic assertion
+property_value: ECO:9000002 "IEA" xsd:string
+created_by: mchibucos
+creation_date: 2010-08-06T05:11:04Z
+
+[Term]
+id: ECO:0000212
+name: combinatorial evidence
+alt_id: ECO:0000036
+alt_id: ECO:0000043
+def: "A type of evidence in which at least two distinct types of evidence have been integrated." [ECO:MCC, ECO:RCT]
+comment: A key aspect of this type of evidence is that two or more pieces of information are combined to generate an emergent type of evidence not possible with the constituent pieces of evidence alone. A combinatorial analysis typically involves incorporation of different types of evidence.
+synonym: "inferred from in-silico analysis" RELATED []
+is_a: ECO:0000000 ! evidence
+intersection_of: ECO:0000000 ! evidence
+intersection_of: BFO:0000051 ECO:0000000 ! evidence
+created_by: mchibucos
+creation_date: 2010-08-06T05:24:57Z
+
+[Term]
+id: ECO:0000213
+name: combinatorial evidence used in automatic assertion
+def: "A type of combinatorial analysis that is used in an automatic assertion." [ECO:MCC]
+comment: Combinatorial analyses could include experimental or computational results. Examples include: (i) large-scale experiment such as a genome-wide two-hybrid or genome-wide synthetic interactions; (ii) integration of large-scale data sets of various types; and (iii) text-based-computation, e.g. text-mining. For simple sequence comparisons, one should use the sequence similarity analysis evidence type. For microarray results alone, expression pattern analysis is appropriate; whereas, large-scale computational analysis should be used when microarray results are combined with the results of other types of large-scale experiments.
+synonym: "inferred from in-silico analysis" RELATED []
+is_a: ECO:0000212 ! combinatorial evidence
+is_a: ECO:0000501 {is_inferred="true"} ! evidence used in automatic assertion
+intersection_of: ECO:0000212 ! combinatorial evidence
+intersection_of: used_in ECO:0000203 ! automatic assertion
+property_value: ECO:9000002 "IEA" xsd:string
+created_by: mchibucos
+creation_date: 2010-08-06T05:28:33Z
+
+[Term]
+id: ECO:0000214
+name: biological aspect of descendant evidence
+def: "A type of phylogenetic evidence whereby an aspect of an ancestral gene is inferred through the characterization of an aspect of a descendant gene." [ECO:MCC]
+comment: This type of evidence can be used in support of both positive and "not" GO annotations. It should be used to annotate ancestral genes but not extant ones.
+is_a: ECO:0000080 ! phylogenetic evidence
+created_by: mchibucos
+creation_date: 2010-10-05T11:16:50Z
+
+[Term]
+id: ECO:0000215
+name: rapid divergence from ancestral sequence evidence
+def: "A type of phylogenetic evidence characterized by long phylogenetic tree branch lengths following a duplication event." [ECO:MCC]
+comment: Long branch lengths indicate that descendant sequences may have acquired different or additional functions than the ancestral sequence.
+is_a: ECO:0000080 ! phylogenetic evidence
+created_by: mchibucos
+creation_date: 2010-10-05T03:41:34Z
+
+[Term]
+id: ECO:0000216
+name: phylogenetic determination of loss of key residues evidence
+def: "A type of phylogenetic evidence characterized by the absence of key sequence residues." [ECO:MCC]
+comment: The loss of certain residues important for function can indicate that a sequence lacks a particular function.
+is_a: ECO:0000080 ! phylogenetic evidence
+created_by: mchibucos
+creation_date: 2010-10-05T03:43:17Z
+
+[Term]
+id: ECO:0000217
+name: assertion method
+def: "A means by which a statement is made about an entity." [ECO:MCC]
+union_of: ECO:0000203 ! automatic assertion
+union_of: ECO:0000218 ! manual assertion
+created_by: mchibucos
+creation_date: 2010-11-12T04:17:37Z
+
+[Term]
+id: ECO:0000218
+name: manual assertion
+def: "An assertion method that involves human review." [ECO:MCC]
+comment: A manual assertion could be based on evidence that is generated by and interpreted by a human or it could involve human review of computationally generated information.
+is_a: ECO:0000217 ! assertion method
+created_by: mchibucos
+creation_date: 2010-11-12T04:20:02Z
+
+[Term]
+id: ECO:0000219
+name: nucleotide sequencing assay evidence
+def: "A type of sequencing assay that determines the sequence of a biopolymer comprised of nucleotides." [ECO:MCC]
+synonym: "DNA sequencing" RELATED [OBI:0000626]
+is_a: ECO:0000220 ! sequencing assay evidence
+created_by: mchibucos
+creation_date: 2010-11-15T12:22:40Z
+
+[Term]
+id: ECO:0000220
+name: sequencing assay evidence
+def: "A type of experimental evidence where the order of molecules that constitute a biopolymer is determined." [ECO:MCC, OBI:0600047]
+is_a: ECO:0000006 ! experimental evidence
+created_by: mchibucos
+creation_date: 2010-11-15T01:44:45Z
+
+[Term]
+id: ECO:0000221
+name: high throughput nucleotide sequencing assay evidence
+def: "A type of nucleotide sequencing assay evidence in which a sequence is derived from a parallelized sequencing technique." [ECO:MCC]
+comment: Typically thousands to millions of reads are produced in parallel.
+synonym: "next generation sequencing evidence" RELATED []
+is_a: ECO:0000219 ! nucleotide sequencing assay evidence
+created_by: mchibucos
+creation_date: 2010-11-15T02:19:34Z
+
+[Term]
+id: ECO:0000222
+name: Illumina sequencing evidence
+def: "A type of high throughput nucleotide sequencing evidence in which sequence is determined through hybridization of adaptor-ligated DNA to a glass slide on which each fragment is simultaneously clonally amplified, followed by progressive rounds of base incorporation with fluorescently-tagged nucleotides, washing, imaging, and cleavage." [OBI:0000724, PMID:26000844]
+comment: In Illumina sequencing technology, adapters are ligated onto the ends of randomly fragmented DNA. After single-stranded fragments are bound to the inside surface of a flow cell channel, they undergo in-place bridge PCR amplification. To begin the sequencing cycle, labeled reversible terminators, primers and DNA polymerase are added, followed by laser excitation of the fluorescent label and high resolution scanning. After non-incorporated nucleotides are washed away and the dye is chemically removed, the next cycle repeats with four labeled reversible terminators, primers and DNA polymerase, again followed by imaging.
+synonym: "Solexa sequencing result" RELATED [OBI:0000724]
+is_a: ECO:0000221 ! high throughput nucleotide sequencing assay evidence
+created_by: mchibucos
+creation_date: 2010-11-15T02:38:03Z
+
+[Term]
+id: ECO:0000223
+name: 454 pyrosequencing evidence
+def: "A type of high throughput nucleotide sequencing evidence in which the sequence for a ssDNA is determined by addition of primers and then nucleotides, one base pair at a time (which generate a specific fluorescence), to the target strand." [EFO:0005016]
+comment: 454 pyrosequencing technology amplifies individual DNA fragments inside water droplets within an oil solution (emulsion PCR). Within each droplet, a single DNA template is attached to a single primer-coated bead. Each bead is subsequently captured in a picolitre well within the sequencing machine. A luciferase-based readout system is used to identify individual nucleotides added to the nascent DNA.\n\nThe target strand is usually prepared by fragmentation, adaptor ligation, and amplification by emulsion PCR.
+synonym: "pyrosequencing" BROAD [OBI:0000730]
+is_a: ECO:0000221 ! high throughput nucleotide sequencing assay evidence
+created_by: mchibucos
+creation_date: 2010-11-15T03:50:14Z
+
+[Term]
+id: ECO:0000224
+name: SOLiD sequencing evidence
+def: "A type of high throughput nucleotide sequencing evidence in which sequence is determined through rounds of ligation-based sequencing with fluorescently-labeled Di-base probes and cleavage, after which the template is reset, with a primer offset by one base, for subsequent rounds of ligation." [OBI:0000706]
+comment: SOLiD sequencing technology is based on sequencing by ligation. After library preparation, emulsion PCR and bead enrichment are performed, including 3' modification of templates on selected beads to allow covalent bonding to a slide. 3' modified beads are attached to a glass slide and primers are added. Four fluorescently labeled di-base probes are added and multiple cycles of ligation, detection and cleavage are performed. The number of cycles determines read length. After a number of ligation cycles, the extension product is removed and another round of ligation cycles is performed with a new primer complimentary to the n-1 position of the template. Five rounds of primer reset are performed for each sequence tag.\n\nSamples are prepared by fragmentation of a sample library, adaptor ligation, emulsion PCR, and attachment of resultant beads to glass slides.
+is_a: ECO:0000221 ! high throughput nucleotide sequencing assay evidence
+created_by: mchibucos
+creation_date: 2010-11-15T04:17:41Z
+
+[Term]
+id: ECO:0000225
+name: chain termination sequencing evidence
+def: "A type of nucleotide sequencing assay in which DNA sequence is determined by addition of a primed DNA template to a reaction mixture, followed by addition of DNA polymerase, deoxynucleosidetriphosphates (dNTPs - one of which may be radiolabeled), and one of four di-deoxynucleotidetriphosphates (ddNTPs), after which DNA elongation is terminated and the DNA is separated by size and imaged." [OBI:0000695]
+comment: Chain termination sequencing, also called Sanger sequencing after its developer, uses dideoxynucleotide triphosphates (ddNTPs) as DNA chain terminators. Single-stranded DNA template, DNA primer, DNA polymerase, fluorescently or radioactively labeled nucleotides, and one of four ddNTPs are added together in each of four separate sequencing reactions. The synthesized and labeled DNA fragments from each of the four reactions are denatured, separated by size by gel electrophoresis, and visualized by autoradiography or UV light.\n\nThe ddNTPs lack an OH group so the next dNTP cannot be attached, causing chain termination.
+synonym: "dye terminator sequencing" EXACT []
+synonym: "Sanger sequencing" EXACT []
+is_a: ECO:0000219 ! nucleotide sequencing assay evidence
+created_by: mchibucos
+creation_date: 2010-11-15T04:46:31Z
+
+[Term]
+id: ECO:0000226
+name: chromatin immunoprecipitation evidence
+def: "A type of immunoprecipitation evidence that is used to identify a protein binding site on a genomic DNA sequence." [ECO:MCC]
+comment: Chromatin immunoprecipitation (ChIP) is used to investigate protein-DNA interactions in vivo. DNA and proteins are chemically cross-linked in vivo to form chromatin complexes, followed by cell lysis and DNA shearing. Fragmented DNA-protein complexes are selectively enriched for a protein of interest using a specific antibody (immunoprecipitation). Protein digestion and DNA purification are performed prior to DNA detection via molecular cloning and sequencing, polymerase chain reaction (PCR), microarray analysis (ChIP-on-chip), or direct high-throughput sequencing (ChIP-seq).
+synonym: "ChIP evidence" EXACT []
+xref: MI:0402 "chromatin immunoprecipitation assay"
+is_a: ECO:0000085 ! immunoprecipitation evidence
+created_by: mchibucos
+creation_date: 2010-11-16T01:29:08Z
+
+[Term]
+id: ECO:0000227
+name: chromatin immunoprecipitation-PCR evidence
+def: "A type of chromatin immunoprecipitation evidence that uses polymerase chain reaction (PCR) where specific primers are used on the pulled-down DNA for DNA detection." [ECO:MCC, ECO:SW, PMID:18388953]
+comment: ChIP-PCR is often used to validate ChIP-chip results and less frequently,ChIP-Seq results.
+synonym: "ChIP-PCR evidence" EXACT []
+is_a: ECO:0000226 ! chromatin immunoprecipitation evidence
+property_value: IAO:0000234 "CollecTF" xsd:string
+created_by: mchibucos
+creation_date: 2010-11-16T05:02:00Z
+
+[Term]
+id: ECO:0000228
+name: chromatin immunoprecipitation-qPCR evidence
+def: "A type of chromatin immunoprecipitation evidence in which protein-DNA interactions are investigated at known genomic binding sites through a process of ChIP, DNA purification, and finally quantitative polymerase chain reaction (qPCR) for DNA detection." [url:https\://www.diagenode.com/applications/chip-qpcr]
+synonym: "ChIP-qPCR evidence" EXACT []
+is_a: ECO:0000226 ! chromatin immunoprecipitation evidence
+property_value: IAO:0000112 "To confirm the in vivo binding of FimR to pfim, and to determine the impact of Mn2+ and Fe2+ on the binding activity of FimR, chromatin immunoprecipitation (ChIP) assay-quantitative real time PCR (qPCR) with anti-FimR antibody was employed as detailed in the materials and methods. The strongest binding of FimR to pfim was detected in cells grown in the presence of 50 microM MnCl2 and 50 microM FeSO4 (Figure 5, lane IV), whereas minimal amounts of MnCl2 (0.01 microM) and FeSO4 (0.1 microM) led to the weakest binding (Figure 5, lane I)." xsd:string {xref="PMID:23823757"}
+created_by: mchibucos
+creation_date: 2010-11-16T05:26:47Z
+
+[Term]
+id: ECO:0000229
+name: chromatin immunoprecipitation-seq evidence
+def: "A type of chromatin immunoprecipitation evidence that uses high-throughput sequencing where immunoprecipitated DNA fragments are funnelled into a massively parallel sequencer to produce multiple short reads for locating binding sites of DNA-associated proteins." [ECO:MCC, ECO:SW, OBI:0000716, PMID:22955991]
+comment: ChIP-Seq experiments often use the input as a control to eliminate biases. To obtain similar results, ChIP-chip with high-density tiling arrays can be used.
+synonym: "ChIP-SEQ evidence" EXACT [OBI:0000716]
+synonym: "ChIP-seq evidence" EXACT [PMID:22955991]
+is_a: ECO:0000226 ! chromatin immunoprecipitation evidence
+property_value: IAO:0000234 "CollecTF" xsd:string
+created_by: mchibucos
+creation_date: 2010-11-16T05:30:41Z
+
+[Term]
+id: ECO:0000230
+name: chromatin immunoprecipitation-chip evidence
+def: "A type of chromatin immunoprecipitation evidence that uses a tiling microarray for the detection of protein-bound DNA regions where chromatin is immunoprecipitated for protein tagging and DNA is sheared from the cross-linked protein-DNA complex to be arrayed revealing the protein-bound genomic regions." [ECO:MCC, ECO:SW, PMID:18388953, PMID:19381927]
+comment: A fixating agent such as formaldehyde is used to cross link proteins and DNA. Sonication is applied for DNA shearing. For transcription factor tagging, an antibody or epitope is employed. After cross-linking is reversed, the DNA is amplified and labeled with a flourophore for microarray which produces a resolution of aproximately 500 bp.
+synonym: "ChIP-chip evidence" EXACT []
+synonym: "ChIP-on-chip evidence" EXACT []
+xref: MI:0225 "chromatin immunoprecipitation array"
+is_a: ECO:0000226 ! chromatin immunoprecipitation evidence
+property_value: IAO:0000234 "CollecTF" xsd:string
+created_by: mchibucos
+creation_date: 2010-11-16T05:43:55Z
+
+[Term]
+id: ECO:0000231
+name: quantitative polymerase chain reaction evidence
+def: "A type of DNA detection assay evidence where the reaction product is quantified in real-time across cycles by means of fluorescent dyes or fluorescent probes for detection and quantification of specific sequences in a DNA sample." [ECO:MCC, ECO:SW]
+comment: Quantitative PCR enables both detection and quantification (as absolute number of copies or relative amount when normalized to DNA input or additional normalizing genes) of one or more specific sequences in a DNA sample. The dye is activated upon binding double-stranded DNA.\n\nAlthough qRT-PCR is commonly found in literature synonymous to qPCR, it is preferable not to use this synonym as it is the accepted abbreviation for reverse transcription PCR. qPCR should be used instead (ISBN 978-0-470-68386-6 page 173).\n\nqPCR can be used to quantitatively determine levels of gene expression.
+synonym: "Q-PCR evidence" EXACT []
+synonym: "qPCR evidence" EXACT []
+synonym: "qRT-PCR evidence" RELATED []
+synonym: "quantitative PCR evidence" EXACT []
+synonym: "quantitative real-time PCR evidence" EXACT []
+synonym: "real time polymerase chain reaction evidence" EXACT []
+synonym: "real-time PCR evidence" EXACT []
+synonym: "real-time quantitative PCR" EXACT []
+is_a: ECO:0005519 ! DNA detection assay evidence
+property_value: IAO:0000234 "CollecTF" xsd:string
+created_by: mchibucos
+creation_date: 2010-11-16T05:57:20Z
+
+[Term]
+id: ECO:0000232
+name: chromosome conformation-based evidence
+def: "A type of experimental evidence that is based on a five-step technique of cross-linking DNA in vivo, restriction digestion, intramolecular ligation, reversing DNA cross-links, DNA processing, and quantitation that serves to analyze the spatial organization of chromatin in a cell and quantify the number of interactions between genomic loci that are nearby in 3-D space." [ECO:MCC]
+comment: Chromosome conformation capture technologies are used to study the structural properties and spatial organization of chromosomes inside cells. All types of chromosome conformation capture technology involve five primary steps: cross-linking of DNA in vivo, restriction digestion, intramolecular ligation, reversing cross-linkages, and DNA enrichment and quantitation. The last step is different for each type of chromosome conformation capture technology, and may include PCR (3C), inverse PCR (4C), or ligation-mediated amplification (5C). Methods for product quantitation can include agarose gel detection or real-time quantitative PCR in the case of 3C, or high-throughput sequencing or microarray analysis for 4C and 5C.
+synonym: "3C" NARROW []
+synonym: "chromosome conformation capture" NARROW []
+synonym: "chromosome conformation capture-based evidence" EXACT []
+is_a: ECO:0000006 ! experimental evidence
+created_by: mchibucos
+creation_date: 2010-11-17T12:27:14Z
+
+[Term]
+id: ECO:0000233
+name: 3C evidence
+def: "A type of chromosome conformation-based evidence that is derived by 1) quantifying interactions between a single pair of genomic loci and not multiple interactions and 2) performing polymerase chain reaction (PCR) in the final product quantitation step." [ECO:MCC]
+comment: 3C is used to study the structural properties and spatial organization of chromosomes inside cells. Like other types of chromosome conformation capture technology, 3C differs only in the fifth step, which involves performing either standard polymerase chain reaction (PCR) or quantitative PCR (qPCR) for product quantitation.
+synonym: "3C" EXACT []
+synonym: "chromosome conformation capture evidence" EXACT []
+synonym: "chromosome conformation capture-PCR evidence" NARROW []
+is_a: ECO:0000232 ! chromosome conformation-based evidence
+created_by: mchibucos
+creation_date: 2010-11-17T12:46:15Z
+
+[Term]
+id: ECO:0000234
+name: 4C evidence
+def: "A type of chromosome conformation-based evidence that is derived by inverse polymerase chain reaction (inverse PCR) on a prior circularized 3C library followed by product quantitation with a microarray." [ECO:MCC, PMID:17033624]
+comment: 4C is used to study the structural properties and spatial organization of chromosomes inside cells. Like other types of chromosome conformation capture technology, 4C differs only in the fifth step, which involves inverse polymerase chain reaction (inverse PCR) on a circularized 3C library prior to product quantitation.
+synonym: "chromosome conformation capture on chip" EXACT []
+synonym: "circularized 3C" EXACT []
+synonym: "circularized chromosome conformation capture evidence" EXACT []
+is_a: ECO:0000232 ! chromosome conformation-based evidence
+created_by: mchibucos
+creation_date: 2010-11-19T01:20:28Z
+
+[Term]
+id: ECO:0000235
+name: 5C evidence
+def: "A type of chromosome conformation-based evidence that is derived by performing ligation-mediated amplification (LMA) prior to product quantitation." [ECO:MCC]
+comment: 5C is used to study the structural properties and spatial organization of chromosomes inside cells. Like other types of chromosome conformation capture technology, 5C differs only in the fifth step, which involves ligation-mediated amplification (LMA) followed by product quantitation.
+synonym: "5C" EXACT []
+synonym: "carbon-copy 3C" EXACT []
+synonym: "carbon-copy chromosome conformation capture evidence" EXACT []
+is_a: ECO:0000232 ! chromosome conformation-based evidence
+created_by: mchibucos
+creation_date: 2010-11-19T01:22:20Z
+
+[Term]
+id: ECO:0000237
+name: 3C-qPCR evidence
+def: "A type of 3C evidence evidence that 1) quantifies interactions between a single pair of genomic loci (not multiple interactions) and 2) performs quantitative polymerase chain reaction (qPCR) in the quantitation step." [ECO:MCC, PMID:17641637, PMID:26025624]
+synonym: "3C-quantitative PCR" EXACT []
+synonym: "3C-real-time PCR" EXACT []
+synonym: "chromosome conformation capture-qPCR evidence" EXACT []
+is_a: ECO:0000233 ! 3C evidence
+created_by: mchibucos
+creation_date: 2010-11-19T03:06:47Z
+
+[Term]
+id: ECO:0000238
+name: Hi-C evidence
+def: "A type of chromosome conformation-based evidence that is derived by performing immunoprecipitation enrichment of the biotin labelled ligated fragments events prior to sequencing of the library and mapping it to the genome." [ECO:MCC]
+comment: Hi-C is used to study the structural properties and spatial organization of chromosomes inside cells. Hi-C is similar to other types of chromosome conformation capture technology, but involves the addition of biotinylated nucleotides during the second or fourth step and enrichment for ligated fragments using immunoprecipitation after the fourth step.
+is_a: ECO:0000232 ! chromosome conformation-based evidence
+created_by: mchibucos
+creation_date: 2010-11-19T04:24:03Z
+
+[Term]
+id: ECO:0000239
+name: 3C-seq evidence
+def: "A type of chromosome conformation-based evidence that is derived by inverse polymerase chain reaction (inverse PCR) on a circularized 3C library prior to product quantitation with multiplexed high-throughput (HT) sequencing." [ECO:MCC, PMID:23411633]
+comment: 3C-seq is used to study the structural properties and spatial organization of chromosomes inside cells. Like other types of chromosome conformation capture technology, 3C-seq differs only in the fifth step, which involves inverse polymerase chain reaction (PCR) on a circularized 3C library prior to product quantitation.
+synonym: "3C sequencing" EXACT []
+synonym: "chromosome conformation capture sequencing evidence" RELATED []
+synonym: "circularized 3C sequencing" EXACT []
+synonym: "circularized 3C-seq" EXACT []
+is_a: ECO:0000232 ! chromosome conformation-based evidence
+created_by: mchibucos
+creation_date: 2010-11-30T03:22:25Z
+
+[Term]
+id: ECO:0000240
+name: anatomical perturbation phenotypic evidence
+def: "A type of experimental phenotypic evidence resulting from the disruption of a structural feature." [ECO:MCC]
+synonym: "anatomical perturbation evidence" EXACT []
+is_a: ECO:0000059 ! experimental phenotypic evidence
+created_by: mchibucos
+creation_date: 2010-12-06T12:24:16Z
+
+[Term]
+id: ECO:0000247
+name: sequence alignment evidence used in manual assertion
+def: "A type of sequence alignment evidence that is used in a manual assertion." [ECO:RCT]
+subset: valid_with_gene
+subset: valid_with_protein
+synonym: "inferred from sequence alignment" EXACT [GOECO:ISA]
+synonym: "ISA" EXACT [GOECO:ISA]
+xref: GOECO:ISA "inferred from sequence alignment"
+is_a: ECO:0000200 ! sequence alignment evidence
+is_a: ECO:0000250 {is_inferred="true"} ! sequence similarity evidence used in manual assertion
+intersection_of: ECO:0000200 ! sequence alignment evidence
+intersection_of: used_in ECO:0000218 ! manual assertion
+property_value: ECO:9000002 "ISA" xsd:string {comment="Default"}
+property_value: seeAlso "http://geneontology.org/page/isa-inferred-sequence-alignment" xsd:string
+created_by: mchibucos
+creation_date: 2010-12-09T05:12:27Z
+
+[Term]
+id: ECO:0000248
+name: sequence alignment evidence used in automatic assertion
+def: "A type of sequence alignment evidence that is used in an automatic assertion." [ECO:RCT]
+is_a: ECO:0000200 ! sequence alignment evidence
+is_a: ECO:0000249 {is_inferred="true"} ! sequence similarity evidence used in automatic assertion
+intersection_of: ECO:0000200 ! sequence alignment evidence
+intersection_of: used_in ECO:0000203 ! automatic assertion
+property_value: ECO:9000002 "IEA" xsd:string
+created_by: mchibucos
+creation_date: 2010-12-09T05:12:27Z
+
+[Term]
+id: ECO:0000249
+name: sequence similarity evidence used in automatic assertion
+def: "A type of sequence similarity evidence that is used in an automatic assertion." [ECO:RCT]
+is_a: ECO:0000044 ! sequence similarity evidence
+is_a: ECO:0000251 {is_inferred="true"} ! similarity evidence used in automatic assertion
+is_a: ECO:0007669 {is_inferred="true"} ! computational evidence used in automatic assertion
+intersection_of: ECO:0000044 ! sequence similarity evidence
+intersection_of: used_in ECO:0000203 ! automatic assertion
+property_value: ECO:9000002 "IEA" xsd:string
+created_by: mchibucos
+creation_date: 2010-12-09T05:22:30Z
+
+[Term]
+id: ECO:0000250
+name: sequence similarity evidence used in manual assertion
+def: "A type of sequence similarity evidence that is used in a manual assertion." [ECO:MCC]
+subset: valid_with_gene
+subset: valid_with_protein
+subset: valid_with_protein_complex
+synonym: "inferred from sequence or structural similarity" EXACT [GOECO:ISS]
+synonym: "ISS" EXACT [GOECO:ISS]
+xref: GOECO:ISS "inferred from sequence or structural similarity"
+is_a: ECO:0000044 ! sequence similarity evidence
+is_a: ECO:0000252 {is_inferred="true"} ! similarity evidence used in manual assertion
+is_a: ECO:0007668 {is_inferred="true"} ! computational evidence used in manual assertion
+intersection_of: ECO:0000044 ! sequence similarity evidence
+intersection_of: used_in ECO:0000218 ! manual assertion
+property_value: ECO:9000002 "ISS" xsd:string {comment="Default"}
+property_value: seeAlso "http://geneontology.org/page/iss-inferred-sequence-or-structural-similarity" xsd:string
+created_by: mchibucos
+creation_date: 2010-12-09T05:22:30Z
+
+[Term]
+id: ECO:0000251
+name: similarity evidence used in automatic assertion
+def: "A type of similarity evidence that is used in an automatic assertion." [ECO:RCT]
+synonym: "inferred from similarity" RELATED []
+synonym: "IS" BROAD []
+is_a: ECO:0000041 ! similarity evidence
+is_a: ECO:0000501 {is_inferred="true"} ! evidence used in automatic assertion
+intersection_of: ECO:0000041 ! similarity evidence
+intersection_of: used_in ECO:0000203 ! automatic assertion
+property_value: ECO:9000002 "IEA" xsd:string
+created_by: mchibucos
+creation_date: 2010-12-09T05:28:12Z
+
+[Term]
+id: ECO:0000252
+name: similarity evidence used in manual assertion
+def: "A type of similarity evidence that is used in a manual assertion." [ECO:RCT]
+subset: go_groupings
+synonym: "inferred from similarity" RELATED []
+synonym: "IS" BROAD []
+is_a: ECO:0000041 ! similarity evidence
+is_a: ECO:0000352 {is_inferred="true"} ! evidence used in manual assertion
+intersection_of: ECO:0000041 ! similarity evidence
+intersection_of: used_in ECO:0000218 ! manual assertion
+created_by: mchibucos
+creation_date: 2010-12-09T05:28:12Z
+
+[Term]
+id: ECO:0000324
+name: imaging assay evidence
+alt_id: ECO:0001122
+alt_id: ECO:0005024
+def: "A type of direct assay evidence in which an image is created and analyzed." []
+synonym: "radiologic test evidence" NARROW []
+xref: ECO:MCC
+is_a: ECO:0000002 ! direct assay evidence
+property_value: IAO:0000112 "In the images shown in Figure 9, the MelR focus is 15 x 33 nm across the shortest and longest axes of the oval in the complex with the shortened arm (right hand panel), compared to 9 x 12 nm in the other complex (centre panel). The simplest explanation for these observations, that is consistent with the location of sites in the DNA fragment (Figure 9), is that one type of complex contains 3 MelR molecules bound at sites 2, 1 and 1' (centre panel), whilst the other contains 4 MelR molecules bound at sites 2, 1, 1' and R (right panel)." xsd:string {xref="PMID:18346968"}
+created_by: mchibucos
+creation_date: 2012-02-23T12:01:43Z
+
+[Term]
+id: ECO:0000325
+name: chromatography evidence
+def: "A type of experimental evidence that is based on separation of constituent parts of a mixture (the mobile phase) as they pass differentially through a stationary phase due to differences in partition coefficient and retention on the stationary phase." [ECO:MCC]
+synonym: "chromatographic evidence" EXACT []
+is_a: ECO:0000006 ! experimental evidence
+created_by: mchibucos
+creation_date: 2012-05-16T11:46:27Z
+
+[Term]
+id: ECO:0000333
+name: sodium dodecyl sulfate polyacrylamide gel electrophoresis evidence
+def: "A type of gel electrophoresis evidence where proteins are separated according to their electrophoretic mobility." [ECO:MCC, PubMed:4861258, url:http\://www.nature.com/nmeth/journal/v2/n1/full/nmeth0105-83.html, url:http\://www.ncbi.nlm.nih.gov/Class/NAWBIS/Modules/Protein/protein18.html]
+comment: Electrophoretic mobility is a function of both the length and charge of a protein. The protein sample is linearized with sodium dodecyl sulfate (SDS), an anionic detergent. Typically, polypeptides bound with SDS possess an even distribution of charge per unit mass, and subsequent fractionation is by size.
+synonym: "SDS-PAGE evidence" EXACT []
+is_a: ECO:0000337 ! gel electrophoresis evidence
+created_by: mchibucos
+creation_date: 2012-07-31T02:56:43Z
+
+[Term]
+id: ECO:0000337
+name: gel electrophoresis evidence
+alt_id: ECO:0005026
+def: "A type of direct assay evidence where molecules have been sorted according to their size and charge by moving through a gel in the presence of an electric field." [ECO:MCC, wikipedia:Gel_electrophoresis]
+comment: Molecules typically separated include DNA, RNA, or protein. The gel is typically made of agarose, polyacrylamide, or starch.
+is_a: ECO:0000002 ! direct assay evidence
+property_value: IAO:0000112 "We analyzed the electrophoretic pattern of cytosolic proteins extracted from LM3 and LM3-2 cells, grown under standard conditions up to mid-exponential phase (Fig. 1). The presence of differentially expressed proteins in the two strains, together with results of previous studies [28,29] demonstrated the role of CcpA as global regulator in L. plantarum." xsd:string {xref="PMID:17129387"}
+created_by: mchibucos
+creation_date: 2012-08-24T12:11:51Z
+
+[Term]
+id: ECO:0000352
+name: evidence used in manual assertion
+def: "A type of evidence that is used in an manual assertion." [ECO:MCC]
+is_a: ECO:0000000 {is_inferred="true"} ! evidence
+intersection_of: ECO:0000000 ! evidence
+intersection_of: used_in ECO:0000218 ! manual assertion
+relationship: used_in ECO:0000218 {is_inferred="true"} ! manual assertion
+created_by: mchibucos
+
+[Term]
+id: ECO:0000361
+name: inferential evidence
+def: "A type of evidence where an assertion is derived from another assertion via logical inference or some non-logical but rational means." [ECO:MCC]
+comment: Inference is the process of deriving logical conclusions from premises known or assumed to be true, or alternatively, arriving at conclusions via some non-logical means of observation of patterns of facts, which can result in identifying new meanings and contexts for understanding. Given the evidence provided by a set of premises, deductive reasoning involves drawing conclusions that necessarily follow, i.e. are certain, whereas inductive reasoning generates conclusions that are likely to be, but are not necessarily, true.
+is_a: ECO:0000000 ! evidence
+created_by: mchibucos
+creation_date: 2015-07-14T11:19:37Z
+
+[Term]
+id: ECO:0000501
+name: evidence used in automatic assertion
+def: "A type of evidence that is used in an automatic assertion." [ECO:cjm]
+subset: valid_with_gene
+subset: valid_with_protein
+subset: valid_with_protein_complex
+synonym: "IEA" EXACT [GOECO:IEA]
+synonym: "inferred from electronic annotation" EXACT [GOECO:IEA]
+xref: GOECO:IEA "inferred from electronic annotation"
+is_a: ECO:0000000 {is_inferred="true"} ! evidence
+intersection_of: ECO:0000000 ! evidence
+intersection_of: used_in ECO:0000203 ! automatic assertion
+relationship: used_in ECO:0000203 {is_inferred="true"} ! automatic assertion
+property_value: ECO:9000002 "IEA" xsd:string {comment="Default"}
+property_value: seeAlso "http://geneontology.org/page/automatically-assigned-evidence-codes" xsd:string
+created_by: cjm
+
+[Term]
+id: ECO:0001065
+name: in vitro methylation assay evidence
+def: "A type of methylation assay evidence used in an in vitro experiment." [ECO:SN, SIB:PG, url:http\://en.wikipedia.org/wiki/Methylation]
+is_a: ECO:0001554 ! methylation assay evidence
+property_value: IAO:0000234 "SIB:PG" xsd:string
+created_by: mchibucos
+creation_date: 2014-03-16T11:30:54Z
+
+[Term]
+id: ECO:0001098
+name: microscopy evidence
+def: "A type of direct assay evidence resulting from the use of a microscope." [ECO:MCC]
+comment: Microscopy may include any of the following: optical, electron, scanning probe, or X-ray.
+is_a: ECO:0000324 ! imaging assay evidence
+property_value: IAO:0000234 "SIB:PG" xsd:string
+created_by: mchibucos
+creation_date: 2014-03-16T11:30:54Z
+
+[Term]
+id: ECO:0001106
+name: nuclease protection assay evidence
+def: "A type of RNA detection assay evidence resulting from the detection and quantitation of specific RNAs (from a sample of total cellular RNA) that are bound by antisense RNA or DNA probes and therefore protected from nucleases." [PMID:17486122, PMID:18428580]
+is_a: ECO:0005518 ! RNA detection assay evidence
+property_value: IAO:0000234 "SIB:PG" xsd:string
+created_by: mchibucos
+creation_date: 2014-03-16T11:30:54Z
+
+[Term]
+id: ECO:0001533
+name: localization evidence
+def: "A type of direct assay evidence in which the sub-cellular location of a protein or nucleic acid sequence is determined." []
+is_a: ECO:0000002 ! direct assay evidence
+property_value: IAO:0000234 "ECO_ExpGenomicCleanup" xsd:string
+created_by: jbmunro
+creation_date: 2018-05-17T12:00:00Z
+
+[Term]
+id: ECO:0001554
+name: methylation assay evidence
+def: "A type of direct assay evidence where methylated residues of a substarte (RNA/DNA or protein) are detected." [SIB:PG, url:http\://en.wikipedia.org/wiki/Methylation]
+is_a: ECO:0000002 ! direct assay evidence
+property_value: IAO:0000234 "ECO_AssayCleanup" xsd:string
+created_by: mchibucos / jbmunro
+creation_date: 2017-11-30T14:00:00Z
+
+[Term]
+id: ECO:0001563
+name: cell growth assay evidence
+def: "A type of direct assay evidence where biological cell development, i.e. an increase in cell mass and size are measured." [GO:0016049, PMID:11057898]
+is_a: ECO:0001565 ! cell-based assay evidence
+property_value: IAO:0000112 "However, as shown in Fig. 5A, the recombinant mycobacterial cells became sensitive to the anti-TB drugs isoniazid and streptomycin, as evidenced by their inhibited growth in the presence of 25 mug/mL of isoniazid or 0.5 mug/mL of streptomycin in the medium." xsd:string {xref="PMID:20843371"}
+property_value: IAO:0000112 "Similar growth profiles of these strains were observed in liquid media with the corresponding inducers (data not shown). These indicate that the expression of vapC10 alone led to growth arrest of E. coli, and the simultaneous expression of vapB10 could neutralize this growth-inhibition effect, suggesting that vapC10 encodes a TA toxin and vapB10 encodes the cognate antitoxin." xsd:string {xref="PMID:24260461"}
+property_value: IAO:0000234 "ECO_AssayCleanup" xsd:string
+created_by: mchibucos / jbmunro
+creation_date: 2017-11-30T14:00:00Z
+
+[Term]
+id: ECO:0001565
+name: cell-based assay evidence
+def: "A type of direct assay evidence resulting from the study of cells." []
+is_a: ECO:0000002 ! direct assay evidence
+created_by: jbmunro
+creation_date: 2017-11-30T14:00:00Z
+
+[Term]
+id: ECO:0005027
+name: genetic transformation evidence
+def: "A type of mutant phenotype evidence resulting from the conversion of one genotype into another by the introduction of exogenous DNA." [ECO:RCT]
+is_a: ECO:0000015 ! mutant phenotype evidence
+created_by: snadendla
+creation_date: 2015-03-16T15:33:50Z
+
+[Term]
+id: ECO:0005516
+name: molecule detection assay evidence
+def: "A type of experimental evidence resulting from the detection and analysis of molecular markers." [ECO:RCT]
+is_a: ECO:0000006 ! experimental evidence
+created_by: snadendla
+creation_date: 2015-09-24T15:54:21Z
+
+[Term]
+id: ECO:0005517
+name: protein detection assay evidence
+def: "A type of molecule detection assay evidence resulting from the detection and quantification of a protein, or multiple proteins." [ECO:RCT]
+is_a: ECO:0005516 ! molecule detection assay evidence
+created_by: snadendla
+creation_date: 2015-09-25T14:27:40Z
+
+[Term]
+id: ECO:0005518
+name: RNA detection assay evidence
+def: "A type of molecule detection assay evidence resulting from the detection of specific RNAs." [ECO:RCT]
+is_a: ECO:0005516 ! molecule detection assay evidence
+created_by: snadendla
+creation_date: 2015-09-25T14:43:53Z
+
+[Term]
+id: ECO:0005519
+name: DNA detection assay evidence
+def: "A type of molecule detection assay evidence resulting from the detection and visualization of a sequence of DNA." [ECO:RCT]
+is_a: ECO:0005516 ! molecule detection assay evidence
+created_by: snadendla
+creation_date: 2015-09-25T19:33:25Z
+
+[Term]
+id: ECO:0005554
+name: pairwise sequence alignment evidence
+def: "A type of sequence alignment evidence where two sequences are aligned to identify regions of similarity that may indicate functional, structural and/or evolutionary relationships between two biological sequences (protein or nucleic acid)." [ECO:SN, url:http\://www.ebi.ac.uk/Tools/psa/]
+is_a: ECO:0000200 ! sequence alignment evidence
+created_by: snadendla
+creation_date: 2016-02-08T14:30:46Z
+
+[Term]
+id: ECO:0005560
+name: pairwise sequence alignment evidence used in manual assertion
+def: "A type of pairwise sequence alignment evidence that is used in a manual assertion." [ECO:SN]
+is_a: ECO:0000247 {is_inferred="true"} ! sequence alignment evidence used in manual assertion
+is_a: ECO:0005554 ! pairwise sequence alignment evidence
+intersection_of: ECO:0005554 ! pairwise sequence alignment evidence
+intersection_of: used_in ECO:0000218 ! manual assertion
+property_value: ECO:9000002 "ISA" xsd:string
+created_by: snadendla
+creation_date: 2016-02-08T15:17:05Z
+
+[Term]
+id: ECO:0005561
+name: pairwise sequence alignment evidence used in automatic assertion
+def: "A type of pairwise sequence alignment evidence that is used in an automatic evidence." [ECO:SN]
+is_a: ECO:0000248 {is_inferred="true"} ! sequence alignment evidence used in automatic assertion
+is_a: ECO:0005554 ! pairwise sequence alignment evidence
+intersection_of: ECO:0005554 ! pairwise sequence alignment evidence
+intersection_of: used_in ECO:0000203 ! automatic assertion
+property_value: ECO:9000002 "IEA" xsd:string
+created_by: snadendla
+creation_date: 2016-02-08T15:17:52Z
+
+[Term]
+id: ECO:0005576
+name: voltage clamp recording evidence
+def: "A type of electrophysiology assay evidence that involves recording membrane potential by controlling the membrane voltage and measuring the transmembrane current required to maintain that voltage." [ECO:SN, url:http\://neurobio.drexelmed.edu/GaoWeb/Resources/Recording%20_Techniques.pdf, url:http\://www.acnp.org/g4/GN401000005/CH005.html]
+synonym: "voltage clamp current recording evidence" EXACT []
+xref: birnlex:2279 "voltage clamp current recording protocol"
+is_a: ECO:0000164 ! electrophysiology assay evidence
+created_by: snadendla
+creation_date: 2016-02-12T14:18:36Z
+
+[Term]
+id: ECO:0005593
+name: immunodetection assay evidence
+def: "A type of direct assay evidence that involves the use of antibodies to detect biomolecules." [ECO:SN]
+is_a: ECO:0000002 ! direct assay evidence
+created_by: snadendla
+creation_date: 2016-03-17T17:07:33Z
+
+[Term]
+id: ECO:0006151
+name: documented statement evidence
+def: "A type of evidence in which information is recorded in some documentation system, for example, but not limited to a publication, survey, or medical record." [ECO:SN]
+is_a: ECO:0000000 ! evidence
+created_by: snadendla
+
+[Term]
+id: ECO:0006256
+name: protein fragment functional complementation evidence
+def: "A type of physical interaction evidence that is based on the detection of a protein-protein interaction between a bait and prey protein by reconstitution of a reporter protein serving as a detectable entity (usually an enzyme or a fluorescent protein), the two halves of which are each attached separately to the bait and prey." [PMID:31274323]
+is_a: ECO:0000021 ! physical interaction evidence
+property_value: IAO:0000234 "DisProt:BalintMeszaros" xsd:string
+created_by: snadendla
+
+[Term]
+id: ECO:0006351
+name: bait-prey interaction evidence
+def: "A type of protein binding evidence in which the use of \"bait\" molecules or proteins allows the purification or identification of a binding partner, the \"prey\"." [ECO:MG]
+is_a: ECO:0000024 ! protein binding evidence
+property_value: IAO:0000234 "MimicDB:KatalinParej" xsd:string
+created_by: snadendla
+
+[Term]
+id: ECO:0007668
+name: computational evidence used in manual assertion
+def: "A type of computational evidence that is used in a manual assertion." [ECO:RCT]
+is_a: ECO:0000352 {is_inferred="true"} ! evidence used in manual assertion
+is_a: ECO:0007672 ! computational evidence
+intersection_of: ECO:0007672 ! computational evidence
+intersection_of: used_in ECO:0000218 ! manual assertion
+created_by: rctauber
+creation_date: 2018-12-04T19:31:00Z
+
+[Term]
+id: ECO:0007669
+name: computational evidence used in automatic assertion
+def: "A type of computational evidence that is used in an automatic assertion." [ECO:RCT]
+is_a: ECO:0000501 {is_inferred="true"} ! evidence used in automatic assertion
+is_a: ECO:0007672 ! computational evidence
+intersection_of: ECO:0007672 ! computational evidence
+intersection_of: used_in ECO:0000203 ! automatic assertion
+property_value: ECO:9000002 "IEA" xsd:string
+created_by: rctauber
+creation_date: 2018-12-04T19:31:00Z
+
+[Term]
+id: ECO:0007672
+name: computational evidence
+def: "A type of evidence in which data are produced, and/or generated, and/or analyzed on a computer." [ECO:RCT]
+synonym: "in silico evidence" EXACT []
+is_a: ECO:0000000 ! evidence
+created_by: rctauber
+creation_date: 2018-12-04T19:31:00Z
+
+[Term]
+id: ECO:0007673
+name: automatically integrated combinatorial evidence
+def: "A type of combinatorial evidence in which at least two distinct types of evidence have been integrated automatically." [ECO:RCT]
+is_a: ECO:0000212 ! combinatorial evidence
+created_by: rctauber
+creation_date: 2018-12-04T19:31:00Z
+
+[Typedef]
+id: used_in
+name: used_in
+def: "A relation connecting an evidence type to an assertion method where the assertion method describes the type of process employed to evaluate the evidence." [ECO:SN]
+comment: In the future we may use a more generic relation with weaker domain and range constraints taken from IAO, RO or OBI.
+xref: ECO:9000000
+domain: ECO:0000000 ! evidence
+range: ECO:0000217 ! assertion method
+inverse_of: uses ! uses
+created_by: mchibucos
+creation_date: 2010-12-09T05:00:20Z
+
+[Typedef]
+id: uses
+name: uses
+def: "A relation that is an inverse of \"used_in\" relation." [ECO:SN]
+xref: ECO:9000001
+
+

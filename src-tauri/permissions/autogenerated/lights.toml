@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-lights"
+description = "Enables the lights command without any pre-configured scope."
+commands.allow = ["lights"]
+
+[[permission]]
+identifier = "deny-lights"
+description = "Denies the lights command without any pre-configured scope."
+commands.deny = ["lights"]

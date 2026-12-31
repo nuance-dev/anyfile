@@ -1,0 +1,90 @@
+version: 1
+
+# The top of the tree
+dn: dc=example,dc=org
+objectClass: dcObject
+objectClass: organization
+dc: example
+o: The village
+
+dn: cn=Clara Winter,ou=People,dc=example,dc=org
+objectClass: inetOrgPerson
+cn: Clara Winter
+sn: Winter
+givenName: Clara
+o:: V2ludGVyICYgUGXDsWE=
+title: Architect
+mobile: +598 99 555 010
+mail: clara@exam
+ ple.org
+
+dn: cn=Tomas Pena,ou=People,dc=example,dc=org
+objectClass: inetOrgPerson
+cn: Tomas Pena
+sn:: UGXDsWE=
+displayName:: VG9tw6FzIFBlw7Fh
+o:: V2ludGVyICYgUGXDsWE=
+title: Carpenter
+mobile: +598 99 555 011
+mail: tomas@exam
+ ple.org
+
+dn: cn=Mei Tanaka,ou=People,dc=example,dc=org
+objectClass: inetOrgPerson
+cn: Mei Tanaka
+sn: Tanaka
+givenName: Mei
+o: Rye & Sons
+title: Baker
+mobile: +81 90 5550 0112
+mail: mei@exam
+ ple.org
+
+dn: cn=Ivo Marsh,ou=People,dc=example,dc=org
+objectClass: inetOrgPerson
+cn: Ivo Marsh
+sn: Marsh
+givenName: Ivo
+o: North Weather
+title: Forecaster
+mobile: +44 7700 900113
+mail: ivo@exam
+ ple.org
+
+dn: cn=Amara Okafor,ou=People,dc=example,dc=org
+objectClass: inetOrgPerson
+cn: Amara Okafor
+sn: Okafor
+givenName: Amara
+o: City Library
+title: Librarian
+mobile: +234 802 555 0114
+mail: amara@exam
+ ple.org
+
+dn: cn=Lars Holm,ou=People,dc=example,dc=org
+objectClass: inetOrgPerson
+cn: Lars Holm
+sn: Holm
+givenName: Lars
+title: Fisherman
+mobile: +47 405 55 115
+mail: lars@exam
+ ple.org
+
+dn: cn=Noor Haddad,ou=People,dc=example,dc=org
+objectClass: inetOrgPerson
+cn: Noor Haddad
+sn: Haddad
+givenName: Noor
+o: Paper Boats
+title: Curator
+mobile: +34 600 555 116
+mail: noor@exam
+ ple.org
+
+dn: cn=Bakers,ou=Groups,dc=example,dc=org
+objectClass: groupOfNames
+cn: Bakers
+member: cn=Mei Tanaka,ou=People,dc=example,dc=org
+member: cn=Lars Holm,ou=People,dc=example,dc=org

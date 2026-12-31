@@ -1,0 +1,37 @@
+{title: Amazing Grace}
+{artist: John Newton}
+{key: G}
+{time: 3/4}
+{tempo: 80}
+
+{start_of_verse: Verse 1}
+A[G]mazing [G7]grace, how [C]sweet the [G]sound
+That [G]saved a [Em]wretch like [D]me [D7]
+I [G]once was [G7]lost, but [C]now am [G]found
+Was [Em]blind, but [D7]now I [G]see
+{end_of_verse}
+
+{start_of_verse: Verse 2}
+'Twas [G]grace that [G7]taught my [C]heart to [G]fear
+And [G]grace my [Em]fears re[D]lieved [D7]
+How [G]precious [G7]did that [C]grace ap[G]pear
+The [Em]hour I [D7]first be[G]lieved
+{end_of_verse}
+
+{comment: Slowly, last time}
+
+{start_of_tab: Intro}
+E|---3-------3---|---0-------0---|---3-----------|
+B|-----0-------0-|-----1-------1-|-----0---------|
+G|-------0-------|-------0-------|-------0-------|
+D|---------------|---2-----------|---0-----------|
+A|---------------|---3-----------|---------------|
+E|---3-----------|---------------|---3-----------|
+{end_of_tab}
+
+{start_of_verse: Verse 3}
+Through [G]many [G7]dangers, [C]toils and [G]snares
+I [G]have al[Em]ready [D]come [D7]
+'Tis [G]grace hath [G7]brought me [C]safe thus [G]far
+And [Em]grace will [D7]lead me [G]home
+{end_of_verse}

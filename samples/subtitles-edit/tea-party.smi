@@ -1,0 +1,64 @@
+<SAMI>
+<HEAD>
+<TITLE>A Mad Tea-Party</TITLE>
+<STYLE TYPE="text/css">
+<!--
+P { font-family: Arial; font-size: 20pt; text-align: center; color: white; }
+.ENCC { Name: English; lang: en-US; SAMIType: CC; }
+.FRCC { Name: Français; lang: fr-FR; SAMIType: CC; }
+-->
+</STYLE>
+</HEAD>
+<BODY>
+<SYNC Start=2000><P Class=ENCC><font color="#ffffff">There was a table set out under a tree in front of the house.</font><P Class=FRCC><font color="#ffffff">Il y avait une table servie sous un arbre devant la maison.</font>
+<SYNC Start=4200><P Class=ENCC>&nbsp;<P Class=FRCC>&nbsp;
+<SYNC Start=4600><P Class=ENCC><font color="#ffffff">The March Hare and the Hatter were having tea at it;<br>a Dormouse was sitting between them, fast asleep.</font>
+<SYNC Start=7400><P Class=ENCC>&nbsp;
+<SYNC Start=8200><P Class=ENCC><font color="#ffd75e">No room! No room!</font><P Class=FRCC><font color="#ffd75e">Pas de place ! Pas de place !</font>
+<SYNC Start=9600><P Class=ENCC>&nbsp;<P Class=FRCC>&nbsp;
+<SYNC Start=10000><P Class=ENCC><font color="#7fd4ff">There's plenty of room!</font><P Class=FRCC><font color="#7fd4ff">Il y a de la place à ne savoir qu'en faire !</font>
+<SYNC Start=12100><P Class=ENCC>&nbsp;<P Class=FRCC>&nbsp;
+<SYNC Start=13000><P Class=ENCC><font color="#8ee08a">Have some wine.</font><P Class=FRCC><font color="#8ee08a">Prenez donc un peu de vin.</font>
+<SYNC Start=14800><P Class=ENCC>&nbsp;<P Class=FRCC>&nbsp;
+<SYNC Start=15600><P Class=ENCC><font color="#7fd4ff">I don't see any wine.</font><P Class=FRCC><font color="#7fd4ff">Je ne vois pas de vin.</font>
+<SYNC Start=17400><P Class=ENCC>&nbsp;<P Class=FRCC>&nbsp;
+<SYNC Start=17800><P Class=ENCC><font color="#8ee08a">There isn't any.</font>
+<SYNC Start=19000><P Class=ENCC>&nbsp;
+<SYNC Start=19400><P Class=ENCC><font color="#7fd4ff">Then it wasn't very civil of you to offer it.</font>
+<SYNC Start=21800><P Class=ENCC>&nbsp;
+<SYNC Start=22200><P Class=ENCC><font color="#8ee08a">It wasn't very civil of you to sit down<br>without being invited.</font>
+<SYNC Start=25000><P Class=ENCC>&nbsp;
+<SYNC Start=25600><P Class=ENCC><font color="#7fd4ff">I didn't know it was your table.<br>It's laid for a great many more than three.</font>
+<SYNC Start=28600><P Class=ENCC>&nbsp;
+<SYNC Start=34200><P Class=ENCC><font color="#ffd75e">Your hair wants cutting.</font>
+<SYNC Start=36000><P Class=ENCC>&nbsp;
+<SYNC Start=36600><P Class=ENCC><font color="#7fd4ff">You should learn not to make personal remarks.<br>It's very rude.</font>
+<SYNC Start=39600><P Class=ENCC>&nbsp;
+<SYNC Start=42400><P Class=ENCC><font color="#ffd75e">Why is a raven like a writing-desk?</font><P Class=FRCC><font color="#ffd75e">Pourquoi un corbeau ressemble-t-il à un bureau ?</font>
+<SYNC Start=45200><P Class=ENCC>&nbsp;<P Class=FRCC>&nbsp;
+<SYNC Start=46000><P Class=ENCC><font color="#7fd4ff">I'm glad they've begun asking riddles.<br>I believe I can guess that.</font>
+<SYNC Start=48800><P Class=ENCC>&nbsp;
+<SYNC Start=49200><P Class=ENCC><font color="#8ee08a">Do you mean that you think<br>you can find out the answer to it?</font>
+<SYNC Start=52000><P Class=ENCC>&nbsp;
+<SYNC Start=52300><P Class=ENCC><font color="#7fd4ff">Exactly so.</font>
+<SYNC Start=53300><P Class=ENCC>&nbsp;
+<SYNC Start=53700><P Class=ENCC><font color="#8ee08a">Then you should say what you mean.</font>
+<SYNC Start=56200><P Class=ENCC>&nbsp;
+<SYNC Start=56600><P Class=ENCC><font color="#7fd4ff">I do. At least, at least I mean what I say.<br>That's the same thing, you know.</font>
+<SYNC Start=60400><P Class=ENCC>&nbsp;
+<SYNC Start=60800><P Class=ENCC><font color="#ffd75e">Not the same thing a bit!</font>
+<SYNC Start=62200><P Class=ENCC>&nbsp;
+<SYNC Start=62600><P Class=ENCC><font color="#ffd75e">You might just as well say that &quot;I see what I eat&quot;<br>is the same thing as &quot;I eat what I see&quot;!</font>
+<SYNC Start=67000><P Class=ENCC>&nbsp;
+<SYNC Start=70000><P Class=ENCC><font color="#ffb0c8">I breathe when I sleep...</font>
+<SYNC Start=72400><P Class=ENCC>&nbsp;
+<SYNC Start=78000><P Class=ENCC><font color="#ffd75e">What day of the month is it?</font>
+<SYNC Start=80000><P Class=ENCC>&nbsp;
+<SYNC Start=82400><P Class=ENCC><font color="#7fd4ff">The fourth.</font>
+<SYNC Start=83800><P Class=ENCC>&nbsp;
+<SYNC Start=84400><P Class=ENCC><font color="#ffd75e">Two days wrong!<br>I told you butter wouldn't suit the works!</font>
+<SYNC Start=88000><P Class=ENCC>&nbsp;
+<SYNC Start=88800><P Class=ENCC><font color="#8ee08a">It was the best butter.</font>
+<SYNC Start=91000><P Class=ENCC>&nbsp;
+</BODY>
+</SAMI>

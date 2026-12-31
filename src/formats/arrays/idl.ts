@@ -1,0 +1,33 @@
+import { Reader } from '../../core/bytes.ts';
+import type { Bytes } from '../../core/types.ts';
+import { ready, zlib } from './codecs.ts';
+import { vars, type Mat, type Vars } from './mat.ts';
+import { bound, nums, type Tree } from './model.ts';
+
+interface Shape { n: number; bytes: number; dims: number[] }
+interface Tag { name: string; code: number; flags: number; arr?: Shape; sub?: Struct }
+interface Struct { name: string; tags: Tag[] }
+const T = ['', 'u1', 'i2', 'i4', 'f4', 'f8', 'f4', '', '', 'f8', 'i4', 'i4', 'u2', 'u4', 'i8', 'u8'], CLS: Record<string, string> = { u1: 'uint8', i2: 'int16', i4: 'int32', f4: 'single', f8: 'double', u2: 'uint16', u4: 'uint32', i8: 'int64', u8: 'uint64' };
+/** IDL SAVE files: one record after another, all big-endian. Pointers go through a heap written ahead of the variables. */
+export async function idl(b: Bytes): Promise<Tree> {
+  await ready(); if (b[0] !== 83 || b[1] !== 82) throw new Error('not an IDL file'); const packed = b[3] === 6, out: Vars = new Map(), heap = new Map<number, Mat>(), known = new Map<string, Struct>(), facts: Tree['facts'] = {}; let at = 4, guard = 0, left = 2e6;
+  const top = new Reader(b, false, 4);
+  while (at + 16 <= b.length && guard++ < 1e5) {
+    top.seek(at); const kind = top.i32(), next = top.u32() + top.u32() * 2 ** 32; if (kind === 6 || next <= at) break; at += 16; let r = new Reader(b, false, at), end = Math.min(next, b.length); if (packed && end > at) { try { const d = zlib(b.subarray(at, end)); r = new Reader(d, false); end = d.length; } catch { at = next; continue; } } at = next;
+    const start = r.pos, str = () => { const n = r.i32(), s = r.text(Math.max(0, n)); r.seek(start + Math.ceil((r.pos - start) / 4) * 4); return s; }, pad = () => r.seek(start + Math.ceil((r.pos - start) / 4) * 4);
+    const shape = (): Shape => { const s = r.i32(); if (s === 8) { r.skip(4); const bytes = r.i32(), n = r.i32(), k = r.i32(); r.skip(8); const m = r.i32(); return { n, bytes, dims: Array.from({ length: Math.min(m, 64) }, () => r.i32()).slice(0, k) }; } if (s !== 18) throw new Error('damaged'); r.skip(8); const bytes = r.u64(), n = r.u64(), k = r.i32(); r.skip(8); return { n, bytes, dims: Array.from({ length: 8 }, () => { r.i32(); return r.i32(); }).slice(0, k) }; };
+    const struct = (d = 0): Struct => {
+      if (r.i32() !== 9 || d > 30) throw new Error('damaged'); const name = str(), pre = r.i32(), n = r.i32(); r.skip(4); if (pre & 1) { const k = known.get(name); if (!k) throw new Error('damaged'); return k; } if (n > r.left / 12) throw new Error('damaged'); const tags: Tag[] = Array.from({ length: n }, () => { if (r.i32() === -1) r.skip(8); return { name: '', code: r.i32(), flags: r.i32() }; });
+      for (const t of tags) t.name = str(); for (const t of tags) if (t.flags & 4) t.arr = shape(); for (const t of tags) if (t.flags & 32) t.sub = struct(d + 1); if (pre & 6) { str(); const k = r.i32(); for (let i = 0; i < k; i++) str(); for (let i = 0; i < k; i++) struct(d + 1); } const s = { name, tags }; known.set(name, s); return s;
+    };
+    const one = (c: number): Mat => { if (left-- < 0) throw new Error('too large'); if (c === 7) { const n = r.i32(); if (n > 0) { r.i32(); const s = r.text(n); pad(); return { cls: 'char', dims: [1, 1], text: [s] }; } return { cls: 'char', dims: [1, 1], text: [''] }; } const t = T[c]; if (!t) throw new Error('damaged'); if (c === 10 || c === 11) return { cls: 'ref', dims: [1, 1], note: '@' + r.i32() }; if (c === 1) { r.i32(); const v = r.u8(); r.skip(3); return { cls: 'uint8', dims: [1, 1], a: Uint8Array.of(v) }; } if (c === 2 || c === 12) { r.skip(2); return { cls: CLS[t], dims: [1, 1], a: nums(r.bytes(2), t, false) }; } const a = nums(r.bytes(+t[1]), t, false); return c === 6 || c === 9 ? { cls: CLS[t], dims: [1, 1], a, im: nums(r.bytes(+t[1]), t, false) } : { cls: CLS[t], dims: [1, 1], a }; };
+    const array = (c: number, s: Shape): Mat => { bound(s.bytes); const t = T[c], dims = s.dims.length === 1 ? [s.n, 1] : s.dims; let m: Mat; if (c === 1) { r.i32(); m = { cls: 'uint8', dims, a: r.bytes(s.bytes).slice() }; } else if (c === 2 || c === 12) { const a = nums(r.bytes(s.n * 4), t, false); m = { cls: CLS[t], dims, a: a.filter((_: unknown, i: number) => i & 1) as typeof a }; } else if (c === 6 || c === 9) { const a = nums(r.bytes(s.bytes), t, false); m = { cls: CLS[t], dims, a: a.filter((_: unknown, i: number) => !(i & 1)) as typeof a, im: a.filter((_: unknown, i: number) => i & 1) as typeof a }; } else if (t && c < 16 && c !== 10 && c !== 11) m = { cls: CLS[t], dims, a: nums(r.bytes(s.bytes), t, false) }; else { const l = Array.from({ length: s.n }, () => one(c)); m = c === 7 ? { cls: 'char', dims, text: l.map(x => x.text![0]) } : { cls: 'cell', dims, cells: l }; } pad(); return m; };
+    const rows = (s: Shape, d: Struct, k = 0): Mat => { if (k > 30) throw new Error('damaged'); const f = new Map<string, Mat[]>(d.tags.map(t => [t.name, []])); for (let i = 0; i < s.n; i++) for (const t of d.tags) { if (left-- < 0) throw new Error('too large'); f.get(t.name)!.push(t.sub ? rows(t.arr ?? { n: 1, bytes: 0, dims: [1] }, t.sub, k + 1) : t.arr ? array(t.code, t.arr) : one(t.code)); } return { cls: 'struct', dims: s.dims.length > 1 ? s.dims : [s.n, 1], fields: f }; };
+    try {
+      if (kind === 2 || kind === 16) { let name = '', ix = 0; if (kind === 2) name = str(); else { ix = r.i32(); r.skip(4); } const code = r.i32(), flags = r.i32(); if (!code || flags & 2) { if (name) out.set(name, { cls: '?', dims: [0, 0], note: 'undefined' }); continue; } const sh = flags & 36 ? shape() : null, st = flags & 32 ? struct() : null; if (r.i32() !== 7) throw new Error('damaged'); const m = st ? rows(sh!, st) : sh ? array(code, sh) : one(code); if (name) out.set(name, m); else heap.set(ix, m); }
+      else if (kind === 14) { r.i32(); r.seek(r.pos); str(); str(); facts['IDL version'] = str(); } else if (kind === 20) facts.About = str().slice(0, 200);
+    } catch (e) { if (packed || kind !== 2 || end >= b.length) { if (!out.size && end >= b.length) throw e; } }
+  }
+  const seen = new Set<Mat>(), fix = (m: Mat, d = 0): Mat => { if (m.note?.[0] === '@' && m.cls === 'ref') { const x = heap.get(+m.note.slice(1)); return x && d < 20 ? fix(x, d + 1) : { cls: 'ref', dims: [1, 1], note: 'nothing' }; } if (seen.has(m) || d > 20) return m; seen.add(m); if (m.cells) m.cells = m.cells.map(c => fix(c, d + 1)); if (m.fields) for (const [k, l] of m.fields) m.fields.set(k, l.map(c => fix(c, d + 1))); return m; };
+  for (const [k, m] of out) out.set(k, fix(m)); if (!out.size) throw new Error('Nothing inside.'); return vars(out, facts, true, true);
+}

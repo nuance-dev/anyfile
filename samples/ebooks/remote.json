@@ -1,0 +1,19 @@
+[
+  { "file": "alice-rackham.epub", "url": "https://www.gutenberg.org/cache/epub/28885/pg28885-images-3.epub", "license": "Public domain" },
+  { "file": "peter-rabbit.mobi", "url": "https://www.gutenberg.org/cache/epub/14838/pg14838-images.mobi", "license": "Public domain" },
+  { "file": "peter-rabbit.azw3", "url": "https://www.gutenberg.org/cache/epub/14838/pg14838-images-kf8.mobi", "license": "Public domain" },
+  { "file": "nursery-rhymes.pdb", "url": "https://archive.org/download/thenurseryrhymes32415gut/pg32415.plucker.pdb", "license": "Public domain" },
+  { "file": "page-blanche.epub", "url": "https://github.com/IDPF/epub3-samples/releases/download/20230704/page-blanche.epub", "license": "CC-BY-SA-3.0" },
+  { "file": "waste-land.epub", "url": "https://github.com/IDPF/epub3-samples/releases/download/20230704/wasteland-otf-obf.epub", "license": "CC-BY-SA-3.0" },
+  { "file": "voyage-of-life.epub", "url": "https://github.com/IDPF/epub3-samples/releases/download/20230704/cole-voyage-of-life.epub", "license": "CC-BY-SA-3.0" },
+  { "file": "arabic.epub", "url": "https://github.com/IDPF/epub3-samples/releases/download/20230704/regime-anticancer-arabic.epub", "license": "CC-BY-SA-3.0" },
+  { "file": "linear-algebra.epub", "url": "https://github.com/IDPF/epub3-samples/releases/download/20230704/linear-algebra.epub", "license": "GFDL" },
+  { "file": "vertical.epub", "url": "https://github.com/IDPF/epub3-samples/releases/download/20230704/kusamakura-japanese-vertical-writing.epub", "license": "CC-BY-SA-3.0" },
+  { "file": "huffman.mobi", "url": "https://raw.githubusercontent.com/bfabiszewski/libmobi/public/tests/samples/sample-unicode-huffdic.mobi", "license": "LGPL-3.0, test data of libmobi" },
+  { "file": "sound.mobi", "url": "https://raw.githubusercontent.com/bfabiszewski/libmobi/public/tests/samples/sample-multimedia.mobi", "license": "LGPL-3.0, test data of libmobi" },
+  { "file": "fonts.azw3", "url": "https://raw.githubusercontent.com/bfabiszewski/libmobi/public/tests/samples/sample-obfuscated-fonts.mobi", "license": "LGPL-3.0, test data of libmobi" },
+  { "file": "someone-comes-to-town.pdb", "url": "https://archive.org/download/someone-comes-to-town-someone-leaves-town/Cory_Doctorow_-_Someone_Comes_to_Town_Someone_Leaves_Town_eReader.pdb", "license": "CC-BY-NC-ND" },
+  { "file": "halloween-sounds.rb", "url": "https://archive.org/download/rocket-ebook-halloween-sounds/Halloween%20Sounds.rb", "license": "not stated" },
+  { "file": "alice.rb", "url": "https://archive.org/download/rocket-ebook-alices-adventures/Alices%20Adventures.rb", "license": "not stated" },
+  { "file": "new-to-ibooks.ibooks", "url": "https://archive.org/download/NewToIBooks/New%20to%20iBooks%20.ibooks", "license": "not stated" }
+]

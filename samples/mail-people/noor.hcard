@@ -1,0 +1,14 @@
+<!doctype html>
+<html><body>
+<div class="vcard">
+ <a class="url fn" href="https://example.org/noor">Noor Haddad</a>
+ <div class="org">Paper Boats</div>, <span class="title">Curator</span>
+ <a class="email" href="mailto:noor@example.org">write to Noor</a>
+ <div class="adr"><span class="type">work</span>
+  <div class="street-address">Calle Mayor 4</div>
+  <span class="postal-code">11005</span> <span class="locality">Cádiz</span>,
+  <span class="country-name">Spain</span></div>
+ <div class="tel"><span class="type">cell</span> <span class="value">+34 600 555 116</span></div>
+ <p class="note">Collects ferry timetables.</p>
+</div>
+</body></html>

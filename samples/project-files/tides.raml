@@ -1,0 +1,58 @@
+#%RAML 1.0
+title: Tides
+version: v2
+baseUri: https://api.tide.example/{version}
+mediaType: application/json
+description: High and low water for every harbour on the coast.
+types:
+  Harbour:
+    properties:
+      id: string
+      name: string
+      position:
+        type: Position
+        description: Where the gauge stands
+      range?:
+        type: number
+        description: Metres between high and low water at springs
+  Position:
+    properties:
+      lat: number
+      lon: number
+  Turn:
+    properties:
+      kind:
+        type: string
+        enum: [ high, low ]
+      at: datetime
+      height: number
+/harbours:
+  displayName: Harbours
+  get:
+    description: Every harbour, nearest first when a place is given.
+    queryParameters:
+      near:
+        type: string
+        required: false
+        description: A place, as latitude and longitude
+    responses:
+      200:
+        body:
+          type: Harbour[]
+  /{id}:
+    get:
+      description: One harbour.
+      responses:
+        200:
+          body:
+            application/json:
+              type: Harbour
+        404:
+          description: Nobody has heard of it
+    /tides/{day}:
+      get:
+        description: The turns of one day, in order.
+        responses:
+          200:
+            body:
+              type: Turn[]

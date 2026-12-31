@@ -1,0 +1,11 @@
+SELECT Id, Name, StageName, Amount, CloseDate,
+       Account.Name, Owner.Alias,
+       (SELECT Product2.Name, Quantity FROM OpportunityLineItems ORDER BY Quantity DESC LIMIT 3)
+FROM Opportunity
+WHERE IsClosed = false
+  AND CloseDate = NEXT_N_DAYS:30
+  AND Amount > 10000
+  AND Account.Industry IN ('Education', 'Healthcare')
+WITH SECURITY_ENFORCED
+ORDER BY Amount DESC NULLS LAST
+LIMIT 50

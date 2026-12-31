@@ -1,0 +1,8 @@
+[
+  { "file": "npp.8.6.Installer.x64.exe", "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.6/npp.8.6.Installer.x64.exe", "license": "GPL 3, fetched only" },
+  { "file": "GSHK11.SEA", "url": "https://raw.githubusercontent.com/fadden/CiderPress2/main/TestData/nufx/GSHK11.SEA", "license": "freeware for the Apple IIGS, terms not stated" },
+  { "file": "PatchHFS.shk", "url": "https://raw.githubusercontent.com/fadden/CiderPress2/main/TestData/nufx/PatchHFS.shk", "license": "freeware, terms not stated" },
+  { "file": "SAMPLE.BQY", "url": "https://raw.githubusercontent.com/fadden/CiderPress2/main/TestData/bny/SAMPLE.BQY", "license": "Apache 2.0 test file holding older freeware" },
+  { "file": "fancy_6.sit", "url": "https://raw.githubusercontent.com/fadden/CiderPress2/main/TestData/stuffit/fancy_6.sit", "license": "Apache 2.0 test file holding older freeware" },
+  { "file": "arsenic_6.sit", "url": "https://raw.githubusercontent.com/fadden/CiderPress2/main/TestData/stuffit/arsenic_6.sit", "license": "Apache 2.0 test file holding older freeware" }
+]

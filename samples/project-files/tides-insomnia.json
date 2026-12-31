@@ -1,0 +1,9 @@
+{"_type":"export","__export_format":4,"__export_date":"2026-12-01T10:00:00.000Z","__export_source":"insomnia.desktop.app:v9.3.3","resources":[
+{"_id":"wrk_1","parentId":null,"name":"Tides","description":"Asking a harbour for its **high and low water**.","scope":"collection","_type":"workspace"},
+{"_id":"fld_1","parentId":"wrk_1","name":"Harbours","description":"","metaSortKey":-20,"_type":"request_group"},
+{"_id":"fld_2","parentId":"wrk_1","name":"Marks","description":"","metaSortKey":-10,"_type":"request_group"},
+{"_id":"req_1","parentId":"fld_1","url":"{{ _.host }}/harbours","name":"Every harbour","description":"","method":"GET","body":{},"parameters":[{"name":"near","value":"43.36,-8.41"}],"headers":[{"name":"Accept","value":"application/json"}],"authentication":{},"metaSortKey":-2,"_type":"request"},
+{"_id":"req_2","parentId":"fld_1","url":"{{ _.host }}/harbours/coruna/tides/2026-12-01","name":"One day","description":"","method":"GET","body":{},"parameters":[],"headers":[],"authentication":{"type":"bearer","token":"{{ _.token }}"},"metaSortKey":-1,"_type":"request"},
+{"_id":"req_3","parentId":"fld_2","url":"{{ _.host }}/harbours/coruna/marks","name":"A new mark","description":"","method":"POST","body":{"mimeType":"application/json","text":"{\"height\": 3.92, \"by\": \"gauge 2\"}"},"parameters":[],"headers":[{"name":"Content-Type","value":"application/json"}],"authentication":{"type":"bearer","token":"{{ _.token }}"},"metaSortKey":-2,"_type":"request"},
+{"_id":"req_4","parentId":"fld_2","url":"{{ _.host }}/harbours/coruna/marks/118","name":"Take one away","description":"","method":"DELETE","body":{},"parameters":[],"headers":[],"authentication":{"type":"bearer","token":"{{ _.token }}"},"metaSortKey":-1,"_type":"request"},
+{"_id":"env_1","parentId":"wrk_1","name":"Base Environment","data":{"host":"https://api.tide.example"},"_type":"environment"}]}

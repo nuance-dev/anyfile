@@ -1,0 +1,27 @@
+// Recorded movement: a skeleton in its pose, and the paths the ends of it take.
+import type { Input, Mesh, Opened } from '../../core/types.ts';
+import { decodeText } from '../../core/bytes.ts';
+import { ID, lines, move, mul, rad, turn, type RGB } from './scene.ts';
+
+interface Joint { name: string; up: number; off: number[]; ch: string[]; at: number; end?: boolean }
+const show = (poses: Float32Array[], bones: [number, number][], ends: number[], seconds: number, up: 'y' | 'z', facts: Opened['facts']): Opened => {
+  // Several moments of the same movement, spread out by where the body really was; when it stays in place, only one.
+  const n = poses.length, pick = (f: number): number[] => { const p = poses[f], s: number[] = []; for (const [a, b] of bones) s.push(p[a * 3], p[a * 3 + 1], p[a * 3 + 2], p[b * 3], p[b * 3 + 1], p[b * 3 + 2]); return s; };
+  const lo = [1e30, 1e30, 1e30], hi = [-1e30, -1e30, -1e30], path = [1e30, 1e30, 1e30, -1e30, -1e30, -1e30]; for (let i = 0; i < poses[0].length; i++) { lo[i % 3] = Math.min(lo[i % 3], poses[0][i]); hi[i % 3] = Math.max(hi[i % 3], poses[0][i]); } const root = bones[0]?.[0] ?? 0; for (const p of poses) for (let j = 0; j < 3; j++) { path[j] = Math.min(path[j], p[root * 3 + j]); path[3 + j] = Math.max(path[3 + j], p[root * 3 + j]); }
+  const tall = Math.max(...hi.map((h, i) => h - lo[i])) || 1, went = Math.hypot(path[3] - path[0], path[4] - path[1], path[5] - path[2]), k = Math.max(1, Math.min(9, Math.floor(went / tall * 2.2) + 1, n)), first = n > 3 && k === 1 ? Math.floor(n / 2) : 0, out: Mesh[] = [];
+  for (let i = 0; i < k; i++) { const f = k === 1 ? first : Math.round(i * (n - 1) / (k - 1)), t = k === 1 ? 1 : i / (k - 1), c: RGB = [.2 + .12 * (1 - t), .42 + .2 * (1 - t), .92]; out.push({ ...lines(pick(f), undefined, c, 'Skeleton'), size: 3, opacity: k === 1 ? 1 : .35 + .65 * t }); const joints = new Set(bones.flat()); out.push({ positions: Float32Array.from([...joints].flatMap(j => [...poses[f].subarray(j * 3, j * 3 + 3)])), mode: 'points', size: 6, color: c, name: 'Joints' }); }
+  if (n > 3) { const step = Math.max(1, Math.floor(n / 1500)); for (const e of ends) { const s: number[] = []; for (let f = step; f < n; f += step) s.push(...poses[f - step].subarray(e * 3, e * 3 + 3), ...poses[f].subarray(e * 3, e * 3 + 3)); out.push({ ...lines(s, undefined, [.95, .5, .2], 'Path'), size: 1, opacity: .45 }); } }
+  return { view: { kind: 'mesh', meshes: out, up }, facts: { Length: seconds ? `${seconds.toFixed(1)} seconds` : undefined, Frames: n, Joints: new Set(bones.flat()).size, ...facts } };
+};
+/** The outer joints that move most: hands and feet. */
+const far = (poses: Float32Array[], leaves: number[]) => { const a = poses.length, d = leaves.map(l => { let s = 0; const st = Math.max(1, a >> 7); for (let f = st; f < a; f += st) s += Math.hypot(poses[f][l * 3] - poses[f - st][l * 3], poses[f][l * 3 + 1] - poses[f - st][l * 3 + 1], poses[f][l * 3 + 2] - poses[f - st][l * 3 + 2]); return s; }); return leaves.map((l, i) => [l, d[i]]).sort((x, y) => y[1] - x[1]).slice(0, 4).map(x => x[0]); };
+
+export function bvh(input: Input): Opened {
+  const s = decodeText(input.bytes); if (!/^\s*HIERARCHY/i.test(s)) throw new Error('not a BVH file'); const cut = s.search(/^\s*MOTION/im), w = (cut < 0 ? s : s.slice(0, cut)).split(/\s+/), J: Joint[] = [], stack: number[] = []; let last = -1, ch = 0;
+  for (let i = 0; i < w.length; i++) { const t = w[i].toUpperCase(); if (t === 'ROOT' || t === 'JOINT' || t === 'END') { J.push({ name: w[++i], up: stack.length ? stack[stack.length - 1] : -1, off: [0, 0, 0], ch: [], at: ch, end: t === 'END' }); last = J.length - 1; if (last > 5000) break; } else if (t === '{') stack.push(last); else if (t === '}') stack.pop(); else if (t === 'OFFSET') { J[last].off = [+w[i + 1] || 0, +w[i + 2] || 0, +w[i + 3] || 0]; i += 3; } else if (t === 'CHANNELS') { const n = Math.min(12, +w[i + 1] || 0); J[last].ch = w.slice(i + 2, i + 2 + n).map(x => x.toLowerCase()); ch += n; i += 1 + n; } }
+  if (!J.length) throw new Error('There is no skeleton in this file.'); const head = cut < 0 ? '' : s.slice(cut, cut + 400), dt = +(/Frame Time:\s*([\d.eE+-]+)/i.exec(head)?.[1] ?? 0), at = cut < 0 ? s.length : cut + (/Frame Time:[^\n]*\n/i.exec(head)?.index ?? 0) + (/Frame Time:[^\n]*\n/i.exec(head)?.[0].length ?? 0), rows = s.slice(at).split('\n').filter(l => l.trim()), step = Math.max(1, Math.ceil(rows.length * J.length / 400e3));
+  const pose = (v: number[]) => { const W: number[][] = [], o = new Float32Array(J.length * 3); J.forEach((j, i) => { let m = mul(j.up < 0 ? ID : W[j.up], move(j.off[0], j.off[1], j.off[2])); j.ch.forEach((c, k) => { const x = v[j.at + k] || 0, a = c[0]; m = mul(m, c.endsWith('position') ? move(a === 'x' ? x : 0, a === 'y' ? x : 0, a === 'z' ? x : 0) : turn(a === 'x' ? 1 : 0, a === 'y' ? 1 : 0, a === 'z' ? 1 : 0, x * rad)); }); W[i] = m; o.set([m[12], m[13], m[14]], i * 3); }); return o; };
+  const poses: Float32Array[] = []; for (let i = 0; i < rows.length; i += step) { const v = rows[i].trim().split(/\s+/).map(Number); if (v.length >= ch) poses.push(pose(v)); } if (!poses.length) poses.push(pose([])); const bones = J.flatMap((j, i) => j.up >= 0 ? [[j.up, i] as [number, number]] : []), leaves = J.flatMap((_, i) => J.some(j => j.up === i) ? [] : [i]);
+  return show(poses, bones, far(poses, leaves), rows.length * dt, 'y', { Frames: Math.max(1, rows.length), Joints: J.filter(j => !j.end).length });
+}
+

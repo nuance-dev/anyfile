@@ -1,0 +1,25 @@
+<.header>
+  <%= @room.name %>
+  <:subtitle>{length(@people)} people are here</:subtitle>
+  <:actions>
+    <.link patch={~p"/rooms/#{@room}/edit"}>
+      <.button>Edit</.button>
+    </.link>
+  </:actions>
+</.header>
+
+<ul id="messages" phx-update="stream" phx-hook="ScrollToEnd">
+  <li :for={{id, message} <- @streams.messages} id={id} class={["message", message.mine? && "mine"]}>
+    <strong>{message.author}</strong>
+    <p>{message.text}</p>
+    <time datetime={message.at}>{Calendar.strftime(message.at, "%H:%M")}</time>
+  </li>
+</ul>
+
+<%= if @typing != [] do %>
+  <p class="typing">{Enum.join(@typing, ", ")} typing</p>
+<% end %>
+
+<.simple_form for={@form} phx-submit="send" phx-change="typing">
+  <.input field={@form[:text]} placeholder="Write a message" autocomplete="off" />
+</.simple_form>

@@ -1,0 +1,363 @@
+{
+ "version": "http://ipuz.org/v2",
+ "kind": [
+  "http://ipuz.org/crossword#1"
+ ],
+ "title": "Open Any File",
+ "author": "Made for the test",
+ "copyright": "Public domain",
+ "dimensions": {
+  "width": 9,
+  "height": 9
+ },
+ "block": "#",
+ "empty": 0,
+ "puzzle": [
+  [
+   "#",
+   1,
+   2,
+   3,
+   4,
+   "#",
+   5,
+   6,
+   7
+  ],
+  [
+   "#",
+   {
+    "cell": 8,
+    "style": {
+     "shapebg": "circle"
+    }
+   },
+   0,
+   0,
+   0,
+   "#",
+   9,
+   0,
+   0
+  ],
+  [
+   10,
+   0,
+   {
+    "cell": 0,
+    "style": {
+     "shapebg": "circle"
+    }
+   },
+   0,
+   0,
+   "#",
+   11,
+   0,
+   0
+  ],
+  [
+   12,
+   0,
+   0,
+   "#",
+   13,
+   14,
+   0,
+   0,
+   0
+  ],
+  [
+   15,
+   0,
+   0,
+   16,
+   "#",
+   17,
+   0,
+   0,
+   0
+  ],
+  [
+   18,
+   0,
+   0,
+   0,
+   19,
+   "#",
+   20,
+   0,
+   0
+  ],
+  [
+   21,
+   0,
+   0,
+   "#",
+   22,
+   23,
+   {
+    "cell": 0,
+    "style": {
+     "shapebg": "circle"
+    }
+   },
+   0,
+   0
+  ],
+  [
+   24,
+   0,
+   0,
+   "#",
+   25,
+   0,
+   0,
+   {
+    "cell": 0,
+    "style": {
+     "shapebg": "circle"
+    }
+   },
+   "#"
+  ],
+  [
+   26,
+   0,
+   0,
+   "#",
+   27,
+   0,
+   0,
+   0,
+   "#"
+  ]
+ ],
+ "solution": [
+  [
+   "#",
+   "C",
+   "R",
+   "E",
+   "W",
+   "#",
+   "I",
+   "A",
+   "N"
+  ],
+  [
+   "#",
+   "H",
+   "E",
+   "R",
+   "O",
+   "#",
+   "M",
+   "B",
+   "A"
+  ],
+  [
+   "S",
+   "O",
+   "L",
+   "A",
+   "R",
+   "#",
+   "P",
+   "S",
+   "T"
+  ],
+  [
+   "A",
+   "C",
+   "E",
+   "#",
+   "M",
+   "U",
+   "L",
+   "T",
+   "I"
+  ],
+  [
+   "M",
+   "O",
+   "V",
+   "E",
+   "#",
+   "Z",
+   "E",
+   "R",
+   "O"
+  ],
+  [
+   "P",
+   "L",
+   "A",
+   "Z",
+   "A",
+   "#",
+   "M",
+   "A",
+   "N"
+  ],
+  [
+   "L",
+   "A",
+   "N",
+   "#",
+   "S",
+   "P",
+   "E",
+   "C",
+   "S"
+  ],
+  [
+   "E",
+   "T",
+   "C",
+   "#",
+   "K",
+   "E",
+   "N",
+   "T",
+   "#"
+  ],
+  [
+   "S",
+   "E",
+   "E",
+   "#",
+   "S",
+   "E",
+   "T",
+   "S",
+   "#"
+  ]
+ ],
+ "clues": {
+  "Across": [
+   [
+    1,
+    "Everyone aboard but the captain"
+   ],
+   [
+    5,
+    "McKellen, the grey and the white wizard"
+   ],
+   [
+    8,
+    "It can be a protagonist or a sandwich"
+   ],
+   [
+    9,
+    "Degree with case studies"
+   ],
+   [
+    10,
+    "Like a panel on the roof"
+   ],
+   [
+    11,
+    "Winter clock setting in Seattle, for short"
+   ],
+   [
+    12,
+    "One, on a good day at the card table"
+   ],
+   [
+    13,
+    "Prefix with task or tool"
+   ],
+   [
+    15,
+    "e4, for example"
+   ],
+   [
+    17,
+    "The loneliest number, if you ask nought"
+   ],
+   [
+    18,
+    "Square in Montevideo"
+   ],
+   [
+    20,
+    "It is an island as well"
+   ],
+   [
+    21,
+    "Office network, for short"
+   ],
+   [
+    22,
+    "The fine print of a format"
+   ],
+   [
+    24,
+    "And so on"
+   ],
+   [
+    25,
+    "Clark at the newspaper"
+   ],
+   [
+    26,
+    "Get the picture"
+   ],
+   [
+    27,
+    "Tennis units"
+   ]
+  ],
+  "Down": [
+   [
+    1,
+    "Square you can eat"
+   ],
+   [
+    2,
+    "What a good search result has"
+   ],
+   [
+    3,
+    "Long stretch of time"
+   ],
+   [
+    4,
+    "Old computer pest, or a new gummy one"
+   ],
+   [
+    5,
+    "Build from the specification"
+   ],
+   [
+    6,
+    "Short tops of long papers"
+   ],
+   [
+    7,
+    "They are united in New York"
+   ],
+   [
+    10,
+    "Files to try things on"
+   ],
+   [
+    14,
+    "Uzbekistan online"
+   ],
+   [
+    16,
+    "Simple, as a license plate would put it"
+   ],
+   [
+    19,
+    "Pops the question"
+   ],
+   [
+    23,
+    "What puts the start in puzzle?"
+   ]
+  ]
+ }
+}

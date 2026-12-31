@@ -1,0 +1,37 @@
+@page "{id:int}"
+@model BookShop.Pages.DetailsModel
+@using System.Globalization
+@inject IStockService Stock
+@{
+    ViewData["Title"] = Model.Book.Title;
+    var left = await Stock.CountAsync(Model.Book.Id);
+}
+
+<h1>@Model.Book.Title</h1>
+<p>By @string.Join(" and ", Model.Book.Authors)</p>
+
+@if (left > 0)
+{
+    <p class="price">@Model.Book.Price.ToString("C", CultureInfo.CurrentUICulture)</p>
+    <form method="post">
+        <label asp-for="Quantity"></label>
+        <input asp-for="Quantity" min="1" max="@left" />
+        <span asp-validation-for="Quantity"></span>
+        <button type="submit" asp-page-handler="Buy">Add to basket</button>
+    </form>
+}
+else
+{
+    <p>Sold out. @* More are on the way *@</p>
+}
+
+<ul>
+    @foreach (var review in Model.Book.Reviews.OrderByDescending(r => r.Stars).Take(5))
+    {
+        <li><b>@(review.Stars)/5</b> @review.Text</li>
+    }
+</ul>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

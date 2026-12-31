@@ -1,0 +1,1169 @@
+{
+ "SaveName": "Harbour Night",
+ "Date": "1/1/2026 12:00:00 PM",
+ "VersionNumber": "v13.2",
+ "GameMode": "Harbour Night",
+ "GameType": "Game",
+ "Table": "Table_RPG",
+ "Note": "",
+ "TabStates": {
+  "0": {
+   "title": "Rules",
+   "body": "Each turn, move one boat and play one card. The first crew home wins.",
+   "color": "Grey",
+   "id": 0
+  }
+ },
+ "ObjectStates": [
+  {
+   "Name": "Custom_Board",
+   "Transform": {
+    "posX": 0,
+    "posY": 1,
+    "posZ": 0,
+    "rotX": 0,
+    "rotY": 180,
+    "rotZ": 0,
+    "scaleX": 1,
+    "scaleY": 1,
+    "scaleZ": 1
+   },
+   "Nickname": "",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "Name": "Card",
+   "Transform": {
+    "posX": -6.0,
+    "posY": 1,
+    "posZ": -14,
+    "rotX": 0,
+    "rotY": 180,
+    "rotZ": 0,
+    "scaleX": 1,
+    "scaleY": 1,
+    "scaleZ": 1
+   },
+   "Nickname": "Harbour",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.8,
+    "g": 0.8,
+    "b": 0.8
+   }
+  },
+  {
+   "Name": "Card",
+   "Transform": {
+    "posX": -3.3,
+    "posY": 1,
+    "posZ": -14,
+    "rotX": 0,
+    "rotY": 180,
+    "rotZ": 0,
+    "scaleX": 1,
+    "scaleY": 1,
+    "scaleZ": 1
+   },
+   "Nickname": "Storm",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.8,
+    "g": 0.8,
+    "b": 0.8
+   }
+  },
+  {
+   "Name": "Card",
+   "Transform": {
+    "posX": -0.5999999999999996,
+    "posY": 1,
+    "posZ": -14,
+    "rotX": 0,
+    "rotY": 180,
+    "rotZ": 0,
+    "scaleX": 1,
+    "scaleY": 1,
+    "scaleZ": 1
+   },
+   "Nickname": "Lighthouse",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.8,
+    "g": 0.8,
+    "b": 0.8
+   }
+  },
+  {
+   "Name": "Card",
+   "Transform": {
+    "posX": 2.1000000000000014,
+    "posY": 1,
+    "posZ": -14,
+    "rotX": 0,
+    "rotY": 180,
+    "rotZ": 0,
+    "scaleX": 1,
+    "scaleY": 1,
+    "scaleZ": 1
+   },
+   "Nickname": "Fog bank",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.8,
+    "g": 0.8,
+    "b": 0.8
+   }
+  },
+  {
+   "Name": "Card",
+   "Transform": {
+    "posX": 4.800000000000001,
+    "posY": 1,
+    "posZ": -14,
+    "rotX": 0,
+    "rotY": 180,
+    "rotZ": 0,
+    "scaleX": 1,
+    "scaleY": 1,
+    "scaleZ": 1
+   },
+   "Nickname": "Two of ropes",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.8,
+    "g": 0.8,
+    "b": 0.8
+   }
+  },
+  {
+   "Name": "Bag",
+   "Transform": {
+    "posX": 10,
+    "posY": 1,
+    "posZ": -14,
+    "rotX": 0,
+    "rotY": 180,
+    "rotZ": 0,
+    "scaleX": 1,
+    "scaleY": 1,
+    "scaleZ": 1
+   },
+   "Nickname": "Crew",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.86,
+    "g": 0.2,
+    "b": 0.2
+   },
+   "ContainedObjects": [
+    {
+     "Name": "PlayerPawn",
+     "Transform": {
+      "posX": 0,
+      "posY": 1,
+      "posZ": 0,
+      "rotX": 0,
+      "rotY": 180,
+      "rotZ": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "scaleZ": 1
+     },
+     "Nickname": "",
+     "Description": "",
+     "ColorDiffuse": {
+      "r": 0.8,
+      "g": 0.8,
+      "b": 0.8
+     }
+    },
+    {
+     "Name": "PlayerPawn",
+     "Transform": {
+      "posX": 0,
+      "posY": 1,
+      "posZ": 0,
+      "rotX": 0,
+      "rotY": 180,
+      "rotZ": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "scaleZ": 1
+     },
+     "Nickname": "",
+     "Description": "",
+     "ColorDiffuse": {
+      "r": 0.8,
+      "g": 0.8,
+      "b": 0.8
+     }
+    },
+    {
+     "Name": "PlayerPawn",
+     "Transform": {
+      "posX": 0,
+      "posY": 1,
+      "posZ": 0,
+      "rotX": 0,
+      "rotY": 180,
+      "rotZ": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "scaleZ": 1
+     },
+     "Nickname": "",
+     "Description": "",
+     "ColorDiffuse": {
+      "r": 0.8,
+      "g": 0.8,
+      "b": 0.8
+     }
+    },
+    {
+     "Name": "PlayerPawn",
+     "Transform": {
+      "posX": 0,
+      "posY": 1,
+      "posZ": 0,
+      "rotX": 0,
+      "rotY": 180,
+      "rotZ": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "scaleZ": 1
+     },
+     "Nickname": "",
+     "Description": "",
+     "ColorDiffuse": {
+      "r": 0.8,
+      "g": 0.8,
+      "b": 0.8
+     }
+    },
+    {
+     "Name": "PlayerPawn",
+     "Transform": {
+      "posX": 0,
+      "posY": 1,
+      "posZ": 0,
+      "rotX": 0,
+      "rotY": 180,
+      "rotZ": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "scaleZ": 1
+     },
+     "Nickname": "",
+     "Description": "",
+     "ColorDiffuse": {
+      "r": 0.8,
+      "g": 0.8,
+      "b": 0.8
+     }
+    },
+    {
+     "Name": "PlayerPawn",
+     "Transform": {
+      "posX": 0,
+      "posY": 1,
+      "posZ": 0,
+      "rotX": 0,
+      "rotY": 180,
+      "rotZ": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "scaleZ": 1
+     },
+     "Nickname": "",
+     "Description": "",
+     "ColorDiffuse": {
+      "r": 0.8,
+      "g": 0.8,
+      "b": 0.8
+     }
+    },
+    {
+     "Name": "PlayerPawn",
+     "Transform": {
+      "posX": 0,
+      "posY": 1,
+      "posZ": 0,
+      "rotX": 0,
+      "rotY": 180,
+      "rotZ": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "scaleZ": 1
+     },
+     "Nickname": "",
+     "Description": "",
+     "ColorDiffuse": {
+      "r": 0.8,
+      "g": 0.8,
+      "b": 0.8
+     }
+    },
+    {
+     "Name": "PlayerPawn",
+     "Transform": {
+      "posX": 0,
+      "posY": 1,
+      "posZ": 0,
+      "rotX": 0,
+      "rotY": 180,
+      "rotZ": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "scaleZ": 1
+     },
+     "Nickname": "",
+     "Description": "",
+     "ColorDiffuse": {
+      "r": 0.8,
+      "g": 0.8,
+      "b": 0.8
+     }
+    }
+   ]
+  },
+  {
+   "Name": "PlayerPawn",
+   "Transform": {
+    "posX": -4.5,
+    "posY": 1,
+    "posZ": -2.52,
+    "rotX": 0,
+    "rotY": 180,
+    "rotZ": 0,
+    "scaleX": 0.8,
+    "scaleY": 0.8,
+    "scaleZ": 0.8
+   },
+   "Nickname": "",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.86,
+    "g": 0.2,
+    "b": 0.2
+   }
+  },
+  {
+   "Name": "PlayerPawn",
+   "Transform": {
+    "posX": -1.5,
+    "posY": 1,
+    "posZ": -2.12,
+    "rotX": 0,
+    "rotY": 180,
+    "rotZ": 0,
+    "scaleX": 0.8,
+    "scaleY": 0.8,
+    "scaleZ": 0.8
+   },
+   "Nickname": "",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.86,
+    "g": 0.2,
+    "b": 0.2
+   }
+  },
+  {
+   "Name": "PlayerPawn",
+   "Transform": {
+    "posX": 1.5,
+    "posY": 1,
+    "posZ": -1.72,
+    "rotX": 0,
+    "rotY": 180,
+    "rotZ": 0,
+    "scaleX": 0.8,
+    "scaleY": 0.8,
+    "scaleZ": 0.8
+   },
+   "Nickname": "",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.86,
+    "g": 0.2,
+    "b": 0.2
+   }
+  },
+  {
+   "Name": "PlayerPawn",
+   "Transform": {
+    "posX": 4.5,
+    "posY": 1,
+    "posZ": -1.3199999999999998,
+    "rotX": 0,
+    "rotY": 180,
+    "rotZ": 0,
+    "scaleX": 0.8,
+    "scaleY": 0.8,
+    "scaleZ": 0.8
+   },
+   "Nickname": "",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.86,
+    "g": 0.2,
+    "b": 0.2
+   }
+  },
+  {
+   "Name": "Card",
+   "Transform": {
+    "posX": -6.0,
+    "posY": 1,
+    "posZ": 14,
+    "rotX": 0,
+    "rotY": 0,
+    "rotZ": 0,
+    "scaleX": 1,
+    "scaleY": 1,
+    "scaleZ": 1
+   },
+   "Nickname": "Harbour",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.8,
+    "g": 0.8,
+    "b": 0.8
+   }
+  },
+  {
+   "Name": "Card",
+   "Transform": {
+    "posX": -3.3,
+    "posY": 1,
+    "posZ": 14,
+    "rotX": 0,
+    "rotY": 0,
+    "rotZ": 0,
+    "scaleX": 1,
+    "scaleY": 1,
+    "scaleZ": 1
+   },
+   "Nickname": "Storm",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.8,
+    "g": 0.8,
+    "b": 0.8
+   }
+  },
+  {
+   "Name": "Card",
+   "Transform": {
+    "posX": -0.5999999999999996,
+    "posY": 1,
+    "posZ": 14,
+    "rotX": 0,
+    "rotY": 0,
+    "rotZ": 0,
+    "scaleX": 1,
+    "scaleY": 1,
+    "scaleZ": 1
+   },
+   "Nickname": "Lighthouse",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.8,
+    "g": 0.8,
+    "b": 0.8
+   }
+  },
+  {
+   "Name": "Card",
+   "Transform": {
+    "posX": 2.1000000000000014,
+    "posY": 1,
+    "posZ": 14,
+    "rotX": 0,
+    "rotY": 0,
+    "rotZ": 0,
+    "scaleX": 1,
+    "scaleY": 1,
+    "scaleZ": 1
+   },
+   "Nickname": "Fog bank",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.8,
+    "g": 0.8,
+    "b": 0.8
+   }
+  },
+  {
+   "Name": "Card",
+   "Transform": {
+    "posX": 4.800000000000001,
+    "posY": 1,
+    "posZ": 14,
+    "rotX": 0,
+    "rotY": 0,
+    "rotZ": 0,
+    "scaleX": 1,
+    "scaleY": 1,
+    "scaleZ": 1
+   },
+   "Nickname": "Two of ropes",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.8,
+    "g": 0.8,
+    "b": 0.8
+   }
+  },
+  {
+   "Name": "Bag",
+   "Transform": {
+    "posX": 10,
+    "posY": 1,
+    "posZ": 14,
+    "rotX": 0,
+    "rotY": 180,
+    "rotZ": 0,
+    "scaleX": 1,
+    "scaleY": 1,
+    "scaleZ": 1
+   },
+   "Nickname": "Crew",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.12,
+    "g": 0.53,
+    "b": 0.9
+   },
+   "ContainedObjects": [
+    {
+     "Name": "PlayerPawn",
+     "Transform": {
+      "posX": 0,
+      "posY": 1,
+      "posZ": 0,
+      "rotX": 0,
+      "rotY": 180,
+      "rotZ": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "scaleZ": 1
+     },
+     "Nickname": "",
+     "Description": "",
+     "ColorDiffuse": {
+      "r": 0.8,
+      "g": 0.8,
+      "b": 0.8
+     }
+    },
+    {
+     "Name": "PlayerPawn",
+     "Transform": {
+      "posX": 0,
+      "posY": 1,
+      "posZ": 0,
+      "rotX": 0,
+      "rotY": 180,
+      "rotZ": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "scaleZ": 1
+     },
+     "Nickname": "",
+     "Description": "",
+     "ColorDiffuse": {
+      "r": 0.8,
+      "g": 0.8,
+      "b": 0.8
+     }
+    },
+    {
+     "Name": "PlayerPawn",
+     "Transform": {
+      "posX": 0,
+      "posY": 1,
+      "posZ": 0,
+      "rotX": 0,
+      "rotY": 180,
+      "rotZ": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "scaleZ": 1
+     },
+     "Nickname": "",
+     "Description": "",
+     "ColorDiffuse": {
+      "r": 0.8,
+      "g": 0.8,
+      "b": 0.8
+     }
+    },
+    {
+     "Name": "PlayerPawn",
+     "Transform": {
+      "posX": 0,
+      "posY": 1,
+      "posZ": 0,
+      "rotX": 0,
+      "rotY": 180,
+      "rotZ": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "scaleZ": 1
+     },
+     "Nickname": "",
+     "Description": "",
+     "ColorDiffuse": {
+      "r": 0.8,
+      "g": 0.8,
+      "b": 0.8
+     }
+    },
+    {
+     "Name": "PlayerPawn",
+     "Transform": {
+      "posX": 0,
+      "posY": 1,
+      "posZ": 0,
+      "rotX": 0,
+      "rotY": 180,
+      "rotZ": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "scaleZ": 1
+     },
+     "Nickname": "",
+     "Description": "",
+     "ColorDiffuse": {
+      "r": 0.8,
+      "g": 0.8,
+      "b": 0.8
+     }
+    },
+    {
+     "Name": "PlayerPawn",
+     "Transform": {
+      "posX": 0,
+      "posY": 1,
+      "posZ": 0,
+      "rotX": 0,
+      "rotY": 180,
+      "rotZ": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "scaleZ": 1
+     },
+     "Nickname": "",
+     "Description": "",
+     "ColorDiffuse": {
+      "r": 0.8,
+      "g": 0.8,
+      "b": 0.8
+     }
+    },
+    {
+     "Name": "PlayerPawn",
+     "Transform": {
+      "posX": 0,
+      "posY": 1,
+      "posZ": 0,
+      "rotX": 0,
+      "rotY": 180,
+      "rotZ": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "scaleZ": 1
+     },
+     "Nickname": "",
+     "Description": "",
+     "ColorDiffuse": {
+      "r": 0.8,
+      "g": 0.8,
+      "b": 0.8
+     }
+    },
+    {
+     "Name": "PlayerPawn",
+     "Transform": {
+      "posX": 0,
+      "posY": 1,
+      "posZ": 0,
+      "rotX": 0,
+      "rotY": 180,
+      "rotZ": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "scaleZ": 1
+     },
+     "Nickname": "",
+     "Description": "",
+     "ColorDiffuse": {
+      "r": 0.8,
+      "g": 0.8,
+      "b": 0.8
+     }
+    }
+   ]
+  },
+  {
+   "Name": "PlayerPawn",
+   "Transform": {
+    "posX": -4.5,
+    "posY": 1,
+    "posZ": 2.52,
+    "rotX": 0,
+    "rotY": 180,
+    "rotZ": 0,
+    "scaleX": 0.8,
+    "scaleY": 0.8,
+    "scaleZ": 0.8
+   },
+   "Nickname": "",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.12,
+    "g": 0.53,
+    "b": 0.9
+   }
+  },
+  {
+   "Name": "PlayerPawn",
+   "Transform": {
+    "posX": -1.5,
+    "posY": 1,
+    "posZ": 2.12,
+    "rotX": 0,
+    "rotY": 180,
+    "rotZ": 0,
+    "scaleX": 0.8,
+    "scaleY": 0.8,
+    "scaleZ": 0.8
+   },
+   "Nickname": "",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.12,
+    "g": 0.53,
+    "b": 0.9
+   }
+  },
+  {
+   "Name": "PlayerPawn",
+   "Transform": {
+    "posX": 1.5,
+    "posY": 1,
+    "posZ": 1.72,
+    "rotX": 0,
+    "rotY": 180,
+    "rotZ": 0,
+    "scaleX": 0.8,
+    "scaleY": 0.8,
+    "scaleZ": 0.8
+   },
+   "Nickname": "",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.12,
+    "g": 0.53,
+    "b": 0.9
+   }
+  },
+  {
+   "Name": "PlayerPawn",
+   "Transform": {
+    "posX": 4.5,
+    "posY": 1,
+    "posZ": 1.3199999999999998,
+    "rotX": 0,
+    "rotY": 180,
+    "rotZ": 0,
+    "scaleX": 0.8,
+    "scaleY": 0.8,
+    "scaleZ": 0.8
+   },
+   "Nickname": "",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.12,
+    "g": 0.53,
+    "b": 0.9
+   }
+  },
+  {
+   "Name": "DeckCustom",
+   "Transform": {
+    "posX": -9.6,
+    "posY": 1,
+    "posZ": 1,
+    "rotX": 0,
+    "rotY": 180,
+    "rotZ": 180,
+    "scaleX": 1,
+    "scaleY": 1,
+    "scaleZ": 1
+   },
+   "Nickname": "Weather",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.8,
+    "g": 0.8,
+    "b": 0.8
+   },
+   "DeckIDs": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+   ]
+  },
+  {
+   "Name": "Deck",
+   "Transform": {
+    "posX": -9.6,
+    "posY": 1,
+    "posZ": -3,
+    "rotX": 0,
+    "rotY": 180,
+    "rotZ": 0,
+    "scaleX": 1,
+    "scaleY": 1,
+    "scaleZ": 1
+   },
+   "Nickname": "",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.8,
+    "g": 0.8,
+    "b": 0.8
+   },
+   "DeckIDs": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "Name": "Die_6_Rounded",
+   "Transform": {
+    "posX": 9.6,
+    "posY": 1,
+    "posZ": 1.0,
+    "rotX": 0,
+    "rotY": 160,
+    "rotZ": 0,
+    "scaleX": 1,
+    "scaleY": 1,
+    "scaleZ": 1
+   },
+   "Nickname": "",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.97,
+    "g": 0.95,
+    "b": 0.9
+   },
+   "Value": 3
+  },
+  {
+   "Name": "Die_6_Rounded",
+   "Transform": {
+    "posX": 11.1,
+    "posY": 1,
+    "posZ": 0.4,
+    "rotX": 0,
+    "rotY": 195,
+    "rotZ": 0,
+    "scaleX": 1,
+    "scaleY": 1,
+    "scaleZ": 1
+   },
+   "Nickname": "",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.97,
+    "g": 0.95,
+    "b": 0.9
+   },
+   "Value": 5
+  },
+  {
+   "Name": "Custom_Tile",
+   "Transform": {
+    "posX": -5,
+    "posY": 1,
+    "posZ": 0,
+    "rotX": 0,
+    "rotY": 180,
+    "rotZ": 0,
+    "scaleX": 0.9,
+    "scaleY": 0.9,
+    "scaleZ": 0.9
+   },
+   "Nickname": "Pier",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.75,
+    "g": 0.87,
+    "b": 0.9
+   }
+  },
+  {
+   "Name": "Custom_Tile",
+   "Transform": {
+    "posX": -3,
+    "posY": 1,
+    "posZ": 0,
+    "rotX": 0,
+    "rotY": 180,
+    "rotZ": 0,
+    "scaleX": 0.9,
+    "scaleY": 0.9,
+    "scaleZ": 0.9
+   },
+   "Nickname": "Rocks",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.75,
+    "g": 0.87,
+    "b": 0.9
+   }
+  },
+  {
+   "Name": "Custom_Tile",
+   "Transform": {
+    "posX": -1,
+    "posY": 1,
+    "posZ": 0,
+    "rotX": 0,
+    "rotY": 180,
+    "rotZ": 0,
+    "scaleX": 0.9,
+    "scaleY": 0.9,
+    "scaleZ": 0.9
+   },
+   "Nickname": "Buoy",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.75,
+    "g": 0.87,
+    "b": 0.9
+   }
+  },
+  {
+   "Name": "Custom_Tile",
+   "Transform": {
+    "posX": 1,
+    "posY": 1,
+    "posZ": 0,
+    "rotX": 0,
+    "rotY": 180,
+    "rotZ": 0,
+    "scaleX": 0.9,
+    "scaleY": 0.9,
+    "scaleZ": 0.9
+   },
+   "Nickname": "Reef",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.75,
+    "g": 0.87,
+    "b": 0.9
+   }
+  },
+  {
+   "Name": "Custom_Tile",
+   "Transform": {
+    "posX": 3,
+    "posY": 1,
+    "posZ": 0,
+    "rotX": 0,
+    "rotY": 180,
+    "rotZ": 0,
+    "scaleX": 0.9,
+    "scaleY": 0.9,
+    "scaleZ": 0.9
+   },
+   "Nickname": "Shoal",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.75,
+    "g": 0.87,
+    "b": 0.9
+   }
+  },
+  {
+   "Name": "Custom_Tile",
+   "Transform": {
+    "posX": 5,
+    "posY": 1,
+    "posZ": 0,
+    "rotX": 0,
+    "rotY": 180,
+    "rotZ": 0,
+    "scaleX": 0.9,
+    "scaleY": 0.9,
+    "scaleZ": 0.9
+   },
+   "Nickname": "Bay",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.75,
+    "g": 0.87,
+    "b": 0.9
+   }
+  },
+  {
+   "Name": "BlockSquare",
+   "Transform": {
+    "posX": 9.0,
+    "posY": 1,
+    "posZ": -4,
+    "rotX": 0,
+    "rotY": 180,
+    "rotZ": 0,
+    "scaleX": 0.7,
+    "scaleY": 0.7,
+    "scaleZ": 0.7
+   },
+   "Nickname": "",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.95,
+    "g": 0.77,
+    "b": 0.2
+   }
+  },
+  {
+   "Name": "BlockSquare",
+   "Transform": {
+    "posX": 10.1,
+    "posY": 1,
+    "posZ": -4,
+    "rotX": 0,
+    "rotY": 189,
+    "rotZ": 0,
+    "scaleX": 0.7,
+    "scaleY": 0.7,
+    "scaleZ": 0.7
+   },
+   "Nickname": "",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.95,
+    "g": 0.77,
+    "b": 0.2
+   }
+  },
+  {
+   "Name": "BlockSquare",
+   "Transform": {
+    "posX": 11.2,
+    "posY": 1,
+    "posZ": -4,
+    "rotX": 0,
+    "rotY": 198,
+    "rotZ": 0,
+    "scaleX": 0.7,
+    "scaleY": 0.7,
+    "scaleZ": 0.7
+   },
+   "Nickname": "",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.95,
+    "g": 0.77,
+    "b": 0.2
+   }
+  },
+  {
+   "Name": "BlockSquare",
+   "Transform": {
+    "posX": 12.3,
+    "posY": 1,
+    "posZ": -4,
+    "rotX": 0,
+    "rotY": 207,
+    "rotZ": 0,
+    "scaleX": 0.7,
+    "scaleY": 0.7,
+    "scaleZ": 0.7
+   },
+   "Nickname": "",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.95,
+    "g": 0.77,
+    "b": 0.2
+   }
+  },
+  {
+   "Name": "BlockSquare",
+   "Transform": {
+    "posX": 13.4,
+    "posY": 1,
+    "posZ": -4,
+    "rotX": 0,
+    "rotY": 216,
+    "rotZ": 0,
+    "scaleX": 0.7,
+    "scaleY": 0.7,
+    "scaleZ": 0.7
+   },
+   "Nickname": "",
+   "Description": "",
+   "ColorDiffuse": {
+    "r": 0.95,
+    "g": 0.77,
+    "b": 0.2
+   }
+  }
+ ]
+}

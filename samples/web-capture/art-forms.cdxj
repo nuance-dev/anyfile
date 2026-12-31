@@ -1,0 +1,7 @@
+!meta {"format": "cdxj"}
+example,plates)/ 20261212101500 {"url": "https://plates.example/", "mime": "text/html", "status": "200", "digest": "sha1:DA39A3EE5E6B4B0D3255BFEF95601890", "length": "1204", "offset": "400", "filename": "art-forms.warc.gz"}
+example,plates)/anemones.html 20261212101501 {"url": "https://plates.example/anemones.html", "mime": "text/html", "status": "200", "digest": "sha1:8E8DFDA19F4137F9EC9DD27132B5136E", "length": "980", "offset": "9400", "filename": "art-forms.warc.gz"}
+example,plates)/jellyfish.html 20261212101502 {"url": "https://plates.example/jellyfish.html", "mime": "text/html", "status": "200", "digest": "sha1:52B7AFAE2A24FC8E123F5ED2D50309B5", "length": "1011", "offset": "18400", "filename": "art-forms.warc.gz"}
+example,plates)/plates/ammonites.jpg 20261212101503 {"url": "https://plates.example/plates/ammonites.jpg", "mime": "image/jpeg", "status": "200", "digest": "sha1:FABA5FF39B94C5F50153618AB687334D", "length": "34122", "offset": "27400", "filename": "art-forms.warc.gz"}
+example,plates)/plates/jellyfish.jpg 20261212101504 {"url": "https://plates.example/plates/jellyfish.jpg", "mime": "image/jpeg", "status": "200", "digest": "sha1:C4F9692247641FB6A43B088658EF239F", "length": "38511", "offset": "36400", "filename": "art-forms.warc.gz"}
+example,plates)/style.css 20261212101505 {"url": "https://plates.example/style.css", "mime": "text/css", "status": "200", "digest": "sha1:46E3381E9569C09E85A30B9E5A2AF752", "length": "902", "offset": "45400", "filename": "art-forms.warc.gz"}

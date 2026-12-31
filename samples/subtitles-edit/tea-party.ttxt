@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- GPAC 3GPP Text Stream -->
+<TextStream version="1.1">
+<TextStreamHeader width="400" height="60" layer="0" translation_x="0" translation_y="0">
+<TextSampleDescription horizontalJustification="center" verticalJustification="bottom" backColor="0 0 0 0"/>
+</TextStreamHeader>
+<TextSample sampleTime="00:00:02.000" xml:space="preserve">There was a table set out under a tree in front of the house.</TextSample>
+<TextSample sampleTime="00:00:04.200" xml:space="preserve"></TextSample>
+<TextSample sampleTime="00:00:04.600" xml:space="preserve">The March Hare and the Hatter were having tea at it;
+a Dormouse was sitting between them, fast asleep.</TextSample>
+<TextSample sampleTime="00:00:07.400" xml:space="preserve"></TextSample>
+<TextSample sampleTime="00:00:08.200" xml:space="preserve">No room! No room!</TextSample>
+<TextSample sampleTime="00:00:09.600" xml:space="preserve"></TextSample>
+<TextSample sampleTime="00:00:10.000" xml:space="preserve">There's plenty of room!</TextSample>
+<TextSample sampleTime="00:00:12.100" xml:space="preserve"></TextSample>
+<TextSample sampleTime="00:00:13.000" xml:space="preserve">Have some wine.</TextSample>
+<TextSample sampleTime="00:00:14.800" xml:space="preserve"></TextSample>
+<TextSample sampleTime="00:00:15.600" xml:space="preserve">I don't see any wine.</TextSample>
+<TextSample sampleTime="00:00:17.400" xml:space="preserve"></TextSample>
+<TextSample sampleTime="00:00:17.800" xml:space="preserve">There isn't any.</TextSample>
+<TextSample sampleTime="00:00:19.000" xml:space="preserve"></TextSample>
+<TextSample sampleTime="00:00:19.400" xml:space="preserve">Then it wasn't very civil of you to offer it.</TextSample>
+<TextSample sampleTime="00:00:21.800" xml:space="preserve"></TextSample>
+<TextSample sampleTime="00:00:22.200" xml:space="preserve">It wasn't very civil of you to sit down
+without being invited.</TextSample>
+<TextSample sampleTime="00:00:25.000" xml:space="preserve"></TextSample>
+<TextSample sampleTime="00:00:25.600" xml:space="preserve">I didn't know it was your table.
+It's laid for a great many more than three.</TextSample>
+<TextSample sampleTime="00:00:28.600" xml:space="preserve"></TextSample>
+<TextSample sampleTime="00:00:34.200" xml:space="preserve">Your hair wants cutting.</TextSample>
+<TextSample sampleTime="00:00:36.000" xml:space="preserve"></TextSample>
+<TextSample sampleTime="00:00:36.600" xml:space="preserve">You should learn not to make personal remarks.
+It's very rude.</TextSample>
+<TextSample sampleTime="00:00:39.600" xml:space="preserve"></TextSample>
+<TextSample sampleTime="00:00:42.400" xml:space="preserve">Why is a raven like a writing-desk?</TextSample>
+<TextSample sampleTime="00:00:45.200" xml:space="preserve"></TextSample>
+<TextSample sampleTime="00:00:46.000" xml:space="preserve">I'm glad they've begun asking riddles.
+I believe I can guess that.</TextSample>
+<TextSample sampleTime="00:00:48.800" xml:space="preserve"></TextSample>
+<TextSample sampleTime="00:00:49.200" xml:space="preserve">Do you mean that you think
+you can find out the answer to it?</TextSample>
+<TextSample sampleTime="00:00:52.000" xml:space="preserve"></TextSample>
+<TextSample sampleTime="00:00:52.300" xml:space="preserve">Exactly so.</TextSample>
+<TextSample sampleTime="00:00:53.300" xml:space="preserve"></TextSample>
+<TextSample sampleTime="00:00:53.700" xml:space="preserve">Then you should say what you mean.</TextSample>
+<TextSample sampleTime="00:00:56.200" xml:space="preserve"></TextSample>
+<TextSample sampleTime="00:00:56.600" xml:space="preserve">I do. At least, at least I mean what I say.
+That's the same thing, you know.</TextSample>
+<TextSample sampleTime="00:01:00.400" xml:space="preserve"></TextSample>
+<TextSample sampleTime="00:01:00.800" xml:space="preserve">Not the same thing a bit!</TextSample>
+<TextSample sampleTime="00:01:02.200" xml:space="preserve"></TextSample>
+<TextSample sampleTime="00:01:02.600" xml:space="preserve">You might just as well say that &quot;I see what I eat&quot;
+is the same thing as &quot;I eat what I see&quot;!</TextSample>
+<TextSample sampleTime="00:01:07.000" xml:space="preserve"></TextSample>
+<TextSample sampleTime="00:01:10.000" xml:space="preserve">I breathe when I sleep...</TextSample>
+<TextSample sampleTime="00:01:12.400" xml:space="preserve"></TextSample>
+<TextSample sampleTime="00:01:18.000" xml:space="preserve">What day of the month is it?</TextSample>
+<TextSample sampleTime="00:01:20.000" xml:space="preserve"></TextSample>
+<TextSample sampleTime="00:01:22.400" xml:space="preserve">The fourth.</TextSample>
+<TextSample sampleTime="00:01:23.800" xml:space="preserve"></TextSample>
+<TextSample sampleTime="00:01:24.400" xml:space="preserve">Two days wrong!
+I told you butter wouldn't suit the works!</TextSample>
+<TextSample sampleTime="00:01:28.000" xml:space="preserve"></TextSample>
+<TextSample sampleTime="00:01:28.800" xml:space="preserve">It was the best butter.</TextSample>
+<TextSample sampleTime="00:01:31.000" xml:space="preserve"></TextSample>
+</TextStream>

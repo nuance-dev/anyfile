@@ -1,0 +1,20 @@
+---
+title: Today
+---
+<section class="menu">
+  <h1>{{ title }}</h1>
+
+  {{ collection:dishes sort="price" as="dishes" }}
+    {{ dishes }}
+      <article class="{{ vegetarian ? 'green' : 'plain' }}">
+        <h2>{{ name | title }}</h2>
+        {{ if description }}
+          <p>{{ description | markdown }}</p>
+        {{ /if }}
+        <b>{{ price | format_number(2) }}</b>
+      </article>
+    {{ /dishes }}
+
+    {{ if no_results }}<p>The kitchen is closed.</p>{{ /if }}
+  {{ /collection:dishes }}
+</section>

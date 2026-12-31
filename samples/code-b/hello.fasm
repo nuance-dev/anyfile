@@ -1,0 +1,28 @@
+; A complete Linux program in very few bytes
+format ELF64 executable 3
+entry start
+
+macro write text, length
+{
+        mov     edx, length
+        lea     rsi, [text]
+        mov     edi, 1
+        mov     eax, 1
+        syscall
+}
+
+segment readable executable
+start:
+        mov     ebx, 3
+.again:
+        write   greeting, greeting_size
+        dec     ebx
+        jnz     .again
+
+        xor     edi, edi
+        mov     eax, 60
+        syscall
+
+segment readable writeable
+greeting db 'Hello from flat assembler', 0xA
+greeting_size = $ - greeting

@@ -1,0 +1,40 @@
+PokerStars Hand #100000000001:  Hold'em No Limit ($0.50/$1.00 USD) - 2026/12/31 20:15:04 ET
+Table 'Anyfile II' 6-max Seat #3 is the button
+Seat 1: Juniper ($104.50 in chips)
+Seat 2: Marlow ($98 in chips)
+Seat 3: Hero ($120.25 in chips)
+Seat 4: Otis ($61.75 in chips)
+Seat 5: Pearl ($200 in chips)
+Seat 6: Quill ($100 in chips)
+Otis: posts small blind $0.50
+Pearl: posts big blind $1
+*** HOLE CARDS ***
+Dealt to Hero [Qs Js]
+Quill: folds
+Juniper: raises $2 to $3
+Marlow: folds
+Hero: calls $3
+Otis: folds
+Pearl: calls $2
+*** FLOP *** [Ts 9s 2h]
+Pearl: checks
+Juniper: bets $6
+Hero: raises $12 to $18
+Pearl: folds
+Juniper: calls $12
+*** TURN *** [Ts 9s 2h] [Kd]
+Juniper: checks
+Hero: bets $32
+Juniper: calls $32
+*** RIVER *** [Ts 9s 2h Kd] [8s]
+Juniper: checks
+Hero: bets $67.25 and is all-in
+Juniper: calls $51.50 and is all-in
+Uncalled bet ($15.75) returned to Hero
+*** SHOW DOWN ***
+Hero: shows [Qs Js] (a straight flush, Eight to Queen)
+Juniper: mucks hand
+Hero collected $209.70 from pot
+*** SUMMARY ***
+Total pot $212.50 | Rake $2.80
+Board [Ts 9s 2h Kd 8s]

@@ -1,0 +1,11 @@
+trip: Three days on the coast
+days: 3
+budget:
+  currency: EUR
+  total: 240
+stops[4]{place,nights,by,cost}:
+  Harbour town,1,train,38.5
+  Lighthouse,0,bus,4.2
+  Dune camp,1,on foot,12
+  Old port,1,ferry,21.75
+packing[5]: tent,torch,map,"rope, 10 m",kettle

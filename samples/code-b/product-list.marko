@@ -1,0 +1,32 @@
+import { formatPrice } from "../util/money";
+
+export interface Input {
+  products: { id: number; name: string; price: number; soldOut?: boolean }[];
+}
+
+<let/basket=0/>
+
+<const/{ products }=input/>
+
+<header>
+  <h1>Bakery</h1>
+  <span aria-live="polite">${basket} in the basket</span>
+</header>
+
+<ul.products>
+  <for|product| of=products by="id">
+    <li class={ faded: product.soldOut }>
+      <strong>${product.name}</strong> ${formatPrice(product.price)}
+      <if=product.soldOut>
+        <em>Sold out</em>
+      </if>
+      <else>
+        <button onClick() { basket++ }>Add</button>
+      </else>
+    </li>
+  </for>
+</ul>
+
+<style>
+  .faded { opacity: 0.4 }
+</style>

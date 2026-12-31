@@ -1,0 +1,501 @@
+!version=dp:4.21.2
+
+# A sail on the water, drawn stroke by stroke
+1 resize right=480 bottom=300
+1 newlayer id=1 fill=#fff6ecd9 title=Paper
+1 newlayer id=2 title=Sea
+1 newlayer id=3 title=Boat
+
+1 undopoint
+1 brush layer=2 mode=soft spacing=12 hard=90 opacity=70 size=22 color=#2f6f8f
+1 penmove {
+	14 217
+	22 219
+	30 219
+	38 220
+	46 220
+	54 220
+	62 219
+	70 218
+	78 217
+	86 215
+	94 214
+	102 213
+	110 211
+	118 211
+	126 210
+	134 210
+	142 210
+	150 211
+	158 212
+	166 213
+	174 215
+	182 216
+	190 217
+	198 219
+	206 219
+	214 220
+	222 220
+	230 220
+	238 219
+	246 218
+	254 217
+	262 215
+	270 214
+	278 213
+	286 211
+	294 211
+	302 210
+	310 210
+	318 210
+	326 211
+	334 212
+	342 213
+	350 215
+	358 216
+	366 217
+	374 219
+	382 219
+	390 220
+	398 220
+	406 220
+	414 219
+	422 218
+	430 217
+	438 215
+	446 214
+	454 213
+	462 211
+	470 211
+}
+1 penup
+
+1 undopoint
+1 brush layer=2 mode=soft spacing=12 hard=90 opacity=70 size=22 color=#3f86a4
+1 penmove {
+	14 240
+	22 239
+	30 238
+	38 237
+	46 236
+	54 235
+	62 233
+	70 232
+	78 231
+	86 230
+	94 230
+	102 230
+	110 231
+	118 232
+	126 233
+	134 234
+	142 235
+	150 237
+	158 238
+	166 239
+	174 240
+	182 240
+	190 240
+	198 239
+	206 238
+	214 237
+	222 236
+	230 235
+	238 233
+	246 232
+	254 231
+	262 230
+	270 230
+	278 230
+	286 231
+	294 232
+	302 233
+	310 234
+	318 235
+	326 237
+	334 238
+	342 239
+	350 240
+	358 240
+	366 240
+	374 239
+	382 238
+	390 237
+	398 236
+	406 235
+	414 233
+	422 232
+	430 231
+	438 230
+	446 230
+	454 230
+	462 231
+	470 232
+}
+1 penup
+
+1 undopoint
+1 brush layer=2 mode=soft spacing=12 hard=90 opacity=70 size=22 color=#57a0b8
+1 penmove {
+	14 255
+	22 254
+	30 252
+	38 251
+	46 251
+	54 250
+	62 250
+	70 250
+	78 251
+	86 252
+	94 253
+	102 255
+	110 256
+	118 258
+	126 259
+	134 259
+	142 260
+	150 260
+	158 260
+	166 259
+	174 258
+	182 257
+	190 255
+	198 254
+	206 252
+	214 251
+	222 251
+	230 250
+	238 250
+	246 250
+	254 251
+	262 252
+	270 253
+	278 255
+	286 256
+	294 258
+	302 259
+	310 259
+	318 260
+	326 260
+	334 260
+	342 259
+	350 258
+	358 257
+	366 255
+	374 254
+	382 252
+	390 251
+	398 251
+	406 250
+	414 250
+	422 250
+	430 251
+	438 252
+	446 253
+	454 255
+	462 256
+	470 258
+}
+1 penup
+
+1 undopoint
+1 brush layer=2 mode=soft spacing=12 hard=90 opacity=70 size=22 color=#2a5d7c
+1 penmove {
+	14 270
+	22 270
+	30 270
+	38 271
+	46 272
+	54 273
+	62 274
+	70 276
+	78 277
+	86 278
+	94 279
+	102 280
+	110 280
+	118 280
+	126 279
+	134 278
+	142 277
+	150 276
+	158 274
+	166 273
+	174 272
+	182 271
+	190 270
+	198 270
+	206 270
+	214 271
+	222 272
+	230 273
+	238 274
+	246 276
+	254 277
+	262 278
+	270 279
+	278 280
+	286 280
+	294 280
+	302 279
+	310 278
+	318 277
+	326 276
+	334 274
+	342 273
+	350 272
+	358 271
+	366 270
+	374 270
+	382 270
+	390 271
+	398 272
+	406 273
+	414 274
+	422 276
+	430 277
+	438 278
+	446 279
+	454 280
+	462 280
+	470 280
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=16 color=#7a3b22
+1 penmove {
+	165 196
+	172 198
+	178 200
+	185 202
+	191 203
+	198 205
+	204 206
+	211 207
+	217 208
+	224 209
+	230 210
+	237 210
+	243 210
+	250 210
+	256 209
+	263 208
+	269 207
+	276 206
+	282 205
+	289 203
+	295 202
+	302 200
+	308 198
+	315 196
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=5 color=#3b2a22
+1 penmove {
+	238 192
+	238 48
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=9 color=#d9542f
+1 penmove {
+	248 62
+	248 62
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=9 color=#d9542f
+1 penmove {
+	248 70
+	253 70
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=9 color=#d9542f
+1 penmove {
+	248 78
+	257 78
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=9 color=#d9542f
+1 penmove {
+	248 86
+	262 86
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=9 color=#d9542f
+1 penmove {
+	248 94
+	267 94
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=9 color=#d9542f
+1 penmove {
+	248 102
+	272 102
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=9 color=#d9542f
+1 penmove {
+	248 110
+	276 110
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=9 color=#d9542f
+1 penmove {
+	248 118
+	281 118
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=9 color=#d9542f
+1 penmove {
+	248 126
+	286 126
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=9 color=#d9542f
+1 penmove {
+	248 134
+	290 134
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=9 color=#d9542f
+1 penmove {
+	248 142
+	295 142
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=9 color=#d9542f
+1 penmove {
+	248 150
+	300 150
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=9 color=#d9542f
+1 penmove {
+	248 158
+	305 158
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=9 color=#d9542f
+1 penmove {
+	248 166
+	309 166
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=9 color=#d9542f
+1 penmove {
+	248 174
+	314 174
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=8 color=#f2b134
+1 penmove {
+	229 84
+	229 84
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=8 color=#f2b134
+1 penmove {
+	229 94
+	224 94
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=8 color=#f2b134
+1 penmove {
+	229 104
+	219 104
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=8 color=#f2b134
+1 penmove {
+	229 113
+	214 113
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=8 color=#f2b134
+1 penmove {
+	229 123
+	209 123
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=8 color=#f2b134
+1 penmove {
+	229 133
+	205 133
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=8 color=#f2b134
+1 penmove {
+	229 143
+	200 143
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=8 color=#f2b134
+1 penmove {
+	229 152
+	195 152
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=8 color=#f2b134
+1 penmove {
+	229 162
+	190 162
+}
+1 penup
+
+1 undopoint
+1 brush layer=3 mode=soft spacing=12 hard=90 opacity=100 size=8 color=#f2b134
+1 penmove {
+	229 172
+	185 172
+}
+1 penup

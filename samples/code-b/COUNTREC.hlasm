@@ -1,0 +1,35 @@
+COUNTREC TITLE 'COUNTS THE RECORDS IN A FILE'
+COUNTREC CSECT
+         STM   14,12,12(13)        SAVE REGISTERS
+         BALR  12,0
+         USING *,12
+         ST    13,SAVE+4
+         LA    13,SAVE
+*
+         OPEN  (INFILE,(INPUT))
+         SR    5,5                 COUNT IN R5
+READ     GET   INFILE,RECORD
+         LA    5,1(,5)
+         B     READ
+*
+DONE     CLOSE (INFILE)
+         CVD   5,PACKED
+         MVC   COUNT,=X'402020202020202120'
+         ED    COUNT,PACKED+4
+         WTO   MF=(E,MSG)
+*
+         L     13,SAVE+4
+         LM    14,12,12(13)
+         SR    15,15               RETURN CODE ZERO
+         BR    14
+*
+SAVE     DS    18F
+PACKED   DS    D
+RECORD   DS    CL80
+MSG      DC    AL2(MSGEND-MSG),XL2'00'
+         DC    C'RECORDS: '
+COUNT    DS    CL9
+MSGEND   EQU   *
+INFILE   DCB   DDNAME=INFILE,DSORG=PS,MACRF=GM,EODAD=DONE
+         LTORG
+         END   COUNTREC

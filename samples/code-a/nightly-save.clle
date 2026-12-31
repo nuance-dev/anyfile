@@ -1,0 +1,21 @@
+/* Saves the order library every night and says how it went. */
+             PGM        PARM(&LIB)
+             DCL        VAR(&LIB) TYPE(*CHAR) LEN(10)
+             DCL        VAR(&DAY) TYPE(*CHAR) LEN(4)
+             DCL        VAR(&MSG) TYPE(*CHAR) LEN(80)
+
+             MONMSG     MSGID(CPF0000) EXEC(GOTO CMDLBL(FAILED))
+
+             RTVSYSVAL  SYSVAL(QDAYOFWEEK) RTNVAR(&DAY)
+             IF         COND(&DAY *EQ '*SUN') THEN(RETURN)
+
+             CRTSAVF    FILE(BACKUP/NIGHTLY)
+             MONMSG     MSGID(CPF7302) EXEC(CLRSAVF FILE(BACKUP/NIGHTLY))
+             SAVLIB     LIB(&LIB) DEV(*SAVF) SAVF(BACKUP/NIGHTLY)
+
+             CHGVAR     VAR(&MSG) VALUE('Saved' *BCAT &LIB)
+             SNDPGMMSG  MSG(&MSG)
+             RETURN
+
+ FAILED:     SNDPGMMSG  MSG('The save did not finish') TOUSR(*SYSOPR)
+             ENDPGM

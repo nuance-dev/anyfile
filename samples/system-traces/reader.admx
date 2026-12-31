@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<policyDefinitions xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions" revision="1.0" schemaVersion="1.0">
+  <policyNamespaces><target prefix="reader" namespace="Example.Policies.Reader"/></policyNamespaces>
+  <resources minRequiredRevision="1.0"/>
+  <categories><category name="Reader" displayName="$(string.Reader)"/><category name="Privacy" displayName="$(string.Privacy)"><parentCategory ref="Reader"/></category></categories>
+  <policies>
+    <policy name="HomePage" class="Both" displayName="$(string.HomePage)" explainText="$(string.HomePage_Help)" key="Software\Policies\Example\Reader" presentation="$(presentation.HomePage)"><parentCategory ref="Reader"/><elements><text id="HomePageUrl" valueName="HomePage" required="true"/></elements></policy>
+    <policy name="Updates" class="Machine" displayName="$(string.Updates)" explainText="$(string.Updates_Help)" key="Software\Policies\Example\Reader" valueName="UpdateMode"><parentCategory ref="Reader"/><elements><enum id="Mode" valueName="UpdateMode"><item displayName="$(string.Auto)"><value><decimal value="1"/></value></item><item displayName="$(string.Ask)"><value><decimal value="2"/></value></item><item displayName="$(string.Never)"><value><decimal value="0"/></value></item></enum></elements></policy>
+    <policy name="History" class="User" displayName="$(string.History)" explainText="$(string.History_Help)" key="Software\Policies\Example\Reader\Privacy"><parentCategory ref="Privacy"/><elements><decimal id="Days" valueName="HistoryDays" minValue="1" maxValue="365"/></elements></policy>
+    <policy name="Reports" class="Machine" displayName="$(string.Reports)" explainText="$(string.Reports_Help)" key="Software\Policies\Example\Reader\Privacy" valueName="SendReports"><parentCategory ref="Privacy"/><enabledValue><decimal value="1"/></enabledValue><disabledValue><decimal value="0"/></disabledValue></policy>
+  </policies>
+</policyDefinitions>

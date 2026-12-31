@@ -1,0 +1,21 @@
+load('ext://restart_process', 'docker_build_with_restart')
+
+allow_k8s_contexts('kind-dev')
+config.define_bool('debug')
+cfg = config.parse()
+
+docker_build_with_restart(
+    'example/api',
+    './api',
+    entrypoint=['node', '--inspect', 'server.js'] if cfg.get('debug') else ['node', 'server.js'],
+    live_update=[
+        sync('./api/src', '/app/src'),
+        run('npm ci', trigger='./api/package-lock.json'),
+    ],
+)
+
+k8s_yaml(kustomize('./deploy/dev'))
+k8s_resource('api', port_forwards=['8080:8080', '9229:9229'], labels=['backend'])
+k8s_resource('postgres', port_forwards=5432, labels=['data'])
+
+local_resource('tests', cmd='npm test', deps=['./api/src'], auto_init=False, labels=['checks'])

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>Tide Clock</string>
+	<key>CFBundleIdentifier</key>
+	<string>org.example.tideclock</string>
+	<key>CFBundleShortVersionString</key>
+	<string>2.4.1</string>
+	<key>CFBundleVersion</key>
+	<string>318</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>12.0</string>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Tide table</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Text</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Chart</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+		</dict>
+	</array>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>BuildDate</key>
+	<date>2024-03-09T17:20:05Z</date>
+	<key>Signature</key>
+	<data>
+	AAECAwQFBgcICQoLDA0ODw==
+	</data>
+	<key>Harbours</key>
+	<dict>
+		<key>Brest</key>
+		<dict>
+			<key>offset</key>
+			<integer>0</integer>
+			<key>height</key>
+			<real>6.95</real>
+		</dict>
+		<key>Dover</key>
+		<dict>
+			<key>offset</key>
+			<integer>412</integer>
+			<key>height</key>
+			<real>6.6</real>
+		</dict>
+	</dict>
+</dict>
+</plist>

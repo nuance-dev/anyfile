@@ -1,0 +1,91 @@
+WEBVTT - A Mad Tea-Party
+
+STYLE
+::cue(v[voice="Alice"]) { color: #7fd4ff }
+::cue(v[voice="Hatter"]) { color: #ffd75e }
+
+NOTE Lewis Carroll, 1865
+
+00:00:02.000 --> 00:00:04.200
+<v Narrator><i>There was a table set out under a tree in front of the house.</i></v>
+
+00:00:04.600 --> 00:00:07.400
+<v Narrator><i>The March Hare and the Hatter were having tea at it;
+a Dormouse was sitting between them, fast asleep.</i></v>
+
+00:00:08.200 --> 00:00:09.600
+<v Hatter>No room! No room!</v>
+
+00:00:10.000 --> 00:00:12.100
+<v Alice>There's plenty of room!</v>
+
+00:00:13.000 --> 00:00:14.800
+<v March Hare>Have some wine.</v>
+
+00:00:15.600 --> 00:00:17.400
+<v Alice>I don't see any wine.</v>
+
+00:00:17.800 --> 00:00:19.000
+<v March Hare>There isn't any.</v>
+
+00:00:19.400 --> 00:00:21.800
+<v Alice>Then it wasn't very civil of you to offer it.</v>
+
+00:00:22.200 --> 00:00:25.000
+<v March Hare>It wasn't very civil of you to sit down
+without being invited.</v>
+
+00:00:25.600 --> 00:00:28.600
+<v Alice>I didn't know it was your table.
+It's laid for a great many more than three.</v>
+
+00:00:34.200 --> 00:00:36.000
+<v Hatter>Your hair wants cutting.</v>
+
+00:00:36.600 --> 00:00:39.600
+<v Alice>You should learn not to make personal remarks.
+It's very rude.</v>
+
+00:00:42.400 --> 00:00:45.200
+<v Hatter>Why is a raven like a writing-desk?</v>
+
+00:00:46.000 --> 00:00:48.800
+<v Alice>I'm glad they've begun asking riddles.
+I believe I can guess that.</v>
+
+00:00:49.200 --> 00:00:52.000
+<v March Hare>Do you mean that you think
+you can find out the answer to it?</v>
+
+00:00:52.300 --> 00:00:53.300
+<v Alice>Exactly so.</v>
+
+00:00:53.700 --> 00:00:56.200
+<v March Hare>Then you should say what you mean.</v>
+
+00:00:56.600 --> 00:01:00.400
+<v Alice>I do. At least, at least I mean what I say.
+That's the same thing, you know.</v>
+
+00:01:00.800 --> 00:01:02.200
+<v Hatter>Not the same thing a bit!</v>
+
+00:01:02.600 --> 00:01:07.000
+<v Hatter>You might just as well say that "I see what I eat"
+is the same thing as "I eat what I see"!</v>
+
+00:01:10.000 --> 00:01:12.400
+<v Dormouse><i>I breathe when I sleep...</i></v>
+
+00:01:18.000 --> 00:01:20.000
+<v Hatter>What day of the month is it?</v>
+
+00:01:22.400 --> 00:01:23.800
+<v Alice>The fourth.</v>
+
+00:01:24.400 --> 00:01:28.000
+<v Hatter>Two days wrong!
+I told you butter wouldn't suit the works!</v>
+
+00:01:28.800 --> 00:01:31.000
+<v March Hare><i>It was the best butter.</i></v>

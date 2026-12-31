@@ -1,0 +1,9 @@
+[
+ { "file": "rainbow.oxs", "url": "https://raw.githubusercontent.com/niusia-ua/embroidery-studio/main/testdata/patterns/rainbow.oxs", "license": "GPL-3.0 repository, used only as test data" },
+ { "file": "project100_part1.fcm", "url": "https://raw.githubusercontent.com/justjanne/fcmlib/main/tests/samples/brother/project100_part1.fcm", "license": "Brother, not stated" },
+ { "file": "example.fcm", "url": "https://raw.githubusercontent.com/justjanne/fcmlib/main/tests/samples/test/example.fcm", "license": "not stated" },
+ { "file": "simple.fcm", "url": "https://raw.githubusercontent.com/justjanne/fcmlib/main/tests/samples/test/simple.fcm", "license": "not stated" },
+ { "file": "filled.fcm", "url": "https://raw.githubusercontent.com/justjanne/fcmlib/main/tests/samples/test/filled.fcm", "license": "not stated" },
+ { "file": "text.fcm", "url": "https://raw.githubusercontent.com/justjanne/fcmlib/main/tests/samples/test/text.fcm", "license": "not stated" },
+ { "file": "entrelac.knitout", "url": "https://raw.githubusercontent.com/textiles-lab/knitout-examples/master/entrelac.knitout", "license": "public domain, too large for the repository" }
+]

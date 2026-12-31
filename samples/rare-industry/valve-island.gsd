@@ -1,0 +1,45 @@
+#Profibus_DP
+; Made for testing file viewers
+GSD_Revision = 3
+Vendor_Name = "Example Pneumatics"
+Model_Name = "Valve island VI-16"
+Revision = "1.2"
+Ident_Number = 0x0E51
+Protocol_Ident = 0
+Station_Type = 0
+FMS_supp = 0
+Hardware_Release = "B"
+Software_Release = "2.04"
+9.6_supp = 1
+19.2_supp = 1
+93.75_supp = 1
+187.5_supp = 1
+500_supp = 1
+1.5M_supp = 1
+3M_supp = 1
+12M_supp = 1
+MaxTsdr_9.6 = 60
+Redundancy = 0
+Bitmap_Device = "VI16____"
+OrderNumber = "VI-16-DP"
+Freeze_Mode_supp = 1
+Sync_Mode_supp = 1
+Auto_Baud_supp = 1
+Set_Slave_Add_supp = 0
+Modular_Station = 1
+Max_Module = 6
+Max_Input_Len = 32
+Max_Output_Len = 16
+Max_Data_Len = 48
+Module = "8 valves" 0x20
+EndModule
+Module = "16 valves" 0x21
+EndModule
+Module = "8 digital inputs" 0x10
+EndModule
+Module = "4 analogue inputs, 4-20 mA" 0x53
+EndModule
+Module = "Pressure sensor" 0x40, 0x81
+EndModule
+Module = "Flow meter with setpoint" 0xC0, 0x80, 0x83
+EndModule

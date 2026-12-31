@@ -1,0 +1,25 @@
+cabal-version:      3.0
+name:               tea-timer
+version:            0.2.1
+synopsis:           Tells you when the tea is ready
+license:            MIT
+category:           Kitchen
+build-type:         Simple
+extra-doc-files:    CHANGELOG.md
+
+common warnings
+    ghc-options: -Wall
+
+library
+    import:           warnings
+    exposed-modules:  Tea.Timer
+    build-depends:    base >=4.16 && <5, time ^>=1.12
+    hs-source-dirs:   src
+    default-language: GHC2021
+
+executable tea
+    import:           warnings
+    main-is:          Main.hs
+    build-depends:    base, tea-timer
+    hs-source-dirs:   app
+    default-language: GHC2021

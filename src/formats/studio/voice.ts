@@ -1,0 +1,27 @@
+// A small sampler: recordings laid over keys, played back as an instrument.
+import type { Bytes } from '../../core/types.ts';
+export interface Zone { klo: number; khi: number; vlo: number; vhi: number; pcm: ArrayLike<number>; unit: number; start: number; end: number; loop?: [number, number]; rate: number; root: number; /** Cents. */ tune: number; scale: number; /** dB down. */ down: number; /** -1..1 */ pan: number; env: { wait: number; a: number; h: number; d: number; s: number; r: number }; cut?: number; group?: number }
+export const RATE = 44100;
+const PHRASE = [[0, .3, 0], [.28, .3, 4], [.56, .3, 7], [.84, .5, 12], [1.4, 1.5, -12], [1.4, 1.5, 0], [1.42, 1.5, 4], [1.44, 1.5, 7]], BEAT = [[0, 36], [0, 42], [.25, 42], [.5, 38], [.5, 42], [.75, 42], [.875, 36], [1, 36], [1, 42], [1.25, 46], [1.5, 38], [1.5, 42], [1.75, 45], [1.875, 43], [2, 49], [2, 36]];
+
+function strike(z: Zone, key: number, vel: number, at: number, hold: number, L: Float32Array, R: Float32Array) {
+  const step = 2 ** (((key - z.root) * z.scale + z.tune) / 1200) * z.rate / RATE; if (!(step > 0) || step > 200) return; const g = 10 ** (-z.down / 20) * (vel / 127) ** 1.6, gl = g * Math.cos((z.pan + 1) * Math.PI / 4), gr = g * Math.sin((z.pan + 1) * Math.PI / 4), { wait, a, h, d, s, r } = z.env, floor = Math.pow(10, -s / 20), looped = z.loop && z.loop[1] - z.loop[0] > 1, [l0, l1] = z.loop ?? [0, 0];
+  let p = z.start, y = 0, y2 = 0; const lp = z.cut && z.cut < 18000 ? 1 - Math.exp(-2 * Math.PI * Math.min(z.cut, 20000) / RATE) : 1, from = Math.round(at * RATE), max = Math.min(L.length - from, Math.round((hold + r * 2 + .05) * RATE)); let lift = 0;
+  const level = (t: number) => { t -= wait; if (t < 0) return 0; if (t < a) return t / a; t -= a; if (t < h) return 1; t -= h; if (t < d && s > 0) { const v = -(t / d) * 100; return Math.max(floor, 10 ** (v / 20)); } return floor; };
+  for (let i = 0; i < max; i++) { if (looped) while (p >= l1) p -= l1 - l0; else if (p >= z.end - 1) break; const k = Math.floor(p), q = p - k, n = looped && k + 1 >= l1 ? l0 : k + 1, x = ((z.pcm[k] ?? 0) * (1 - q) + (z.pcm[n] ?? 0) * q) * z.unit, t = i / RATE; let e: number; if (t < hold) lift = e = level(t); else e = lift * 10 ** (-(t - hold) / Math.max(.004, r) * 3); if (t > hold && e < 1e-4) break; y += (x - y) * lp; y2 += (y - y2) * lp; const v = (lp < 1 ? y2 : x) * e; L[from + i] += v * gl; R[from + i] += v * gr; p += step; }
+}
+/** A few notes and a chord, or a beat, on whatever keys the instrument has. */
+export function perform(zones: Zone[], drum: boolean, bass = false): Uint8Array {
+  const L = new Float32Array(RATE * 4), R = new Float32Array(RATE * 4), at = (k: number, v: number) => zones.filter(z => k >= z.klo && k <= z.khi && v >= z.vlo && v <= z.vhi), hit = (k: number, v: number, t: number, d: number) => { const seen = new Set<number>(); for (const z of at(k, v).slice(0, 12)) { if (z.group && seen.has(z.group)) continue; strike(z, k, v, t, d, L, R); } };
+  const keys = [...new Set(zones.flatMap(z => z.khi - z.klo < 3 ? [z.klo] : []))].sort((a, b) => a - b);
+  if (drum || (zones.length > 7 && keys.length > zones.length * .8 && !at(60, 100).length)) { const have = BEAT.filter(b => at(b[1], 100).length); if (have.length > 8) for (const [t, k] of have) hit(k, 104, t * 1.05, .4); else (keys.length ? keys : [36]).slice(0, 12).forEach((k, i) => hit(k, 104, i * .28, .4)); }
+  else { let base = bass ? 36 : 60; const cover = (b: number) => PHRASE.filter(p => at(b + p[2], 96).length).length; if (cover(base) < 6) { let top = cover(base); for (const s of [12, -12, 24, -24, 36, -36, 6, -6]) if (cover(base + s) > top) { top = cover(base + s); base += s; break; } if (!top && zones[0]) { hit(Math.round((zones[0].klo + zones[0].khi) / 2), 100, 0, 1.5); base = -999; } } if (base > 0) for (const [t, d, n] of PHRASE) hit(base + n, 96, t, d); }
+  return wav([L, R], RATE);
+}
+/** 16-bit WAV, as loud as it can be without breaking, quiet end cut off. */
+export function wav(ch: Float32Array[], rate: number, level = true): Uint8Array {
+  let top = 0, last = 0; for (const c of ch) for (let i = 0; i < c.length; i++) { const v = Math.abs(c[i]); if (v > top) top = v; if (v > 3e-4 && i > last) last = i; } const n = level ? Math.min(ch[0].length, last + Math.floor(rate * .05)) : ch[0].length, k = (level && top > 0 ? .89 / top : top > 1 ? 1 / top : 1) * 32767, o = new Uint8Array(44 + n * 2 * ch.length), v = new DataView(o.buffer); head(v, n, ch.length, rate, 16); let p = 44; for (let i = 0; i < n; i++) for (const c of ch) { v.setInt16(p, c[i] * k, true); p += 2; } return o;
+}
+function head(v: DataView, n: number, ch: number, rate: number, bits: number) { const s = (p: number, t: string) => { for (let i = 0; i < 4; i++) v.setUint8(p + i, t.charCodeAt(i)); }, by = bits / 8 * ch; s(0, 'RIFF'); v.setUint32(4, 36 + n * by, true); s(8, 'WAVE'); s(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, ch, true); v.setUint32(24, rate, true); v.setUint32(28, rate * by, true); v.setUint16(32, by, true); v.setUint16(34, bits, true); s(36, 'data'); v.setUint32(40, n * by, true); }
+/** Samples already in a file, put in a WAV as they are. */
+export function wavRaw(data: Bytes, ch: number, rate: number, bits: number): Uint8Array { const by = bits / 8 * ch, n = Math.floor(data.length / by), o = new Uint8Array(44 + n * by); head(new DataView(o.buffer), n, ch, rate, bits); o.set(data.subarray(0, n * by), 44); return o; }

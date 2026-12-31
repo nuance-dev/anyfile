@@ -1,0 +1,807 @@
+n1 v1 dV c0 t i0 u T x-122.402804 y37.806023
+n2 v1 dV c0 t i0 u T x-122.4030482 y37.8062
+n3 v1 dV c0 t i0 u T x-122.4025998 y37.8062
+n4 v1 dV c0 t i0 u T x-122.40048 y37.803466
+n5 v1 dV c0 t i0 u T x-122.400843 y37.803429
+n6 v1 dV c0 t i0 u T x-122.400964 y37.803564
+n7 v1 dV c0 t i0 u T x-122.4005617 y37.8062
+n8 v1 dV c0 t i0 u T x-122.3995 y37.8062
+n9 v1 dV c0 t i0 u T x-122.3995 y37.8040428
+n10 v1 dV c0 t i0 u T x-122.399602 y37.802808
+n11 v1 dV c0 t i0 u T x-122.399972 y37.803225
+n12 v1 dV c0 t i0 u T x-122.3995 y37.8035026
+n13 v1 dV c0 t i0 u T x-122.3995 y37.8028654
+n14 v1 dV c0 t i0 u T x-122.399724 y37.802176
+n15 v1 dV c0 t i0 u T x-122.399616 y37.802282
+n16 v1 dV c0 t i0 u T x-122.3995 y37.8023475
+n17 v1 dV c0 t i0 u T x-122.3995 y37.8019264
+n18 v1 dV c0 t i0 u T x-122.4101157 y37.8003866
+n19 v1 dV c0 t i0 u T x-122.4101513 y37.8003912
+n20 v1 dV c0 t i0 u T x-122.4101814 y37.8004043
+n21 v1 dV c0 t i0 u T x-122.4105 y37.8006256
+n22 v1 dV c0 t i0 u T x-122.4105 y37.8011835
+n23 v1 dV c0 t i0 u T x-122.4094881 y37.8013092
+n24 v1 dV c0 t i0 u T x-122.4094657 y37.8013076
+n25 v1 dV c0 t i0 u T x-122.4094463 y37.8012987
+n26 v1 dV c0 t i0 u T x-122.4094357 y37.8012879
+n27 v1 dV c0 t i0 u T x-122.4094304 y37.8012758
+n28 v1 dV c0 t i0 u T x-122.4092757 y37.8005326
+n29 v1 dV c0 t i0 u T x-122.4092758 y37.8005187
+n30 v1 dV c0 t i0 u T x-122.409282 y37.8005053
+n31 v1 dV c0 t i0 u T x-122.4092972 y37.8004921
+n32 v1 dV c0 t i0 u T x-122.409318 y37.8004853
+n33 v1 dV c0 t i0 u T x-122.4104863 y37.8003944
+n34 v1 dV c0 t i0 u T x-122.4104763 y37.8003821
+n35 v1 dV c0 t i0 u T x-122.4104756 y37.8003679
+n36 v1 dV c0 t i0 u T x-122.4104843 y37.8003549
+n37 v1 dV c0 t i0 u T x-122.4105 y37.8003475
+n38 v1 dV c0 t i0 u T x-122.4105 y37.8004041
+n39 v1 dV c0 t i0 u T x-122.4065026 y37.8025522
+n40 v1 dV c0 t i0 u T x-122.4064294 y37.8024362
+n41 v1 dV c0 t i0 u T x-122.406361 y37.80231
+n42 v1 dV c0 t i0 u T x-122.4062646 y37.802106
+n43 v1 dV c0 t i0 u T x-122.406196 y37.8020084
+n44 v1 dV c0 t i0 u T x-122.4061247 y37.8019264
+n45 v1 dV c0 t i0 u T x-122.4060826 y37.8018895
+n46 v1 dV c0 t i0 u T x-122.4059847 y37.8018269
+n47 v1 dV c0 t i0 u T x-122.4058929 y37.8017948
+n48 v1 dV c0 t i0 u T x-122.4057855 y37.8017798
+n49 v1 dV c0 t i0 u T x-122.4057068 y37.8017819
+n50 v1 dV c0 t i0 u T x-122.405699 y37.8017553
+n51 v1 dV c0 t i0 u T x-122.4061059 y37.8017117
+n52 v1 dV c0 t i0 u T x-122.4061256 y37.8017447
+n53 v1 dV c0 t i0 u T x-122.4062021 y37.8018156
+n54 v1 dV c0 t i0 u T x-122.4062515 y37.8018346
+n55 v1 dV c0 t i0 u T x-122.4062988 y37.80184
+n56 v1 dV c0 t i0 u T x-122.4063098 y37.801867
+n57 v1 dV c0 t i0 u T x-122.4063424 y37.8018658
+n58 v1 dV c0 t i0 u T x-122.4064237 y37.802258
+n59 v1 dV c0 t i0 u T x-122.4064814 y37.8024328
+n60 v1 dV c0 t i0 u T x-122.4065649 y37.8026117
+n61 v1 dV c0 t i0 u T x-122.4059829 y37.8029019
+n62 v1 dV c0 t i0 u T x-122.4059577 y37.8028937
+n63 v1 dV c0 t i0 u T x-122.405945 y37.8028832
+n64 v1 dV c0 t i0 u T x-122.4059356 y37.8028629
+n65 v1 dV c0 t i0 u T x-122.4059368 y37.8028484
+n66 v1 dV c0 t i0 u T x-122.4059493 y37.8028292
+n67 v1 dV c0 t i0 u T x-122.4059635 y37.8028201
+n68 v1 dV c0 t i0 u T x-122.4059898 y37.8028144
+n69 v1 dV c0 t i0 u T x-122.4060164 y37.8028192
+n70 v1 dV c0 t i0 u T x-122.4060311 y37.8028279
+n71 v1 dV c0 t i0 u T x-122.4060414 y37.8028398
+n72 v1 dV c0 t i0 u T x-122.4060463 y37.8028538
+n73 v1 dV c0 t i0 u T x-122.4060451 y37.8028683
+n74 v1 dV c0 t i0 u T x-122.4060381 y37.8028817
+n75 v1 dV c0 t i0 u T x-122.406026 y37.8028926
+n76 v1 dV c0 t i0 u T x-122.4060101 y37.8028997
+n77 v1 dV c0 t i0 u T x-122.4067222 y37.8025882
+n78 v1 dV c0 t i0 u T x-122.4066844 y37.8026188
+n79 v1 dV c0 t i0 u T x-122.4066797 y37.8026699
+n80 v1 dV c0 t i0 u T x-122.4067062 y37.8027008
+n81 v1 dV c0 t i0 u T x-122.4067361 y37.8027262
+n82 v1 dV c0 t i0 u T x-122.4068047 y37.8027578
+n83 v1 dV c0 t i0 u T x-122.4067728 y37.8027639
+n84 v1 dV c0 t i0 u T x-122.4068472 y37.8031369
+n85 v1 dV c0 t i0 u T x-122.4067365 y37.8031514
+n86 v1 dV c0 t i0 u T x-122.4067645 y37.8030903
+n87 v1 dV c0 t i0 u T x-122.406776 y37.8030333
+n88 v1 dV c0 t i0 u T x-122.4067778 y37.8029803
+n89 v1 dV c0 t i0 u T x-122.4067752 y37.80295
+n90 v1 dV c0 t i0 u T x-122.4067596 y37.802883
+n91 v1 dV c0 t i0 u T x-122.4067484 y37.802854
+n92 v1 dV c0 t i0 u T x-122.4067189 y37.8028046
+n93 v1 dV c0 t i0 u T x-122.4066261 y37.8026956
+n94 v1 dV c0 t i0 u T x-122.4064622 y37.8033661
+n95 v1 dV c0 t i0 u T x-122.4064996 y37.8035535
+n96 v1 dV c0 t i0 u T x-122.4063714 y37.8035697
+n97 v1 dV c0 t i0 u T x-122.4063569 y37.8035428
+n98 v1 dV c0 t i0 u T x-122.40635 y37.8035176
+n99 v1 dV c0 t i0 u T x-122.4063526 y37.803475
+n100 v1 dV c0 t i0 u T x-122.4063564 y37.8034662
+n101 v1 dV c0 t i0 u T x-122.4063923 y37.8034206
+n102 v1 dV c0 t i0 u T x-122.4049768 y37.8031544
+n103 v1 dV c0 t i0 u T x-122.405276 y37.8031168
+n104 v1 dV c0 t i0 u T x-122.4052897 y37.8031846
+n105 v1 dV c0 t i0 u T x-122.4054606 y37.803163
+n106 v1 dV c0 t i0 u T x-122.4054103 y37.8029113
+n107 v1 dV c0 t i0 u T x-122.405372 y37.8027397
+n108 v1 dV c0 t i0 u T x-122.405221 y37.8019877
+n109 v1 dV c0 t i0 u T x-122.4052548 y37.8019274
+n110 v1 dV c0 t i0 u T x-122.4053449 y37.8018384
+n111 v1 dV c0 t i0 u T x-122.4054482 y37.8017776
+n112 v1 dV c0 t i0 u T x-122.4056009 y37.8017653
+n113 v1 dV c0 t i0 u T x-122.4054852 y37.8018241
+n114 v1 dV c0 t i0 u T x-122.4054176 y37.8018755
+n115 v1 dV c0 t i0 u T x-122.4053788 y37.801921
+n116 v1 dV c0 t i0 u T x-122.4053212 y37.8020074
+n117 v1 dV c0 t i0 u T x-122.4053105 y37.8020497
+n118 v1 dV c0 t i0 u T x-122.4053079 y37.8020853
+n119 v1 dV c0 t i0 u T x-122.4053128 y37.8021404
+n120 v1 dV c0 t i0 u T x-122.4053226 y37.8021993
+n121 v1 dV c0 t i0 u T x-122.4053393 y37.8022532
+n122 v1 dV c0 t i0 u T x-122.4056602 y37.8027002
+n123 v1 dV c0 t i0 u T x-122.4056501 y37.8027055
+n124 v1 dV c0 t i0 u T x-122.405691 y37.8027493
+n125 v1 dV c0 t i0 u T x-122.4057055 y37.8027937
+n126 v1 dV c0 t i0 u T x-122.4057107 y37.8028208
+n127 v1 dV c0 t i0 u T x-122.4057806 y37.8028431
+n128 v1 dV c0 t i0 u T x-122.4057806 y37.8028712
+n129 v1 dV c0 t i0 u T x-122.4057865 y37.8028989
+n130 v1 dV c0 t i0 u T x-122.4057981 y37.8029255
+n131 v1 dV c0 t i0 u T x-122.4058151 y37.8029501
+n132 v1 dV c0 t i0 u T x-122.4058371 y37.8029722
+n133 v1 dV c0 t i0 u T x-122.4058634 y37.802991
+n134 v1 dV c0 t i0 u T x-122.4058933 y37.803006
+n135 v1 dV c0 t i0 u T x-122.4059259 y37.8030169
+n136 v1 dV c0 t i0 u T x-122.4059604 y37.8030234
+n137 v1 dV c0 t i0 u T x-122.4059957 y37.8030252
+n138 v1 dV c0 t i0 u T x-122.406032 y37.8030221
+n139 v1 dV c0 t i0 u T x-122.406067 y37.8030141
+n140 v1 dV c0 t i0 u T x-122.4060998 y37.8030015
+n141 v1 dV c0 t i0 u T x-122.4061294 y37.8029846
+n142 v1 dV c0 t i0 u T x-122.4061549 y37.8029639
+n143 v1 dV c0 t i0 u T x-122.4061755 y37.8029401
+n144 v1 dV c0 t i0 u T x-122.4061907 y37.8029138
+n145 v1 dV c0 t i0 u T x-122.4061999 y37.8028858
+n146 v1 dV c0 t i0 u T x-122.406203 y37.802857
+n147 v1 dV c0 t i0 u T x-122.4061998 y37.8028282
+n148 v1 dV c0 t i0 u T x-122.4061904 y37.8028002
+n149 v1 dV c0 t i0 u T x-122.4061751 y37.802774
+n150 v1 dV c0 t i0 u T x-122.4061543 y37.8027502
+n151 v1 dV c0 t i0 u T x-122.4061287 y37.8027296
+n152 v1 dV c0 t i0 u T x-122.4060991 y37.8027128
+n153 v1 dV c0 t i0 u T x-122.4060662 y37.8027003
+n154 v1 dV c0 t i0 u T x-122.4060311 y37.8026924
+n155 v1 dV c0 t i0 u T x-122.4059949 y37.8026895
+n156 v1 dV c0 t i0 u T x-122.4059585 y37.8026915
+n157 v1 dV c0 t i0 u T x-122.4059231 y37.8026985
+n158 v1 dV c0 t i0 u T x-122.4058824 y37.802695
+n159 v1 dV c0 t i0 u T x-122.4058555 y37.8026861
+n160 v1 dV c0 t i0 u T x-122.4058315 y37.8026735
+n161 v1 dV c0 t i0 u T x-122.4057759 y37.8026645
+n162 v1 dV c0 t i0 u T x-122.4057268 y37.8026428
+n163 v1 dV c0 t i0 u T x-122.4054603 y37.8022973
+n164 v1 dV c0 t i0 u T x-122.405435 y37.8022564
+n165 v1 dV c0 t i0 u T x-122.4054075 y37.8021955
+n166 v1 dV c0 t i0 u T x-122.4053902 y37.8021365
+n167 v1 dV c0 t i0 u T x-122.4053912 y37.8020873
+n168 v1 dV c0 t i0 u T x-122.4053946 y37.8020677
+n169 v1 dV c0 t i0 u T x-122.4054173 y37.8020064
+n170 v1 dV c0 t i0 u T x-122.4054464 y37.8019628
+n171 v1 dV c0 t i0 u T x-122.4054682 y37.8019208
+n172 v1 dV c0 t i0 u T x-122.4055044 y37.8018936
+n173 v1 dV c0 t i0 u T x-122.4055703 y37.801861
+n174 v1 dV c0 t i0 u T x-122.4056608 y37.8018409
+n175 v1 dV c0 t i0 u T x-122.405771 y37.8018381
+n176 v1 dV c0 t i0 u T x-122.4058985 y37.8018644
+n177 v1 dV c0 t i0 u T x-122.4059801 y37.8019038
+n178 v1 dV c0 t i0 u T x-122.4060953 y37.8020052
+n179 v1 dV c0 t i0 u T x-122.4061521 y37.8020735
+n180 v1 dV c0 t i0 u T x-122.4061776 y37.8021143
+n181 v1 dV c0 t i0 u T x-122.4064131 y37.8025842
+n182 v1 dV c0 t i0 u T x-122.406497 y37.8027013
+n183 v1 dV c0 t i0 u T x-122.4065747 y37.8027898
+n184 v1 dV c0 t i0 u T x-122.406602 y37.8028151
+n185 v1 dV c0 t i0 u T x-122.4066401 y37.8028623
+n186 v1 dV c0 t i0 u T x-122.4066622 y37.8029135
+n187 v1 dV c0 t i0 u T x-122.4066723 y37.8029619
+n188 v1 dV c0 t i0 u T x-122.4066742 y37.8030012
+n189 v1 dV c0 t i0 u T x-122.4066693 y37.8030477
+n190 v1 dV c0 t i0 u T x-122.4066617 y37.803075
+n191 v1 dV c0 t i0 u T x-122.4066467 y37.8031073
+n192 v1 dV c0 t i0 u T x-122.4066198 y37.8031504
+n193 v1 dV c0 t i0 u T x-122.4065865 y37.8031908
+n194 v1 dV c0 t i0 u T x-122.406373 y37.8032904
+n195 v1 dV c0 t i0 u T x-122.4063111 y37.8033268
+n196 v1 dV c0 t i0 u T x-122.4062533 y37.8033718
+n197 v1 dV c0 t i0 u T x-122.4062222 y37.8034103
+n198 v1 dV c0 t i0 u T x-122.4062031 y37.8034473
+n199 v1 dV c0 t i0 u T x-122.4061972 y37.8034653
+n200 v1 dV c0 t i0 u T x-122.4061886 y37.8034655
+n201 v1 dV c0 t i0 u T x-122.406189 y37.8034736
+n202 v1 dV c0 t i0 u T x-122.4061778 y37.803482
+n203 v1 dV c0 t i0 u T x-122.4061572 y37.8035214
+n204 v1 dV c0 t i0 u T x-122.4061542 y37.8035444
+n205 v1 dV c0 t i0 u T x-122.4061572 y37.8035696
+n206 v1 dV c0 t i0 u T x-122.4061646 y37.8035957
+n207 v1 dV c0 t i0 u T x-122.4050938 y37.8037306
+n208 v1 dV c0 t i0 u T x-122.4073481 y37.8045907
+n209 v1 dV c0 t i0 u T x-122.4073564 y37.8046314
+n210 v1 dV c0 t i0 u T x-122.4068865 y37.8046902
+n211 v1 dV c0 t i0 u T x-122.4068784 y37.8046495
+n14488 v1 dV c0 t i0 u T x-122.4044297 y37.8010376
+n14489 v1 dV c0 t i0 u T x-122.4045018 y37.801124
+n14490 v1 dV c0 t i0 u T x-122.4045523 y37.8013765
+n14491 v1 dV c0 t i0 u T x-122.4043911 y37.8011381
+n14492 v1 dV c0 t i0 u T x-122.4044657 y37.8015111
+n14493 v1 dV c0 t i0 u T x-122.4045816 y37.8015231
+n14494 v1 dV c0 t i0 u T x-122.4046677 y37.8019534
+n14495 v1 dV c0 t i0 u T x-122.404557 y37.8019673
+n14496 v1 dV c0 t i0 u T x-122.4048144 y37.8026868
+n14497 v1 dV c0 t i0 u T x-122.4048495 y37.8027986
+n14498 v1 dV c0 t i0 u T x-122.4048766 y37.8028909
+n14499 v1 dV c0 t i0 u T x-122.4046764 y37.802564
+n14500 v1 dV c0 t i0 u T x-122.404765 y37.8027362
+n14501 v1 dV c0 t i0 u T x-122.4066452 y37.8039409
+n14502 v1 dV c0 t i0 u T x-122.407171 y37.8038738
+n14503 v1 dV c0 t i0 u T x-122.4061382 y37.7989084
+n14504 v1 dV c0 t i0 u T x-122.4062349 y37.7994009
+n14505 v1 dV c0 t i0 u T x-122.4048347 y37.7995767
+n14506 v1 dV c0 t i0 u T x-122.404924 y37.800017
+n14507 v1 dV c0 t i0 u T x-122.4056843 y37.8037449
+n14508 v1 dV c0 t i0 u T x-122.4057275 y37.8037863
+n14509 v1 dV c0 t i0 u T x-122.4057897 y37.8038744
+n14510 v1 dV c0 t i0 u T x-122.4059545 y37.8046644
+n14511 v1 dV c0 t i0 u T x-122.4053705 y37.79996
+n14512 v1 dV c0 t i0 u T x-122.4054443 y37.8003238
+n14513 v1 dV c0 t i0 u T x-122.4066117 y37.7998026
+n14514 v1 dV c0 t i0 u T x-122.4068011 y37.8007368
+n14515 v1 dV c0 t i0 u T x-122.4069875 y37.8016739
+n14516 v1 dV c0 t i0 u T x-122.3995 y37.799752
+n14517 v1 dV c0 t i0 u T x-122.4000661 y37.7996814
+n14518 v1 dV c0 t i0 u T x-122.4012402 y37.7995314
+n14519 v1 dV c0 t i0 u T x-122.4018438 y37.7994557
+n14520 v1 dV c0 t i0 u T x-122.4024207 y37.7993821
+n14521 v1 dV c0 t i0 u T x-122.4032534 y37.7992743
+n14522 v1 dV c0 t i0 u T x-122.403645 y37.7992242
+n14523 v1 dV c0 t i0 u T x-122.4036904 y37.7992185
+n14524 v1 dV c0 t i0 u T x-122.4040531 y37.7991722
+n14525 v1 dV c0 t i0 u T x-122.4046327 y37.7990984
+n14526 v1 dV c0 t i0 u T x-122.4056453 y37.7989693
+n14527 v1 dV c0 t i0 u T x-122.4064297 y37.7988723
+n14528 v1 dV c0 t i0 u T x-122.40683 y37.7988228
+n14529 v1 dV c0 t i0 u T x-122.4072064 y37.7987763
+n14530 v1 dV c0 t i0 u T x-122.406408 y37.8007864
+n14531 v1 dV c0 t i0 u T x-122.4075844 y37.800638
+n14532 v1 dV c0 t i0 u T x-122.4001191 y37.8016533
+n14533 v1 dV c0 t i0 u T x-122.4004364 y37.8015249
+n14534 v1 dV c0 t i0 u T x-122.4016155 y37.8013811
+n14535 v1 dV c0 t i0 u T x-122.4022003 y37.8013115
+n14536 v1 dV c0 t i0 u T x-122.4027897 y37.8012422
+n14537 v1 dV c0 t i0 u T x-122.4036146 y37.801142
+n14538 v1 dV c0 t i0 u T x-122.40524 y37.8009337
+n14539 v1 dV c0 t i0 u T x-122.4060239 y37.8008345
+n14540 v1 dV c0 t i0 u T x-122.4063389 y37.8007951
+n14541 v1 dV c0 t i0 u T x-122.3995 y37.8011099
+n14542 v1 dV c0 t i0 u T x-122.4019268 y37.8038539
+n14543 v1 dV c0 t i0 u T x-122.4019734 y37.8040722
+n14544 v1 dV c0 t i0 u T x-122.3995 y37.8014945
+n14545 v1 dV c0 t i0 u T x-122.4017339 y37.8039729
+n14546 v1 dV c0 t i0 u T x-122.4022114 y37.8041352
+n14547 v1 dV c0 t i0 u T x-122.4033761 y37.8049775
+n14548 v1 dV c0 t i0 u T x-122.4034357 y37.8051849
+n14549 v1 dV c0 t i0 u T x-122.4021474 y37.8043972
+n14550 v1 dV c0 t i0 u T x-122.4031866 y37.8051447
+n14551 v1 dV c0 t i0 u T x-122.4069057 y37.8029645
+n14552 v1 dV c0 t i0 u T x-122.4074828 y37.8028891
+n14553 v1 dV c0 t i0 u T x-122.4062187 y37.7998523
+n14554 v1 dV c0 t i0 u T x-122.4026041 y37.8003071
+n14555 v1 dV c0 t i0 u T x-122.402182 y37.7982
+n14556 v1 dV c0 t i0 u T x-122.4022286 y37.7984297
+n14557 v1 dV c0 t i0 u T x-122.4031596 y37.8030984
+n14558 v1 dV c0 t i0 u T x-122.4033487 y37.8040301
+n14559 v1 dV c0 t i0 u T x-122.4035218 y37.8049344
+n14560 v1 dV c0 t i0 u T x-122.4062905 y37.7982
+n14561 v1 dV c0 t i0 u T x-122.4063726 y37.7985887
+n14562 v1 dV c0 t i0 u T x-122.4055678 y37.7997528
+n14563 v1 dV c0 t i0 u T x-122.4056056 y37.79993
+n14564 v1 dV c0 t i0 u T x-122.4065211 y37.7993379
+n14565 v1 dV c0 t i0 u T x-122.4030499 y37.7982
+n14566 v1 dV c0 t i0 u T x-122.403075 y37.7983233
+n14567 v1 dV c0 t i0 u T x-122.4071006 y37.8010121
+n14568 v1 dV c0 t i0 u T x-122.4076455 y37.8009431
+n14569 v1 dV c0 t i0 u T x-122.403863 y37.798223
+n14570 v1 dV c0 t i0 u T x-122.4042404 y37.8001043
+n14571 v1 dV c0 t i0 u T x-122.4049862 y37.8038327
+n14572 v1 dV c0 t i0 u T x-122.4051735 y37.8047632
+n14573 v1 dV c0 t i0 u T x-122.4049105 y37.800497
+n14574 v1 dV c0 t i0 u T x-122.404335 y37.8005712
+n14575 v1 dV c0 t i0 u T x-122.4069608 y37.799472
+n14576 v1 dV c0 t i0 u T x-122.4052348 y37.803756
+n14577 v1 dV c0 t i0 u T x-122.4053091 y37.8037361
+n14578 v1 dV c0 t i0 u T x-122.4053555 y37.8037255
+n14579 v1 dV c0 t i0 u T x-122.405425 y37.8037094
+n14580 v1 dV c0 t i0 u T x-122.4055051 y37.8036991
+n14581 v1 dV c0 t i0 u T x-122.4055718 y37.8036944
+n14582 v1 dV c0 t i0 u T x-122.4056344 y37.8037069
+n14583 v1 dV c0 t i0 u T x-122.4065821 y37.803632
+n14584 v1 dV c0 t i0 u T x-122.4076299 y37.8034984
+n14585 v1 dV c0 t i0 u T x-122.4054848 y37.7982
+n14586 v1 dV c0 t i0 u T x-122.4055214 y37.7983646
+n14587 v1 dV c0 t i0 u T x-122.4055883 y37.7986882
+n14588 v1 dV c0 t i0 u T x-122.405834 y37.7999009
+n14589 v1 dV c0 t i0 u T x-122.4061909 y37.8016816
+n14590 v1 dV c0 t i0 u T x-122.4061987 y37.8017198
+n14591 v1 dV c0 t i0 u T x-122.406217 y37.8017478
+n14592 v1 dV c0 t i0 u T x-122.4062491 y37.8017647
+n14593 v1 dV c0 t i0 u T x-122.4062869 y37.8017663
+n14594 v1 dV c0 t i0 u T x-122.4062081 y37.8017768
+n14595 v1 dV c0 t i0 u T x-122.406398 y37.8027001
+n14596 v1 dV c0 t i0 u T x-122.4067502 y37.8044553
+n14597 v1 dV c0 t i0 u T x-122.4061008 y37.8046809
+n14598 v1 dV c0 t i0 u T x-122.4062575 y37.8046979
+n14599 v1 dV c0 t i0 u T x-122.4063864 y37.8047193
+n14600 v1 dV c0 t i0 u T x-122.4065321 y37.8047561
+n14601 v1 dV c0 t i0 u T x-122.4066632 y37.8048009
+n14602 v1 dV c0 t i0 u T x-122.406761 y37.8048572
+n14603 v1 dV c0 t i0 u T x-122.4068078 y37.8049036
+n14604 v1 dV c0 t i0 u T x-122.4068529 y37.8049705
+n14605 v1 dV c0 t i0 u T x-122.4069566 y37.8054945
+n14606 v1 dV c0 t i0 u T x-122.4071 y37.8062
+n14607 v1 dV c0 t i0 u T x-122.4020152 y37.800384
+n14608 v1 dV c0 t i0 u T x-122.4021086 y37.8008477
+n14609 v1 dV c0 t i0 u T x-122.403737 y37.7996902
+n14610 v1 dV c0 t i0 u T x-122.4073952 y37.7997037
+n14611 v1 dV c0 t i0 u T x-122.4067029 y37.8026619
+n14612 v1 dV c0 t i0 u T x-122.4074196 y37.802572
+n14613 v1 dV c0 t i0 u T x-122.3995 y37.8007021
+n14614 v1 dV c0 t i0 u T x-122.4002505 y37.8006071
+n14615 v1 dV c0 t i0 u T x-122.4014282 y37.8004586
+n14616 v1 dV c0 t i0 u T x-122.405051 y37.8000008
+n14617 v1 dV c0 t i0 u T x-122.4070923 y37.7982
+n14618 v1 dV c0 t i0 u T x-122.4071488 y37.7984898
+n14619 v1 dV c0 t i0 u T x-122.4065267 y37.8017347
+n14620 v1 dV c0 t i0 u T x-122.3998735 y37.798729
+n14621 v1 dV c0 t i0 u T x-122.4003427 y37.8010685
+n14622 v1 dV c0 t i0 u T x-122.4004492 y37.8015896
+n14623 v1 dV c0 t i0 u T x-122.4005894 y37.8022985
+n14624 v1 dV c0 t i0 u T x-122.4053572 y37.8056959
+n14625 v1 dV c0 t i0 u T x-122.4017936 y37.8023106
+n14626 v1 dV c0 t i0 u T x-122.4029737 y37.8021667
+n14627 v1 dV c0 t i0 u T x-122.4042623 y37.8020044
+n14628 v1 dV c0 t i0 u T x-122.4074614 y37.8016115
+n14629 v1 dV c0 t i0 u T x-122.4049718 y37.7984342
+n14630 v1 dV c0 t i0 u T x-122.4075119 y37.802906
+n14631 v1 dV c0 t i0 u T x-122.403571 y37.804965
+n14632 v1 dV c0 t i0 u T x-122.4066246 y37.8045353
+n14633 v1 dV c0 t i0 u T x-122.4066999 y37.8044951
+n14634 v1 dV c0 t i0 u T x-122.4035434 y37.8007818
+n14635 v1 dV c0 t i0 u T x-122.4010513 y37.7985801
+n14636 v1 dV c0 t i0 u T x-122.4035195 y37.7982681
+n14637 v1 dV c0 t i0 u T x-122.4040425 y37.7982
+n14638 v1 dV c0 t i0 u T x-122.4009741 y37.7982
+n14639 v1 dV c0 t i0 u T x-122.4015206 y37.8009192
+n14640 v1 dV c0 t i0 u T x-122.4019807 y37.8032396
+n14641 v1 dV c0 t i0 u T x-122.402116 y37.8038795
+n14642 v1 dV c0 t i0 u T x-122.4035418 y37.8016295
+n14643 v1 dV c0 t i0 u T x-122.405702 y37.8017868
+n14644 v1 dV c0 t i0 u T x-122.4058509 y37.8027687
+n14645 v1 dV c0 t i0 u T x-122.4057499 y37.8026895
+n14646 v1 dV c0 t i0 u T x-122.4054227 y37.802309
+n14647 v1 dV c0 t i0 u T x-122.4053767 y37.8021952
+n14648 v1 dV c0 t i0 u T x-122.4053709 y37.8020945
+n14649 v1 dV c0 t i0 u T x-122.4053775 y37.802001
+n14650 v1 dV c0 t i0 u T x-122.4054216 y37.8019318
+n14651 v1 dV c0 t i0 u T x-122.4054877 y37.8018794
+n14652 v1 dV c0 t i0 u T x-122.4055914 y37.80182
+n14653 v1 dV c0 t i0 u T x-122.4057025 y37.8017867
+n14654 v1 dV c0 t i0 u T x-122.4058115 y37.8017927
+n14655 v1 dV c0 t i0 u T x-122.4059182 y37.8018246
+n14656 v1 dV c0 t i0 u T x-122.4060286 y37.8018919
+n14657 v1 dV c0 t i0 u T x-122.406122 y37.8019768
+n14658 v1 dV c0 t i0 u T x-122.4062055 y37.8020772
+n14659 v1 dV c0 t i0 u T x-122.4063213 y37.8023272
+n14660 v1 dV c0 t i0 u T x-122.4064356 y37.8025623
+n14661 v1 dV c0 t i0 u T x-122.406526 y37.802684
+n14662 v1 dV c0 t i0 u T x-122.4066726 y37.8028282
+n14663 v1 dV c0 t i0 u T x-122.4067065 y37.8029212
+n14664 v1 dV c0 t i0 u T x-122.4067172 y37.803006
+n14665 v1 dV c0 t i0 u T x-122.4067074 y37.803078
+n14666 v1 dV c0 t i0 u T x-122.4066779 y37.8031501
+n14667 v1 dV c0 t i0 u T x-122.4066199 y37.8032088
+n14668 v1 dV c0 t i0 u T x-122.4065584 y37.8032539
+n14669 v1 dV c0 t i0 u T x-122.4065093 y37.8032714
+n14670 v1 dV c0 t i0 u T x-122.4064189 y37.8033084
+n14671 v1 dV c0 t i0 u T x-122.4063598 y37.8033549
+n14672 v1 dV c0 t i0 u T x-122.4063024 y37.8034039
+n14673 v1 dV c0 t i0 u T x-122.4062687 y37.8034554
+n14674 v1 dV c0 t i0 u T x-122.4062582 y37.8035147
+n14675 v1 dV c0 t i0 u T x-122.4062736 y37.803573
+n14676 v1 dV c0 t i0 u T x-122.4063389 y37.803611
+n14677 v1 dV c0 t i0 u T x-122.4064448 y37.8036315
+n14678 v1 dV c0 t i0 u T x-122.4049387 y37.801327
+n14679 v1 dV c0 t i0 u T x-122.4031601 y37.7988087
+n14680 v1 dV c0 t i0 u T x-122.4037923 y37.8020636
+n14681 v1 dV c0 t i0 u T x-122.4038841 y37.802521
+n14682 v1 dV c0 t i0 u T x-122.4038584 y37.7982
+n14683 v1 dV c0 t i0 u T x-122.4048168 y37.8029934
+n14684 v1 dV c0 t i0 u T x-122.4023643 y37.8041327
+n14685 v1 dV c0 t i0 u T x-122.4021141 y37.8008838
+n14686 v1 dV c0 t i0 u T x-122.4035212 y37.8030548
+n14687 v1 dV c0 t i0 u T x-122.4030765 y37.8002459
+n14688 v1 dV c0 t i0 u T x-122.4037129 y37.8001666
+n14689 v1 dV c0 t i0 u T x-122.4033974 y37.8021134
+n14690 v1 dV c0 t i0 u T x-122.404395 y37.8026652
+n14691 v1 dV c0 t i0 u T x-122.4017526 y37.7989879
+n14692 v1 dV c0 t i0 u T x-122.4035057 y37.7982
+n14693 v1 dV c0 t i0 u T x-122.4029349 y37.8017072
+n14694 v1 dV c0 t i0 u T x-122.4046342 y37.8015166
+n14695 v1 dV c0 t i0 u T x-122.4051045 y37.8014589
+n14696 v1 dV c0 t i0 u T x-122.4078984 y37.8006003
+n14697 v1 dV c0 t i0 u T x-122.4080098 y37.8005869
+n14698 v1 dV c0 t i0 u T x-122.4083588 y37.800545
+n14699 v1 dV c0 t i0 u T x-122.4088361 y37.8004876
+n14700 v1 dV c0 t i0 u T x-122.4091898 y37.8004451
+n14701 v1 dV c0 t i0 u T x-122.4102065 y37.8003155
+n14702 v1 dV c0 t i0 u T x-122.4105 y37.8002798
+n14703 v1 dV c0 t i0 u T x-122.4102546 y37.8026987
+n14704 v1 dV c0 t i0 u T x-122.4103473 y37.8031627
+n14705 v1 dV c0 t i0 u T x-122.4089123 y37.7990359
+n14706 v1 dV c0 t i0 u T x-122.4090144 y37.7994898
+n14707 v1 dV c0 t i0 u T x-122.4093691 y37.8013707
+n14708 v1 dV c0 t i0 u T x-122.4095613 y37.8023025
+n14709 v1 dV c0 t i0 u T x-122.4097493 y37.8032367
+n14710 v1 dV c0 t i0 u T x-122.409847 y37.8037237
+n14711 v1 dV c0 t i0 u T x-122.4087412 y37.8000187
+n14712 v1 dV c0 t i0 u T x-122.4078987 y37.802218
+n14713 v1 dV c0 t i0 u T x-122.4082042 y37.8021793
+n14714 v1 dV c0 t i0 u T x-122.4081325 y37.8015254
+n14715 v1 dV c0 t i0 u T x-122.4082228 y37.8019631
+n14716 v1 dV c0 t i0 u T x-122.4078086 y37.8034756
+n14717 v1 dV c0 t i0 u T x-122.408146 y37.8034326
+n14718 v1 dV c0 t i0 u T x-122.4105 y37.8031438
+n14719 v1 dV c0 t i0 u T x-122.4082608 y37.8024663
+n14720 v1 dV c0 t i0 u T x-122.4081685 y37.8019985
+n14721 v1 dV c0 t i0 u T x-122.4089288 y37.8014258
+n14722 v1 dV c0 t i0 u T x-122.4090117 y37.80186
+n14723 v1 dV c0 t i0 u T x-122.4079033 y37.8039355
+n14724 v1 dV c0 t i0 u T x-122.4081693 y37.7996014
+n14725 v1 dV c0 t i0 u T x-122.408552 y37.8014729
+n14726 v1 dV c0 t i0 u T x-122.4073786 y37.8011976
+n14727 v1 dV c0 t i0 u T x-122.4105 y37.8021871
+n14728 v1 dV c0 t i0 u T x-122.407698 y37.7996637
+n14729 v1 dV c0 t i0 u T x-122.4105 y37.7993194
+n14730 v1 dV c0 t i0 u T x-122.4079559 y37.8025048
+n14731 v1 dV c0 t i0 u T x-122.4077696 y37.8015708
+n14732 v1 dV c0 t i0 u T x-122.4078957 y37.8022032
+n14733 v1 dV c0 t i0 u T x-122.4080292 y37.8028628
+n14734 v1 dV c0 t i0 u T x-122.4080747 y37.8030848
+n14735 v1 dV c0 t i0 u T x-122.4082451 y37.8039261
+n14736 v1 dV c0 t i0 u T x-122.4074295 y37.8022641
+n14737 v1 dV c0 t i0 u T x-122.4105 y37.8012329
+n14738 v1 dV c0 t i0 u T x-122.4089906 y37.8029703
+n14739 v1 dV c0 t i0 u T x-122.4089225 y37.8027512
+n14740 v1 dV c0 t i0 u T x-122.4105 y37.8005187
+n14741 v1 dV c0 t i0 u T x-122.4081027 y37.8010507
+n14742 v1 dV c0 t i0 u T x-122.4105 y37.8017905
+n14743 v1 dV c0 t i0 u T x-122.4100661 y37.8018432
+n14744 v1 dV c0 t i0 u T x-122.407747 y37.7998925
+n14745 v1 dV c0 t i0 u T x-122.4078695 y37.7986969
+n14746 v1 dV c0 t i0 u T x-122.4079451 y37.7986867
+n14747 v1 dV c0 t i0 u T x-122.4088081 y37.7985713
+n14748 v1 dV c0 t i0 u T x-122.4096386 y37.7984712
+n14749 v1 dV c0 t i0 u T x-122.4098788 y37.7984423
+n14750 v1 dV c0 t i0 u T x-122.4104562 y37.7983727
+n14751 v1 dV c0 t i0 u T x-122.4105 y37.7983672
+n14752 v1 dV c0 t i0 u T x-122.4098303 y37.7982
+n14753 v1 dV c0 t i0 u T x-122.4078625 y37.7982169
+n14754 v1 dV c0 t i0 u T x-122.4087337 y37.7982
+n14755 v1 dV c0 t i0 u T x-122.4104212 y37.7982
+n14756 v1 dV c0 t i0 u T x-122.4105 y37.7985895
+n14757 v1 dV c0 t i0 u T x-122.4097347 y37.7989391
+n14758 v1 dV c0 t i0 u T x-122.4071521 y37.7982
+n14759 v1 dV c0 t i0 u T x-122.4094919 y37.7989649
+n14760 v1 dV c0 t i0 u T x-122.4015826 y37.8032872
+n14761 v1 dV c0 t i0 u T x-122.3997658 y37.7982
+n14762 v1 dV c0 t i0 u T x-122.4007803 y37.8024376
+n14763 v1 dV c0 t i0 u T x-122.3995 y37.7987772
+n14764 v1 dV c0 t i0 u T x-122.4077035 y37.8039939
+n14765 v1 dV c0 t i0 u T x-122.4099362 y37.8041676
+n14766 v1 dV c0 t i0 u T x-122.4100299 y37.8046332
+n14767 v1 dV c0 t i0 u T x-122.4101236 y37.8050982
+n14768 v1 dV c0 t i0 u T x-122.4103108 y37.8060277
+n14769 v1 dV c0 t i0 u T x-122.4078826 y37.8049003
+n14770 v1 dV c0 t i0 u T x-122.4084271 y37.8048351
+n14771 v1 dV c0 t i0 u T x-122.4094444 y37.8047084
+n14772 v1 dV c0 t i0 u T x-122.4092992 y37.8052047
+n14773 v1 dV c0 t i0 u T x-122.4094874 y37.8061318
+n14774 v1 dV c0 t i0 u T x-122.4083323 y37.8043671
+n14775 v1 dV c0 t i0 u T x-122.4085213 y37.8053
+n14776 v1 dV c0 t i0 u T x-122.4086003 y37.805704
+n14777 v1 dV c0 t i0 u T x-122.4081622 y37.8053446
+n14778 v1 dV c0 t i0 u T x-122.40954 y37.8051736
+n14779 v1 dV c0 t i0 u T x-122.4105 y37.8050532
+n14780 v1 dV c0 t i0 u T x-122.4105 y37.8036433
+n14781 v1 dV c0 t i0 u T x-122.407531 y37.8044664
+n14782 v1 dV c0 t i0 u T x-122.4093245 y37.8042434
+n14783 v1 dV c0 t i0 u T x-122.4105 y37.8040976
+n14784 v1 dV c0 t i0 u T x-122.4094109 y37.8046709
+n14785 v1 dV c0 t i0 u T x-122.4089482 y37.8062
+n14786 v1 dV c0 t i0 u T x-122.4105 y37.8060043
+n14787 v1 dV c0 t i0 u Ttourism=attraction,name=Coit%20%Tower x-122.40583 y37.80239
+n14788 v1 dV c0 t i0 u Tplace=neighbourhood,name=North%20%Beach x-122.41003 y37.80079
+n14789 v1 dV c0 t i0 u Tplace=neighbourhood,name=Telegraph%20%Hill x-122.4056 y37.80335
+n14790 v1 dV c0 t i0 u Ttourism=museum,name=Exploratorium x-122.4 y37.8014
+n14791 v1 dV c0 t i0 u Tamenity=cafe,name=Pier%20%23%20%Cafe x-122.4016 y37.8019
+w1001 v1 dV c0 t i0 u Tnatural=water,name=San%20%Francisco%20%Bay Nn1,n2,n3,n1
+w1002 v1 dV c0 t i0 u Tnatural=water,name=San%20%Francisco%20%Bay Nn4,n5,n6,n7,n8,n9,n4
+w1003 v1 dV c0 t i0 u Tnatural=water,name=San%20%Francisco%20%Bay Nn10,n11,n12,n13,n10
+w1004 v1 dV c0 t i0 u Tnatural=water,name=San%20%Francisco%20%Bay Nn14,n15,n16,n17,n14
+w1005 v1 dV c0 t i0 u Tleisure=park,name=Washington%20%Square Nn18,n19,n20,n21,n22,n23,n24,n25,n26,n27,n28,n29,n30,n31,n32,n18
+w1006 v1 dV c0 t i0 u Tleisure=park,name=Washington%20%Square Nn33,n34,n35,n36,n37,n38,n33
+w1007 v1 dV c0 t i0 u Tleisure=park,name=Telegraph%20%Hill%20%-%20%Pioneer%20%Park Nn39,n40,n41,n42,n43,n44,n45,n46,n47,n48,n49,n50,n51,n52,n53,n54,n55,n56,n57,n58,n59,n60,n39
+w1008 v1 dV c0 t i0 u Tleisure=park,name=Telegraph%20%Hill%20%-%20%Pioneer%20%Park Nn61,n62,n63,n64,n65,n66,n67,n68,n69,n70,n71,n72,n73,n74,n75,n76,n61
+w1009 v1 dV c0 t i0 u Tleisure=park,name=Telegraph%20%Hill%20%-%20%Pioneer%20%Park Nn77,n78,n79,n80,n81,n82,n83,n84,n85,n86,n87,n88,n89,n90,n91,n92,n93,n60,n77
+w1010 v1 dV c0 t i0 u Tleisure=park,name=Telegraph%20%Hill%20%-%20%Pioneer%20%Park Nn94,n95,n96,n97,n98,n99,n100,n101,n94
+w1011 v1 dV c0 t i0 u Tleisure=park,name=Telegraph%20%Hill%20%-%20%Pioneer%20%Park Nn102,n103,n104,n105,n106,n107,n108,n109,n110,n111,n112,n113,n114,n115,n116,n117,n118,n119,n120,n121,n122,n123,n124,n125,n126,n127,n128,n129,n130,n131,n132,n133,n134,n135,n136,n137,n138,n139,n140,n141,n142,n143,n144,n145,n146,n147,n148,n149,n150,n151,n152,n153,n154,n155,n156,n157,n158,n159,n160,n161,n162,n163,n164,n165,n166,n167,n168,n169,n170,n171,n172,n173,n174,n175,n176,n177,n178,n179,n180,n181,n182,n183,n184,n185,n186,n187,n188,n189,n190,n191,n192,n193,n194,n195,n196,n197,n198,n199,n200,n201,n202,n203,n204,n205,n206,n207,n102
+w1012 v1 dV c0 t i0 u Tleisure=park,name=Chestnut%20%&%20%Kearny%20%Open%20%Space Nn208,n209,n210,n211,n208
+w2296 v1 dV c0 t i0 u Thighway=residential,name=Montgomery%20%Street Nn14488,n14489,n14490
+w2297 v1 dV c0 t i0 u Thighway=residential,name=Montgomery%20%Street Nn14488,n14491,n14492
+w2298 v1 dV c0 t i0 u Thighway=residential,name=Montgomery%20%Street Nn14490,n14493
+w2299 v1 dV c0 t i0 u Thighway=residential,name=Montgomery%20%Street Nn14493,n14494
+w2300 v1 dV c0 t i0 u Thighway=residential,name=Montgomery%20%Street Nn14492,n14495
+w2301 v1 dV c0 t i0 u Thighway=residential,name=Montgomery%20%Street Nn14494,n14496,n14497,n14498
+w2302 v1 dV c0 t i0 u Thighway=residential,name=Montgomery%20%Street Nn14495,n14499,n14500,n14498
+w2303 v1 dV c0 t i0 u Thighway=service,name=La%20%Ferrera%20%Ter Nn14501,n14502
+w2304 v1 dV c0 t i0 u Thighway=service,name=San%20%Antonio%20%Pl Nn14503,n14504
+w2305 v1 dV c0 t i0 u Thighway=service,name=Kohler%20%Pl Nn14505,n14506
+w2306 v1 dV c0 t i0 u Thighway=residential,name=Winthrop%20%Street Nn14507,n14508,n14509,n14510
+w2307 v1 dV c0 t i0 u Thighway=service,name=Windsor%20%Pl Nn14511,n14512
+w2308 v1 dV c0 t i0 u Thighway=residential,name=Varennes%20%Street Nn14513,n14514
+w2309 v1 dV c0 t i0 u Thighway=residential,name=Varennes%20%Street Nn14514,n14515
+w2310 v1 dV c0 t i0 u Thighway=residential,name=Vallejo%20%Street Nn14516,n14517
+w2311 v1 dV c0 t i0 u Thighway=residential,name=Vallejo%20%Street Nn14517,n14518
+w2312 v1 dV c0 t i0 u Thighway=residential,name=Vallejo%20%Street Nn14518,n14519
+w2313 v1 dV c0 t i0 u Thighway=residential,name=Vallejo%20%Street Nn14519,n14520
+w2314 v1 dV c0 t i0 u Thighway=residential,name=Vallejo%20%Street Nn14520,n14521
+w2315 v1 dV c0 t i0 u Thighway=residential,name=Vallejo%20%Street Nn14521,n14522
+w2316 v1 dV c0 t i0 u Thighway=residential,name=Vallejo%20%Street Nn14522,n14523
+w2317 v1 dV c0 t i0 u Thighway=residential,name=Vallejo%20%Street Nn14523,n14524
+w2318 v1 dV c0 t i0 u Thighway=service,name=Vallejo%20%Street Nn14524,n14525
+w2319 v1 dV c0 t i0 u Thighway=residential,name=Vallejo%20%Street Nn14525,n14526
+w2320 v1 dV c0 t i0 u Thighway=residential,name=Vallejo%20%Street Nn14526,n14503
+w2321 v1 dV c0 t i0 u Thighway=residential,name=Vallejo%20%Street Nn14503,n14527
+w2322 v1 dV c0 t i0 u Thighway=residential,name=Vallejo%20%Street Nn14527,n14528
+w2323 v1 dV c0 t i0 u Thighway=residential,name=Vallejo%20%Street Nn14528,n14529
+w2324 v1 dV c0 t i0 u Thighway=residential,name=Union%20%Street Nn14530,n14514
+w2325 v1 dV c0 t i0 u Thighway=residential,name=Union%20%Street Nn14514,n14531
+w2326 v1 dV c0 t i0 u Thighway=residential,name=Union%20%Street Nn14532,n14533
+w2327 v1 dV c0 t i0 u Thighway=residential,name=Union%20%Street Nn14533,n14534
+w2328 v1 dV c0 t i0 u Thighway=residential,name=Union%20%Street Nn14534,n14535
+w2329 v1 dV c0 t i0 u Thighway=residential,name=Union%20%Street Nn14535,n14536
+w2330 v1 dV c0 t i0 u Thighway=service,name=Union%20%Street Nn14536,n14537
+w2331 v1 dV c0 t i0 u Thighway=residential,name=Union%20%Street Nn14537,n14488
+w2332 v1 dV c0 t i0 u Thighway=residential,name=Union%20%Street Nn14488,n14538
+w2333 v1 dV c0 t i0 u Thighway=residential,name=Union%20%Street Nn14538,n14539
+w2334 v1 dV c0 t i0 u Thighway=residential,name=Union%20%Street Nn14539,n14540
+w2335 v1 dV c0 t i0 u Thighway=residential,name=Union%20%Street Nn14540,n14530
+w2336 v1 dV c0 t i0 u Thighway=secondary,name=The%20%Embarcadero Nn14541,n14542,n14543
+w2337 v1 dV c0 t i0 u Thighway=secondary,name=The%20%Embarcadero Nn14544,n14545,n14543
+w2338 v1 dV c0 t i0 u Thighway=secondary,name=The%20%Embarcadero Nn14543,n14546,n14547,n14548
+w2339 v1 dV c0 t i0 u Thighway=secondary,name=The%20%Embarcadero Nn14543,n14549,n14550,n14548
+w2340 v1 dV c0 t i0 u Thighway=service,name=Telegraph%20%Pl Nn14551,n14552
+w2341 v1 dV c0 t i0 u Thighway=residential,name=Sonoma%20%Street Nn14553,n14530
+w2342 v1 dV c0 t i0 u Thighway=tertiary,name=Sansome%20%Street Nn14554,n14536
+w2343 v1 dV c0 t i0 u Thighway=tertiary,name=Sansome%20%Street Nn14555,n14556
+w2344 v1 dV c0 t i0 u Thighway=tertiary,name=Sansome%20%Street Nn14520,n14554
+w2345 v1 dV c0 t i0 u Thighway=tertiary,name=Sansome%20%Street Nn14557,n14558
+w2346 v1 dV c0 t i0 u Thighway=tertiary,name=Sansome%20%Street Nn14558,n14559,n14548
+w2347 v1 dV c0 t i0 u Thighway=service,name=Romolo%20%Pl Nn14560,n14561
+w2348 v1 dV c0 t i0 u Thighway=service,name=Romolo%20%Pl Nn14561,n14527
+w2349 v1 dV c0 t i0 u Thighway=service,name=Reno%20%Pl Nn14562,n14563
+w2350 v1 dV c0 t i0 u Thighway=service,name=Pollard%20%Pl Nn14527,n14564
+w2351 v1 dV c0 t i0 u Thighway=service,name=Osgood%20%Pl Nn14565,n14566
+w2352 v1 dV c0 t i0 u Thighway=service,name=Nobles%20%Aly Nn14567,n14568
+w2353 v1 dV c0 t i0 u Thighway=residential,name=Montgomery%20%Street Nn14569,n14524
+w2354 v1 dV c0 t i0 u Thighway=residential,name=Montgomery%20%Street Nn14524,n14570
+w2355 v1 dV c0 t i0 u Thighway=residential,name=Montgomery%20%Street Nn14571,n14572
+w2356 v1 dV c0 t i0 u Thighway=service,name=Montague%20%Pl Nn14573,n14574
+w2357 v1 dV c0 t i0 u Thighway=service,name=Margrave%20%Pl Nn14528,n14575
+w2358 v1 dV c0 t i0 u Thighway=residential,name=Lombard%20%Street Nn14558,n14571
+w2359 v1 dV c0 t i0 u Thighway=residential,name=Lombard%20%Street Nn14571,n14576,n14577,n14578,n14579,n14580,n14581,n14582,n14507
+w2360 v1 dV c0 t i0 u Thighway=service,name=Lombard%20%Street Nn14507,n14583
+w2361 v1 dV c0 t i0 u Thighway=residential,name=Lombard%20%Street Nn14583,n14584
+w2362 v1 dV c0 t i0 u Thighway=residential,name=Kearny%20%Street Nn14585,n14586
+w2363 v1 dV c0 t i0 u Thighway=residential,name=Kearny%20%Street Nn14586,n14587
+w2364 v1 dV c0 t i0 u Thighway=residential,name=Kearny%20%Street Nn14587,n14526
+w2365 v1 dV c0 t i0 u Thighway=residential,name=Kearny%20%Street Nn14526,n14588
+w2366 v1 dV c0 t i0 u Thighway=residential,name=Kearny%20%Street Nn14588,n14539
+w2367 v1 dV c0 t i0 u Thighway=residential,name=Kearny%20%Street Nn14539,n14589,n14590,n14591,n14592,n14593
+w2368 v1 dV c0 t i0 u Thighway=service,name=Kearny%20%Street Nn14594,n14595
+w2369 v1 dV c0 t i0 u Thighway=service,name=Kearny%20%Street Nn14595,n14583
+w2370 v1 dV c0 t i0 u Thighway=residential,name=Kearny%20%Street Nn14583,n14501
+w2371 v1 dV c0 t i0 u Thighway=residential,name=Kearny%20%Street Nn14501,n14596
+w2372 v1 dV c0 t i0 u Thighway=residential,name=Kearny%20%Street Nn14510,n14597,n14598,n14599,n14600,n14601,n14602,n14603,n14604,n14605
+w2373 v1 dV c0 t i0 u Thighway=residential,name=Kearny%20%Street Nn14605,n14606
+w2374 v1 dV c0 t i0 u Thighway=service,name=Icehouse%20%Aly Nn14607,n14608
+w2375 v1 dV c0 t i0 u Thighway=service,name=Hodges%20%Aly Nn14522,n14609
+w2376 v1 dV c0 t i0 u Thighway=residential,name=Green%20%Street Nn14588,n14553
+w2377 v1 dV c0 t i0 u Thighway=residential,name=Green%20%Street Nn14553,n14513
+w2378 v1 dV c0 t i0 u Thighway=residential,name=Green%20%Street Nn14513,n14610
+w2379 v1 dV c0 t i0 u Thighway=service,name=Greenwich%20%Street Nn14595,n14611
+w2380 v1 dV c0 t i0 u Thighway=residential,name=Greenwich%20%Street Nn14611,n14612
+w2381 v1 dV c0 t i0 u Thighway=residential,name=Green%20%Street Nn14613,n14614
+w2382 v1 dV c0 t i0 u Thighway=residential,name=Green%20%Street Nn14614,n14615
+w2383 v1 dV c0 t i0 u Thighway=residential,name=Green%20%Street Nn14615,n14607
+w2384 v1 dV c0 t i0 u Thighway=residential,name=Green%20%Street Nn14607,n14554
+w2385 v1 dV c0 t i0 u Thighway=residential,name=Green%20%Street Nn14506,n14616
+w2386 v1 dV c0 t i0 u Thighway=residential,name=Green%20%Street Nn14511,n14563
+w2387 v1 dV c0 t i0 u Thighway=residential,name=Green%20%Street Nn14563,n14588
+w2388 v1 dV c0 t i0 u Thighway=residential,name=Grant%20%Avenue Nn14617,n14618
+w2389 v1 dV c0 t i0 u Thighway=residential,name=Grant%20%Avenue Nn14618,n14529
+w2390 v1 dV c0 t i0 u Thighway=residential,name=Grant%20%Avenue Nn14529,n14610
+w2391 v1 dV c0 t i0 u Thighway=service,name=Genoa%20%Pl Nn14540,n14619
+w2392 v1 dV c0 t i0 u Thighway=residential,name=Fresno%20%Street Nn14587,n14561
+w2393 v1 dV c0 t i0 u Thighway=residential,name=Fresno%20%Street Nn14561,n14618
+w2394 v1 dV c0 t i0 u Thighway=residential,name=Front%20%Street Nn14620,n14517
+w2395 v1 dV c0 t i0 u Thighway=residential,name=Front%20%Street Nn14517,n14614
+w2396 v1 dV c0 t i0 u Thighway=residential,name=Front%20%Street Nn14621,n14533
+w2397 v1 dV c0 t i0 u Thighway=service,name=Front%20%Street Nn14622,n14623
+w2398 v1 dV c0 t i0 u Thighway=residential,name=Francisco%20%Street Nn14624,n14605
+w2399 v1 dV c0 t i0 u Thighway=service,name=Filbert%20%Street Nn14625,n14626
+w2400 v1 dV c0 t i0 u Thighway=service,name=Filbert%20%Street Nn14627,n14495
+w2401 v1 dV c0 t i0 u Thighway=residential,name=Filbert%20%Street Nn14593,n14619
+w2402 v1 dV c0 t i0 u Thighway=residential,name=Filbert%20%Street Nn14619,n14515
+w2403 v1 dV c0 t i0 u Thighway=residential,name=Filbert%20%Street Nn14515,n14628
+w2404 v1 dV c0 t i0 u Thighway=service,name=Dunnes%20%Aly Nn14629,n14586
+w2405 v1 dV c0 t i0 u Thighway=residential,name=Child%20%Street Nn14612,n14552
+w2406 v1 dV c0 t i0 u Thighway=residential,name=Child%20%Street Nn14552,n14630,n14584
+w2407 v1 dV c0 t i0 u Thighway=residential,name=Chestnut%20%Street Nn14548,n14631,n14572
+w2408 v1 dV c0 t i0 u Thighway=residential,name=Chestnut%20%Street Nn14572,n14510
+w2409 v1 dV c0 t i0 u Thighway=service,name=Chestnut%20%Street Nn14510,n14632,n14633,n14596
+w2410 v1 dV c0 t i0 u Thighway=residential,name=Castle%20%Street Nn14616,n14538
+w2411 v1 dV c0 t i0 u Thighway=service,name=Calhoun%20%Ter Nn14634,n14537
+w2412 v1 dV c0 t i0 u Thighway=tertiary,name=Broadway Nn14620,n14635
+w2413 v1 dV c0 t i0 u Thighway=tertiary,name=Broadway Nn14635,n14556
+w2414 v1 dV c0 t i0 u Thighway=tertiary,name=Broadway Nn14556,n14566
+w2415 v1 dV c0 t i0 u Thighway=tertiary,name=Broadway Nn14636,n14569
+w2416 v1 dV c0 t i0 u Thighway=tertiary,name=Broadway Nn14569,n14637
+w2417 v1 dV c0 t i0 u Thighway=residential,name=Bartol%20%Street Nn14636,n14523
+w2418 v1 dV c0 t i0 u Thighway=tertiary,name=Battery%20%Street Nn14638,n14635
+w2419 v1 dV c0 t i0 u Thighway=tertiary,name=Battery%20%Street Nn14615,n14639
+w2420 v1 dV c0 t i0 u Thighway=tertiary,name=Battery%20%Street Nn14640,n14641,n14543
+w2421 v1 dV c0 t i0 u Thighway=residential,name=Alta%20%Street Nn14642,n14492
+w2422 v1 dV c0 t i0 u Thighway=service,name=Filbert%20%Street Nn14494,n14643
+w2423 v1 dV c0 t i0 u Thighway=service,name=Filbert%20%Street Nn14643,n14593
+w2424 v1 dV c0 t i0 u Thighway=residential,name=Telegraph%20%Hill%20%Blvd Nn14644,n14645,n14646,n14647,n14648,n14649,n14650,n14651,n14652,n14643
+w2425 v1 dV c0 t i0 u Thighway=residential,name=Telegraph%20%Hill%20%Blvd Nn14643,n14653,n14654,n14655,n14656,n14657,n14658,n14659,n14660,n14661,n14662,n14663,n14664,n14665,n14666,n14667,n14668,n14669,n14670,n14671,n14672,n14673,n14674,n14675,n14676,n14677,n14583
+w2426 v1 dV c0 t i0 u Thighway=service,name=Greenwich%20%Street Nn14498,n14644
+w2427 v1 dV c0 t i0 u Thighway=service,name=Greenwich%20%Street Nn14644,n14595
+w2428 v1 dV c0 t i0 u Thighway=service,name=School%20%Aly Nn14490,n14678
+w2429 v1 dV c0 t i0 u Thighway=tertiary,name=Sansome%20%Street Nn14556,n14520
+w2430 v1 dV c0 t i0 u Thighway=tertiary,name=Sansome%20%Street Nn14536,n14626
+w2431 v1 dV c0 t i0 u Thighway=tertiary,name=Sansome%20%Street Nn14626,n14557
+w2432 v1 dV c0 t i0 u Thighway=residential,name=Prescott%20%Ct Nn14679,n14521
+w2433 v1 dV c0 t i0 u Thighway=service,name=Napier%20%Ln Nn14680,n14681
+w2434 v1 dV c0 t i0 u Thighway=residential,name=Montgomery%20%Street Nn14682,n14569
+w2435 v1 dV c0 t i0 u Thighway=residential,name=Montgomery%20%Street Nn14570,n14574
+w2436 v1 dV c0 t i0 u Thighway=residential,name=Montgomery%20%Street Nn14574,n14488
+w2437 v1 dV c0 t i0 u Thighway=service,name=Montgomery%20%Street Nn14498,n14683,n14571
+w2438 v1 dV c0 t i0 u Thighway=residential,name=Montgomery%20%Street Nn14572,n14624
+w2439 v1 dV c0 t i0 u Thighway=residential,name=Lombard%20%Street Nn14543,n14684,n14558
+w2440 v1 dV c0 t i0 u Thighway=service,name=Icehouse%20%Aly Nn14685,n14535
+w2441 v1 dV c0 t i0 u Thighway=residential,name=Greenwich%20%Street Nn14640,n14557
+w2442 v1 dV c0 t i0 u Thighway=residential,name=Greenwich%20%Street Nn14557,n14686
+w2443 v1 dV c0 t i0 u Thighway=service,name=Greenwich%20%Street Nn14686,n14498
+w2444 v1 dV c0 t i0 u Thighway=residential,name=Green%20%Street Nn14554,n14687
+w2445 v1 dV c0 t i0 u Thighway=residential,name=Green%20%Street Nn14688,n14570
+w2446 v1 dV c0 t i0 u Thighway=residential,name=Green%20%Street Nn14570,n14506
+w2447 v1 dV c0 t i0 u Thighway=residential,name=Green%20%Street Nn14616,n14511
+w2448 v1 dV c0 t i0 u Thighway=residential,name=Filbert%20%Street Nn14626,n14689
+w2449 v1 dV c0 t i0 u Thighway=service,name=Filbert%20%Street Nn14689,n14680
+w2450 v1 dV c0 t i0 u Thighway=service,name=Filbert%20%Street Nn14680,n14627
+w2451 v1 dV c0 t i0 u Thighway=service,name=Darrell%20%Pl Nn14627,n14690
+w2452 v1 dV c0 t i0 u Thighway=service,name=Cowell%20%Pl Nn14691,n14519
+w2453 v1 dV c0 t i0 u Thighway=tertiary,name=Broadway Nn14566,n14636
+w2454 v1 dV c0 t i0 u Thighway=residential,name=Bartol%20%Street Nn14692,n14636
+w2455 v1 dV c0 t i0 u Thighway=tertiary,name=Battery%20%Street Nn14625,n14640
+w2456 v1 dV c0 t i0 u Thighway=service,name=Alta%20%Street Nn14693,n14642
+w2457 v1 dV c0 t i0 u Thighway=residential,name=Alta%20%Street Nn14493,n14694,n14695
+w2458 v1 dV c0 t i0 u Thighway=residential,name=Union%20%Street Nn14531,n14696
+w2459 v1 dV c0 t i0 u Thighway=residential,name=Union%20%Street Nn14696,n14697
+w2460 v1 dV c0 t i0 u Thighway=residential,name=Union%20%Street Nn14697,n14698
+w2461 v1 dV c0 t i0 u Thighway=residential,name=Union%20%Street Nn14698,n14699
+w2462 v1 dV c0 t i0 u Thighway=residential,name=Union%20%Street Nn14699,n14700
+w2463 v1 dV c0 t i0 u Thighway=residential,name=Union%20%Street Nn14700,n14701
+w2464 v1 dV c0 t i0 u Thighway=residential,name=Union%20%Street Nn14701,n14702
+w2465 v1 dV c0 t i0 u Thighway=service,name=Tuscany%20%Aly Nn14703,n14704
+w2466 v1 dV c0 t i0 u Thighway=tertiary,name=Stockton%20%Street Nn14705,n14706
+w2467 v1 dV c0 t i0 u Thighway=residential,name=Stockton%20%Street Nn14706,n14700
+w2468 v1 dV c0 t i0 u Thighway=residential,name=Stockton%20%Street Nn14700,n14707
+w2469 v1 dV c0 t i0 u Thighway=residential,name=Stockton%20%Street Nn14707,n14708
+w2470 v1 dV c0 t i0 u Thighway=residential,name=Stockton%20%Street Nn14708,n14709
+w2471 v1 dV c0 t i0 u Thighway=residential,name=Stockton%20%Street Nn14709,n14710
+w2472 v1 dV c0 t i0 u Thighway=residential,name=Via%20%Ferlinghetti Nn14711,n14699
+w2473 v1 dV c0 t i0 u Thighway=service,name=Jack%20%Micheline%20%Aly Nn14712,n14713
+w2474 v1 dV c0 t i0 u Thighway=service,name=Medau%20%Pl Nn14714,n14715
+w2475 v1 dV c0 t i0 u Thighway=residential,name=Lombard%20%Street Nn14584,n14716
+w2476 v1 dV c0 t i0 u Thighway=residential,name=Lombard%20%Street Nn14716,n14717
+w2477 v1 dV c0 t i0 u Thighway=residential,name=Lombard%20%Street Nn14717,n14709
+w2478 v1 dV c0 t i0 u Thighway=residential,name=Lombard%20%Street Nn14709,n14704
+w2479 v1 dV c0 t i0 u Thighway=residential,name=Lombard%20%Street Nn14704,n14718
+w2480 v1 dV c0 t i0 u Thighway=service,name=Kramer%20%Pl Nn14713,n14719
+w2481 v1 dV c0 t i0 u Thighway=service,name=Kramer%20%Pl Nn14720,n14713
+w2482 v1 dV c0 t i0 u Thighway=service,name=Krausgrill%20%Pl Nn14721,n14722
+w2483 v1 dV c0 t i0 u Thighway=residential,name=Julius%20%Street Nn14716,n14723
+w2484 v1 dV c0 t i0 u Thighway=service,name=Jasper%20%Pl Nn14724,n14698
+w2485 v1 dV c0 t i0 u Thighway=service,name=Jasper%20%Pl Nn14698,n14725
+w2486 v1 dV c0 t i0 u Thighway=service,name=Bob%20%Kaufman%20%Aly Nn14726,n14628
+w2487 v1 dV c0 t i0 u Thighway=residential,name=Greenwich%20%Street Nn14719,n14708
+w2488 v1 dV c0 t i0 u Thighway=residential,name=Greenwich%20%Street Nn14708,n14727
+w2489 v1 dV c0 t i0 u Thighway=residential,name=Green%20%Street Nn14610,n14728
+w2490 v1 dV c0 t i0 u Thighway=residential,name=Green%20%Street Nn14728,n14724
+w2491 v1 dV c0 t i0 u Thighway=residential,name=Green%20%Street Nn14724,n14706
+w2492 v1 dV c0 t i0 u Thighway=residential,name=Green%20%Street Nn14706,n14729
+w2493 v1 dV c0 t i0 u Thighway=residential,name=Greenwich%20%Street Nn14612,n14730
+w2494 v1 dV c0 t i0 u Thighway=residential,name=Greenwich%20%Street Nn14730,n14719
+w2495 v1 dV c0 t i0 u Thighway=residential,name=Grant%20%Avenue Nn14610,n14531
+w2496 v1 dV c0 t i0 u Thighway=residential,name=Grant%20%Avenue Nn14531,n14568
+w2497 v1 dV c0 t i0 u Thighway=residential,name=Grant%20%Avenue Nn14568,n14731
+w2498 v1 dV c0 t i0 u Thighway=residential,name=Grant%20%Avenue Nn14731,n14732
+w2499 v1 dV c0 t i0 u Thighway=residential,name=Grant%20%Avenue Nn14732,n14712
+w2500 v1 dV c0 t i0 u Thighway=residential,name=Grant%20%Avenue Nn14712,n14730
+w2501 v1 dV c0 t i0 u Thighway=residential,name=Grant%20%Avenue Nn14730,n14733
+w2502 v1 dV c0 t i0 u Thighway=residential,name=Grant%20%Avenue Nn14733,n14734
+w2503 v1 dV c0 t i0 u Thighway=residential,name=Grant%20%Avenue Nn14734,n14717
+w2504 v1 dV c0 t i0 u Thighway=residential,name=Grant%20%Avenue Nn14717,n14735
+w2505 v1 dV c0 t i0 u Thighway=service,name=Gerke%20%Aly Nn14732,n14736
+w2506 v1 dV c0 t i0 u Thighway=residential,name=Filbert%20%Street Nn14628,n14731
+w2507 v1 dV c0 t i0 u Thighway=residential,name=Filbert%20%Street Nn14731,n14714
+w2508 v1 dV c0 t i0 u Thighway=residential,name=Filbert%20%Street Nn14714,n14725
+w2509 v1 dV c0 t i0 u Thighway=residential,name=Filbert%20%Street Nn14725,n14721
+w2510 v1 dV c0 t i0 u Thighway=residential,name=Filbert%20%Street Nn14721,n14707
+w2511 v1 dV c0 t i0 u Thighway=residential,name=Filbert%20%Street Nn14707,n14737
+w2512 v1 dV c0 t i0 u Thighway=service,name=Edgardo%20%Pl Nn14734,n14738
+w2513 v1 dV c0 t i0 u Thighway=residential,name=Edith%20%Street Nn14733,n14739
+w2514 v1 dV c0 t i0 u Thighway=secondary,name=Columbus%20%Avenue Nn14706,n14701
+w2515 v1 dV c0 t i0 u Thighway=secondary,name=Columbus%20%Avenue Nn14701,n14740
+w2516 v1 dV c0 t i0 u Thighway=service,name=Cadell%20%Pl Nn14697,n14741
+w2517 v1 dV c0 t i0 u Thighway=service,name=Brant%20%Aly Nn14742,n14743
+w2518 v1 dV c0 t i0 u Thighway=service,name=Bannan%20%Pl Nn14728,n14744
+w2519 v1 dV c0 t i0 u Thighway=service,name=Bannan%20%Pl Nn14744,n14696
+w2520 v1 dV c0 t i0 u Thighway=residential,name=Vallejo%20%Street Nn14529,n14745
+w2521 v1 dV c0 t i0 u Thighway=residential,name=Vallejo%20%Street Nn14745,n14746
+w2522 v1 dV c0 t i0 u Thighway=residential,name=Vallejo%20%Street Nn14746,n14747
+w2523 v1 dV c0 t i0 u Thighway=residential,name=Vallejo%20%Street Nn14747,n14748
+w2524 v1 dV c0 t i0 u Thighway=residential,name=Vallejo%20%Street Nn14748,n14749
+w2525 v1 dV c0 t i0 u Thighway=residential,name=Vallejo%20%Street Nn14749,n14750
+w2526 v1 dV c0 t i0 u Thighway=residential,name=Vallejo%20%Street Nn14750,n14751
+w2527 v1 dV c0 t i0 u Thighway=residential,name=Turk%20%Murphy%20%Ln Nn14752,n14749
+w2528 v1 dV c0 t i0 u Thighway=service,name=Kenneth%20%Rexroth%20%Pl Nn14753,n14746
+w2529 v1 dV c0 t i0 u Thighway=tertiary,name=Stockton%20%Street Nn14754,n14747
+w2530 v1 dV c0 t i0 u Thighway=tertiary,name=Stockton%20%Street Nn14747,n14705
+w2531 v1 dV c0 t i0 u Thighway=residential,name=Powell%20%Street Nn14755,n14750
+w2532 v1 dV c0 t i0 u Thighway=residential,name=Powell%20%Street Nn14750,n14756
+w2533 v1 dV c0 t i0 u Thighway=residential,name=Emery%20%Ln Nn14748,n14757
+w2534 v1 dV c0 t i0 u Thighway=secondary,name=Columbus%20%Avenue Nn14758,n14745
+w2535 v1 dV c0 t i0 u Thighway=secondary,name=Columbus%20%Avenue Nn14745,n14706
+w2536 v1 dV c0 t i0 u Thighway=service,name=Card%20%Aly Nn14705,n14759
+w2537 v1 dV c0 t i0 u Thighway=service,name=John%20%Maher%20%Street Nn14621,n14639
+w2538 v1 dV c0 t i0 u Thighway=service,name=Greenwich%20%Street Nn14640,n14760
+w2539 v1 dV c0 t i0 u Thighway=residential,name=Front%20%Street Nn14761,n14620
+w2540 v1 dV c0 t i0 u Thighway=residential,name=Front%20%Street Nn14614,n14621
+w2541 v1 dV c0 t i0 u Thighway=service,name=Filbert%20%Street Nn14762,n14625
+w2542 v1 dV c0 t i0 u Thighway=tertiary,name=Broadway Nn14763,n14620
+w2543 v1 dV c0 t i0 u Thighway=tertiary,name=Battery%20%Street Nn14635,n14518
+w2544 v1 dV c0 t i0 u Thighway=tertiary,name=Battery%20%Street Nn14518,n14615
+w2545 v1 dV c0 t i0 u Thighway=tertiary,name=Battery%20%Street Nn14639,n14534
+w2546 v1 dV c0 t i0 u Thighway=tertiary,name=Battery%20%Street Nn14534,n14625
+w2547 v1 dV c0 t i0 u Thighway=residential,name=Whiting%20%Street Nn14735,n14764
+w2548 v1 dV c0 t i0 u Thighway=residential,name=Stockton%20%Street Nn14710,n14765
+w2549 v1 dV c0 t i0 u Thighway=residential,name=Stockton%20%Street Nn14765,n14766
+w2550 v1 dV c0 t i0 u Thighway=residential,name=Stockton%20%Street Nn14766,n14767
+w2551 v1 dV c0 t i0 u Thighway=residential,name=Stockton%20%Street Nn14767,n14768
+w2552 v1 dV c0 t i0 u Thighway=service,name=Pfeiffer%20%Street Nn14769,n14770
+w2553 v1 dV c0 t i0 u Thighway=residential,name=Pfeiffer%20%Street Nn14770,n14771
+w2554 v1 dV c0 t i0 u Thighway=residential,name=Pfeiffer%20%Street Nn14771,n14766
+w2555 v1 dV c0 t i0 u Thighway=residential,name=Midway%20%Street Nn14772,n14773
+w2556 v1 dV c0 t i0 u Thighway=residential,name=Grant%20%Avenue Nn14735,n14774
+w2557 v1 dV c0 t i0 u Thighway=residential,name=Grant%20%Avenue Nn14774,n14770
+w2558 v1 dV c0 t i0 u Thighway=residential,name=Grant%20%Avenue Nn14770,n14775
+w2559 v1 dV c0 t i0 u Thighway=residential,name=Grant%20%Avenue Nn14775,n14776
+w2560 v1 dV c0 t i0 u Thighway=service,name=Francisco%20%Street Nn14605,n14777
+w2561 v1 dV c0 t i0 u Thighway=residential,name=Francisco%20%Street Nn14777,n14775
+w2562 v1 dV c0 t i0 u Thighway=residential,name=Francisco%20%Street Nn14775,n14772
+w2563 v1 dV c0 t i0 u Thighway=residential,name=Francisco%20%Street Nn14772,n14778
+w2564 v1 dV c0 t i0 u Thighway=residential,name=Francisco%20%Street Nn14778,n14767
+w2565 v1 dV c0 t i0 u Thighway=residential,name=Francisco%20%Street Nn14767,n14779
+w2566 v1 dV c0 t i0 u Thighway=service,name=Fielding%20%Street Nn14710,n14780
+w2567 v1 dV c0 t i0 u Thighway=residential,name=Chestnut%20%Street Nn14596,n14781,n14774
+w2568 v1 dV c0 t i0 u Thighway=residential,name=Chestnut%20%Street Nn14774,n14782
+w2569 v1 dV c0 t i0 u Thighway=residential,name=Chestnut%20%Street Nn14782,n14765
+w2570 v1 dV c0 t i0 u Thighway=residential,name=Chestnut%20%Street Nn14765,n14783
+w2571 v1 dV c0 t i0 u Thighway=service,name=Bellair%20%Pl Nn14782,n14784,n14771
+w2572 v1 dV c0 t i0 u Thighway=service,name=Bellair%20%Pl Nn14771,n14778
+w2573 v1 dV c0 t i0 u Thighway=secondary,name=Bay%20%Street Nn14785,n14773
+w2574 v1 dV c0 t i0 u Thighway=secondary,name=Bay%20%Street Nn14773,n14768
+w2575 v1 dV c0 t i0 u Thighway=secondary,name=Bay%20%Street Nn14768,n14786

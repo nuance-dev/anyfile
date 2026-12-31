@@ -1,0 +1,5 @@
+[
+  { "file": "Old shrink.zip", "url": "https://raw.githubusercontent.com/adamhathcock/sharpcompress/master/tests/TestArchives/Archives/Zip.shrink.zip", "license": "From the tests of SharpCompress (MIT); the files inside are not described" },
+  { "file": "Old reduce.zip", "url": "https://raw.githubusercontent.com/adamhathcock/sharpcompress/master/tests/TestArchives/Archives/Zip.reduce1.zip", "license": "From the tests of SharpCompress (MIT); the files inside are not described" },
+  { "file": "Old implode.zip", "url": "https://raw.githubusercontent.com/adamhathcock/sharpcompress/master/tests/TestArchives/Archives/Zip.implode.zip", "license": "From the tests of SharpCompress (MIT); the files inside are not described" }
+]

@@ -1,0 +1,44 @@
+configfile: "config.yaml"
+
+SAMPLES = config["samples"]
+
+
+rule all:
+    input:
+        expand("results/{sample}.vcf.gz", sample=SAMPLES),
+        "results/quality.html",
+
+
+rule align:
+    input:
+        reads="reads/{sample}.fastq.gz",
+        genome="ref/genome.fa",
+    output:
+        temp("aligned/{sample}.bam"),
+    threads: 8
+    log:
+        "logs/align/{sample}.log",
+    shell:
+        "(bwa mem -t {threads} {input.genome} {input.reads}"
+        " | samtools sort -o {output} -) 2> {log}"
+
+
+rule call:
+    input:
+        bam=rules.align.output,
+        genome="ref/genome.fa",
+    output:
+        "results/{sample}.vcf.gz",
+    conda:
+        "envs/calling.yaml"
+    shell:
+        "bcftools mpileup -f {input.genome} {input.bam} | bcftools call -mv -Oz -o {output}"
+
+
+rule quality:
+    input:
+        expand("aligned/{sample}.bam", sample=SAMPLES),
+    output:
+        report("results/quality.html", category="Quality"),
+    script:
+        "scripts/quality.py"

@@ -1,0 +1,15 @@
+gantt
+  title Moving house
+  dateFormat YYYY-MM-DD
+  axisFormat %d %b
+  section Before
+    Sort the attic        :done, a1, 2025-05-05, 6d
+    Pack books            :done, a2, after a1, 4d
+    Pack kitchen          :active, a3, after a2, 3d
+  section The day
+    Van arrives           :milestone, m1, 2025-05-19, 0d
+    Load and drive        :crit, b1, 2025-05-19, 1d
+  section After
+    Unpack kitchen        :c1, after b1, 2d
+    Paint the hall        :c2, after b1, 5d
+    Party                 :milestone, m2, after c2, 0d

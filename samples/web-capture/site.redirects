@@ -1,0 +1,6 @@
+# old address            new address              code
+/medusas                 /jellyfish.html          301
+/plate/:number           /plates/:number          302
+/shop/*                  https://shop.example/:splat  301!
+/                        /es/                     302  Language=es
+/*                       /404.html                404

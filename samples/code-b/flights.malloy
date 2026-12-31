@@ -1,0 +1,32 @@
+source: airports is duckdb.table('airports.parquet') extend {
+  primary_key: code
+  dimension: place is concat(city, ', ', state)
+}
+
+source: flights is duckdb.table('flights.parquet') extend {
+  join_one: origin is airports with origin_code
+  join_one: destination is airports with destination_code
+
+  measure:
+    flight_count is count()
+    average_delay is avg(dep_delay)
+    late_share is count() { where: dep_delay > 15 } / count()
+
+  view: by_month is {
+    group_by: month is dep_time.month
+    aggregate: flight_count, late_share
+    order_by: month
+  }
+
+  # dashboard
+  view: worst_routes is {
+    group_by: origin.place, destination.place
+    aggregate: flight_count, average_delay
+    having: flight_count > 500
+    order_by: average_delay desc
+    limit: 10
+    nest: by_month
+  }
+}
+
+run: flights -> worst_routes

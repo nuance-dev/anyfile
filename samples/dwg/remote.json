@@ -1,0 +1,117 @@
+[
+ {
+  "file": "blocks_and_tables_-_metric.dwg",
+  "url": "https://download.autodesk.com/us/samplefiles/acad/blocks_and_tables_-_metric.dwg",
+  "license": "not stated, public samples of Autodesk, for tests only"
+ },
+ {
+  "file": "architectural_-_annotation_scaling_and_multileaders.dwg",
+  "url": "https://download.autodesk.com/us/samplefiles/acad/architectural_-_annotation_scaling_and_multileaders.dwg",
+  "license": "not stated, public samples of Autodesk, for tests only"
+ },
+ {
+  "file": "architectural_example-imperial.dwg",
+  "url": "https://download.autodesk.com/us/samplefiles/acad/architectural_example-imperial.dwg",
+  "license": "not stated, public samples of Autodesk, for tests only"
+ },
+ {
+  "file": "civil_example-imperial.dwg",
+  "url": "https://download.autodesk.com/us/samplefiles/acad/civil_example-imperial.dwg",
+  "license": "not stated, public samples of Autodesk, for tests only"
+ },
+ {
+  "file": "colorwh.dwg",
+  "url": "https://download.autodesk.com/us/samplefiles/acad/colorwh.dwg",
+  "license": "not stated, public samples of Autodesk, for tests only"
+ },
+ {
+  "file": "mechanical_example-imperial.dwg",
+  "url": "https://download.autodesk.com/us/samplefiles/acad/mechanical_example-imperial.dwg",
+  "license": "not stated, public samples of Autodesk, for tests only"
+ },
+ {
+  "file": "plot_screening_and_fill_patterns.dwg",
+  "url": "https://download.autodesk.com/us/samplefiles/acad/plot_screening_and_fill_patterns.dwg",
+  "license": "not stated, public samples of Autodesk, for tests only"
+ },
+ {
+  "file": "title_block-iso.dwg",
+  "url": "https://download.autodesk.com/us/samplefiles/acad/title_block-iso.dwg",
+  "license": "not stated, public samples of Autodesk, for tests only"
+ },
+ {
+  "file": "truetype.dwg",
+  "url": "https://download.autodesk.com/us/samplefiles/acad/truetype.dwg",
+  "license": "not stated, public samples of Autodesk, for tests only"
+ },
+ {
+  "file": "visualization_-_condominium_with_skylight.dwg",
+  "url": "https://download.autodesk.com/us/samplefiles/acad/visualization_-_condominium_with_skylight.dwg",
+  "license": "not stated, public samples of Autodesk, for tests only"
+ },
+ {
+  "file": "visualization_-_conference_room.dwg",
+  "url": "https://download.autodesk.com/us/samplefiles/acad/visualization_-_conference_room.dwg",
+  "license": "not stated, public samples of Autodesk, for tests only"
+ },
+ {
+  "file": "visualization_-_aerial.dwg",
+  "url": "https://download.autodesk.com/us/samplefiles/acad/visualization_-_aerial.dwg",
+  "license": "not stated, public samples of Autodesk, for tests only"
+ },
+ {
+  "file": "lineweights.dwg",
+  "url": "https://download.autodesk.com/us/samplefiles/acad/lineweights.dwg",
+  "license": "not stated, public samples of Autodesk, for tests only"
+ },
+ {
+  "file": "tablet.dwg",
+  "url": "https://download.autodesk.com/us/samplefiles/acad/tablet.dwg",
+  "license": "not stated, public samples of Autodesk, for tests only"
+ },
+ {
+  "file": "testDWG-AC1027.dwg",
+  "url": "https://raw.githubusercontent.com/apache/tika/main/tika-parsers/tika-parsers-standard/tika-parsers-standard-modules/tika-parser-cad-module/src/test/resources/test-documents/testDWG-AC1027.dwg",
+  "license": "Apache-2.0"
+ },
+ {
+  "file": "testDWG2000.dwg",
+  "url": "https://raw.githubusercontent.com/apache/tika/main/tika-parsers/tika-parsers-standard/tika-parsers-standard-modules/tika-parser-cad-module/src/test/resources/test-documents/testDWG2000.dwg",
+  "license": "Apache-2.0"
+ },
+ {
+  "file": "sample_AC1014.dwg",
+  "url": "https://raw.githubusercontent.com/DomCR/ACadSharp/master/samples/sample_AC1014.dwg",
+  "license": "MIT"
+ },
+ {
+  "file": "sample_AC1015.dwg",
+  "url": "https://raw.githubusercontent.com/DomCR/ACadSharp/master/samples/sample_AC1015.dwg",
+  "license": "MIT"
+ },
+ {
+  "file": "sample_AC1018.dwg",
+  "url": "https://raw.githubusercontent.com/DomCR/ACadSharp/master/samples/sample_AC1018.dwg",
+  "license": "MIT"
+ },
+ {
+  "file": "sample_AC1021.dwg",
+  "url": "https://raw.githubusercontent.com/DomCR/ACadSharp/master/samples/sample_AC1021.dwg",
+  "license": "MIT"
+ },
+ {
+  "file": "sample_AC1024.dwg",
+  "url": "https://raw.githubusercontent.com/DomCR/ACadSharp/master/samples/sample_AC1024.dwg",
+  "license": "MIT"
+ },
+ {
+  "file": "sample_AC1027.dwg",
+  "url": "https://raw.githubusercontent.com/DomCR/ACadSharp/master/samples/sample_AC1027.dwg",
+  "license": "MIT"
+ },
+ {
+  "file": "sample_AC1032.dwg",
+  "url": "https://raw.githubusercontent.com/DomCR/ACadSharp/master/samples/sample_AC1032.dwg",
+  "license": "MIT"
+ }
+]

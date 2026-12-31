@@ -1,0 +1,12 @@
+[flightplan]
+title=KSEA to KSFO
+description=KSEA, KSFO
+type=IFR
+routetype=1
+cruising_altitude=34000
+waypoint.0=KSEA, A, N47* 26.94', W122* 18.56', +000433.00, 
+waypoint.1=BTG, V, N45* 44.87', W122* 35.49', +034000.00, 
+waypoint.2=EUG, V, N44* 7.25', W123* 13.37', +034000.00, 
+waypoint.3=FJS, V, N41* 46.50', W122* 27.54', +034000.00, 
+waypoint.4=RBL, V, N40* 5.93', W122* 14.17', +034000.00, 
+waypoint.5=KSFO, A, N37* 37.13', W122* 22.50', +000013.00, 

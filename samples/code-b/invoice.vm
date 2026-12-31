@@ -1,0 +1,25 @@
+## An invoice, one line for each thing sold
+#set($total = 0)
+#macro(money $amount)$number.format("#,##0.00", $amount) EUR#end
+
+<h1>Invoice $invoice.number</h1>
+<p>Dear $!{customer.name},</p>
+
+#if($invoice.lines.isEmpty())
+  <p>There is nothing to pay.</p>
+#else
+  <table>
+  #foreach($line in $invoice.lines)
+    #set($sum = $line.price * $line.count)
+    #set($total = $total + $sum)
+    <tr class="#if($foreach.odd)odd#{else}even#end">
+      <td>$foreach.count</td>
+      <td>$esc.html($line.title)</td>
+      <td>#money($sum)</td>
+    </tr>
+  #end
+  </table>
+  <p>Please pay <b>#money($total)</b> before $date.format('d MMMM yyyy', $invoice.due).</p>
+#end
+
+#parse("footer.vm")

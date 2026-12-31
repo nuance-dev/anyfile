@@ -1,0 +1,37 @@
+// The app's side of the shell: every path here was handed out by the app, which checks it again on the way back.
+import { invoke } from '@tauri-apps/api/core';
+import { getCurrentWebviewWindow } from '@tauri-apps/api/webviewWindow';
+import type { Source } from './app.ts';
+
+const here = getCurrentWebviewWindow(), mac = /Mac/.test(navigator.userAgent), say = (c: string, a?: Record<string, unknown>) => void invoke(c, a).catch(() => {});
+const get = async (c: string, a: Record<string, unknown>) => new Uint8Array(await invoke<ArrayBuffer>(c, a));
+const load = async (path: string): Promise<Source> => ({
+  name: path.split(mac ? '/' : /[\\/]/).pop()!, bytes: await get('read', { path }),
+  sibling: name => get('sibling', { path, name }).catch(() => null),
+  step: async by => { const p = await invoke<string | null>('step', { path, by }); return p ? load(p) : null; },
+});
+/** The invitation is for an empty window, not for one whose file is still on its way. */
+const invite = (on: boolean) => { const e = document.getElementById('empty'); if (e) e.style.visibility = on ? '' : 'hidden'; };
+
+addEventListener('contextmenu', e => { if (!(e.target as Element).closest?.('input,textarea') && getSelection()?.isCollapsed !== false) e.preventDefault(); });
+addEventListener('anyfile', () => say('ready'));
+if (mac) {
+  const d = document.createElement('div'); d.id = 'drag'; d.dataset.tauriDragRegion = ''; d.style.zIndex = '19'; document.body.append(d); // under the find field and the facts
+  let last = 0; addEventListener('pointermove', e => { if (e.clientY < 48 && e.timeStamp - last > 300) { last = e.timeStamp; say('lights'); } }, { passive: true });
+} else addEventListener('keydown', e => {
+  const k = e.key.toLowerCase(), ctrl = e.ctrlKey && !e.altKey;
+  if (ctrl && !e.shiftKey && (k === 'w' || k === 'q')) { e.preventDefault(); say(k === 'w' ? 'close' : 'quit'); }
+  else if (k === 'f5' || k === 'f7' || ctrl && 'rpsujgh'.includes(k)) e.preventDefault(); // the browser underneath has keys of its own: a reload would lose the file
+});
+
+export default {
+  title(t: string) { say('title', { title: t }); }, shape(w: number, h: number) { say('shape', { w, h }); },
+  async pick() { const p = await invoke<string | null>('pick'); return p ? load(p) : null; },
+  async start(go: (s: Source) => void) {
+    const open = async (p: string) => { invite(false); try { go(await load(p)); } catch { invite(true); } };
+    await here.listen<string>('open', e => open(e.payload));
+    await here.listen<boolean>('over', e => { document.body.classList.toggle('over', e.payload); });
+    await here.listen<string>('key', e => { dispatchEvent(new KeyboardEvent('keydown', { key: e.payload, metaKey: true })); });
+    const p = await invoke<string | null>('first'); if (p) await open(p);
+  },
+};

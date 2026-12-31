@@ -1,0 +1,10 @@
+!_TAG_FILE_FORMAT	2	/extended format; --format=1 will not append ;" to lines/
+!_TAG_FILE_SORTED	1	/0=unsorted, 1=sorted, 2=foldcase/
+!_TAG_PROGRAM_NAME	Universal Ctags	//
+!_TAG_PROGRAM_VERSION	6.1.0	//
+CYCLE	src/tide.ts	/^const CYCLE = 12.42;$/;"	C	line:4
+Harbour	src/harbour.ts	/^export class Harbour {$/;"	c	line:6
+Mark	src/marks.ts	/^interface Mark {$/;"	i	line:3
+height	src/harbour.ts	/^  height(hours: number) {$/;"	m	line:12	class:Harbour
+name	src/harbour.ts	/^  name: string;$/;"	p	line:7	class:Harbour
+phase	src/moon.ts	/^export function phase(day: Date) {$/;"	f	line:9

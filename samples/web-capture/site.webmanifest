@@ -1,0 +1,31 @@
+{
+  "name": "Art forms in nature",
+  "short_name": "Plates",
+  "description": "Five plates of living things, ready without a connection.",
+  "start_url": "/?from=home",
+  "display": "standalone",
+  "background_color": "#f3ecdd",
+  "theme_color": "#0d2b33",
+  "categories": [
+    "education",
+    "books"
+  ],
+  "icons": [
+    {
+      "src": "art-forms_files/_mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "A random plate",
+      "url": "/random"
+    }
+  ]
+}

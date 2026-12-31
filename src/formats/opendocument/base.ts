@@ -1,0 +1,50 @@
+// Databases made with Base. The small engine inside keeps a script of statements and, beside it, rows in a tree on disk; both are read here.
+import { decodeText, Reader, type Xml } from '../../core/bytes.ts';
+import type { Bytes, Cell, Opened, View } from '../../core/types.ts';
+import { kids, type Pack } from './pack.ts';
+
+interface Column { name: string; type: string }
+interface Table { name: string; cols: Column[]; rows: Cell[][]; roots: number[]; sql: string }
+const ZONE: Record<string, string> = { EST: 'America/New_York', EDT: 'America/New_York', CST: 'America/Chicago', CDT: 'America/Chicago', MST: 'America/Denver', MDT: 'America/Denver', PST: 'America/Los_Angeles', PDT: 'America/Los_Angeles', CET: 'Europe/Berlin', CEST: 'Europe/Berlin', MEZ: 'Europe/Berlin', MESZ: 'Europe/Berlin', GMT: 'Europe/London', BST: 'Europe/London', WET: 'Europe/Lisbon', WEST: 'Europe/Lisbon', EET: 'Europe/Athens', EEST: 'Europe/Athens', MSK: 'Europe/Moscow', JST: 'Asia/Tokyo', IST: 'Asia/Kolkata', BRT: 'America/Sao_Paulo', BRST: 'America/Sao_Paulo', AEST: 'Australia/Sydney', AEDT: 'Australia/Sydney', NZST: 'Pacific/Auckland', NZDT: 'Pacific/Auckland' };
+const plain = (s: string) => s.replace(/\\u([\da-f]{4})/gi, (_, h) => String.fromCharCode(parseInt(h, 16)));
+/** Splits at commas that are not inside brackets or quotes. */
+function split(s: string): string[] { const out: string[] = []; let deep = 0, q = '', from = 0; for (let i = 0; i < s.length; i++) { const c = s[i]; if (q) { if (c === q) q = ''; } else if (c === "'" || c === '"') q = c; else if (c === '(') deep++; else if (c === ')') deep--; else if (c === ',' && !deep) { out.push(s.slice(from, i)); from = i + 1; } } out.push(s.slice(from)); return out.map(v => v.trim()); }
+const NAME = '(?:"((?:[^"]|"")*)"|([\\w$]+))', TABLE = new RegExp(`^CREATE\\s+(?:GLOBAL\\s+|TEMPORARY\\s+|TEMP\\s+)*(?:(CACHED|MEMORY|TEXT)\\s+)?TABLE\\s+(?:${NAME}\\.)?${NAME}\\s*\\(([\\s\\S]*)\\)[^)]*$`, 'i'), INSERT = new RegExp(`^INSERT\\s+INTO\\s+(?:${NAME}\\.)?${NAME}\\s+VALUES\\s*\\(([\\s\\S]*)\\)\\s*$`, 'i'), INDEX = new RegExp(`^SET\\s+TABLE\\s+(?:${NAME}\\.)?${NAME}\\s+INDEX\\s*'([^']*)'`, 'i');
+const literal = (v: string, t: string): Cell => /^null$/i.test(v) ? null : /^'/.test(v) ? plain(v.slice(1, -1).replace(/''/g, "'")) : /^(true|false)$/i.test(v) ? /^t/i.test(v) : /^-?[\d.]+(e[-+]?\d+)?$/i.test(v) && !/CHAR/i.test(t) ? /^-?\d{16,}$/.test(v) ? v : +v : plain(v);
+
+export function readTables(script: string, log: string, data: Bytes | null, props: string): { tables: Table[]; views: string[] } {
+  const tables: Table[] = [], views: string[] = [], by = new Map<string, Table>(); let count = 0;
+  for (const line of (script + '\n' + log).split(/\r?\n/)) {
+    if (/^CREATE\s+VIEW/i.test(line)) { views.push(plain(line)); continue; } let m = TABLE.exec(line); if (m) { const name = plain((m[4] ?? m[5] ?? '').replace(/""/g, '"')), cols: Column[] = []; for (const c of split(m[6])) { if (/^(CONSTRAINT|PRIMARY\s+KEY|UNIQUE|FOREIGN\s+KEY|CHECK)\b/i.test(c)) continue; const q = new RegExp(`^${NAME}\\s+(\\w+(?:\\s+PRECISION|\\s+VARYING)?)`, 'i').exec(c); if (q) cols.push({ name: plain((q[1] ?? q[2]).replace(/""/g, '"')), type: q[3].toUpperCase() }); } const t = { name, cols, rows: [], roots: [], sql: plain(line) }; tables.push(t); by.set(name, t); continue; }
+    m = INDEX.exec(line); if (m) { const t = by.get(plain(m[3] ?? m[4])); if (t) t.roots = m[5].trim().split(/\s+/).map(Number); continue; } m = INSERT.exec(line); if (m && count++ < 1e6) { const t = by.get(plain(m[3] ?? m[4])); if (t) t.rows.push(split(m[5]).map((v, i) => literal(v, t.cols[i]?.type ?? ''))); }
+  }
+  if (data?.length) { const scale = +(/hsqldb\.cache_file_scale=(\d+)/.exec(props)?.[1] ?? 1) || 1, zone = ZONE[/\b([A-Z]{3,4}) \d{4}\s*$/m.exec(props)?.[1] ?? ''] ?? 'UTC', say = new Intl.DateTimeFormat('sv-SE', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }); for (const t of tables) if (t.roots.length > 1 && t.roots[0] > 0) try { tree(t, data, scale, say); } catch { /* the rows read so far stay */ } } return { tables, views };
+}
+function tree(t: Table, b: Bytes, scale: number, say: Intl.DateTimeFormat) {
+  const r = new Reader(b, false), indexes = t.roots.length - 1, seen = new Set<number>(), stack: number[] = []; let at = t.roots[0]; const date = (ms: number) => { const d = new Date(ms); return Number.isNaN(+d) || Math.abs(ms) > 6e13 ? null : say.format(d); };
+  const side = (p: number, right: boolean) => { r.seek(p * scale + 8 + (right ? 4 : 0)); const v = r.i32(); return v > 0 ? v : 0; };
+  // In key order, left to right, without trusting the tree to end.
+  while ((at || stack.length) && t.rows.length < 1e6) {
+    while (at) { if (seen.has(at) || at * scale + 20 > b.length) { at = 0; break; } seen.add(at); stack.push(at); at = side(at, false); } const p = stack.pop(); if (p === undefined) break; r.seek(p * scale + 4 + indexes * 16);
+    const row: Cell[] = []; for (const c of t.cols) {
+      if (r.u8() === 0) { row.push(null); continue; } const k = c.type;
+      if (/^(INT|INTEGER)$/.test(k)) row.push(r.i32()); else if (/^(SMALLINT|TINYINT)$/.test(k)) row.push(r.i16()); else if (k === 'BIGINT') { const v = r.v.getBigInt64(r.pos); r.skip(8); row.push(v > 9007199254740991n || v < -9007199254740991n ? String(v) : Number(v)); } else if (/^(REAL|FLOAT|DOUBLE)/.test(k)) row.push(r.f64()); else if (/^(DECIMAL|NUMERIC)$/.test(k)) { const n = r.i32(); if (n < 0 || n > 4096) throw new Error('row'); let v = 0n; const d = r.bytes(n); for (const q of d) v = v << 8n | BigInt(q); if (n && d[0] & 128) v -= 1n << BigInt(n * 8); const s = r.i32(); row.push(decimal(v, s)); }
+      else if (/^(BOOLEAN|BIT)$/.test(k)) row.push(r.u8() !== 0); else if (k === 'DATE') row.push(date(r.i64() + 432e5)?.slice(0, 10) ?? null); else if (k === 'TIME') row.push(date(r.i64())?.slice(11) ?? null); else if (/^(TIMESTAMP|DATETIME)/.test(k)) { row.push(date(r.i64())); r.skip(4); }
+      else { const n = r.i32(); if (n < 0 || n > r.left) throw new Error('row'); if (/CHAR/.test(k)) row.push(decodeText(r.bytes(n))); else { const d = r.bytes(n); row.push(`${d.length} bytes`); } }
+    } t.rows.push(row); at = side(p, true);
+  }
+}
+const decimal = (v: bigint, s: number): Cell => { if (s <= 0 || s > 400) return Math.abs(Number(v)) < 9e15 ? Number(v) : String(v); const neg = v < 0n, d = String(neg ? -v : v).padStart(s + 1, '0'); return `${neg ? '-' : ''}${d.slice(0, -s)}.${d.slice(-s)}`; };
+
+const pretty = (sql: string) => sql.replace(/\s+/g, ' ').trim().replace(/\s(FROM|WHERE|GROUP BY|ORDER BY|HAVING|LEFT (?:OUTER )?JOIN|RIGHT (?:OUTER )?JOIN|INNER JOIN|UNION(?: ALL)?|LIMIT)\s/gi, '\n$1 ');
+export async function database(p: Pack): Promise<Opened> {
+  const z = p.zip, get = async (n: string) => z?.has('database/' + n) ? z.read('database/' + n) : null, txt = async (n: string) => { const b = await get(n); return b ? decodeText(b) : ''; }, script = await txt('script'), { tables, views } = script ? readTables(script, await txt('log'), await get('data'), await txt('properties')) : { tables: [], views: [] };
+  const queries = p.body.all('db:query').filter(q => q.attr['db:name']).map(q => `-- ${q.attr['db:name']}\n${pretty(q.attr['db:command'] ?? '')};\n`), forms = kids(p.body.find('db:forms')).flatMap(function all(q): Xml[] { return q.tag === 'db:component' ? [q] : kids(q).flatMap(all); }), reports = kids(p.body.find('db:reports')).flatMap(function all(q): Xml[] { return q.tag === 'db:component' ? [q] : kids(q).flatMap(all); });
+  const also: { name: string; view: View }[] = [], sql = (t: string): View => ({ kind: 'text', lang: 'sql', text: t }); if (queries.length) also.push({ name: 'Queries', view: sql(queries.join('\n')) }); if (tables.length) also.push({ name: 'Structure', view: sql([...tables.map(t => t.sql), ...views].map(s => s.replace(/^(CREATE \w* ?TABLE [^(]*)\((.*)\)$/, (_, a, b) => `${a}(\n  ${split(b).join(',\n  ')}\n)`) + ';').join('\n\n')) });
+  const facts = { Tables: tables.length || undefined, Queries: queries.length || undefined, Forms: forms.map(f => f.attr['db:name']).join(', ').slice(0, 80) || undefined, Reports: reports.length || undefined };
+  if (tables.length) return { view: { kind: 'table', sheets: tables.sort((a, b) => +(b.rows.length > 0) - +(a.rows.length > 0)).map(t => ({ name: t.name, header: true, rows: [t.cols.map(c => c.name), ...t.rows] })) }, facts, also };
+  const linked = [...new Set([...p.body.all('db:table'), ...p.body.all('db:table-representation')].map(q => q.attr['db:name']).filter(Boolean))], ds = p.body.find('db:data-source'), src = p.body.find('db:connection-resource')?.attr['xlink:href'] ?? ds?.attr['db:connection-resource'] ?? ds?.attr['xlink:href'] ?? '', bird = !!z?.list().some(e => /^database\/firebird/.test(e.path)); const lines: [string, string][] = []; if (bird) lines.push(['Tables', 'Kept in a Firebird store that cannot be shown yet']); else if (/^sdbc:embedded/.test(src)) lines.push(['Tables', 'None yet']); else if (src) { const [, how = '', where = ''] = /^(?:sdbc:|jdbc:)?([\w-]+):(.*)$/.exec(src) ?? ['', '', src], kind = ({ dbase: 'dBASE files', flat: 'text files', calc: 'a spreadsheet', writer: 'a document', ado: 'a Windows database', odbc: 'another database', mysql: 'a MySQL server', mysqlc: 'a MySQL server', postgresql: 'a PostgreSQL server', address: 'the address book' } as Record<string, string>)[how.toLowerCase()] ?? 'another database', place = where.replace(/^.*[/\\]/, '').replace(/\$\([^)]*\)/g, ''); lines.push(['Kept in', place && !/[?=;@]/.test(place) ? `${kind}, ${place}` : kind]); }
+  if (linked.length && !bird) lines.push(['Tables', linked.slice(0, 40).join(', ')]);
+  for (const [n, l] of [['Forms', forms], ['Reports', reports]] as const) if (l.length) lines.push([n, l.map(q => q.attr['db:name']).join(', ')]); if (!lines.length && !queries.length) throw new Error('This database is empty.');
+  return { view: { kind: 'cards', cards: [{ title: p.facts.Title ?? 'Database', lines }] }, facts, also };
+}

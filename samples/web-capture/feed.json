@@ -1,0 +1,45 @@
+{
+ "version": "https://jsonfeed.org/version/1.1",
+ "title": "Plates of the week",
+ "description": "One old print, every Saturday morning.",
+ "home_page_url": "https://plates.example/",
+ "feed_url": "https://plates.example/feed.json",
+ "items": [
+  {
+   "id": "anemones",
+   "url": "https://plates.example/anemones.html",
+   "title": "Sea anemones",
+   "content_html": "<p>They look like <em>flowers</em> and hunt like nettles. Each tentacle carries thousands of tiny harpoons, fired by touch.</p><p>Plate 49 sets fifteen of them in one tank, which no aquarium would dare.</p>",
+   "date_published": "2026-12-12T10:15:00Z",
+   "authors": [
+    {
+     "name": "The print room"
+    }
+   ]
+  },
+  {
+   "id": "ammonites",
+   "url": "https://plates.example/ammonites.html",
+   "title": "What an ammonite knows",
+   "content_html": "<p>Gone for sixty-six million years, and still the best clock there is for dating rock.</p><ul><li>The seams between the chambers fold more with every age.</li><li>A layer of rock with the right seam has a date, give or take a few hundred thousand years.</li></ul>",
+   "date_published": "2026-12-05T08:00:00Z",
+   "authors": [
+    {
+     "name": "The print room"
+    }
+   ]
+  },
+  {
+   "id": "orchids",
+   "url": "https://plates.example/orchids.html",
+   "title": "One petal is a landing place",
+   "content_html": "<p>The rest is advertising. <a href=\"/orchids.html\">See the plate</a>.</p>",
+   "date_published": "2026-11-28T08:00:00Z",
+   "authors": [
+    {
+     "name": "The print room"
+    }
+   ]
+  }
+ ]
+}

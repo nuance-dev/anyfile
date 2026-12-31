@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EpiData xmlns="http://www.epidata.dk/XML/2.1" version="6" xml:lang="en" dateSeparator="/" decimalSeparator="." timeSeparator=":">
+  <StudyInfo>
+    <Title>
+      <Text xml:lang="en">Palmer penguins</Text>
+    </Title>
+  </StudyInfo>
+  <ValueLabelSets>
+    <ValueLabelSet id="species" type="ftInteger" scope="vlsInternal">
+      <ValueLabel order="1" value="1">
+        <Label xml:lang="en">Adelie</Label>
+      </ValueLabel>
+      <ValueLabel order="2" value="2">
+        <Label xml:lang="en">Chinstrap</Label>
+      </ValueLabel>
+      <ValueLabel order="3" value="3">
+        <Label xml:lang="en">Gentoo</Label>
+      </ValueLabel>
+    </ValueLabelSet>
+    <ValueLabelSet id="island" type="ftInteger" scope="vlsInternal">
+      <ValueLabel order="1" value="1">
+        <Label xml:lang="en">Biscoe</Label>
+      </ValueLabel>
+      <ValueLabel order="2" value="2">
+        <Label xml:lang="en">Dream</Label>
+      </ValueLabel>
+      <ValueLabel order="3" value="3">
+        <Label xml:lang="en">Torgersen</Label>
+      </ValueLabel>
+    </ValueLabelSet>
+    <ValueLabelSet id="sex" type="ftInteger" scope="vlsInternal">
+      <ValueLabel order="1" value="1">
+        <Label xml:lang="en">Female</Label>
+      </ValueLabel>
+      <ValueLabel order="2" value="2">
+        <Label xml:lang="en">Male</Label>
+      </ValueLabel>
+    </ValueLabelSet>
+  </ValueLabelSets>
+  <DataFiles>
+    <DataFile id="penguins">
+      <Caption>
+        <Text xml:lang="en">Penguins</Text>
+      </Caption>
+      <Sections>
+        <Section id="section_0">
+          <Fields>
+            <Field id="species" top="20" left="300" type="ftInteger" length="6" decimals="0" valueLabelRef="species">
+              <Question>
+                <Text xml:lang="en">Species</Text>
+              </Question>
+            </Field>
+            <Field id="island" top="50" left="300" type="ftInteger" length="6" decimals="0" valueLabelRef="island">
+              <Question>
+                <Text xml:lang="en">Island</Text>
+              </Question>
+            </Field>
+            <Field id="sex" top="80" left="300" type="ftInteger" length="6" decimals="0" valueLabelRef="sex">
+              <Question>
+                <Text xml:lang="en">Sex</Text>
+              </Question>
+            </Field>
+            <Field id="bill_length_mm" top="110" left="300" type="ftFloat" length="6" decimals="1">
+              <Question>
+                <Text xml:lang="en">Bill length (mm)</Text>
+              </Question>
+            </Field>
+            <Field id="flipper_length_mm" top="140" left="300" type="ftInteger" length="6" decimals="0">
+              <Question>
+                <Text xml:lang="en">Flipper length (mm)</Text>
+              </Question>
+            </Field>
+            <Field id="body_mass_g" top="170" left="300" type="ftInteger" length="6" decimals="0">
+              <Question>
+                <Text xml:lang="en">Body mass (g)</Text>
+              </Question>
+            </Field>
+          </Fields>
+        </Section>
+      </Sections>
+      <Records>
+        <Record order="1" status="rsNormal">species=1;island=3;sex=2;bill_length_mm=39.1;flipper_length_mm=181;body_mass_g=3750</Record>
+        <Record order="2" status="rsNormal">species=1;island=3;sex=2;bill_length_mm=39.3;flipper_length_mm=190;body_mass_g=3650</Record>
+        <Record order="3" status="rsNormal">species=1;island=3;sex=2;bill_length_mm=38.6;flipper_length_mm=191;body_mass_g=3800</Record>
+        <Record order="4" status="rsNormal">species=1;island=3;sex=2;bill_length_mm=42.5;flipper_length_mm=197;body_mass_g=4500</Record>
+        <Record order="5" status="rsNormal">species=1;island=1;sex=2;bill_length_mm=37.7;flipper_length_mm=180;body_mass_g=3600</Record>
+        <Record order="6" status="rsNormal">species=1;island=1;sex=1;bill_length_mm=35.3;flipper_length_mm=187;body_mass_g=3800</Record>
+        <Record order="7" status="rsNormal">species=1;island=1;sex=2;bill_length_mm=40.5;flipper_length_mm=180;body_mass_g=3950</Record>
+        <Record order="8" status="rsNormal">species=1;island=2;sex=2;bill_length_mm=40.9;flipper_length_mm=184;body_mass_g=3900</Record>
+        <Record order="9" status="rsNormal">species=1;island=2;sex=1;bill_length_mm=42.2;flipper_length_mm=180;body_mass_g=3550</Record>
+        <Record order="10" status="rsNormal">species=1;island=2;sex=2;bill_length_mm=40.8;flipper_length_mm=195;body_mass_g=3900</Record>
+        <Record order="11" status="rsNormal">species=1;island=2;sex=2;bill_length_mm=39.6;flipper_length_mm=190;body_mass_g=4600</Record>
+        <Record order="12" status="rsNormal">species=1;island=1;sex=1;bill_length_mm=39.6;flipper_length_mm=186;body_mass_g=3500</Record>
+        <Record order="13" status="rsNormal">species=1;island=1;sex=1;bill_length_mm=34.5;flipper_length_mm=187;body_mass_g=2900</Record>
+        <Record order="14" status="rsNormal">species=1;island=1;sex=1;bill_length_mm=36.5;flipper_length_mm=181;body_mass_g=2850</Record>
+        <Record order="15" status="rsNormal">species=1;island=1;sex=1;bill_length_mm=37.6;flipper_length_mm=185;body_mass_g=3600</Record>
+        <Record order="16" status="rsNormal">species=1;island=1;sex=1;bill_length_mm=35.5;flipper_length_mm=195;body_mass_g=3350</Record>
+        <Record order="17" status="rsNormal">species=1;island=3;sex=1;bill_length_mm=33.5;flipper_length_mm=190;body_mass_g=3600</Record>
+        <Record order="18" status="rsNormal">species=1;island=3;sex=1;bill_length_mm=35.5;flipper_length_mm=190;body_mass_g=3700</Record>
+        <Record order="19" status="rsNormal">species=1;island=3;sex=1;bill_length_mm=36.2;flipper_length_mm=187;body_mass_g=3550</Record>
+        <Record order="20" status="rsNormal">species=1;island=3;sex=1;bill_length_mm=36.7;flipper_length_mm=187;body_mass_g=3800</Record>
+        <Record order="21" status="rsNormal">species=1;island=2;sex=2;bill_length_mm=36.3;flipper_length_mm=190;body_mass_g=3800</Record>
+        <Record order="22" status="rsNormal">species=1;island=2;sex=1;bill_length_mm=35.7;flipper_length_mm=202;body_mass_g=3550</Record>
+        <Record order="23" status="rsNormal">species=1;island=2;sex=1;bill_length_mm=36.2;flipper_length_mm=187;body_mass_g=3300</Record>
+        <Record order="24" status="rsNormal">species=1;island=2;sex=1;bill_length_mm=33.1;flipper_length_mm=178;body_mass_g=2900</Record>
+        <Record order="25" status="rsNormal">species=1;island=1;sex=1;bill_length_mm=37.7;flipper_length_mm=183;body_mass_g=3075</Record>
+        <Record order="26" status="rsNormal">species=1;island=1;sex=1;bill_length_mm=38.6;flipper_length_mm=199;body_mass_g=3750</Record>
+        <Record order="27" status="rsNormal">species=1;island=1;sex=1;bill_length_mm=38.1;flipper_length_mm=198;body_mass_g=3825</Record>
+        <Record order="28" status="rsNormal">species=1;island=1;sex=1;bill_length_mm=39.6;flipper_length_mm=191;body_mass_g=3900</Record>
+        <Record order="29" status="rsNormal">species=1;island=3;sex=1;bill_length_mm=35.7;flipper_length_mm=189;body_mass_g=3350</Record>
+        <Record order="30" status="rsNormal">species=1;island=3;sex=1;bill_length_mm=40.2;flipper_length_mm=176;body_mass_g=3450</Record>
+        <Record order="31" status="rsNormal">species=1;island=3;sex=1;bill_length_mm=38.8;flipper_length_mm=191;body_mass_g=3275</Record>
+        <Record order="32" status="rsNormal">species=1;island=3;sex=1;bill_length_mm=38.5;flipper_length_mm=190;body_mass_g=3325</Record>
+        <Record order="33" status="rsNormal">species=1;island=2;sex=1;bill_length_mm=38.1;flipper_length_mm=187;body_mass_g=3425</Record>
+        <Record order="34" status="rsNormal">species=1;island=2;sex=1;bill_length_mm=37.0;flipper_length_mm=185;body_mass_g=3400</Record>
+        <Record order="35" status="rsNormal">species=1;island=2;sex=1;bill_length_mm=32.1;flipper_length_mm=188;body_mass_g=3050</Record>
+        <Record order="36" status="rsNormal">species=1;island=2;sex=2;bill_length_mm=39.2;flipper_length_mm=190;body_mass_g=4250</Record>
+        <Record order="37" status="rsNormal">species=1;island=2;sex=1;bill_length_mm=36.0;flipper_length_mm=187;body_mass_g=3700</Record>
+        <Record order="38" status="rsNormal">species=3;island=1;sex=1;bill_length_mm=48.7;flipper_length_mm=210;body_mass_g=4450</Record>
+        <Record order="39" status="rsNormal">species=3;island=1;sex=1;bill_length_mm=45.4;flipper_length_mm=211;body_mass_g=4800</Record>
+        <Record order="40" status="rsNormal">species=3;island=1;sex=1;bill_length_mm=40.9;flipper_length_mm=214;body_mass_g=4650</Record>
+        <Record order="41" status="rsNormal">species=3;island=1;sex=1;bill_length_mm=45.8;flipper_length_mm=210;body_mass_g=4200</Record>
+        <Record order="42" status="rsNormal">species=3;island=1;sex=1;bill_length_mm=46.2;flipper_length_mm=209;body_mass_g=4800</Record>
+        <Record order="43" status="rsNormal">species=3;island=1;sex=1;bill_length_mm=46.5;flipper_length_mm=213;body_mass_g=4400</Record>
+        <Record order="44" status="rsNormal">species=3;island=1;sex=2;bill_length_mm=47.8;flipper_length_mm=215;body_mass_g=5650</Record>
+        <Record order="45" status="rsNormal">species=3;island=1;sex=1;bill_length_mm=42.8;flipper_length_mm=209;body_mass_g=4700</Record>
+        <Record order="46" status="rsNormal">species=3;island=1;sex=2;bill_length_mm=48.4;flipper_length_mm=220;body_mass_g=5400</Record>
+        <Record order="47" status="rsNormal">species=3;island=1;sex=2;bill_length_mm=48.7;flipper_length_mm=208;body_mass_g=5350</Record>
+        <Record order="48" status="rsNormal">species=3;island=1;sex=2;bill_length_mm=49.6;flipper_length_mm=216;body_mass_g=4750</Record>
+        <Record order="49" status="rsNormal">species=3;island=1;sex=2;bill_length_mm=50.5;flipper_length_mm=225;body_mass_g=5400</Record>
+        <Record order="50" status="rsNormal">species=3;island=1;sex=2;bill_length_mm=48.5;flipper_length_mm=220;body_mass_g=5300</Record>
+        <Record order="51" status="rsNormal">species=3;island=1;sex=2;bill_length_mm=45.0;flipper_length_mm=220;body_mass_g=5050</Record>
+        <Record order="52" status="rsNormal">species=3;island=1;sex=2;bill_length_mm=50.4;flipper_length_mm=224;body_mass_g=5550</Record>
+        <Record order="53" status="rsNormal">species=3;island=1;sex=2;bill_length_mm=54.3;flipper_length_mm=231;body_mass_g=5650</Record>
+        <Record order="54" status="rsNormal">species=3;island=1;sex=1;bill_length_mm=43.5;flipper_length_mm=220;body_mass_g=4700</Record>
+        <Record order="55" status="rsNormal">species=3;island=1;sex=2;bill_length_mm=48.2;flipper_length_mm=221;body_mass_g=5100</Record>
+        <Record order="56" status="rsNormal">species=3;island=1;sex=1;bill_length_mm=47.5;flipper_length_mm=209;body_mass_g=4600</Record>
+        <Record order="57" status="rsNormal">species=3;island=1;sex=1;bill_length_mm=49.1;flipper_length_mm=212;body_mass_g=4625</Record>
+        <Record order="58" status="rsNormal">species=3;island=1;sex=1;bill_length_mm=44.9;flipper_length_mm=212;body_mass_g=4750</Record>
+        <Record order="59" status="rsNormal">species=3;island=1;sex=1;bill_length_mm=47.5;flipper_length_mm=212;body_mass_g=4875</Record>
+        <Record order="60" status="rsNormal">species=3;island=1;sex=1;bill_length_mm=45.5;flipper_length_mm=212;body_mass_g=4750</Record>
+        <Record order="61" status="rsNormal">species=3;island=1;sex=2;bill_length_mm=49.4;flipper_length_mm=216;body_mass_g=4925</Record>
+        <Record order="62" status="rsNormal">species=3;island=1;sex=1;bill_length_mm=48.5;flipper_length_mm=219;body_mass_g=4850</Record>
+        <Record order="63" status="rsNormal">species=3;island=1;sex=2;bill_length_mm=46.8;flipper_length_mm=215;body_mass_g=5500</Record>
+        <Record order="64" status="rsNormal">species=3;island=1;sex=2;bill_length_mm=48.1;flipper_length_mm=209;body_mass_g=5500</Record>
+        <Record order="65" status="rsNormal">species=3;island=1;sex=2;bill_length_mm=51.5;flipper_length_mm=230;body_mass_g=5500</Record>
+        <Record order="66" status="rsNormal">species=3;island=1;sex=1;bill_length_mm=47.2;flipper_length_mm=214;body_mass_g=4925</Record>
+        <Record order="67" status="rsNormal">species=3;island=1;sex=2;bill_length_mm=49.9;flipper_length_mm=213;body_mass_g=5400</Record>
+        <Record order="68" status="rsNormal">species=2;island=2;sex=1;bill_length_mm=45.4;flipper_length_mm=188;body_mass_g=3525</Record>
+        <Record order="69" status="rsNormal">species=2;island=2;sex=2;bill_length_mm=51.3;flipper_length_mm=197;body_mass_g=3750</Record>
+        <Record order="70" status="rsNormal">species=2;island=2;sex=2;bill_length_mm=51.7;flipper_length_mm=194;body_mass_g=3775</Record>
+        <Record order="71" status="rsNormal">species=2;island=2;sex=2;bill_length_mm=50.5;flipper_length_mm=201;body_mass_g=4050</Record>
+        <Record order="72" status="rsNormal">species=2;island=2;sex=2;bill_length_mm=49.2;flipper_length_mm=195;body_mass_g=4400</Record>
+        <Record order="73" status="rsNormal">species=2;island=2;sex=2;bill_length_mm=50.6;flipper_length_mm=193;body_mass_g=3800</Record>
+        <Record order="74" status="rsNormal">species=2;island=2;sex=2;bill_length_mm=49.5;flipper_length_mm=200;body_mass_g=3800</Record>
+        <Record order="75" status="rsNormal">species=2;island=2;sex=2;bill_length_mm=54.2;flipper_length_mm=201;body_mass_g=4300</Record>
+        <Record order="76" status="rsNormal">species=2;island=2;sex=1;bill_length_mm=47.5;flipper_length_mm=199;body_mass_g=3900</Record>
+        <Record order="77" status="rsNormal">species=2;island=2;sex=2;bill_length_mm=53.5;flipper_length_mm=205;body_mass_g=4500</Record>
+        <Record order="78" status="rsNormal">species=2;island=2;sex=1;bill_length_mm=45.5;flipper_length_mm=196;body_mass_g=3500</Record>
+        <Record order="79" status="rsNormal">species=2;island=2;sex=2;bill_length_mm=49.0;flipper_length_mm=212;body_mass_g=4300</Record>
+        <Record order="80" status="rsNormal">species=2;island=2;sex=2;bill_length_mm=51.4;flipper_length_mm=201;body_mass_g=3950</Record>
+        <Record order="81" status="rsNormal">species=2;island=2;sex=2;bill_length_mm=52.2;flipper_length_mm=197;body_mass_g=3450</Record>
+        <Record order="82" status="rsNormal">species=2;island=2;sex=1;bill_length_mm=45.6;flipper_length_mm=194;body_mass_g=3525</Record>
+        <Record order="83" status="rsNormal">species=2;island=2;sex=2;bill_length_mm=55.8;flipper_length_mm=207;body_mass_g=4000</Record>
+        <Record order="84" status="rsNormal">species=2;island=2;sex=1;bill_length_mm=50.2;flipper_length_mm=198;body_mass_g=3775</Record>
+      </Records>
+    </DataFile>
+  </DataFiles>
+</EpiData>

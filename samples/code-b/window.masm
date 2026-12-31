@@ -1,0 +1,42 @@
+; A window for 32-bit Windows, written with MASM32
+.386
+.model flat, stdcall
+option casemap:none
+
+include \masm32\include\windows.inc
+include \masm32\include\user32.inc
+include \masm32\include\kernel32.inc
+includelib \masm32\lib\user32.lib
+includelib \masm32\lib\kernel32.lib
+
+.data
+szClass     db "SmallWindow", 0
+szTitle     db "Written by hand", 0
+szQuestion  db "Close the window?", 0
+
+.data?
+hInstance   HINSTANCE ?
+
+.code
+WndProc proc hWnd:HWND, uMsg:UINT, wParam:WPARAM, lParam:LPARAM
+    .if uMsg == WM_CLOSE
+        invoke MessageBox, hWnd, addr szQuestion, addr szTitle, MB_YESNO or MB_ICONQUESTION
+        .if eax == IDYES
+            invoke DestroyWindow, hWnd
+        .endif
+        xor eax, eax
+        ret
+    .elseif uMsg == WM_DESTROY
+        invoke PostQuitMessage, 0
+        xor eax, eax
+        ret
+    .endif
+    invoke DefWindowProc, hWnd, uMsg, wParam, lParam
+    ret
+WndProc endp
+
+start:
+    invoke GetModuleHandle, NULL
+    mov hInstance, eax
+    invoke ExitProcess, 0
+end start

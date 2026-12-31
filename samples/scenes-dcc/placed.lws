@@ -1,0 +1,57 @@
+LWSC
+1
+
+FirstFrame 1
+LastFrame 60
+FrameStep 1
+
+LoadObject hierarchy_smoothed.lwo
+ShowObject 6 6
+ObjectMotion (unnamed)
+  9
+  1
+  0 0 0 0 0 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+ShadowOptions 7
+
+LoadObject hierarchy_smoothed.lwo
+ShowObject 6 6
+ObjectMotion (unnamed)
+  9
+  1
+  4 0 2 45 0 0 0.6 0.6 0.6
+  0 0 0 0 0
+EndBehavior 1
+ShadowOptions 7
+
+LoadObject UglyVertexColors.lwo
+ShowObject 6 6
+ObjectMotion (unnamed)
+  9
+  1
+  -4 0 2 -30 0 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+ShadowOptions 7
+
+AmbientColor 255 255 255
+AmbIntensity 0.25
+
+AddLight
+LightName Light
+ShowLight 1 5
+LightMotion (unnamed)
+  9
+  1
+  0 0 0 60 30 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1
+
+ShowCamera 1 5
+CameraMotion (unnamed)
+  9
+  1
+  0 1 -8 0 0 0 1 1 1
+  0 0 0 0 0
+EndBehavior 1

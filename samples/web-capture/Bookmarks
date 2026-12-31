@@ -1,0 +1,151 @@
+{
+   "checksum": "00000000000000000000000000000000",
+   "roots": {
+      "bookmark_bar": {
+         "date_added": "13410008100000000",
+         "guid": "00000000-0000-4000-a000-000000000001",
+         "id": "1",
+         "name": "Bookmarks bar",
+         "children": [
+            {
+               "date_added": "13410008100000000",
+               "guid": "00000000-0000-4000-a000-000000000002",
+               "id": "2",
+               "name": "NASA image library",
+               "type": "url",
+               "url": "https://images.nasa.gov/"
+            },
+            {
+               "date_added": "13410008100000000",
+               "guid": "00000000-0000-4000-a000-000000000003",
+               "id": "3",
+               "name": "Biodiversity Heritage Library",
+               "type": "url",
+               "url": "https://www.biodiversitylibrary.org/"
+            },
+            {
+               "date_added": "13410008100000000",
+               "guid": "00000000-0000-4000-a000-000000000004",
+               "id": "4",
+               "name": "Project Gutenberg",
+               "type": "url",
+               "url": "https://www.gutenberg.org/"
+            },
+            {
+               "date_added": "13410008100000000",
+               "guid": "00000000-0000-4000-a000-000000000005",
+               "id": "5",
+               "name": "Kitchen",
+               "children": [
+                  {
+                     "date_added": "13410008100000000",
+                     "guid": "00000000-0000-4000-a000-000000000006",
+                     "id": "6",
+                     "name": "Bread, by the numbers",
+                     "type": "url",
+                     "url": "https://bread.example/hydration"
+                  },
+                  {
+                     "date_added": "13410008100000000",
+                     "guid": "00000000-0000-4000-a000-000000000007",
+                     "id": "7",
+                     "name": "What to do with one lemon",
+                     "type": "url",
+                     "url": "https://kitchen.example/lemon"
+                  },
+                  {
+                     "date_added": "13410008100000000",
+                     "guid": "00000000-0000-4000-a000-000000000008",
+                     "id": "8",
+                     "name": "Knife sharpening, slowly",
+                     "type": "url",
+                     "url": "https://kitchen.example/knives"
+                  }
+               ],
+               "date_modified": "0",
+               "type": "folder"
+            },
+            {
+               "date_added": "13410008100000000",
+               "guid": "00000000-0000-4000-a000-000000000009",
+               "id": "9",
+               "name": "Maps and walks",
+               "children": [
+                  {
+                     "date_added": "13410008100000000",
+                     "guid": "00000000-0000-4000-a000-000000000010",
+                     "id": "10",
+                     "name": "OpenStreetMap",
+                     "type": "url",
+                     "url": "https://www.openstreetmap.org/"
+                  },
+                  {
+                     "date_added": "13410008100000000",
+                     "guid": "00000000-0000-4000-a000-000000000011",
+                     "id": "11",
+                     "name": "Tide tables",
+                     "type": "url",
+                     "url": "https://tides.example/harbour"
+                  },
+                  {
+                     "date_added": "13410008100000000",
+                     "guid": "00000000-0000-4000-a000-000000000012",
+                     "id": "12",
+                     "name": "Natural Earth",
+                     "type": "url",
+                     "url": "https://www.naturalearthdata.com/"
+                  }
+               ],
+               "date_modified": "0",
+               "type": "folder"
+            }
+         ],
+         "date_modified": "0",
+         "type": "folder"
+      },
+      "other": {
+         "date_added": "13410008100000000",
+         "guid": "00000000-0000-4000-a000-000000000013",
+         "id": "13",
+         "name": "Other bookmarks",
+         "children": [
+            {
+               "date_added": "13410008100000000",
+               "guid": "00000000-0000-4000-a000-000000000014",
+               "id": "14",
+               "name": "The Unicode standard",
+               "type": "url",
+               "url": "https://www.unicode.org/standard/standard.html"
+            },
+            {
+               "date_added": "13410008100000000",
+               "guid": "00000000-0000-4000-a000-000000000015",
+               "id": "15",
+               "name": "How to fold a fitted sheet",
+               "type": "url",
+               "url": "https://house.example/fitted-sheet"
+            },
+            {
+               "date_added": "13410008100000000",
+               "guid": "00000000-0000-4000-a000-000000000016",
+               "id": "16",
+               "name": "RFC 1149: IP over avian carriers",
+               "type": "url",
+               "url": "https://www.rfc-editor.org/rfc/rfc1149"
+            }
+         ],
+         "date_modified": "0",
+         "type": "folder"
+      },
+      "synced": {
+         "date_added": "13410008100000000",
+         "guid": "00000000-0000-4000-a000-000000000017",
+         "id": "17",
+         "name": "Mobile bookmarks",
+         "children": [],
+         "date_modified": "0",
+         "type": "folder"
+      }
+   },
+   "version": 1
+}

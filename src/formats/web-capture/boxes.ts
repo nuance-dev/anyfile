@@ -1,0 +1,64 @@
+// Pages kept in other containers: Safari's web archive, zipped pages, network logs and web archive collections.
+import { decodeText, esc, Zip } from '../../core/bytes.ts';
+import type { Bytes, Opened } from '../../core/types.ts';
+import { base64 } from './mhtml.ts';
+import { dict, list, plist, str, type Plist } from './plist.ts';
+import { isHtml, Store, tidy, type Item } from './store.ts';
+import { typeOf } from './page.ts';
+import { day, gunzip, records, showCapture, when, type Capture } from './warc.ts';
+
+export async function webarchive(b: Bytes): Promise<Opened> {
+  const store = new Store(); let main: Item | undefined; const put = (p: Plist | undefined) => { const d = dict(p), data = d.WebResourceData, url = str(d.WebResourceURL); if (!ArrayBuffer.isView(data) || !url) return; const body = data as Bytes, enc = str(d.WebResourceTextEncodingName), type = (str(d.WebResourceMIMEType) || typeOf(body, '', url)) + (enc ? `; charset=${enc}` : ''); return store.add({ url, type, size: body.length, body: () => body }); };
+  const walk = (p: Plist, deep: number) => { const d = dict(p), m = put(d.WebMainResource); main ??= m; for (const s of list(d.WebSubresources)) put(s); if (deep < 8) for (const f of list(d.WebSubframeArchives)) walk(f, deep + 1); }; walk(plist(b), 0);
+  if (!main) throw new Error('There is no page in this archive.'); if (!isHtml(main.type)) return store.show(undefined); return store.show(main);
+}
+
+const contents = (title: string, pages: { path: string; title: string; url: string }[]): NonNullable<Opened['also']>[number] => ({ name: 'Pages', view: { kind: 'doc', html: `<h1>${esc(title)}</h1>${pages.map(p => `<p><a href="${esc(p.path.split('/').map(encodeURIComponent).join('/'))}">${esc(p.title)}</a><br><small>${esc(p.url)}</small></p>`).join('')}` } });
+
+/** Zip files that hold a page: every file is an address of its own. */
+const zipped = (z: Zip, under = '') => { const s = new Store(); for (const e of z.list()) if (!e.dir && e.path.startsWith(under)) s.add({ url: `file:///${e.path.split('/').map(encodeURIComponent).join('/')}`, path: tidy(e.path), type: typeOf(new Uint8Array(), '', e.path), size: e.size, date: e.date, body: () => z.read(e.path) }); return s; };
+export async function maff(b: Bytes): Promise<Opened> {
+  const z = new Zip(b), tabs: { dir: string; title?: string; url?: string; date?: string; index: string }[] = [], dirs = new Set(z.list().map(e => e.path.split('/')[0]).filter(d => z.list().length && z.list().some(e => e.path.startsWith(`${d}/`))));
+  for (const d of dirs) { const rdf = z.has(`${d}/index.rdf`) ? await z.text(`${d}/index.rdf`) : '', g = (k: string) => /="([^"]*)"/.exec(new RegExp(`<MAF:${k}\\s[^>]{0,2000}>`, 'i').exec(rdf)?.[0].replace(/^[^=]*:resource=/, '=') ?? '')?.[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<'); const index = g('indexfilename') ?? ['index.html', 'index.htm', 'index.xhtml'].find(n => z.has(`${d}/${n}`)); if (index && z.has(`${d}/${index}`)) tabs.push({ dir: d, title: g('title'), url: g('originalurl'), date: g('archivetime'), index }); }
+  if (!tabs.length) throw new Error('There is no page in this archive.'); const s = zipped(z), o = await s.show(s.items.find(i => i.path === `${tabs[0].dir}/${tabs[0].index}`)), t = Date.parse(tabs[0].date ?? '');
+  if (tabs.length > 1) o.also = [contents('Saved pages', tabs.map(t => ({ path: `${t.dir}/${t.index}`, title: t.title ?? t.index, url: t.url ?? '' }))), ...(o.also ?? [])].slice(0, 3);
+  return { ...o, facts: { ...o.facts, Title: tabs[0].title ?? o.facts?.Title, Address: tabs[0].url, Saved: when(Number.isFinite(t) ? t : undefined), Pages: tabs.length > 1 ? tabs.length : undefined } };
+}
+export async function zippedPage(b: Bytes): Promise<Opened> { const z = new Zip(b), s = zipped(z), main = s.items.find(i => /^index\.x?html?$/i.test(i.path)) ?? s.items.find(i => isHtml(i.type)); if (!main) throw new Error('There is no page in this archive.'); return s.show(main); }
+
+export async function wacz(b: Bytes): Promise<Opened> {
+  const z = new Zip(b); let c: Capture | undefined; for (const e of z.list()) if (/^archive\/.+\.warc(\.gz)?$/i.test(e.path)) c = records(await gunzip(await z.read(e.path)), c); if (!c) throw new Error('There is no capture in this archive.');
+  const said: { url: string; title?: string }[] = []; for (const f of ['pages/pages.jsonl', 'pages/extraPages.jsonl']) if (z.has(f)) for (const l of (await z.text(f)).split('\n').slice(0, 5000)) try { const v = JSON.parse(l) as { url?: string; title?: string }; if (typeof v.url === 'string') said.push({ url: v.url, title: v.title }); } catch { /* a blank line */ }
+  let meta: { title?: string; software?: string; description?: string; mainPageUrl?: string; created?: string } = {}; try { meta = JSON.parse(await z.text('datapackage.json')); } catch { /* not every collection has one */ } if (typeof meta.mainPageUrl === 'string') said.unshift({ url: meta.mainPageUrl }); c.pages.unshift(...said);
+  const o = await showCapture(c), known = said.filter((p, i) => p.title && said.findIndex(x => x.url === p.url && x.title) === i).map(p => ({ ...p, i: c!.store.find(p.url) })).filter(p => p.i);
+  if (known.length > 1) o.also = [contents(typeof meta.title === 'string' ? meta.title : 'Saved pages', known.map(p => ({ path: p.i!.path, title: p.title!, url: p.url }))), ...(o.also ?? [])].slice(0, 3);
+  return { ...o, facts: { ...o.facts, Collection: typeof meta.title === 'string' ? meta.title : undefined, 'Made with': meta.software ?? o.facts?.['Made with'] } };
+}
+
+/* A log of everything a browser asked for, drawn the way the browser's own tools draw it. */
+interface HarEntry { startedDateTime?: string; time?: number; pageref?: string; request?: { method?: string; url?: string }; response?: { status?: number; statusText?: string; redirectURL?: string; bodySize?: number; _transferSize?: number; content?: { size?: number; mimeType?: string; text?: string; encoding?: string } }; timings?: Record<string, number> }
+const HUE: [RegExp, string, string][] = [[/html/, '#3b82f6', 'Page'], [/css/, '#a855f7', 'Style'], [/javascript|ecmascript/, '#eab308', 'Script'], [/font|woff/, '#ec4899', 'Font'], [/image/, '#22a565', 'Picture'], [/video|audio|mpegurl/, '#f97316', 'Media'], [/json|xml|event-stream/, '#14a3b8', 'Data']];
+const ms = (n: number) => n >= 10000 ? `${(n / 1000).toFixed(1)} s` : n >= 1000 ? `${(n / 1000).toFixed(2)} s` : `${Math.round(n)} ms`, kb = (n?: number) => !n || n < 0 ? '' : n < 1000 ? `${n} B` : n < 1e6 ? `${(n / 1000).toFixed(n < 1e4 ? 1 : 0)} KB` : `${(n / 1e6).toFixed(1)} MB`;
+export async function har(b: Bytes): Promise<Opened> {
+  const log = (JSON.parse(decodeText(b).replace(/^\ufeff/, '')) as { log?: { entries?: HarEntry[]; pages?: { title?: string }[]; creator?: { name?: string }; browser?: { name?: string; version?: string } } }).log; if (!Array.isArray(log?.entries)) throw new Error('not a network log'); const all = log.entries.filter(e => typeof e?.request?.url === 'string'), store = new Store();
+  const rows = all.map(e => { const c = e.response?.content, url = e.request!.url!, type = c?.mimeType ?? '', body = () => c?.encoding === 'base64' ? base64(new TextEncoder().encode(c.text)) : new TextEncoder().encode(c?.text ?? ''); const i = c?.text ? store.add({ url, type: /html|css/.test(type) ? `${type.split(';')[0]}; charset=utf-8` : type, size: c.size, status: 200, date: Date.parse(e.startedDateTime ?? '') || undefined, body }) : undefined; return { e, url, type, i, t: Date.parse(e.startedDateTime ?? ''), d: Math.max(0, Number(e.time) || 0) }; }).sort((a, b) => (a.t || 0) - (b.t || 0));
+  const t0 = rows.find(r => r.t)?.t ?? 0, span = rows.reduce((m, r) => Math.max(m, (r.t || t0) - t0 + r.d), 1), shownRows = rows.slice(0, 3000), sum = rows.reduce((a, r) => a + Math.max(0, r.e.response?._transferSize ?? r.e.response?.content?.size ?? 0), 0);
+  const line = shownRows.map(r => {
+    const s = r.e.response?.status ?? 0, h = HUE.find(x => x[0].test(r.type)), hue = h?.[1] ?? '#8b8d94'; let host = '', name = r.url; try { const u = new URL(r.url); host = u.host; name = u.protocol === 'data:' ? 'data' : decodeURIComponent(u.pathname.split('/').filter(Boolean).pop() ?? '') || u.host; } catch { /* as written */ }
+    const left = ((r.t || t0) - t0) / span * 100, w = Math.max(.35, r.d / span * 100), wait = Math.max(0, ['blocked', 'dns', 'connect', 'send', 'wait'].reduce((a, k) => a + Math.max(0, r.e.timings?.[k] ?? 0), 0)) / (r.d || 1) * 100, m = r.e.request?.method ?? 'GET', bar = `<span class="b" style="margin-left:${Math.min(99.6, left).toFixed(2)}%;width:${Math.min(w, 100 - Math.min(99.6, left)).toFixed(2)}%;background:${hue}"><span style="width:${Math.min(100, wait).toFixed(0)}%"></span></span>`;
+    const label = esc(name.length > 90 ? `${name.slice(0, 88)}\u2026` : name); return `<tr${s >= 400 || !s ? ' class="bad"' : ''}><td class="n">${m === 'GET' ? '' : `<i>${esc(m)}</i> `}${r.i ? `<a href="${esc(r.i.path.split('/').map(encodeURIComponent).join('/'))}" title="${esc(r.url.slice(0, 300))}">${label}</a>` : `<span title="${esc(r.url.slice(0, 300))}">${label}</span>`}<small>${esc(host)}</small></td><td>${s || 'failed'}</td><td class="t">${h?.[2] ?? 'Other'}</td><td class="r">${kb(r.e.response?.content?.size)}</td><td class="r">${ms(r.d)}</td><td class="w">${bar}</td></tr>`;
+  }).join(''), title = log.pages?.find(p => p.title)?.title ?? '';
+  const css = `body{max-width:1160px;font:13px/1.4 var(--sans)}h1{font-size:24px;margin:0 0 4px;overflow-wrap:anywhere}p.s{color:var(--soft);margin:0 0 26px}table{width:100%;table-layout:fixed;font-size:13px;line-height:1.35}td,th{padding:7px 14px 7px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}th{color:var(--faint);font-weight:400}td.n a{color:var(--ink);text-decoration:none}td.n a:hover{text-decoration:underline}td.n i{font-style:normal;color:var(--soft);font-size:11px}td small{display:block;color:var(--faint);font-size:11px;overflow:hidden;text-overflow:ellipsis}td.t{color:var(--soft)}.r{text-align:right}.bad td,.bad td a{color:#e5484d}td.w{padding-right:0;border-left:1px solid var(--line)}.b{display:block;height:9px;border-radius:3px;min-width:3px;overflow:hidden}.b span{display:block;height:100%;background:var(--bg);opacity:.55}@media (prefers-color-scheme:dark){h1{color:var(--ink)}}@media (max-width:760px){.t,.r,td:nth-child(3),th:nth-child(3),th:nth-child(4),th:nth-child(5),col:nth-child(3),col:nth-child(4),col:nth-child(5){display:none}}`;
+  const html = `<h1>${esc(title || 'Network log')}</h1><p class="s">${rows.length} requests, ${kb(sum) || 'size unknown'}, ${ms(span)}</p><table><colgroup><col style="width:36%"><col style="width:58px"><col style="width:74px"><col style="width:80px"><col style="width:80px"><col></colgroup><thead><tr><th>Name</th><th>Status</th><th>Kind</th><th class="r">Size</th><th class="r">Time</th><th></th></tr></thead><tbody>${line}</tbody></table>`;
+  const also: NonNullable<Opened['also']> = [], main = store.items.length ? await store.first() : undefined; if (main) { const o = await store.show(main).catch(() => null); if (o && o.view.kind === 'doc' && o.view.html.length > 600) also.push({ name: 'Page', view: o.view }); } if (store.items.length) also.push({ name: 'Files', view: { kind: 'files', entries: store.entries() } });
+  return { view: { kind: 'doc', html, css }, also, read: store.read, facts: { Recorded: when(t0 || undefined), Browser: log.browser?.name ? `${log.browser.name} ${log.browser.version ?? ''}`.trim() : log.creator?.name, Requests: rows.length, Shown: rows.length > shownRows.length ? shownRows.length : undefined } };
+}
+/** The index next to a web archive: which addresses it holds, when, and what they answered. */
+export function cdx(b: Bytes): Opened {
+  const lines = decodeText(b).split(/\r?\n/).filter(l => l.trim() && l[0] !== '!'), rows: (string | number | null)[][] = [['Address', 'Captured', 'Kind', 'Status', 'Size']]; let f = 'N b a m s k r M S V g'.split(' ');
+  for (const l of lines.slice(0, 1e6)) {
+    if (/^\W?CDX [A-Za-z] /.test(l)) { f = l.trim().split(/\s+/).slice(1); continue; } const j = l.indexOf('{'), w = l.split(' '); if (j > 0 && w[2]?.[0] === '{') { try { const o = JSON.parse(l.slice(j)) as Record<string, string>; rows.push([o.url ?? w[0], when(day(w[1])) ?? w[1], o.mime ?? '', o.status ? +o.status : null, o.length ? +o.length : null]); } catch { /* cut line */ } continue; }
+    const g = (k: string) => { const i = f.indexOf(k); return i < 0 || w[i] === '-' ? '' : w[i] ?? ''; }; if (w.length < 5) continue; rows.push([g('a') || g('N'), when(day(g('b'))) ?? g('b'), g('m'), g('s') ? +g('s') : null, g('S') ? +g('S') : null]);
+  }
+  if (rows.length < 2) throw new Error('not an index of captures'); return { view: { kind: 'table', sheets: [{ name: 'Captures', rows, header: true }] }, facts: { Captures: rows.length - 1 } };
+}

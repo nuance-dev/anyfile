@@ -1,0 +1,30 @@
+Bakery-Messages DEFINITIONS AUTOMATIC TAGS ::=
+BEGIN
+
+maxLoaves INTEGER ::= 40
+
+-- What a customer sends before seven in the morning
+Order ::= SEQUENCE {
+    customer   UTF8String (SIZE (1..60)),
+    loaves     SEQUENCE (SIZE (1..maxLoaves)) OF Loaf,
+    collect    CHOICE {
+        shop       NULL,
+        doorstep   Address
+    },
+    note       UTF8String OPTIONAL
+}
+
+Loaf ::= SEQUENCE {
+    kind       ENUMERATED { white, rye, sourdough, ... },
+    grams      INTEGER (250..2000) DEFAULT 500,
+    sliced     BOOLEAN DEFAULT FALSE
+}
+
+Address ::= SEQUENCE {
+    street     PrintableString,
+    number     INTEGER (1..MAX)
+}
+
+example Loaf ::= { kind rye, grams 750, sliced TRUE }
+
+END

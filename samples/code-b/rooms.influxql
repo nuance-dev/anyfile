@@ -1,0 +1,15 @@
+-- Mean temperature by room, with gaps filled in
+SELECT MEAN("temperature") AS "mean", MAX("humidity")
+  FROM "home"."autogen"."climate"
+  WHERE time > now() - 24h AND "room" =~ /kitchen|bedroom/
+  GROUP BY time(15m), "room" fill(linear)
+
+SELECT DERIVATIVE(MEAN("kwh"), 1h) FROM "power" WHERE time > now() - 7d GROUP BY time(1h)
+
+CREATE CONTINUOUS QUERY "daily_climate" ON "home"
+BEGIN
+  SELECT MEAN("temperature") INTO "home"."forever"."climate_daily"
+  FROM "climate" GROUP BY time(1d), *
+END
+
+SHOW TAG VALUES FROM "climate" WITH KEY = "room"

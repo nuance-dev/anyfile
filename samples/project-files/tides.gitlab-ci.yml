@@ -1,0 +1,41 @@
+image: node:22
+
+stages: [build, test, deploy]
+
+.base:
+  cache:
+    paths: [node_modules/]
+  before_script:
+    - npm ci
+
+build:
+  extends: .base
+  stage: build
+  script:
+    - npm run build
+  artifacts:
+    paths: [dist/]
+
+unit:
+  extends: .base
+  stage: test
+  script:
+    - npm test
+
+browser:
+  stage: test
+  image: mcr.microsoft.com/playwright:v1.49.0
+  script:
+    - npx playwright test
+
+preview:
+  stage: deploy
+  script:
+    - ./scripts/publish.sh preview
+  only: [merge_requests]
+
+production:
+  stage: deploy
+  when: manual
+  script:
+    - ./scripts/publish.sh live

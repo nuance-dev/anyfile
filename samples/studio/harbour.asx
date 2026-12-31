@@ -1,0 +1,22 @@
+<ASX version="3.0">
+  <TITLE>Harbour films</TITLE>
+  <AUTHOR>Test pattern</AUTHOR>
+  <ENTRY>
+    <TITLE>The ferry leaves</TITLE>
+    <AUTHOR>Harbour film club</AUTHOR>
+    <DURATION VALUE="00:04:12" />
+    <REF HREF="mms://films.example/the-ferry-leaves.wmv" />
+  </ENTRY>
+  <ENTRY>
+    <TITLE>Nets and ropes</TITLE>
+    <AUTHOR>Harbour film club</AUTHOR>
+    <DURATION VALUE="00:07:45" />
+    <REF HREF="mms://films.example/nets-and-ropes.wmv" />
+  </ENTRY>
+  <ENTRY>
+    <TITLE>Winter light</TITLE>
+    <AUTHOR>Harbour film club</AUTHOR>
+    <DURATION VALUE="00:03:30" />
+    <REF HREF="mms://films.example/winter-light.wmv" />
+  </ENTRY>
+</ASX>

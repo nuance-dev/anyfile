@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jnlp spec="1.0+" codebase="https://plates.example/java/" href="plate-viewer.jnlp">
+  <information>
+    <title>Plate Viewer</title>
+    <vendor>The print room</vendor>
+    <homepage href="https://plates.example/"/>
+    <description>Look at old lithographs, one at a time</description>
+    <offline-allowed/>
+  </information>
+  <resources>
+    <j2se version="1.8+" href="http://java.sun.com/products/autodl/j2se"/>
+    <jar href="plate-viewer.jar" main="true"/>
+    <jar href="lib/zoom.jar"/>
+  </resources>
+  <application-desc main-class="example.plates.Viewer"/>
+</jnlp>

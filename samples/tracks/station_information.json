@@ -1,0 +1,499 @@
+{
+ "last_updated": 1780000000,
+ "ttl": 60,
+ "version": "2.3",
+ "data": {
+  "stations": [
+   {
+    "station_id": "0",
+    "name": "Harbour Square",
+    "lat": 59.883395,
+    "lon": 10.777687,
+    "capacity": 12
+   },
+   {
+    "station_id": "1",
+    "name": "Mill Square",
+    "lat": 59.906205,
+    "lon": 10.732124,
+    "capacity": 16
+   },
+   {
+    "station_id": "2",
+    "name": "Birch Square",
+    "lat": 59.931365,
+    "lon": 10.789803,
+    "capacity": 20
+   },
+   {
+    "station_id": "3",
+    "name": "Orchard Square",
+    "lat": 59.919047,
+    "lon": 10.731004,
+    "capacity": 24
+   },
+   {
+    "station_id": "4",
+    "name": "Salt Square",
+    "lat": 59.8982,
+    "lon": 10.79516,
+    "capacity": 28
+   },
+   {
+    "station_id": "5",
+    "name": "Glass Square",
+    "lat": 59.923751,
+    "lon": 10.757476,
+    "capacity": 12
+   },
+   {
+    "station_id": "6",
+    "name": "Heron Square",
+    "lat": 59.901134,
+    "lon": 10.761374,
+    "capacity": 16
+   },
+   {
+    "station_id": "7",
+    "name": "Harbour Street",
+    "lat": 59.909557,
+    "lon": 10.756417,
+    "capacity": 20
+   },
+   {
+    "station_id": "8",
+    "name": "Mill Street",
+    "lat": 59.918111,
+    "lon": 10.70066,
+    "capacity": 24
+   },
+   {
+    "station_id": "9",
+    "name": "Birch Street",
+    "lat": 59.885598,
+    "lon": 10.787208,
+    "capacity": 28
+   },
+   {
+    "station_id": "10",
+    "name": "Orchard Street",
+    "lat": 59.901685,
+    "lon": 10.798676,
+    "capacity": 12
+   },
+   {
+    "station_id": "11",
+    "name": "Salt Street",
+    "lat": 59.912929,
+    "lon": 10.755207,
+    "capacity": 16
+   },
+   {
+    "station_id": "12",
+    "name": "Glass Street",
+    "lat": 59.901404,
+    "lon": 10.769786,
+    "capacity": 20
+   },
+   {
+    "station_id": "13",
+    "name": "Heron Street",
+    "lat": 59.918746,
+    "lon": 10.759873,
+    "capacity": 24
+   },
+   {
+    "station_id": "14",
+    "name": "Harbour Bridge",
+    "lat": 59.891774,
+    "lon": 10.811797,
+    "capacity": 28
+   },
+   {
+    "station_id": "15",
+    "name": "Mill Bridge",
+    "lat": 59.935952,
+    "lon": 10.769837,
+    "capacity": 12
+   },
+   {
+    "station_id": "16",
+    "name": "Birch Bridge",
+    "lat": 59.907168,
+    "lon": 10.791343,
+    "capacity": 16
+   },
+   {
+    "station_id": "17",
+    "name": "Orchard Bridge",
+    "lat": 59.922944,
+    "lon": 10.736292,
+    "capacity": 20
+   },
+   {
+    "station_id": "18",
+    "name": "Salt Bridge",
+    "lat": 59.913983,
+    "lon": 10.722061,
+    "capacity": 24
+   },
+   {
+    "station_id": "19",
+    "name": "Glass Bridge",
+    "lat": 59.890946,
+    "lon": 10.770093,
+    "capacity": 28
+   },
+   {
+    "station_id": "20",
+    "name": "Heron Bridge",
+    "lat": 59.921581,
+    "lon": 10.806188,
+    "capacity": 12
+   },
+   {
+    "station_id": "21",
+    "name": "Harbour Hill",
+    "lat": 59.924706,
+    "lon": 10.743595,
+    "capacity": 16
+   },
+   {
+    "station_id": "22",
+    "name": "Mill Hill",
+    "lat": 59.911542,
+    "lon": 10.744979,
+    "capacity": 20
+   },
+   {
+    "station_id": "23",
+    "name": "Birch Hill",
+    "lat": 59.8923,
+    "lon": 10.800633,
+    "capacity": 24
+   },
+   {
+    "station_id": "24",
+    "name": "Orchard Hill",
+    "lat": 59.902855,
+    "lon": 10.784171,
+    "capacity": 28
+   },
+   {
+    "station_id": "25",
+    "name": "Salt Hill",
+    "lat": 59.911989,
+    "lon": 10.804665,
+    "capacity": 12
+   },
+   {
+    "station_id": "26",
+    "name": "Glass Hill",
+    "lat": 59.904525,
+    "lon": 10.800867,
+    "capacity": 16
+   },
+   {
+    "station_id": "27",
+    "name": "Heron Hill",
+    "lat": 59.908509,
+    "lon": 10.783816,
+    "capacity": 20
+   },
+   {
+    "station_id": "28",
+    "name": "Harbour Pier",
+    "lat": 59.917678,
+    "lon": 10.763253,
+    "capacity": 24
+   },
+   {
+    "station_id": "29",
+    "name": "Mill Pier",
+    "lat": 59.912373,
+    "lon": 10.80419,
+    "capacity": 28
+   },
+   {
+    "station_id": "30",
+    "name": "Birch Pier",
+    "lat": 59.89462,
+    "lon": 10.771536,
+    "capacity": 12
+   },
+   {
+    "station_id": "31",
+    "name": "Orchard Pier",
+    "lat": 59.921382,
+    "lon": 10.787356,
+    "capacity": 16
+   },
+   {
+    "station_id": "32",
+    "name": "Salt Pier",
+    "lat": 59.908094,
+    "lon": 10.756998,
+    "capacity": 20
+   },
+   {
+    "station_id": "33",
+    "name": "Glass Pier",
+    "lat": 59.909522,
+    "lon": 10.776189,
+    "capacity": 24
+   },
+   {
+    "station_id": "34",
+    "name": "Heron Pier",
+    "lat": 59.900015,
+    "lon": 10.78888,
+    "capacity": 28
+   },
+   {
+    "station_id": "35",
+    "name": "Harbour Gate",
+    "lat": 59.900645,
+    "lon": 10.799231,
+    "capacity": 12
+   },
+   {
+    "station_id": "36",
+    "name": "Mill Gate",
+    "lat": 59.912261,
+    "lon": 10.780169,
+    "capacity": 16
+   },
+   {
+    "station_id": "37",
+    "name": "Birch Gate",
+    "lat": 59.896887,
+    "lon": 10.802075,
+    "capacity": 20
+   },
+   {
+    "station_id": "38",
+    "name": "Orchard Gate",
+    "lat": 59.899155,
+    "lon": 10.781585,
+    "capacity": 24
+   },
+   {
+    "station_id": "39",
+    "name": "Salt Gate",
+    "lat": 59.913353,
+    "lon": 10.808758,
+    "capacity": 28
+   },
+   {
+    "station_id": "40",
+    "name": "Glass Gate",
+    "lat": 59.880555,
+    "lon": 10.793862,
+    "capacity": 12
+   },
+   {
+    "station_id": "41",
+    "name": "Heron Gate",
+    "lat": 59.92199,
+    "lon": 10.775451,
+    "capacity": 16
+   },
+   {
+    "station_id": "42",
+    "name": "Harbour Way",
+    "lat": 59.901517,
+    "lon": 10.771113,
+    "capacity": 20
+   },
+   {
+    "station_id": "43",
+    "name": "Mill Way",
+    "lat": 59.934031,
+    "lon": 10.775301,
+    "capacity": 24
+   },
+   {
+    "station_id": "44",
+    "name": "Birch Way",
+    "lat": 59.908803,
+    "lon": 10.801702,
+    "capacity": 28
+   },
+   {
+    "station_id": "45",
+    "name": "Orchard Way",
+    "lat": 59.920803,
+    "lon": 10.710326,
+    "capacity": 12
+   },
+   {
+    "station_id": "46",
+    "name": "Salt Way",
+    "lat": 59.923616,
+    "lon": 10.792242,
+    "capacity": 16
+   },
+   {
+    "station_id": "47",
+    "name": "Glass Way",
+    "lat": 59.929303,
+    "lon": 10.758893,
+    "capacity": 20
+   },
+   {
+    "station_id": "48",
+    "name": "Heron Way",
+    "lat": 59.903035,
+    "lon": 10.798631,
+    "capacity": 24
+   },
+   {
+    "station_id": "49",
+    "name": "Harbour Park",
+    "lat": 59.908518,
+    "lon": 10.798955,
+    "capacity": 28
+   },
+   {
+    "station_id": "50",
+    "name": "Mill Park",
+    "lat": 59.907711,
+    "lon": 10.744046,
+    "capacity": 12
+   },
+   {
+    "station_id": "51",
+    "name": "Birch Park",
+    "lat": 59.913048,
+    "lon": 10.785319,
+    "capacity": 16
+   },
+   {
+    "station_id": "52",
+    "name": "Orchard Park",
+    "lat": 59.90848,
+    "lon": 10.774781,
+    "capacity": 20
+   },
+   {
+    "station_id": "53",
+    "name": "Salt Park",
+    "lat": 59.907167,
+    "lon": 10.705033,
+    "capacity": 24
+   },
+   {
+    "station_id": "54",
+    "name": "Glass Park",
+    "lat": 59.919948,
+    "lon": 10.727365,
+    "capacity": 28
+   },
+   {
+    "station_id": "55",
+    "name": "Heron Park",
+    "lat": 59.9078,
+    "lon": 10.741372,
+    "capacity": 12
+   },
+   {
+    "station_id": "56",
+    "name": "Harbour Yard",
+    "lat": 59.914524,
+    "lon": 10.728943,
+    "capacity": 16
+   },
+   {
+    "station_id": "57",
+    "name": "Mill Yard",
+    "lat": 59.905724,
+    "lon": 10.729898,
+    "capacity": 20
+   },
+   {
+    "station_id": "58",
+    "name": "Birch Yard",
+    "lat": 59.924209,
+    "lon": 10.750778,
+    "capacity": 24
+   },
+   {
+    "station_id": "59",
+    "name": "Orchard Yard",
+    "lat": 59.920009,
+    "lon": 10.787158,
+    "capacity": 28
+   },
+   {
+    "station_id": "60",
+    "name": "Salt Yard",
+    "lat": 59.897579,
+    "lon": 10.772161,
+    "capacity": 12
+   },
+   {
+    "station_id": "61",
+    "name": "Glass Yard",
+    "lat": 59.90822,
+    "lon": 10.752485,
+    "capacity": 16
+   },
+   {
+    "station_id": "62",
+    "name": "Heron Yard",
+    "lat": 59.918743,
+    "lon": 10.75462,
+    "capacity": 20
+   },
+   {
+    "station_id": "63",
+    "name": "Harbour Corner",
+    "lat": 59.902309,
+    "lon": 10.767871,
+    "capacity": 24
+   },
+   {
+    "station_id": "64",
+    "name": "Mill Corner",
+    "lat": 59.906113,
+    "lon": 10.718894,
+    "capacity": 28
+   },
+   {
+    "station_id": "65",
+    "name": "Birch Corner",
+    "lat": 59.912258,
+    "lon": 10.708057,
+    "capacity": 12
+   },
+   {
+    "station_id": "66",
+    "name": "Orchard Corner",
+    "lat": 59.925935,
+    "lon": 10.743237,
+    "capacity": 16
+   },
+   {
+    "station_id": "67",
+    "name": "Salt Corner",
+    "lat": 59.887941,
+    "lon": 10.780767,
+    "capacity": 20
+   },
+   {
+    "station_id": "68",
+    "name": "Glass Corner",
+    "lat": 59.933145,
+    "lon": 10.759569,
+    "capacity": 24
+   },
+   {
+    "station_id": "69",
+    "name": "Heron Corner",
+    "lat": 59.918111,
+    "lon": 10.801934,
+    "capacity": 28
+   }
+  ]
+ }
+}

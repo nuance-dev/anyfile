@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE rdf:RDF [ <!ENTITY owl "http://www.w3.org/2002/07/owl#"> <!ENTITY xsd "http://www.w3.org/2001/XMLSchema#"> ]>
+<rdf:RDF xmlns="http://example.org/orchestra#" xml:base="http://example.org/orchestra" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:owl="http://www.w3.org/2002/07/owl#">
+  <owl:Ontology rdf:about=""><rdfs:comment xml:lang="en">The instruments of an orchestra.</rdfs:comment></owl:Ontology>
+  <owl:Class rdf:ID="Instrument">
+    <rdfs:label xml:lang="en">instrument</rdfs:label>
+    <rdfs:comment xml:lang="en">Something played to make music.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:ID="StringInstrument">
+    <rdfs:label xml:lang="en">string instrument</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Instrument"/>
+    <rdfs:comment xml:lang="en">Sound comes from a vibrating string.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:ID="BowedString">
+    <rdfs:label xml:lang="en">bowed string</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#StringInstrument"/>
+    <rdfs:comment xml:lang="en">Played with a bow.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:ID="Violin">
+    <rdfs:label xml:lang="en">violin</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#BowedString"/>
+    <rdfs:subClassOf><owl:Restriction><owl:onProperty rdf:resource="#strings"/><owl:hasValue rdf:datatype="&xsd;integer">4</owl:hasValue></owl:Restriction></rdfs:subClassOf>
+    <rdfs:comment xml:lang="en">Four strings, tuned in fifths.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:ID="Viola">
+    <rdfs:label xml:lang="en">viola</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#BowedString"/>
+    <rdfs:comment xml:lang="en">Slightly larger than a violin, a fifth lower.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:ID="Cello">
+    <rdfs:label xml:lang="en">cello</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#BowedString"/>
+    <rdfs:comment xml:lang="en">Held between the knees.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:ID="DoubleBass">
+    <rdfs:label xml:lang="en">double bass</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#BowedString"/>
+    <rdfs:comment xml:lang="en">The lowest of the family.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:ID="PluckedString">
+    <rdfs:label xml:lang="en">plucked string</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#StringInstrument"/>
+    <rdfs:comment xml:lang="en">Played with fingers or a plectrum.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:ID="Harp">
+    <rdfs:label xml:lang="en">harp</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#PluckedString"/>
+    <rdfs:comment xml:lang="en">Strings stretched across an open frame.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:ID="Lute">
+    <rdfs:label xml:lang="en">lute</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#PluckedString"/>
+    <rdfs:comment xml:lang="en">A rounded back and a bent neck.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:ID="Guitar">
+    <rdfs:label xml:lang="en">guitar</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#PluckedString"/>
+    <rdfs:comment xml:lang="en">Usually six strings.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:ID="Wind">
+    <rdfs:label xml:lang="en">wind</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Instrument"/>
+    <rdfs:comment xml:lang="en">Sound comes from a column of air.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:ID="Brass">
+    <rdfs:label xml:lang="en">brass</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Wind"/>
+    <rdfs:comment xml:lang="en">The lips vibrate in a mouthpiece.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:ID="Trumpet">
+    <rdfs:label xml:lang="en">trumpet</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Brass"/>
+    <rdfs:comment xml:lang="en">Three valves, a bright sound.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:ID="Horn">
+    <rdfs:label xml:lang="en">horn</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Brass"/>
+    <rdfs:comment xml:lang="en">A long coiled tube.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:ID="Trombone">
+    <rdfs:label xml:lang="en">trombone</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Brass"/>
+    <rdfs:comment xml:lang="en">Changes pitch with a slide.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:ID="Woodwind">
+    <rdfs:label xml:lang="en">woodwind</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Wind"/>
+    <rdfs:comment xml:lang="en">A reed or an edge splits the air.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:ID="Flute">
+    <rdfs:label xml:lang="en">flute</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Woodwind"/>
+    <rdfs:comment xml:lang="en">Air crosses an open hole.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:ID="Oboe">
+    <rdfs:label xml:lang="en">oboe</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Woodwind"/>
+    <rdfs:comment xml:lang="en">A double reed.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:ID="Clarinet">
+    <rdfs:label xml:lang="en">clarinet</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Woodwind"/>
+    <rdfs:comment xml:lang="en">A single reed.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:ID="Percussion">
+    <rdfs:label xml:lang="en">percussion</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Instrument"/>
+    <rdfs:comment xml:lang="en">Struck, shaken or scraped.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:ID="Timpani">
+    <rdfs:label xml:lang="en">timpani</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Percussion"/>
+    <rdfs:comment xml:lang="en">Kettle drums with a definite pitch.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:ID="Triangle">
+    <rdfs:label xml:lang="en">triangle</rdfs:label>
+    <rdfs:subClassOf rdf:resource="#Percussion"/>
+    <rdfs:comment xml:lang="en">A bent steel rod.</rdfs:comment>
+  </owl:Class>
+  <owl:Class rdf:ID="Player">
+    <rdfs:label xml:lang="en">player</rdfs:label>
+    <rdfs:comment xml:lang="en">Somebody who plays an instrument.</rdfs:comment>
+  </owl:Class>
+  <owl:ObjectProperty rdf:ID="plays"><rdfs:domain rdf:resource="#Player"/><rdfs:range rdf:resource="#Instrument"/><owl:inverseOf rdf:resource="#playedBy"/></owl:ObjectProperty>
+  <owl:ObjectProperty rdf:ID="playedBy"><rdfs:domain rdf:resource="#Instrument"/><rdfs:range rdf:resource="#Player"/></owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:ID="strings"><rdfs:domain rdf:resource="#StringInstrument"/><rdfs:range rdf:resource="&xsd;integer"/><rdfs:comment>How many strings there are.</rdfs:comment></owl:DatatypeProperty>
+  <Violin rdf:ID="firstViolin"/>
+  <Cello rdf:ID="soloCello"/>
+  <Player rdf:ID="leader"><plays rdf:resource="#firstViolin"/></Player>
+</rdf:RDF>

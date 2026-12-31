@@ -1,0 +1,20 @@
+%YAML 1.2
+---
+# Shows the rarer parts: tags, anchors, merges, long numbers
+defaults: &base
+  retries: 3
+  region: north
+jobs:
+  - <<: *base
+    name: tides
+    every: !duration 15m
+  - <<: *base
+    name: moon
+    region: south
+    key: !Ref MoonBucket
+    parts: !Join [ "-", [ moon, phase ] ]
+id: 12345678901234567890
+colour: "#2E86AB"
+story: >
+  Folded text becomes
+  one line.

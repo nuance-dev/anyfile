@@ -1,0 +1,11 @@
+name: tide
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy>=2.0
+  - xarray
+  - cartopy=0.24
+  - pip
+  - pip:
+      - utide==0.3.0

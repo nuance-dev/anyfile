@@ -1,0 +1,57 @@
+=encoding utf8
+
+=head1 NAME
+
+Tea - brew a pot of tea, asynchronously
+
+=head1 SYNOPSIS
+
+    use Tea;
+
+    my $pot = Tea->new(leaves => 'assam', cups => 4);
+    $pot->steep(minutes => 4)->pour;
+
+=head1 DESCRIPTION
+
+B<Tea> does one thing, and I<does not> do it with a microwave. The water must
+be at S<96 °C>; see L</"steep">.
+
+=head1 METHODS
+
+=head2 new
+
+Takes C<leaves> and C<cups>.
+
+=over 4
+
+=item leaves
+
+Any string. The string C<'coffee'> throws.
+
+=item cups
+
+A whole number. Fractions are for scientists.
+
+=back
+
+=head2 steep
+
+    $pot->steep(minutes => 4);
+
+=over
+
+=item *
+
+Three minutes is weak.
+
+=item *
+
+Five is a decision.
+
+=back
+
+=head1 SEE ALSO
+
+L<Kettle>, L<perlpod>, L<https://example.org/tea>
+
+=cut

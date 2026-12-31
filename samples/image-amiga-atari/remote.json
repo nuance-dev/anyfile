@@ -1,0 +1,402 @@
+[
+ {
+  "file": "abydos.icon.abk",
+  "url": "https://sembiance.com/fileFormatSamples/image/amosIcons/abydos.icon.abk",
+  "license": "not stated"
+ },
+ {
+  "file": "CITYSCAPE.abk",
+  "url": "https://sembiance.com/fileFormatSamples/image/amosPicture/CITYSCAPE.abk",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.amos.bin",
+  "url": "https://sembiance.com/fileFormatSamples/image/amosPicturePacker/abydos.amos.bin",
+  "license": "not stated"
+ },
+ {
+  "file": "HORSE.FLM",
+  "url": "https://sembiance.com/fileFormatSamples/video/animaticFilm/HORSE.FLM",
+  "license": "not stated"
+ },
+ {
+  "file": "ALPSCENE.ART",
+  "url": "https://sembiance.com/fileFormatSamples/image/artDirector/ALPSCENE.ART",
+  "license": "not stated"
+ },
+ {
+  "file": "falcon.c06",
+  "url": "https://sembiance.com/fileFormatSamples/image/atariUIMG/falcon.c06",
+  "license": "not stated"
+ },
+ {
+  "file": "cube.bld",
+  "url": "https://sembiance.com/fileFormatSamples/image/bld/cube.bld",
+  "license": "not stated"
+ },
+ {
+  "file": "F_40.CPT",
+  "url": "https://sembiance.com/fileFormatSamples/image/canvasAtari/F_40.CPT",
+  "license": "not stated"
+ },
+ {
+  "file": "SKI.BIL",
+  "url": "https://sembiance.com/fileFormatSamples/image/colorSTar/SKI.BIL",
+  "license": "not stated"
+ },
+ {
+  "file": "apple.obj",
+  "url": "https://sembiance.com/fileFormatSamples/image/colorSTar/apple.obj",
+  "license": "not stated"
+ },
+ {
+  "file": "320x200.ce1",
+  "url": "https://sembiance.com/fileFormatSamples/image/computerEyes/320x200.ce1",
+  "license": "not stated"
+ },
+ {
+  "file": "locomotv.crg",
+  "url": "https://sembiance.com/fileFormatSamples/image/crg/locomotv.crg",
+  "license": "not stated"
+ },
+ {
+  "file": "DINO4.CEL",
+  "url": "https://sembiance.com/fileFormatSamples/image/cyberPaintCel/DINO4.CEL",
+  "license": "not stated"
+ },
+ {
+  "file": "14_BALLS.SEQ",
+  "url": "https://sembiance.com/fileFormatSamples/video/cyberPaintSeq/14_BALLS.SEQ",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.sd0",
+  "url": "https://sembiance.com/fileFormatSamples/image/dali/abydos.sd0",
+  "license": "not stated"
+ },
+ {
+  "file": "interf.lpk",
+  "url": "https://sembiance.com/fileFormatSamples/image/dali/interf.lpk",
+  "license": "not stated"
+ },
+ {
+  "file": "JET.BRU",
+  "url": "https://sembiance.com/fileFormatSamples/image/degasEliteBrush/JET.BRU",
+  "license": "not stated"
+ },
+ {
+  "file": "2eyes1.icn",
+  "url": "https://sembiance.com/fileFormatSamples/image/degasEliteIcon/2eyes1.icn",
+  "license": "not stated"
+ },
+ {
+  "file": "PLASMA.DEL",
+  "url": "https://sembiance.com/fileFormatSamples/image/delmPaint/PLASMA.DEL",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.duo",
+  "url": "https://sembiance.com/fileFormatSamples/image/duStar/abydos.duo",
+  "license": "not stated"
+ },
+ {
+  "file": "house.dc1",
+  "url": "https://sembiance.com/fileFormatSamples/image/duneGraph/house.dc1",
+  "license": "not stated"
+ },
+ {
+  "file": "cougar1.dg1",
+  "url": "https://sembiance.com/fileFormatSamples/image/duneGraph/cougar1.dg1",
+  "license": "not stated"
+ },
+ {
+  "file": "H.TRP",
+  "url": "https://sembiance.com/fileFormatSamples/image/eggPaint/H.TRP",
+  "license": "not stated"
+ },
+ {
+  "file": "BUNT.FUN",
+  "url": "https://sembiance.com/fileFormatSamples/image/funnyPaint/BUNT.FUN",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.gfa.art",
+  "url": "https://sembiance.com/fileFormatSamples/image/gfaArtist/abydos.gfa.art",
+  "license": "not stated"
+ },
+ {
+  "file": "FTP.info",
+  "url": "https://sembiance.com/fileFormatSamples/image/glowIcon/FTP.info",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.pg1",
+  "url": "https://sembiance.com/fileFormatSamples/image/graphicsProcessor/abydos.pg1",
+  "license": "not stated"
+ },
+ {
+  "file": "castle.hrm",
+  "url": "https://sembiance.com/fileFormatSamples/image/hrm/castle.hrm",
+  "license": "not stated"
+ },
+ {
+  "file": "REDPHONE.IB3",
+  "url": "https://sembiance.com/fileFormatSamples/image/icdrawIcon/REDPHONE.IB3",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.iff.anim",
+  "url": "https://sembiance.com/fileFormatSamples/video/iffANIM/abydos.iff.anim",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.dpst.iff",
+  "url": "https://sembiance.com/fileFormatSamples/video/iffANIM/abydos.dpst.iff",
+  "license": "not stated"
+ },
+ {
+  "file": "Stone256.ciff",
+  "url": "https://sembiance.com/fileFormatSamples/image/iffChunkyBitmap/Stone256.ciff",
+  "license": "not stated"
+ },
+ {
+  "file": "mansion.sham",
+  "url": "https://sembiance.com/fileFormatSamples/image/iffILBM/mansion.sham",
+  "license": "not stated"
+ },
+ {
+  "file": "Lake.mp",
+  "url": "https://sembiance.com/fileFormatSamples/image/iffILBM/Lake.mp",
+  "license": "not stated"
+ },
+ {
+  "file": "astronaut.mp",
+  "url": "https://sembiance.com/fileFormatSamples/image/iffILBM/astronaut.mp",
+  "license": "not stated"
+ },
+ {
+  "file": "Clouds",
+  "url": "https://sembiance.com/fileFormatSamples/image/iffILBM/Clouds",
+  "license": "not stated"
+ },
+ {
+  "file": "hameset1.iff",
+  "url": "https://sembiance.com/fileFormatSamples/image/iffILBM/hameset1.iff",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.ilbm",
+  "url": "https://sembiance.com/fileFormatSamples/image/iffILBM/abydos.ilbm",
+  "license": "not stated"
+ },
+ {
+  "file": "FERRARI.IC1",
+  "url": "https://sembiance.com/fileFormatSamples/image/imagic/FERRARI.IC1",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.info",
+  "url": "https://sembiance.com/fileFormatSamples/image/info/abydos.info",
+  "license": "not stated"
+ },
+ {
+  "file": "ERUPTION.KID",
+  "url": "https://sembiance.com/fileFormatSamples/image/kid/ERUPTION.KID",
+  "license": "not stated"
+ },
+ {
+  "file": "BIRD2.ANI",
+  "url": "https://sembiance.com/fileFormatSamples/video/neochromeAnimation/BIRD2.ANI",
+  "license": "not stated"
+ },
+ {
+  "file": "graphicdump.info",
+  "url": "https://sembiance.com/fileFormatSamples/image/newIcon/graphicdump.info",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.ppp",
+  "url": "https://sembiance.com/fileFormatSamples/image/pabloPaint/abydos.ppp",
+  "license": "not stated"
+ },
+ {
+  "file": "CAMEL.PIC",
+  "url": "https://sembiance.com/fileFormatSamples/image/paintPro/CAMEL.PIC",
+  "license": "not stated"
+ },
+ {
+  "file": "COMPUTER.PSC",
+  "url": "https://sembiance.com/fileFormatSamples/image/paintShop/COMPUTER.PSC",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.sc0",
+  "url": "https://sembiance.com/fileFormatSamples/image/paintworks/abydos.sc0",
+  "license": "not stated"
+ },
+ {
+  "file": "DISCS.ART",
+  "url": "https://sembiance.com/fileFormatSamples/image/paletteMaster/DISCS.ART",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.st.pcs",
+  "url": "https://sembiance.com/fileFormatSamples/image/photoChrome/abydos.st.pcs",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.pac",
+  "url": "https://sembiance.com/fileFormatSamples/image/picturePacker/abydos.pac",
+  "license": "not stated"
+ },
+ {
+  "file": "oxygene.cp3",
+  "url": "https://sembiance.com/fileFormatSamples/image/picworks/oxygene.cp3",
+  "license": "not stated"
+ },
+ {
+  "file": "16BIT.PIX",
+  "url": "https://sembiance.com/fileFormatSamples/image/pixArt/16BIT.PIX",
+  "license": "not stated"
+ },
+ {
+  "file": "enhanced.pl4",
+  "url": "https://sembiance.com/fileFormatSamples/image/pl4/enhanced.pl4",
+  "license": "not stated"
+ },
+ {
+  "file": "LANDER.CMP",
+  "url": "https://sembiance.com/fileFormatSamples/image/publicPainter/LANDER.CMP",
+  "license": "not stated"
+ },
+ {
+  "file": "4096.PBX",
+  "url": "https://sembiance.com/fileFormatSamples/image/quantumPaint/4096.PBX",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.pbx",
+  "url": "https://sembiance.com/fileFormatSamples/image/quantumPaint/abydos.pbx",
+  "license": "not stated"
+ },
+ {
+  "file": "C256.RAG",
+  "url": "https://sembiance.com/fileFormatSamples/image/rag/C256.RAG",
+  "license": "not stated"
+ },
+ {
+  "file": "test.tcp",
+  "url": "https://sembiance.com/fileFormatSamples/image/rembrandt/test.tcp",
+  "license": "not stated"
+ },
+ {
+  "file": "test2.rgb",
+  "url": "https://sembiance.com/fileFormatSamples/image/rgbIntermediate/test2.rgb",
+  "license": "not stated"
+ },
+ {
+  "file": "automne.rgh",
+  "url": "https://sembiance.com/fileFormatSamples/image/rgh/automne.rgh",
+  "license": "not stated"
+ },
+ {
+  "file": "GALLERY.SPC",
+  "url": "https://sembiance.com/fileFormatSamples/image/spectrum512C/GALLERY.SPC",
+  "license": "not stated"
+ },
+ {
+  "file": "BEE512.SPC",
+  "url": "https://sembiance.com/fileFormatSamples/image/spectrum512C/BEE512.SPC",
+  "license": "not stated"
+ },
+ {
+  "file": "CASTLE.SPS",
+  "url": "https://sembiance.com/fileFormatSamples/image/spectrum512S/CASTLE.SPS",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.spu",
+  "url": "https://sembiance.com/fileFormatSamples/image/spectrum512U/abydos.spu",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.srt",
+  "url": "https://sembiance.com/fileFormatSamples/image/srt/abydos.srt",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.ssb",
+  "url": "https://sembiance.com/fileFormatSamples/image/ssb/abydos.ssb",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.stad.pac",
+  "url": "https://sembiance.com/fileFormatSamples/image/stadPAC/abydos.stad.pac",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.mbk",
+  "url": "https://sembiance.com/fileFormatSamples/image/stosBank/abydos.mbk",
+  "license": "not stated"
+ },
+ {
+  "file": "1-DOLLAR.TG1",
+  "url": "https://sembiance.com/fileFormatSamples/image/tg1/1-DOLLAR.TG1",
+  "license": "not stated"
+ },
+ {
+  "file": "GREATWAV.TN4",
+  "url": "https://sembiance.com/fileFormatSamples/image/tinyStuff/GREATWAV.TN4",
+  "license": "not stated"
+ },
+ {
+  "file": "ERDBEERE.TN1",
+  "url": "https://sembiance.com/fileFormatSamples/image/tinyStuff/ERDBEERE.TN1",
+  "license": "not stated"
+ },
+ {
+  "file": "chess.pci",
+  "url": "https://sembiance.com/fileFormatSamples/image/tobiasRichterSlideshow/chess.pci",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.ca1",
+  "url": "https://sembiance.com/fileFormatSamples/image/crackArt/abydos.ca1",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.neo",
+  "url": "https://sembiance.com/fileFormatSamples/image/neochrome/abydos.neo",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.pi1",
+  "url": "https://sembiance.com/fileFormatSamples/image/degasLowPI/abydos.pi1",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.pc1",
+  "url": "https://sembiance.com/fileFormatSamples/image/degasLow/abydos.pc1",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.pnt",
+  "url": "https://sembiance.com/fileFormatSamples/image/prismPaint/abydos.pnt",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.xga",
+  "url": "https://sembiance.com/fileFormatSamples/image/xga/abydos.xga",
+  "license": "not stated"
+ },
+ {
+  "file": "abydos.esm",
+  "url": "https://sembiance.com/fileFormatSamples/image/esm/abydos.esm",
+  "license": "not stated"
+ },
+ {
+  "file": "maid.col",
+  "url": "https://sembiance.com/fileFormatSamples/image/atariImageManager/maid.col",
+  "license": "not stated"
+ }
+]

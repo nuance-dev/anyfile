@@ -1,0 +1,96 @@
+[
+ "vcard",
+ [
+  [
+   "version",
+   {},
+   "text",
+   "4.0"
+  ],
+  [
+   "fn",
+   {},
+   "text",
+   "Amara Okafor"
+  ],
+  [
+   "n",
+   {},
+   "text",
+   [
+    "Okafor",
+    "Amara",
+    "",
+    "Dr.",
+    ""
+   ]
+  ],
+  [
+   "org",
+   {
+    "type": "work"
+   },
+   "text",
+   "City Library"
+  ],
+  [
+   "title",
+   {},
+   "text",
+   "Librarian"
+  ],
+  [
+   "tel",
+   {
+    "type": [
+     "work",
+     "voice"
+    ]
+   },
+   "uri",
+   "tel:+234-802-555-0114;ext=12"
+  ],
+  [
+   "email",
+   {
+    "type": "work"
+   },
+   "text",
+   "amara@example.org"
+  ],
+  [
+   "adr",
+   {
+    "type": "work"
+   },
+   "text",
+   [
+    "",
+    "",
+    "12 Palm Street",
+    "Lagos",
+    "",
+    "100001",
+    "Nigeria"
+   ]
+  ],
+  [
+   "bday",
+   {},
+   "date",
+   "--05-14"
+  ],
+  [
+   "url",
+   {},
+   "uri",
+   "https://example.org/library"
+  ],
+  [
+   "note",
+   {},
+   "text",
+   "Knows where every map is, and who last had it."
+  ]
+ ]
+]

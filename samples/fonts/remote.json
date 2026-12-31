@@ -1,0 +1,7 @@
+[
+  { "file": "TRIP.CHR", "url": "https://media.githubusercontent.com/media/bbs-land/remote-imaging-protocol/HEAD/version/2.0/assets/fonts/TRIP.CHR", "license": "Borland, not free: for tests only" },
+  { "file": "GOTH.CHR", "url": "https://media.githubusercontent.com/media/bbs-land/remote-imaging-protocol/HEAD/version/2.0/assets/fonts/GOTH.CHR", "license": "Borland, not free: for tests only" },
+  { "file": "13-Fixed.fnt", "url": "https://media.githubusercontent.com/media/rockbox-y1/themes/HEAD/OP_1_360p/.rockbox/fonts/13-Fixed.fnt", "license": "not stated: for tests only" },
+  { "file": "Honk.ttf", "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/honk/Honk%5BMORF,SHLN%5D.ttf", "license": "OFL 1.1" },
+  { "file": "BungeeSpice.ttf", "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/bungeespice/BungeeSpice-Regular.ttf", "license": "OFL 1.1" }
+]

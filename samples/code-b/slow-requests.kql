@@ -1,0 +1,14 @@
+// Which pages became slower today, compared with the week before?
+let slow = 1000ms;
+let today = requests
+    | where timestamp > startofday(now())
+    | summarize now95 = percentile(duration, 95), hits = count() by name;
+requests
+| where timestamp between (ago(8d) .. startofday(now()))
+| summarize before95 = percentile(duration, 95) by name
+| join kind=inner today on name
+| extend change = round(100.0 * (now95 - before95) / before95, 1)
+| where now95 > slow and change > 20 and hits > 50
+| project name, hits, before95, now95, change
+| order by change desc
+| render barchart with (title = "Slower than last week")

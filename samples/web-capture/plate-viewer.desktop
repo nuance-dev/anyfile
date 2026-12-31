@@ -1,0 +1,18 @@
+[Desktop Entry]
+Version=1.5
+Type=Application
+Name=Plate Viewer
+Name[es]=Visor de láminas
+GenericName=Image viewer
+Comment=Look at old lithographs, one at a time
+Exec=plate-viewer %U
+Icon=plate-viewer
+Terminal=false
+Categories=Graphics;Viewer;
+MimeType=image/jpeg;image/png;image/tiff;
+Keywords=prints;plates;nature;
+Actions=random;
+
+[Desktop Action random]
+Name=Open a random plate
+Exec=plate-viewer --random

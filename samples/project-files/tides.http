@@ -1,0 +1,30 @@
+@host = https://api.tide.example
+@token = {{TIDE_TOKEN}}
+
+### Every harbour we know
+GET {{host}}/harbours?near=43.36,-8.41
+    &within=50
+Accept: application/json
+
+### One day of tides
+# @name day
+GET {{host}}/harbours/coruna/tides/2026-12-01
+Accept: application/json
+Authorization: Bearer {{token}}
+
+> {% client.test("four turns a day", () => client.assert(response.body.turns.length >= 3)); %}
+
+### Tell us about a new mark on the wall
+POST {{host}}/harbours/coruna/marks
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "height": 3.92,
+  "seen": "2026-12-01T06:42:00Z",
+  "by": "gauge 2"
+}
+
+### Take one away
+DELETE {{host}}/harbours/coruna/marks/118
+Authorization: Bearer {{token}}

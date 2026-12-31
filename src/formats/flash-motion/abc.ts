@@ -1,0 +1,24 @@
+// Newer Flash keeps its frame orders in compiled classes. Only the plain ones matter here: stop, play, go to a frame.
+import { Reader } from '../../core/bytes.ts';
+import type { Bytes } from '../../core/types.ts';
+type Act = { stop?: boolean; to?: number | string };
+/** Class name to frame number (from 0) to what happens there. */
+export function frameActs(b: Bytes): Map<string, Map<number, Act>> {
+  const r = new Reader(b); r.skip(4); const u = () => { let v = 0; for (let i = 0; i < 5; i++) { const c = r.u8(); v += (c & 127) * 2 ** (7 * i); if (!(c & 128)) break; } return v; }, pool = <T>(f: () => T, zero: T): T[] => { const n = u(), o = [zero]; for (let i = 1; i < n; i++) { if (r.left <= 0) throw new Error('cut short'); o.push(f()); } return o; };
+  const ints = pool(() => u() | 0, 0); pool(u, 0); const dbl = pool(() => r.f64(), 0), str = pool(() => r.text(u()), ''), ns = pool(() => { r.u8(); return u(); }, 0); pool(() => { for (let n = u(); n > 0; n--) u(); return 0; }, 0);
+  const names = pool(() => { const k = r.u8(); if (k === 7 || k === 13) { const s = u(); return { s: ns[s], n: u() }; } if (k === 15 || k === 16) return { s: 0, n: u() }; if (k === 17 || k === 18) return { s: 0, n: 0 }; if (k === 9 || k === 14) { const n = u(); u(); return { s: 0, n }; } if (k === 27 || k === 28) { u(); return { s: 0, n: 0 }; } if (k === 29) { u(); for (let n = u(); n > 0; n--) u(); return { s: 0, n: 0 }; } throw new Error('unknown name'); }, { s: 0, n: 0 });
+  const word = (i: number) => str[names[i]?.n ?? 0] ?? '', full = (i: number) => { const m = names[i], p = str[m?.s ?? 0]; return p ? `${p}.${word(i)}` : word(i); };
+  for (let n = u(); n > 0; n--) { const p = u(); u(); for (let i = 0; i < p; i++) u(); u(); const f = r.u8(); if (f & 8) for (let k = u(); k > 0; k--) { u(); r.u8(); } if (f & 128) for (let i = 0; i < p; i++) u(); } for (let n = u(); n > 0; n--) { u(); for (let k = u(), i = 0; i < k * 2; i++) u(); }
+  const traits = () => { const o: { name: number; m: number }[] = []; for (let n = u(); n > 0; n--) { const name = u(), k = r.u8(), t = k & 15; if (t === 0 || t === 6) { u(); u(); if (u()) r.u8(); } else { u(); const m = u(); if (t >= 1 && t <= 3) o.push({ name, m }); } if (k & 64) for (let q = u(); q > 0; q--) u(); } return o; };
+  const n = u(), cls: { name: string; t: { name: number; m: number }[] }[] = []; for (let i = 0; i < n; i++) { const name = full(u()); u(); const f = r.u8(); if (f & 8) u(); for (let k = u(); k > 0; k--) u(); u(); cls.push({ name, t: traits() }); } for (let i = 0; i < n; i++) { u(); traits(); } for (let k = u(); k > 0; k--) { u(); traits(); }
+  const body = new Map<number, Bytes>(); for (let k = u(); k > 0; k--) { const m = u(); u(); u(); u(); u(); body.set(m, r.bytes(u())); for (let e = u(); e > 0; e--) { u(); u(); u(); u(); u(); } traits(); }
+  const out = new Map<string, Map<number, Act>>(); for (const c of cls) { const acts = new Map<number, Act>(); for (const t of c.t) { const f = /^(?:__)?frame(\d+)$/.exec(word(t.name)) ?? /^__setFrame_?(\d+)/.exec(word(t.name)), code = f && body.get(t.m); if (!code) continue; const a = read(code); if (a) acts.set(+f![1] - 1, a); } if (acts.size) out.set(c.name, acts); } return out;
+
+  function read(c: Bytes): Act | null {
+    const q = new Reader(c), v = () => { let x = 0; for (let i = 0; i < 5; i++) { const y = q.u8(); x += (y & 127) * 2 ** (7 * i); if (!(y & 128)) break; } return x; }; let act: Act | null = null, last: number | string | undefined, jumped = false;
+    try { while (q.left > 0) { const op = q.u8(); if (op >= 0x0c && op <= 0x1b) break; if (op === 0x24) { last = q.i8(); continue; } if (op === 0x25) { last = v() << 16 >> 16; continue; } if (op === 0x2d) { last = ints[v()]; continue; } if (op === 0x2f) { last = dbl[v()]; continue; } if (op === 0x2c) { last = str[v()]; continue; }
+      if (op === 0x4f || op === 0x46 || op === 0x4c || op === 0x4a || op === 0x45 || op === 0x4e) { const w = word(v()), k = v(); if (op === 0x4f || op === 0x46) { if (w === 'stop' && !k) act = { ...(act ?? {}), stop: true }; else if (w === 'play' && !k) act = { ...(act ?? {}), stop: false }; else if (/^gotoAnd(Stop|Play)$/.test(w) && k === 1 && last !== undefined && !jumped) { act = { to: typeof last === 'number' ? last - 1 : last, stop: w === 'gotoAndStop' }; jumped = true; } } continue; }
+      if (op === 0xef) { q.u8(); v(); q.u8(); v(); continue; } if (op === 0x32) { v(); v(); continue; } if (op === 0x65) { q.u8(); continue; }
+      if ([0x04, 0x05, 0x06, 0x08, 0x31, 0x40, 0x41, 0x42, 0x49, 0x53, 0x55, 0x56, 0x58, 0x59, 0x5a, 0x5d, 0x5e, 0x5f, 0x60, 0x61, 0x62, 0x63, 0x66, 0x68, 0x6a, 0x6c, 0x6d, 0x6e, 0x6f, 0x80, 0x86, 0x92, 0x94, 0xb2, 0xc2, 0xc3, 0xf0, 0xf1, 0xf2, 0x2e].includes(op)) v(); else if (op === 0x43 || op === 0x44) { v(); v(); } } } catch { /* what was read counts */ } return act;
+  }
+}

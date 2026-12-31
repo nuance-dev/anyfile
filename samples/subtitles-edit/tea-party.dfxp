@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tt xmlns="http://www.w3.org/2006/10/ttaf1" xmlns:tts="http://www.w3.org/2006/10/ttaf1#styling" xmlns:ttp="http://www.w3.org/2006/10/ttaf1#parameter" xmlns:ttm="http://www.w3.org/2006/10/ttaf1#metadata" ttp:tickRate="10000000" xml:lang="en">
+  <head>
+    <metadata><ttm:title>A Mad Tea-Party</ttm:title></metadata>
+    <styling>
+      <style xml:id="Alice" tts:color="#7fd4ff"/>
+      <style xml:id="Hatter" tts:color="#ffd75e"/>
+      <style xml:id="MarchHare" tts:color="#8ee08a"/>
+      <style xml:id="Dormouse" tts:color="#ffb0c8"/>
+      <style xml:id="Narrator" tts:color="#ffffff" tts:fontStyle="italic"/>
+    </styling>
+    <layout><region xml:id="bottom" tts:origin="10% 80%" tts:extent="80% 15%" tts:textAlign="center" tts:displayAlign="after"/></layout>
+  </head>
+  <body>
+    <div>
+      <p xml:id="s1" begin="20000000t" end="42000000t" region="bottom" style="Narrator">There was a table set out under a tree in front of the house.</p>
+      <p xml:id="s2" begin="46000000t" end="74000000t" region="bottom" style="Narrator">The March Hare and the Hatter were having tea at it;<br/>a Dormouse was sitting between them, fast asleep.</p>
+      <p xml:id="s3" begin="82000000t" end="96000000t" region="bottom" style="Hatter">No room! No room!</p>
+      <p xml:id="s4" begin="100000000t" end="121000000t" region="bottom" style="Alice">There's plenty of room!</p>
+      <p xml:id="s5" begin="130000000t" end="148000000t" region="bottom" style="MarchHare">Have some wine.</p>
+      <p xml:id="s6" begin="156000000t" end="174000000t" region="bottom" style="Alice">I don't see any wine.</p>
+      <p xml:id="s7" begin="178000000t" end="190000000t" region="bottom" style="MarchHare">There isn't any.</p>
+      <p xml:id="s8" begin="194000000t" end="218000000t" region="bottom" style="Alice">Then it wasn't very civil of you to offer it.</p>
+      <p xml:id="s9" begin="222000000t" end="250000000t" region="bottom" style="MarchHare">It wasn't very civil of you to sit down<br/>without being invited.</p>
+      <p xml:id="s10" begin="256000000t" end="286000000t" region="bottom" style="Alice">I didn't know it was your table.<br/>It's laid for a great many more than three.</p>
+      <p xml:id="s11" begin="342000000t" end="360000000t" region="bottom" style="Hatter">Your hair wants cutting.</p>
+      <p xml:id="s12" begin="366000000t" end="396000000t" region="bottom" style="Alice">You should learn not to make personal remarks.<br/>It's very rude.</p>
+      <p xml:id="s13" begin="424000000t" end="452000000t" region="bottom" style="Hatter">Why is a raven like a writing-desk?</p>
+      <p xml:id="s14" begin="460000000t" end="488000000t" region="bottom" style="Alice">I'm glad they've begun asking riddles.<br/>I believe I can guess that.</p>
+      <p xml:id="s15" begin="492000000t" end="520000000t" region="bottom" style="MarchHare">Do you mean that you think<br/>you can find out the answer to it?</p>
+      <p xml:id="s16" begin="523000000t" end="533000000t" region="bottom" style="Alice">Exactly so.</p>
+      <p xml:id="s17" begin="537000000t" end="562000000t" region="bottom" style="MarchHare">Then you should say what you mean.</p>
+      <p xml:id="s18" begin="566000000t" end="604000000t" region="bottom" style="Alice">I do. At least, at least I mean what I say.<br/>That's the same thing, you know.</p>
+      <p xml:id="s19" begin="608000000t" end="622000000t" region="bottom" style="Hatter">Not the same thing a bit!</p>
+      <p xml:id="s20" begin="626000000t" end="670000000t" region="bottom" style="Hatter">You might just as well say that &quot;I see what I eat&quot;<br/>is the same thing as &quot;I eat what I see&quot;!</p>
+      <p xml:id="s21" begin="700000000t" end="724000000t" region="bottom" style="Dormouse">I breathe when I sleep...</p>
+      <p xml:id="s22" begin="780000000t" end="800000000t" region="bottom" style="Hatter">What day of the month is it?</p>
+      <p xml:id="s23" begin="824000000t" end="838000000t" region="bottom" style="Alice">The fourth.</p>
+      <p xml:id="s24" begin="844000000t" end="880000000t" region="bottom" style="Hatter">Two days wrong!<br/>I told you butter wouldn't suit the works!</p>
+      <p xml:id="s25" begin="888000000t" end="910000000t" region="bottom" style="MarchHare">It was the best butter.</p>
+    </div>
+  </body>
+</tt>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SimBase.Document Type="AceXML" version="1,0">
+  <Descr>AceXML Document</Descr>
+  <FlightPlan.FlightPlan>
+    <Title>KSEA to KSFO</Title>
+    <FPType>IFR</FPType>
+    <CruisingAlt>34000</CruisingAlt>
+    <DepartureID>KSEA</DepartureID>
+    <DestinationID>KSFO</DestinationID>
+    <DepartureName>Seattle-Tacoma Intl</DepartureName>
+    <DestinationName>San Francisco Intl</DestinationName>
+    <ATCWaypoint id="KSEA">
+      <ATCWaypointType>Airport</ATCWaypointType>
+      <WorldPosition>N47° 26' 56.40",W122° 18' 33.48",+000433.00</WorldPosition>
+    </ATCWaypoint>
+    <ATCWaypoint id="BTG">
+      <ATCWaypointType>VOR</ATCWaypointType>
+      <WorldPosition>N45° 44' 52.08",W122° 35' 29.40",+034000.00</WorldPosition>
+    </ATCWaypoint>
+    <ATCWaypoint id="EUG">
+      <ATCWaypointType>VOR</ATCWaypointType>
+      <WorldPosition>N44° 7' 14.88",W123° 13' 22.08",+034000.00</WorldPosition>
+    </ATCWaypoint>
+    <ATCWaypoint id="FJS">
+      <ATCWaypointType>VOR</ATCWaypointType>
+      <WorldPosition>N41° 46' 30.00",W122° 27' 32.40",+034000.00</WorldPosition>
+    </ATCWaypoint>
+    <ATCWaypoint id="RBL">
+      <ATCWaypointType>VOR</ATCWaypointType>
+      <WorldPosition>N40° 5' 56.04",W122° 14' 10.32",+034000.00</WorldPosition>
+    </ATCWaypoint>
+    <ATCWaypoint id="KSFO">
+      <ATCWaypointType>Airport</ATCWaypointType>
+      <WorldPosition>N37° 37' 8.04",W122° 22' 30.00",+000013.00</WorldPosition>
+    </ATCWaypoint>
+  </FlightPlan.FlightPlan>
+</SimBase.Document>

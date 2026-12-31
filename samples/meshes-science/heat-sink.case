@@ -1,0 +1,8 @@
+FORMAT
+type: ensight gold
+
+GEOMETRY
+model: _heat-sink.geo
+
+VARIABLE
+scalar per node: Temperature _heat-sink.temperature

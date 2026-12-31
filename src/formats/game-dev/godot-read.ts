@@ -1,0 +1,72 @@
+// Godot's two ways of writing the same thing: scenes and resources as text, and as RSRC bytes.
+import { concat, decodeText, Reader } from '../../core/bytes.ts';
+import type { Bytes, Json } from '../../core/types.ts';
+import type { J } from './kit.ts';
+
+/** A value that is made by name: Vector2(1, 2), SubResource("3"). Packed arrays keep their numbers in a. */
+export class Made { t: string; a: any[]; constructor(t: string, a: any[]) { this.t = t; this.a = a; } }
+export interface Res { type: string; p: J; id?: string }
+export interface Node { name: string; type: string; parent: string | null; p: J; from?: unknown; groups?: string[] }
+export interface Scene { kind: 'scene' | 'resource'; type: string; ext: Map<string, { type: string; path: string }>; subs: Map<string, Res>; nodes: Node[]; main?: Res; version?: string }
+
+/** Values as Godot writes them in text. */
+export class Values {
+  s: string; i = 0; constructor(s: string) { this.s = s; }
+  gap() { const s = this.s; for (;;) { const c = s.charCodeAt(this.i); if (c <= 32) this.i++; else if (c === 59) { while (this.i < s.length && s[this.i] !== '\n') this.i++; } else break; } }
+  word() { const a = this.i, s = this.s; while (this.i < s.length && /[\w./@:-]/.test(s[this.i])) this.i++; return s.slice(a, this.i); }
+  text() { const s = this.s; let o = '', a = ++this.i; for (;;) { const c = s[this.i]; if (c === undefined) throw new Error('cut short'); if (c === '"') { o += s.slice(a, this.i++); return o; } if (c === '\\') { o += s.slice(a, this.i); const e = s[this.i + 1]; if (e === 'u') { o += String.fromCharCode(parseInt(s.slice(this.i + 2, this.i + 6), 16)); this.i += 4; } else o += { n: '\n', t: '\t', r: '\r', b: '\b', f: '\f' }[e] ?? e; this.i += 2; a = this.i; continue; } this.i++; } }
+  one(deep = 0): any {
+    this.gap(); const s = this.s, c = s[this.i]; if (deep > 200 || c === undefined) throw new Error('cut short'); if (c === '"') return this.text(); if ((c === '&' || c === '^' || c === '@') && s[this.i + 1] === '"') { this.i++; return this.text(); }
+    if (c === '[') { this.i++; const o: any[] = []; for (;;) { this.gap(); if (s[this.i] === ']') { this.i++; return o; } if (s[this.i] === ',') { this.i++; continue; } o.push(this.one(deep + 1)); } }
+    if (c === '{') { this.i++; const o = new Map<any, any>(); for (;;) { this.gap(); if (s[this.i] === '}') { this.i++; return o; } if (s[this.i] === ',') { this.i++; continue; } const k = this.one(deep + 1); this.gap(); if (s[this.i] !== ':' && s[this.i] !== '=') throw new Error('not Godot'); this.i++; o.set(k, this.one(deep + 1)); } }
+    if (c === '#') { this.i++; return '#' + this.word(); } const num = /[-+\d.]/.test(c) ? /^[-+]?(?:0x[\da-f]+|\d*\.?\d*(?:e[-+]?\d+)?|inf|nan)/i.exec(s.slice(this.i, this.i + 60))?.[0] : ''; if (num && /[\d]|inf|nan/.test(num)) { this.i += num.length; return Number(num.replace('inf', 'Infinity')); }
+    const w = this.word(); if (!w) throw new Error('not Godot'); if (w === 'null' || w === 'nil') return null; if (w === 'true') return true; if (w === 'false') return false; if (w === 'inf') return Infinity; if (w === 'nan') return NaN; this.gap(); if (s[this.i] === '[') { let d = 0; do { if (s[this.i] === '[') d++; if (s[this.i] === ']') d--; this.i++; } while (d && this.i < s.length); this.gap(); }
+    if (s[this.i] !== '(') return w; this.i++;
+    const end = s.indexOf(')', this.i), plain = /^(Pool|Packed)\w*(Int|Real|Float|Byte|Vector|Color)\w*Array$/.test(w) ? s.slice(this.i, end) : ''; if (plain && !plain.includes('"')) { this.i = end + 1; return new Made(w, plain.trim() ? plain.split(',').map(Number) : []); } if (/ByteArray$/.test(w) && plain.includes('"')) { this.i = end + 1; const t = atob(plain.replace(/["\s]/g, '')), o = new Uint8Array(t.length); for (let i = 0; i < o.length; i++) o[i] = t.charCodeAt(i); return new Made(w, o as unknown as any[]); }
+    const a: any[] = []; for (;;) { this.gap(); if (s[this.i] === ')') { this.i++; return new Made(w, a); } if (s[this.i] === ',' || s[this.i] === ':') { this.i++; continue; } a.push(this.one(deep + 1)); }
+  }
+}
+export function text(b: Bytes): Scene {
+  const s = decodeText(b).replace(/^\ufeff/, ''), v = new Values(s), out: Scene = { kind: 'resource', type: '', ext: new Map(), subs: new Map(), nodes: [] }; let into: J | null = null; if (!/^\s*(;[^\n]*\n\s*)*\[gd_(scene|resource)\b/.test(s)) throw new Error('not a Godot file');
+  for (;;) {
+    v.gap(); if (v.i >= s.length) break;
+    if (s[v.i] === '[') { v.i++; const tag = v.word(), a: J = {}; for (;;) { v.gap(); if (s[v.i] === ']') { v.i++; break; } const k = v.word(); if (!k) throw new Error('not Godot'); v.gap(); if (s[v.i] !== '=') continue; v.i++; a[k] = v.one(); } into = {};
+      if (tag === 'gd_scene' || tag === 'gd_resource') { out.kind = tag === 'gd_scene' ? 'scene' : 'resource'; out.type = a.type ?? 'PackedScene'; out.version = a.format >= 3 ? '4' : a.format === 2 ? '3' : undefined; } else if (tag === 'ext_resource') out.ext.set(String(a.id), { type: a.type ?? '', path: a.path ?? '' }); else if (tag === 'sub_resource') out.subs.set(String(a.id), { type: a.type, p: into, id: String(a.id) }); else if (tag === 'resource') out.main = { type: out.type, p: into }; else if (tag === 'node') out.nodes.push({ name: String(a.name), type: a.type ?? '', parent: a.parent ?? null, p: into, from: a.instance, groups: a.groups }); continue; }
+    const at = v.i; if (s[at] === '"') v.text(); else while (v.i < s.length && s[v.i] !== '=' && s[v.i] !== '\n') v.i++; const key = s.slice(at, v.i).trim().replace(/^"|"$/g, ''); v.gap(); if (s[v.i] !== '=') { if (v.i === at) v.i++; continue; } v.i++; const val = v.one(); if (into) into[key] = val;
+  }
+  return out;
+}
+
+export async function unrscc(b: Bytes): Promise<Bytes> {
+  const r = new Reader(b, true, 4), mode = r.u32(), block = r.u32(), total = r.u32(); if (mode !== 2 || !(block > 0) || total > 1 << 30) throw new Error('This file is packed in a way that is not known.'); const n = Math.floor(total / block) + 1, size: number[] = []; for (let i = 0; i < n; i++) size.push(r.u32()); const { decompress } = await import('fzstd'), parts: Bytes[] = []; for (const z of size) if (z) parts.push(decompress(r.bytes(z) as Uint8Array)); return concat(parts).subarray(0, total);
+}
+const NODEPATH = (r: Reader, str: () => string) => { const n = r.u16(), k = r.u16(), a: string[] = [], sub: string[] = []; for (let i = 0; i < n; i++) a.push(str()); for (let i = 0; i < (k & 0x7fff); i++) sub.push(str()); return (k & 0x8000 ? '/' : '') + a.join('/') + sub.map(x => ':' + x).join(''); };
+export async function binary(b: Bytes): Promise<Scene> {
+  const packed = b[3] === 0x43 && b[2] === 0x43; if (packed) b = await unrscc(b); const r = new Reader(b); if (!packed && r.str(4) !== 'RSRC') throw new Error('not a Godot resource'); r.le = !r.u32(); r.skip(4); const major = r.u32(); r.skip(4); const format = r.u32(), str = () => { const n = r.u32(); return decodeText(r.bytes(n)).replace(/\0+$/, ''); }, type = str(); r.skip(8); const flags = r.u32(); r.skip(8); const real = flags & 4 ? 8 : 4; if (flags & 8) str(); r.skip(11 * 4); if (format < 2 || format > 20) throw new Error('This version of Godot is not known.');
+  const n = r.u32(); if (n > r.left) throw new Error('damaged'); const table: string[] = []; for (let i = 0; i < n; i++) table.push(str()); const out: Scene = { kind: type === 'PackedScene' ? 'scene' : 'resource', type, ext: new Map(), subs: new Map(), nodes: [], version: String(major) }, ne = r.u32(); if (ne > r.left) throw new Error('damaged'); for (let i = 0; i < ne; i++) { const t = str(), path = str(); if (flags & 2) r.skip(8); out.ext.set(String(i), { type: t, path }); } const ni = r.u32(), at: [string, number][] = []; if (ni > r.left) throw new Error('damaged'); for (let i = 0; i < ni; i++) at.push([str(), r.u64()]);
+  const inner = () => { const i = r.u32(); if (i & 0x80000000) { const d = r.bytes(i & 0x7fffffff); return decodeText(d).replace(/\0+$/, ''); } return table[i] ?? ''; }, f = () => real === 8 ? r.f64() : r.f32(), fs = (k: number) => Array.from({ length: k }, f), is = (k: number) => Array.from({ length: k }, () => r.i32()), len = (each: number) => { const c = r.u32(); if (c * each > r.left) throw new Error('damaged'); return c; }, pool = (t: string, c: number, g: () => number) => { const a = new Array<number>(c); for (let i = 0; i < c; i++) a[i] = g(); return new Made(t, a); };
+  const names = new Map(at.map(([p], i) => [p, String(i)])), key = (i: number) => { const p = at[i]?.[0] ?? ''; return p.startsWith('local://') ? p.slice(8) : String(i); };
+  const one = (deep = 0): any => {
+    if (deep > 100) throw new Error('damaged'); const t = r.u32();
+    switch (t) {
+      case 1: return null; case 2: return !!r.u32(); case 3: return r.i32(); case 4: return r.f32(); case 5: { return str(); } case 10: return new Made('Vector2', fs(2)); case 11: return new Made('Rect2', fs(4)); case 12: return new Made('Vector3', fs(3)); case 13: return new Made('Plane', fs(4)); case 14: return new Made('Quaternion', fs(4)); case 15: return new Made('AABB', fs(6)); case 16: return new Made('Basis', fs(9)); case 17: return new Made('Transform3D', fs(12)); case 18: return new Made('Transform2D', fs(6)); case 20: return new Made('Color', [r.f32(), r.f32(), r.f32(), r.f32()]);
+      case 22: return NODEPATH(r, inner); case 23: return r.u32(); case 24: { const k = r.u32(); if (k === 0) return null; if (k === 1) { const y = str(), p = str(); return new Made('ExtResource', [`${y}:${p}`]); } if (k === 2) { const i = r.u32(); return new Made('SubResource', [major < 4 || names.has(`local://${i}`) ? String(i) : key(i)]); } if (k === 3) return new Made('ExtResource', [String(r.u32())]); throw new Error('damaged'); }
+      case 26: { const c = r.u32() & 0x7fffffff, m = new Map(); if (c > r.left) throw new Error('damaged'); for (let i = 0; i < c; i++) { const k = one(deep + 1); m.set(k, one(deep + 1)); } return m; } case 30: { const c = r.u32() & 0x7fffffff, a: any[] = []; if (c > r.left) throw new Error('damaged'); for (let i = 0; i < c; i++) a.push(one(deep + 1)); return a; }
+      case 31: { const c = len(1), d = r.bytes(c); r.skip((4 - c % 4) % 4); return new Made('PackedByteArray', d as unknown as any[]); } case 32: return pool('PackedInt32Array', len(4), () => r.i32()); case 33: return pool('PackedFloat32Array', len(4), () => r.f32()); case 34: { const c = len(4), a: string[] = []; for (let i = 0; i < c; i++) a.push(str()); return new Made('PackedStringArray', a); } case 35: return pool('PackedVector3Array', len(3 * real) * 3, f); case 36: return pool('PackedColorArray', len(16) * 4, () => r.f32()); case 37: return pool('PackedVector2Array', len(2 * real) * 2, f);
+      case 40: return r.i64(); case 41: return r.f64(); case 42: case 43: return null; case 44: return str(); case 45: return new Made('Vector2i', is(2)); case 46: return new Made('Rect2i', is(4)); case 47: return new Made('Vector3i', is(3)); case 48: return pool('PackedInt64Array', len(8), () => r.i64()); case 49: return pool('PackedFloat64Array', len(8), () => r.f64()); case 50: return new Made('Vector4', fs(4)); case 51: return new Made('Vector4i', is(4)); case 52: return new Made('Projection', fs(16));
+    }
+    throw new Error('This file uses something newer than this reader.');
+  };
+  at.forEach(([path, where], i) => { r.seek(where); const res: Res = { type: str(), p: {}, id: String(i) }; const c = r.u32(); if (c > r.left) throw new Error('damaged'); for (let k = 0; k < c; k++) { const name = inner(); try { res.p[name] = one(); } catch (e) { if (i === at.length - 1) throw e; break; } } if (i === at.length - 1) out.main = res; else { out.subs.set(path.startsWith('local://') ? path.slice(8) : String(i), res); if (!out.subs.has(String(i))) out.subs.set(String(i), res); } });
+  const bundle = out.main?.p._bundled; if (bundle instanceof Map) {
+    const N: string[] = bundle.get('names')?.a ?? [], V: any[] = bundle.get('variants') ?? [], D: number[] = bundle.get('nodes')?.a ?? [], paths: any[] = bundle.get('node_paths') ?? [], count = bundle.get('node_count') ?? 0; let p = 0; const full: string[] = [];
+    for (let i = 0; i < count && p < D.length; i++) { const parent = D[p++]; p++; const ty = D[p++], nm = D[p++] & 0x3ffff, inst = D[p++], c = D[p++], q: J = {}; for (let k = 0; k < c; k++) { const a = D[p++], v = D[p++]; q[N[a & 0x3fffffff] ?? ''] = V[v]; } const gn = D[p++], groups: string[] = []; for (let k = 0; k < gn; k++) groups.push(N[D[p++]]); const name = N[nm] ?? `Node ${i}`, up = i === 0 ? null : parent & 0x40000000 ? String(paths[parent & 0xffffff] ?? '.').replace(/^\.\//, '') : full[parent & 0xffffff] ?? '.'; full.push(i === 0 ? '.' : up === '.' ? name : `${up}/${name}`); out.nodes.push({ name, type: ty === 0x7fffffff || ty < 0 ? '' : N[ty] ?? '', parent: up, p: q, from: inst >= 0 ? V[inst & 0x3fffffff] : undefined, groups }); }
+  }
+  return out;
+}
+/** For the list view: short where Godot is long. */
+export function tidy(v: any, s: Scene, deep = 0): Json {
+  if (v === null || v === undefined) return null; if (typeof v === 'number') return Number.isFinite(v) ? +v.toPrecision(7) : String(v); if (typeof v !== 'object') return v; if (deep > 12) return '...'; if (Array.isArray(v)) return v.slice(0, 2000).map(x => tidy(x, s, deep + 1)); if (v instanceof Map) return Object.fromEntries([...v].slice(0, 2000).map(([k, x]) => [typeof k === 'object' ? JSON.stringify(tidy(k, s, deep + 1)) : String(k), tidy(x, s, deep + 1)]));
+  if (v instanceof Made) { if (v.t === 'ExtResource') { const e = s.ext.get(String(v.a[0])); return e ? e.path : String(v.a[0]); } if (v.t === 'SubResource') { const e = s.subs.get(String(v.a[0])); return e ? { [e.type]: Object.fromEntries(Object.entries(e.p).map(([k, x]) => [k, tidy(x, s, deep + 1)])) } : null; } if (v.t === 'Color' && v.a.length >= 3) return '#' + v.a.slice(0, 3).map(c => Math.round(Math.min(1, Math.max(0, c)) * 255).toString(16).padStart(2, '0')).join('') + (v.a[3] < 1 ? Math.round(v.a[3] * 255).toString(16).padStart(2, '0') : ''); if (/Array$/.test(v.t)) return v.a.length > 24 ? `${v.a.length} values` : Array.from(v.a, x => tidy(x, s, deep + 1)); if (v.a.length === 1) return tidy(v.a[0], s, deep + 1); return v.a.map(x => typeof x === 'number' ? +x.toPrecision(5) : JSON.stringify(tidy(x, s, deep + 1))).join(', '); }
+  return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, tidy(x, s, deep + 1)]));
+}

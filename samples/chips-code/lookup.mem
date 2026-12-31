@@ -1,0 +1,5 @@
+// Eight words for a small lookup table
+@0000
+00FF 0F0F 3333 5555
+@0010
+AAAA CCCC F0F0 FF00

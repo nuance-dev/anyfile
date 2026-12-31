@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workspace
+   version = "1.0">
+   <Group
+      location = "container:"
+      name = "Apps">
+      <FileRef location = "group:Tide/Tide.xcodeproj"></FileRef>
+      <FileRef location = "group:TideWatch/TideWatch.xcodeproj"></FileRef>
+   </Group>
+   <Group
+      location = "container:"
+      name = "Packages">
+      <FileRef location = "group:Packages/Moon"></FileRef>
+      <FileRef location = "group:Packages/Waves"></FileRef>
+   </Group>
+   <FileRef location = "group:Pods/Pods.xcodeproj"></FileRef>
+</Workspace>

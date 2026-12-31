@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightBurnProject AppVersion="0.9.24" FormatVersion="0" MaterialHeight="3" MirrorX="False" MirrorY="True">
+<CutSetting type="Cut"><index Value="0"/><name Value="Cut"/><maxPower Value="65"/><speed Value="12"/><numPasses Value="2"/></CutSetting>
+<CutSetting type="Cut"><index Value="1"/><name Value="Score"/><maxPower Value="18"/><speed Value="80"/><numPasses Value="1"/></CutSetting>
+<CutSetting type="Scan"><index Value="2"/><name Value="Engrave"/><maxPower Value="30"/><speed Value="250"/><numPasses Value="1"/></CutSetting>
+<Shape Type="Ellipse" CutIndex="0" Rx="90" Ry="90"><XForm>1 0 0 1 100 100</XForm></Shape><Shape Type="Ellipse" CutIndex="0" Rx="3" Ry="3"><XForm>1 0 0 1 100 182</XForm></Shape>
+<Shape Type="Path" CutIndex="0"><XForm>1 0 0 1 0 0</XForm><V vx="134.0000" vy="100.0000" c0x="146.0000" c0y="111.0000" c1x="146.0000" c1y="89.0000"/><V vx="174.0000" vy="100.0000" c0x="166.0000" c0y="92.3000" c1x="166.0000" c1y="107.7000"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="142.0000" vy="100.0000" c0x="148.6000" c0y="104.5000" c1x="148.6000" c1y="95.5000"/><V vx="164.0000" vy="100.0000" c0x="159.6000" c0y="96.8500" c1x="159.6000" c1y="103.1500"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="1"><XForm>1 0 0 1 0 0</XForm><V vx="154.9240" vy="110.9251" c0x="162.1871" c0y="117.4677" c1x="164.1380" c1y="107.6599"/><V vx="182.3860" vy="116.3876" c0x="177.5764" c0y="111.8623" c1x="176.2107" c1y="118.7278"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="0"><XForm>1 0 0 1 0 0</XForm><V vx="131.4119" vy="113.0112" c0x="138.2889" c0y="127.7661" c1x="146.7080" c1y="107.4408"/><V vx="168.3671" vy="128.3186" c0x="163.9227" c0y="118.1432" c1x="158.0294" c1y="132.3710"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="138.8029" vy="116.0727" c0x="143.1785" c0y="122.7559" c1x="146.6226" c1y="114.4410"/><V vx="159.1283" vy="124.4917" c0x="156.2687" c0y="119.8977" c1x="153.8578" c1y="125.7182"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="1"><XForm>1 0 0 1 0 0</XForm><V vx="146.5623" vy="131.1119" c0x="150.7688" c0y="139.9361" c1x="156.3245" c1y="131.6214"/><V vx="169.8434" vy="146.6679" c0x="167.1317" c0y="140.6466" c1x="163.2427" c1y="146.4668"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="0"><XForm>1 0 0 1 0 0</XForm><V vx="124.0416" vy="124.0416" c0x="124.7487" c0y="140.3051" c1x="140.3051" c1y="124.7487"/><V vx="152.3259" vy="152.3259" c0x="152.1138" c0y="141.2243" c1x="141.2243" c1y="152.1138"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="129.6985" vy="129.6985" c0x="131.1834" c0y="137.5474" c1x="137.5474" c1y="131.1834"/><V vx="145.2548" vy="145.2548" c0x="144.3710" c0y="139.9162" c1x="139.9162" c1y="144.3710"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="1"><XForm>1 0 0 1 0 0</XForm><V vx="131.1119" vy="146.5623" c0x="131.6214" c0y="156.3245" c1x="139.9361" c1y="150.7688"/><V vx="146.6679" vy="169.8434" c0x="146.4668" c0y="163.2427" c1x="140.6466" c1y="167.1317"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="0"><XForm>1 0 0 1 0 0</XForm><V vx="113.0112" vy="131.4119" c0x="107.4408" c0y="146.7080" c1x="127.7661" c1y="138.2889"/><V vx="128.3186" vy="168.3671" c0x="132.3710" c0y="158.0294" c1x="118.1432" c1y="163.9227"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="116.0727" vy="138.8029" c0x="114.4410" c0y="146.6226" c1x="122.7559" c1y="143.1785"/><V vx="124.4917" vy="159.1283" c0x="125.7182" c0y="153.8578" c1x="119.8977" c1y="156.2687"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="1"><XForm>1 0 0 1 0 0</XForm><V vx="110.9251" vy="154.9240" c0x="107.6599" c0y="164.1380" c1x="117.4677" c1y="162.1871"/><V vx="116.3876" vy="182.3860" c0x="118.7278" c0y="176.2107" c1x="111.8623" c1y="177.5764"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="0"><XForm>1 0 0 1 0 0</XForm><V vx="100.0000" vy="134.0000" c0x="89.0000" c0y="146.0000" c1x="111.0000" c1y="146.0000"/><V vx="100.0000" vy="174.0000" c0x="107.7000" c0y="166.0000" c1x="92.3000" c1y="166.0000"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="100.0000" vy="142.0000" c0x="95.5000" c0y="148.6000" c1x="104.5000" c1y="148.6000"/><V vx="100.0000" vy="164.0000" c0x="103.1500" c0y="159.6000" c1x="96.8500" c1y="159.6000"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="1"><XForm>1 0 0 1 0 0</XForm><V vx="89.0749" vy="154.9240" c0x="82.5323" c0y="162.1871" c1x="92.3401" c1y="164.1380"/><V vx="83.6124" vy="182.3860" c0x="88.1377" c0y="177.5764" c1x="81.2722" c1y="176.2107"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="0"><XForm>1 0 0 1 0 0</XForm><V vx="86.9888" vy="131.4119" c0x="72.2339" c0y="138.2889" c1x="92.5592" c1y="146.7080"/><V vx="71.6814" vy="168.3671" c0x="81.8568" c0y="163.9227" c1x="67.6290" c1y="158.0294"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="83.9273" vy="138.8029" c0x="77.2441" c0y="143.1785" c1x="85.5590" c1y="146.6226"/><V vx="75.5083" vy="159.1283" c0x="80.1023" c0y="156.2687" c1x="74.2818" c1y="153.8578"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="1"><XForm>1 0 0 1 0 0</XForm><V vx="68.8881" vy="146.5623" c0x="60.0639" c0y="150.7688" c1x="68.3786" c1y="156.3245"/><V vx="53.3321" vy="169.8434" c0x="59.3534" c0y="167.1317" c1x="53.5332" c1y="163.2427"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="0"><XForm>1 0 0 1 0 0</XForm><V vx="75.9584" vy="124.0416" c0x="59.6949" c0y="124.7487" c1x="75.2513" c1y="140.3051"/><V vx="47.6741" vy="152.3259" c0x="58.7757" c0y="152.1138" c1x="47.8862" c1y="141.2243"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="70.3015" vy="129.6985" c0x="62.4526" c0y="131.1834" c1x="68.8166" c1y="137.5474"/><V vx="54.7452" vy="145.2548" c0x="60.0838" c0y="144.3710" c1x="55.6290" c1y="139.9162"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="1"><XForm>1 0 0 1 0 0</XForm><V vx="53.4377" vy="131.1119" c0x="43.6755" c0y="131.6214" c1x="49.2312" c1y="139.9361"/><V vx="30.1566" vy="146.6679" c0x="36.7573" c0y="146.4668" c1x="32.8683" c1y="140.6466"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="0"><XForm>1 0 0 1 0 0</XForm><V vx="68.5881" vy="113.0112" c0x="53.2920" c0y="107.4408" c1x="61.7111" c1y="127.7661"/><V vx="31.6329" vy="128.3186" c0x="41.9706" c0y="132.3710" c1x="36.0773" c1y="118.1432"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="61.1971" vy="116.0727" c0x="53.3774" c0y="114.4410" c1x="56.8215" c1y="122.7559"/><V vx="40.8717" vy="124.4917" c0x="46.1422" c0y="125.7182" c1x="43.7313" c1y="119.8977"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="1"><XForm>1 0 0 1 0 0</XForm><V vx="45.0760" vy="110.9251" c0x="35.8620" c0y="107.6599" c1x="37.8129" c1y="117.4677"/><V vx="17.6140" vy="116.3876" c0x="23.7893" c0y="118.7278" c1x="22.4236" c1y="111.8623"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="0"><XForm>1 0 0 1 0 0</XForm><V vx="66.0000" vy="100.0000" c0x="54.0000" c0y="89.0000" c1x="54.0000" c1y="111.0000"/><V vx="26.0000" vy="100.0000" c0x="34.0000" c0y="107.7000" c1x="34.0000" c1y="92.3000"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="58.0000" vy="100.0000" c0x="51.4000" c0y="95.5000" c1x="51.4000" c1y="104.5000"/><V vx="36.0000" vy="100.0000" c0x="40.4000" c0y="103.1500" c1x="40.4000" c1y="96.8500"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="1"><XForm>1 0 0 1 0 0</XForm><V vx="45.0760" vy="89.0749" c0x="37.8129" c0y="82.5323" c1x="35.8620" c1y="92.3401"/><V vx="17.6140" vy="83.6124" c0x="22.4236" c0y="88.1377" c1x="23.7893" c1y="81.2722"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="0"><XForm>1 0 0 1 0 0</XForm><V vx="68.5881" vy="86.9888" c0x="61.7111" c0y="72.2339" c1x="53.2920" c1y="92.5592"/><V vx="31.6329" vy="71.6814" c0x="36.0773" c0y="81.8568" c1x="41.9706" c1y="67.6290"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="61.1971" vy="83.9273" c0x="56.8215" c0y="77.2441" c1x="53.3774" c1y="85.5590"/><V vx="40.8717" vy="75.5083" c0x="43.7313" c0y="80.1023" c1x="46.1422" c1y="74.2818"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="1"><XForm>1 0 0 1 0 0</XForm><V vx="53.4377" vy="68.8881" c0x="49.2312" c0y="60.0639" c1x="43.6755" c1y="68.3786"/><V vx="30.1566" vy="53.3321" c0x="32.8683" c0y="59.3534" c1x="36.7573" c1y="53.5332"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="0"><XForm>1 0 0 1 0 0</XForm><V vx="75.9584" vy="75.9584" c0x="75.2513" c0y="59.6949" c1x="59.6949" c1y="75.2513"/><V vx="47.6741" vy="47.6741" c0x="47.8862" c0y="58.7757" c1x="58.7757" c1y="47.8862"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="70.3015" vy="70.3015" c0x="68.8166" c0y="62.4526" c1x="62.4526" c1y="68.8166"/><V vx="54.7452" vy="54.7452" c0x="55.6290" c0y="60.0838" c1x="60.0838" c1y="55.6290"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="1"><XForm>1 0 0 1 0 0</XForm><V vx="68.8881" vy="53.4377" c0x="68.3786" c0y="43.6755" c1x="60.0639" c1y="49.2312"/><V vx="53.3321" vy="30.1566" c0x="53.5332" c0y="36.7573" c1x="59.3534" c1y="32.8683"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="0"><XForm>1 0 0 1 0 0</XForm><V vx="86.9888" vy="68.5881" c0x="92.5592" c0y="53.2920" c1x="72.2339" c1y="61.7111"/><V vx="71.6814" vy="31.6329" c0x="67.6290" c0y="41.9706" c1x="81.8568" c1y="36.0773"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="83.9273" vy="61.1971" c0x="85.5590" c0y="53.3774" c1x="77.2441" c1y="56.8215"/><V vx="75.5083" vy="40.8717" c0x="74.2818" c0y="46.1422" c1x="80.1023" c1y="43.7313"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="1"><XForm>1 0 0 1 0 0</XForm><V vx="89.0749" vy="45.0760" c0x="92.3401" c0y="35.8620" c1x="82.5323" c1y="37.8129"/><V vx="83.6124" vy="17.6140" c0x="81.2722" c0y="23.7893" c1x="88.1377" c1y="22.4236"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="0"><XForm>1 0 0 1 0 0</XForm><V vx="100.0000" vy="66.0000" c0x="111.0000" c0y="54.0000" c1x="89.0000" c1y="54.0000"/><V vx="100.0000" vy="26.0000" c0x="92.3000" c0y="34.0000" c1x="107.7000" c1y="34.0000"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="100.0000" vy="58.0000" c0x="104.5000" c0y="51.4000" c1x="95.5000" c1y="51.4000"/><V vx="100.0000" vy="36.0000" c0x="96.8500" c0y="40.4000" c1x="103.1500" c1y="40.4000"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="1"><XForm>1 0 0 1 0 0</XForm><V vx="110.9251" vy="45.0760" c0x="117.4677" c0y="37.8129" c1x="107.6599" c1y="35.8620"/><V vx="116.3876" vy="17.6140" c0x="111.8623" c0y="22.4236" c1x="118.7278" c1y="23.7893"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="0"><XForm>1 0 0 1 0 0</XForm><V vx="113.0112" vy="68.5881" c0x="127.7661" c0y="61.7111" c1x="107.4408" c1y="53.2920"/><V vx="128.3186" vy="31.6329" c0x="118.1432" c0y="36.0773" c1x="132.3710" c1y="41.9706"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="116.0727" vy="61.1971" c0x="122.7559" c0y="56.8215" c1x="114.4410" c1y="53.3774"/><V vx="124.4917" vy="40.8717" c0x="119.8977" c0y="43.7313" c1x="125.7182" c1y="46.1422"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="1"><XForm>1 0 0 1 0 0</XForm><V vx="131.1119" vy="53.4377" c0x="139.9361" c0y="49.2312" c1x="131.6214" c1y="43.6755"/><V vx="146.6679" vy="30.1566" c0x="140.6466" c0y="32.8683" c1x="146.4668" c1y="36.7573"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="0"><XForm>1 0 0 1 0 0</XForm><V vx="124.0416" vy="75.9584" c0x="140.3051" c0y="75.2513" c1x="124.7487" c1y="59.6949"/><V vx="152.3259" vy="47.6741" c0x="141.2243" c0y="47.8862" c1x="152.1138" c1y="58.7757"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="129.6985" vy="70.3015" c0x="137.5474" c0y="68.8166" c1x="131.1834" c1y="62.4526"/><V vx="145.2548" vy="54.7452" c0x="139.9162" c0y="55.6290" c1x="144.3710" c1y="60.0838"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="1"><XForm>1 0 0 1 0 0</XForm><V vx="146.5623" vy="68.8881" c0x="156.3245" c0y="68.3786" c1x="150.7688" c1y="60.0639"/><V vx="169.8434" vy="53.3321" c0x="163.2427" c0y="53.5332" c1x="167.1317" c1y="59.3534"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="0"><XForm>1 0 0 1 0 0</XForm><V vx="131.4119" vy="86.9888" c0x="146.7080" c0y="92.5592" c1x="138.2889" c1y="72.2339"/><V vx="168.3671" vy="71.6814" c0x="158.0294" c0y="67.6290" c1x="163.9227" c1y="81.8568"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="138.8029" vy="83.9273" c0x="146.6226" c0y="85.5590" c1x="143.1785" c1y="77.2441"/><V vx="159.1283" vy="75.5083" c0x="153.8578" c0y="74.2818" c1x="156.2687" c1y="80.1023"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="1"><XForm>1 0 0 1 0 0</XForm><V vx="154.9240" vy="89.0749" c0x="164.1380" c0y="92.3401" c1x="162.1871" c1y="82.5323"/><V vx="182.3860" vy="83.6124" c0x="176.2107" c0y="81.2722" c1x="177.5764" c1y="88.1377"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="109.0000" vy="100.0000" c0x="115.3000" c0y="107.0000" c1x="115.3000" c1y="93.0000"/><V vx="130.0000" vy="100.0000" c0x="125.8000" c0y="95.1000" c1x="125.8000" c1y="104.9000"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="107.7942" vy="104.5000" c0x="109.7502" c0y="113.7122" c1x="116.7502" c1y="101.5878"/><V vx="125.9808" vy="115.0000" c0x="124.7935" c0y="108.6565" c1x="119.8935" c1y="117.1435"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="104.5000" vy="107.7942" c0x="101.5878" c0y="116.7502" c1x="113.7122" c1y="109.7502"/><V vx="115.0000" vy="125.9808" c0x="117.1435" c0y="119.8935" c1x="108.6565" c1y="124.7935"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="100.0000" vy="109.0000" c0x="93.0000" c0y="115.3000" c1x="107.0000" c1y="115.3000"/><V vx="100.0000" vy="130.0000" c0x="104.9000" c0y="125.8000" c1x="95.1000" c1y="125.8000"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="95.5000" vy="107.7942" c0x="86.2878" c0y="109.7502" c1x="98.4122" c1y="116.7502"/><V vx="85.0000" vy="125.9808" c0x="91.3435" c0y="124.7935" c1x="82.8565" c1y="119.8935"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="92.2058" vy="104.5000" c0x="83.2498" c0y="101.5878" c1x="90.2498" c1y="113.7122"/><V vx="74.0192" vy="115.0000" c0x="80.1065" c0y="117.1435" c1x="75.2065" c1y="108.6565"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="91.0000" vy="100.0000" c0x="84.7000" c0y="93.0000" c1x="84.7000" c1y="107.0000"/><V vx="70.0000" vy="100.0000" c0x="74.2000" c0y="104.9000" c1x="74.2000" c1y="95.1000"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="92.2058" vy="95.5000" c0x="90.2498" c0y="86.2878" c1x="83.2498" c1y="98.4122"/><V vx="74.0192" vy="85.0000" c0x="75.2065" c0y="91.3435" c1x="80.1065" c1y="82.8565"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="95.5000" vy="92.2058" c0x="98.4122" c0y="83.2498" c1x="86.2878" c1y="90.2498"/><V vx="85.0000" vy="74.0192" c0x="82.8565" c0y="80.1065" c1x="91.3435" c1y="75.2065"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="100.0000" vy="91.0000" c0x="107.0000" c0y="84.7000" c1x="93.0000" c1y="84.7000"/><V vx="100.0000" vy="70.0000" c0x="95.1000" c0y="74.2000" c1x="104.9000" c1y="74.2000"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="104.5000" vy="92.2058" c0x="113.7122" c0y="90.2498" c1x="101.5878" c1y="83.2498"/><V vx="115.0000" vy="74.0192" c0x="108.6565" c0y="75.2065" c1x="117.1435" c1y="80.1065"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Path" CutIndex="2"><XForm>1 0 0 1 0 0</XForm><V vx="107.7942" vy="95.5000" c0x="116.7502" c0y="98.4122" c1x="109.7502" c1y="86.2878"/><V vx="125.9808" vy="85.0000" c0x="119.8935" c0y="82.8565" c1x="124.7935" c1y="91.3435"/><P T="B" p0="0" p1="1"/><P T="B" p0="1" p1="0"/></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 186.0000 100.0000</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 185.5289 108.9894</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 184.1207 117.8804</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 181.7909 126.5755</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 178.5649 134.9794</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 174.4782 143.0000</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 169.5755 150.5495</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 163.9105 157.5452</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 157.5452 163.9105</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 150.5495 169.5755</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 143.0000 174.4782</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 134.9794 178.5649</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 126.5755 181.7909</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 117.8804 184.1207</XForm></Shape>
+
+
+
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 82.1196 184.1207</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 73.4245 181.7909</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 65.0206 178.5649</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 57.0000 174.4782</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 49.4505 169.5755</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 42.4548 163.9105</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 36.0895 157.5452</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 30.4245 150.5495</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 25.5218 143.0000</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 21.4351 134.9794</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 18.2091 126.5755</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 15.8793 117.8804</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 14.4711 108.9894</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 14.0000 100.0000</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 14.4711 91.0106</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 15.8793 82.1196</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 18.2091 73.4245</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 21.4351 65.0206</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 25.5218 57.0000</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 30.4245 49.4505</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 36.0895 42.4548</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 42.4548 36.0895</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 49.4505 30.4245</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 57.0000 25.5218</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 65.0206 21.4351</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 73.4245 18.2091</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 82.1196 15.8793</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 91.0106 14.4711</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 100.0000 14.0000</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 108.9894 14.4711</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 117.8804 15.8793</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 126.5755 18.2091</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 134.9794 21.4351</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 143.0000 25.5218</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 150.5495 30.4245</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 157.5452 36.0895</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 163.9105 42.4548</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 169.5755 49.4505</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 174.4782 57.0000</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 178.5649 65.0206</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 181.7909 73.4245</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 184.1207 82.1196</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="2" Rx="1.1" Ry="1.1"><XForm>1 0 0 1 185.5289 91.0106</XForm></Shape>
+<Shape Type="Ellipse" CutIndex="1" Rx="32" Ry="32"><XForm>1 0 0 1 100 100</XForm></Shape><Shape Type="Polygon" CutIndex="0" N="6" Rx="5" Ry="5"><XForm>1 0 0 1 100 100</XForm></Shape></LightBurnProject>

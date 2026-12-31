@@ -1,0 +1,58 @@
+{
+  "boards": [
+    {
+      "body": null,
+      "id": "01929ad3530e6714",
+      "keys": [],
+      "space_id": "01929ad352ba6714",
+      "title": "A week at the lighthouse",
+      "user_id": 1
+    }
+  ],
+  "files": [],
+  "notes": [
+    {
+      "id": "626f3059b059811d7abb3da86f465dfa",
+      "space_id": "01929ad352ba6714",
+      "board_id": "01929ad3530e6714",
+      "title": "The boat",
+      "text": "The boat leaves at six and does not wait. Three crates of books, one of oranges, and the good lamp.\n\n- [x] Oil for the lamp\n- [x] Charts, 1:25 000\n- [ ] A new wick, **two** if they have them\n\n> The sea is never the same colour twice before breakfast.",
+      "tags": [
+        "lighthouse"
+      ],
+      "type": "text",
+      "url": null
+    },
+    {
+      "id": "f7d6d4d2129c3b2f5a671b56432f7e3b",
+      "space_id": "01929ad352ba6714",
+      "board_id": "01929ad3530e6714",
+      "title": "Forty-one ships",
+      "text": "Counted *forty-one* ships between noon and four. The keeper says that is nothing, and that in June they pass like cows.\n\n## What the flags said\n\n1. Pilot on board\n2. Require assistance, then never mind\n3. Something in yellow nobody could read",
+      "tags": [
+        "lighthouse"
+      ],
+      "type": "text",
+      "url": null
+    },
+    {
+      "id": "cd56a9c68c3b6503ccfb283c81775b07",
+      "space_id": "01929ad352ba6714",
+      "board_id": "01929ad3530e6714",
+      "title": "Fog",
+      "text": "Fog until ten. We sounded the horn every ninety seconds, and I learned to sleep between two of them.\n\nThe recipe for the soup:\n\n- One onion, sliced thin\n- Four potatoes\n- Whatever the net brought in",
+      "tags": [
+        "lighthouse"
+      ],
+      "type": "text",
+      "url": null
+    }
+  ],
+  "spaces": [
+    {
+      "id": "01929ad352ba6714",
+      "title": "Personal",
+      "user_id": 1
+    }
+  ]
+}

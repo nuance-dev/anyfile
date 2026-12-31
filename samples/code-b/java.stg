@@ -1,0 +1,30 @@
+/** Writes a small Java class */
+group java;
+
+delimiters "<", ">"
+
+class(name, fields) ::= <<
+public final class <name> {
+    <fields:field(); separator="\n">
+
+    public <name>(<fields:{f | <f.type> <f.name>}; separator=", ">) {
+        <fields:{f | this.<f.name> = <f.name>;}; separator="\n">
+    }
+
+    <fields:getter(); separator="\n\n">
+}
+>>
+
+field(f) ::= "private final <f.type> <f.name>;"
+
+getter(f) ::= <<
+public <f.type> get<f.name; format="cap">() {
+    return <f.name>;
+}
+>>
+
+types ::= [
+    "text": "String",
+    "number": "int",
+    default: "Object"
+]

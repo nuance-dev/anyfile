@@ -1,0 +1,41 @@
+menuconfig SENSORS_GARDEN
+	bool "Garden sensors"
+	depends on I2C && HWMON
+	default n
+	help
+	  Drivers for sensors that live in flower pots.
+
+	  Say Y here to choose them one by one.
+
+if SENSORS_GARDEN
+
+config SENSORS_SOIL
+	tristate "Soil moisture sensor"
+	select REGMAP_I2C
+	help
+	  Reports how wet the soil is, in percent.
+
+	  To build this as a module, choose M here. It will be
+	  called soil.
+
+config SENSORS_SOIL_INTERVAL
+	int "Seconds between two readings"
+	depends on SENSORS_SOIL
+	range 10 3600
+	default 60
+
+choice
+	prompt "Unit for temperature"
+	default SENSORS_CELSIUS
+
+config SENSORS_CELSIUS
+	bool "Celsius"
+
+config SENSORS_KELVIN
+	bool "Kelvin"
+
+endchoice
+
+source "drivers/hwmon/garden/lamps/Kconfig"
+
+endif # SENSORS_GARDEN

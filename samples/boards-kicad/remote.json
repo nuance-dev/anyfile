@@ -1,0 +1,6 @@
+[
+  { "file": "WiC64_Plugin.kicad_pcb", "url": "https://raw.githubusercontent.com/WiC64-Team/wic64-hardware/main/KiCad/WiC64_Plugin.kicad_pcb", "license": "CC BY 4.0" },
+  { "file": "003-00005.PcbDoc", "url": "https://raw.githubusercontent.com/c-e-s/enceladus/master/003-00005.PcbDoc", "license": "CC BY 4.0" },
+  { "file": "USB-C-PPS-1-PCB_ucdc_seg_pcb.json", "url": "https://raw.githubusercontent.com/z4yx/USB-C-PPS/HEAD/Schematics/1-PCB_ucdc_seg_pcb.json", "license": "BSD-3-Clause" },
+  { "file": "purple-eye-1-PCB_purple-eye.json", "url": "https://raw.githubusercontent.com/urish/purple-eye/HEAD/pcb/v2/1-PCB_purple-eye.json", "license": "MIT" }
+]

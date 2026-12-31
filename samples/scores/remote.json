@@ -1,0 +1,4 @@
+[
+  { "file": "jingle.nwc", "url": "https://raw.githubusercontent.com/cuthbertLab/music21/master/music21/noteworthy/jingle_v175.nwc", "license": "Copyright NoteWorthy Software, terms not stated" },
+  { "file": "reference.tg", "url": "https://raw.githubusercontent.com/helge17/tuxguitar/master/common/TuxGuitar-compat/src/test/resources/reference_15.tg", "license": "LGPL-2.1, from the tests of TuxGuitar" }
+]

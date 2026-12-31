@@ -1,0 +1,85 @@
+{QTtext}{font:Geneva}{plain}{size:12}{textColor: 65535, 65535, 65535}{backColor: 0, 0, 0}{justify:center}{timeScale:600}{width:320}{height:60}{timeStamps:absolute}{language:0}{textEncoding:0}
+[00:00:02.000]
+There was a table set out under a tree in front of the house.
+[00:00:04.120]
+[00:00:04.359]
+The March Hare and the Hatter were having tea at it;
+a Dormouse was sitting between them, fast asleep.
+[00:00:07.240]
+[00:00:08.119]
+No room! No room!
+[00:00:09.359]
+[00:00:10.000]
+There's plenty of room!
+[00:00:12.059]
+[00:00:13.000]
+Have some wine.
+[00:00:14.480]
+[00:00:15.359]
+I don't see any wine.
+[00:00:17.239]
+[00:00:17.480]
+There isn't any.
+[00:00:19.000]
+[00:00:19.239]
+Then it wasn't very civil of you to offer it.
+[00:00:21.480]
+[00:00:22.119]
+It wasn't very civil of you to sit down
+without being invited.
+[00:00:25.000]
+[00:00:25.360]
+I didn't know it was your table.
+It's laid for a great many more than three.
+[00:00:28.360]
+[00:00:34.120]
+Your hair wants cutting.
+[00:00:36.000]
+[00:00:36.360]
+You should learn not to make personal remarks.
+It's very rude.
+[00:00:39.360]
+[00:00:42.239]
+Why is a raven like a writing-desk?
+[00:00:45.120]
+[00:00:46.000]
+I'm glad they've begun asking riddles.
+I believe I can guess that.
+[00:00:48.479]
+[00:00:49.120]
+Do you mean that you think
+you can find out the answer to it?
+[00:00:52.000]
+[00:00:52.179]
+Exactly so.
+[00:00:53.179]
+[00:00:53.420]
+Then you should say what you mean.
+[00:00:56.120]
+[00:00:56.360]
+I do. At least, at least I mean what I say.
+That's the same thing, you know.
+[00:01:00.239]
+[00:01:00.479]
+Not the same thing a bit!
+[00:01:02.120]
+[00:01:02.360]
+You might just as well say that "I see what I eat"
+is the same thing as "I eat what I see"!
+[00:01:07.000]
+[00:01:10.000]
+I breathe when I sleep...
+[00:01:12.240]
+[00:01:18.000]
+What day of the month is it?
+[00:01:20.000]
+[00:01:22.240]
+The fourth.
+[00:01:23.479]
+[00:01:24.240]
+Two days wrong!
+I told you butter wouldn't suit the works!
+[00:01:28.000]
+[00:01:28.479]
+It was the best butter.
+[00:01:31.000]

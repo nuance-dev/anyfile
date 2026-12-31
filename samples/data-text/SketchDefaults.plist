@@ -1,0 +1,18 @@
+/* Defaults of a drawing program, in the old style */
+{
+    Name = "Sketch Defaults";
+    Version = 3.2;
+    Tools = (Pencil, Ink, Eraser, "Soft Brush");
+    Page = {
+        Width = 612;
+        Height = 792;
+        Unit = points;
+    };
+    Colours = (
+        { Name = Ink; Red = 0.07; Green = 0.09; Blue = 0.14; },
+        { Name = Paper; Red = 0.98; Green = 0.96; Blue = 0.9; },
+        { Name = Accent; Red = 0.89; Green = 0.34; Blue = 0.18; }
+    );
+    Icon = <0fbd77 1c2735ae>;
+    "Last Author" = "\U0141ukasz";
+}

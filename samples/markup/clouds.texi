@@ -1,0 +1,106 @@
+\input texinfo
+@documentencoding UTF-8
+
+@ifnottex
+@paragraphindent 0
+@end ifnottex
+@titlepage
+@title A Field Guide to Clouds
+@author The Weather Hut
+1 March 2024
+@end titlepage
+
+@node Top
+@top A Field Guide to Clouds
+
+@menu
+* Low clouds::
+* High clouds::
+@end menu
+
+@node Low clouds
+@chapter Low clouds
+@anchor{#low-clouds}
+A cloud is water that has not decided yet. The low ones live
+@strong{below two kilometres} and do most of the raining.
+
+@menu
+* Cumulus::
+* Stratus::
+@end menu
+
+@node Cumulus
+@section Cumulus
+@anchor{#cumulus}
+The cloud that children draw. Flat underneath, busy on top.@footnote{The
+flat base marks the height at which the air is full.}
+
+@itemize
+@item
+Small and scattered: fine weather
+@item
+Tall before noon: take a coat
+@itemize
+@item
+taller than wide: take a roof
+@end itemize
+
+@end itemize
+
+@node Stratus
+@section Stratus
+@anchor{#stratus}
+A grey sheet. @emph{Fog} is a stratus that came down to see you.
+
+@node High clouds
+@chapter High clouds
+@anchor{#high-clouds}
+@multitable {Cumulonimbus} {Height (km)} {Change within a day} 
+@headitem 
+Name
+ @tab Height (km)
+ @tab What it says
+@item 
+Cirrus
+ @tab 6 to 12
+ @tab Change within a day
+@item 
+Cirrocumulus
+ @tab 6 to 12
+ @tab Fish weather
+@item 
+Cumulonimbus
+ @tab up to 16
+ @tab Go inside
+@end multitable
+
+@menu
+* Reading the sky::
+@end menu
+
+@node Reading the sky
+@section Reading the sky
+@anchor{#reading-the-sky}
+@enumerate 
+@item
+Look west.
+@item
+Look again in twenty minutes.
+@item
+Compare.
+@end enumerate
+
+@quotation
+Mackerel sky, not twenty-four hours dry.
+@end quotation
+The base of a cumulus is easy to work out from the temperature @math{T}
+and the dew point @math{T_d}:
+
+@math{h = 125\,(T - T_d)}
+
+@verbatim
+def cloud_base(temp, dew):
+    return 125 * (temp - dew)   # metres
+@end verbatim
+
+@bye

@@ -1,0 +1,139 @@
+Model {
+  Name			  "cruise"
+  Version		  7.6
+  BlockDefaults {
+    ShowName		    on
+  }
+  System {
+    Name		    "cruise"
+    Location		    [100, 100, 900, 500]
+    Block {
+      BlockType		      Step
+      Name		      "Wanted speed"
+      Position		      [30, 65, 60, 95]
+    }
+    Block {
+      BlockType		      Sum
+      Name		      "Error"
+      Position		      [105, 70, 125, 90]
+      Ports		      [2, 1]
+      ShowName		      off
+      IconShape		      "round"
+      Inputs		      "|+-"
+    }
+    Block {
+      BlockType		      Gain
+      Name		      "Kp"
+      Position		      [185, 65, 225, 95]
+      Gain		      "800"
+    }
+    Block {
+      BlockType		      Integrator
+      Name		      "Integral"
+      Position		      [185, 125, 215, 155]
+    }
+    Block {
+      BlockType		      Gain
+      Name		      "Ki"
+      Position		      [245, 125, 285, 155]
+      Gain		      "40"
+    }
+    Block {
+      BlockType		      Sum
+      Name		      "Add"
+      Position		      [320, 70, 340, 90]
+      Ports		      [2, 1]
+      ShowName		      off
+      IconShape		      "round"
+      Inputs		      "|++"
+    }
+    Block {
+      BlockType		      Saturate
+      Name		      "Pedal limit"
+      Position		      [370, 65, 400, 95]
+    }
+    Block {
+      BlockType		      TransferFcn
+      Name		      "Car"
+      Position		      [440, 62, 520, 98]
+      Numerator		      "[1]"
+      Denominator	      "[1200 50]"
+    }
+    Block {
+      BlockType		      Scope
+      Name		      "Speed"
+      Position		      [600, 64, 630, 96]
+      Ports		      [1]
+    }
+    Line {
+      SrcBlock		      "Wanted speed"
+      SrcPort		      1
+      DstBlock		      "Error"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Error"
+      SrcPort		      1
+      Points		      [30, 0]
+      Branch {
+	DstBlock		"Kp"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 60]
+	DstBlock		"Integral"
+	DstPort			1
+      }
+    }
+    Line {
+      SrcBlock		      "Kp"
+      SrcPort		      1
+      DstBlock		      "Add"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Integral"
+      SrcPort		      1
+      DstBlock		      "Ki"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Ki"
+      SrcPort		      1
+      Points		      [40, 0]
+      DstBlock		      "Add"
+      DstPort		      2
+    }
+    Line {
+      SrcBlock		      "Add"
+      SrcPort		      1
+      DstBlock		      "Pedal limit"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Pedal limit"
+      SrcPort		      1
+      DstBlock		      "Car"
+      DstPort		      1
+    }
+    Line {
+      SrcBlock		      "Car"
+      SrcPort		      1
+      Points		      [35, 0]
+      Branch {
+	DstBlock		"Speed"
+	DstPort			1
+      }
+      Branch {
+	Points			[0, 130; -440, 0]
+	DstBlock		"Error"
+	DstPort			2
+      }
+    }
+    Annotation {
+      Name		      "Holds the speed of a car on a hill"
+      Position		      [320, 25]
+      FontSize		      14
+    }
+  }
+}

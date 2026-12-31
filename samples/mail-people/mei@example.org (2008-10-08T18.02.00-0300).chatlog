@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<chat xmlns="http://purl.org/net/ulf/ns/0.4-02" account="clara@example.org" service="Jabber"><event type="windowOpened" sender="clara@example.org" time="2008-10-08T18:01:00-03:00"></event>
+<message sender="mei@example.org" time="2008-10-08T18:02:00-03:00" alias="Mei"><div><span style="font-family: Helvetica; font-size: 12pt;">Are we still on for the hut tomorrow?</span></div></message>
+<message sender="clara@example.org" time="2008-10-08T18:03:00-03:00" alias="Clara"><div><span style="font-family: Helvetica; font-size: 12pt;">Yes! Train at 7:40</span></div></message>
+<message sender="clara@example.org" time="2008-10-08T18:03:00-03:00" alias="Clara"><div><span style="font-family: Helvetica; font-size: 12pt;">I have the tickets 🎟️</span></div></message>
+<message sender="mei@example.org" time="2008-10-08T18:05:00-03:00" alias="Mei"><div><span style="font-family: Helvetica; font-size: 12pt;">I am bringing bread. Two rye, one with walnuts.</span></div></message>
+<message sender="clara@example.org" time="2008-10-08T18:06:00-03:00" alias="Clara"><div><span style="font-family: Helvetica; font-size: 12pt;">❤️</span></div></message>
+<message sender="clara@example.org" time="2008-10-09T14:31:00-03:00" alias="Clara"><div><span style="font-family: Helvetica; font-size: 12pt;">We made it. Look at this light</span></div></message>
+<message sender="mei@example.org" time="2008-10-09T14:40:00-03:00" alias="Mei"><div><span style="font-family: Helvetica; font-size: 12pt;">I am ten minutes behind you, save me some soup</span></div></message>
+<message sender="clara@example.org" time="2008-10-09T14:41:00-03:00" alias="Clara"><div><span style="font-family: Helvetica; font-size: 12pt;">No promises 😄 https://example.org/hut</span></div></message>
+<status type="offline" sender="mei@example.org" time="2008-10-09T15:00:00-03:00" alias="Mei"/>
+</chat>

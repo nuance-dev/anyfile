@@ -1,0 +1,33 @@
+package example:clocks@0.2.0;
+
+/// Reading the time and waiting for it
+interface wall-clock {
+  record datetime {
+    seconds: u64,
+    nanoseconds: u32,
+  }
+
+  now: func() -> datetime;
+  resolution: func() -> datetime;
+}
+
+interface alarm {
+  use wall-clock.{datetime};
+
+  variant problem {
+    in-the-past(datetime),
+    too-many,
+  }
+
+  resource timer {
+    constructor(name: string);
+    set: func(at: datetime) -> result<_, problem>;
+    remaining: func() -> option<u64>;
+  }
+}
+
+world clock-app {
+  import wall-clock;
+  import alarm;
+  export run: func(args: list<string>) -> result;
+}

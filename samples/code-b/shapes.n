@@ -1,0 +1,23 @@
+using System;
+using System.Console;
+
+variant Shape {
+  | Circle { r : double }
+  | Rect   { w : double; h : double }
+  | Group  { items : list[Shape] }
+}
+
+module Program {
+  Area(s : Shape) : double {
+    match (s) {
+      | Circle(r)    => Math.PI * r * r
+      | Rect(w, h)   => w * h
+      | Group(items) => items.FoldLeft(0.0, (i, sum) => sum + Area(i))
+    }
+  }
+
+  Main() : void {
+    def all = Shape.Group([Shape.Circle(1.0), Shape.Rect(2.0, 3.5)]);
+    WriteLine($"Total area: $(Area(all))");
+  }
+}

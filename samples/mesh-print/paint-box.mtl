@@ -1,0 +1,48 @@
+newmtl Coral
+Kd 0.93 0.38 0.33
+Ns 60
+d 1
+Pm 0
+
+newmtl Sun
+Kd 0.98 0.77 0.25
+Ns 20
+d 1
+Pm 0
+
+newmtl Leaf
+Kd 0.36 0.68 0.4
+Ns 8
+d 1
+Pm 0
+
+newmtl Sea glass
+Kd 0.4 0.75 0.8
+Ns 300
+d 0.45
+Pm 0
+
+newmtl Ink
+Kd 0.13 0.16 0.3
+Ns 120
+d 1
+Pm 0
+
+newmtl Clay
+Kd 0.72 0.5 0.38
+Ns 2
+d 1
+Pm 0
+
+newmtl Brass
+Kd 0.85 0.68 0.35
+Ns 400
+d 1
+Pm 1
+
+newmtl Steel
+Kd 0.75 0.77 0.8
+Ns 250
+d 1
+Pm 1
+

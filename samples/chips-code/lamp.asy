@@ -1,0 +1,18 @@
+Version 4
+SymbolType CELL
+LINE Normal 0 0 0 16
+LINE Normal 0 64 0 48
+LINE Normal -11 21 11 43
+LINE Normal -11 43 11 21
+CIRCLE Normal 16 48 -16 16
+WINDOW 0 24 16 Left 2
+WINDOW 3 24 48 Left 2
+SYMATTR Value 12V 5W
+SYMATTR Prefix X
+SYMATTR Description Filament lamp
+PIN 0 0 NONE 0
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN 0 64 NONE 0
+PINATTR PinName B
+PINATTR SpiceOrder 2

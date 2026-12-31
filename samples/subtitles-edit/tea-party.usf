@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<USFSubtitles version="1.0">
+<metadata><title>A Mad Tea-Party</title><author><name>Lewis Carroll</name></author><language code="eng">English</language></metadata>
+<styles><style name="Alice"><fontstyle face="Arial" size="24" color="#7fd4ff" italic="no"/></style><style name="Hatter"><fontstyle face="Arial" size="24" color="#ffd75e" italic="no"/></style><style name="March Hare"><fontstyle face="Arial" size="24" color="#8ee08a" italic="no"/></style><style name="Dormouse"><fontstyle face="Arial" size="24" color="#ffb0c8" italic="no"/></style><style name="Narrator"><fontstyle face="Arial" size="24" color="#ffffff" italic="yes"/></style></styles>
+<subtitles>
+<language code="eng">English</language>
+<subtitle start="00:00:02.000" stop="00:00:04.200"><text style="Narrator">There was a table set out under a tree in front of the house.</text></subtitle>
+<subtitle start="00:00:04.600" stop="00:00:07.400"><text style="Narrator">The March Hare and the Hatter were having tea at it;<br/>a Dormouse was sitting between them, fast asleep.</text></subtitle>
+<subtitle start="00:00:08.200" stop="00:00:09.600"><text style="Hatter">No room! No room!</text></subtitle>
+<subtitle start="00:00:10.000" stop="00:00:12.100"><text style="Alice">There's plenty of room!</text></subtitle>
+<subtitle start="00:00:13.000" stop="00:00:14.800"><text style="March Hare">Have some wine.</text></subtitle>
+<subtitle start="00:00:15.600" stop="00:00:17.400"><text style="Alice">I don't see any wine.</text></subtitle>
+<subtitle start="00:00:17.800" stop="00:00:19.000"><text style="March Hare">There isn't any.</text></subtitle>
+<subtitle start="00:00:19.400" stop="00:00:21.800"><text style="Alice">Then it wasn't very civil of you to offer it.</text></subtitle>
+<subtitle start="00:00:22.200" stop="00:00:25.000"><text style="March Hare">It wasn't very civil of you to sit down<br/>without being invited.</text></subtitle>
+<subtitle start="00:00:25.600" stop="00:00:28.600"><text style="Alice">I didn't know it was your table.<br/>It's laid for a great many more than three.</text></subtitle>
+<subtitle start="00:00:34.200" stop="00:00:36.000"><text style="Hatter">Your hair wants cutting.</text></subtitle>
+<subtitle start="00:00:36.600" stop="00:00:39.600"><text style="Alice">You should learn not to make personal remarks.<br/>It's very rude.</text></subtitle>
+<subtitle start="00:00:42.400" stop="00:00:45.200"><text style="Hatter">Why is a raven like a writing-desk?</text></subtitle>
+<subtitle start="00:00:46.000" stop="00:00:48.800"><text style="Alice">I'm glad they've begun asking riddles.<br/>I believe I can guess that.</text></subtitle>
+<subtitle start="00:00:49.200" stop="00:00:52.000"><text style="March Hare">Do you mean that you think<br/>you can find out the answer to it?</text></subtitle>
+<subtitle start="00:00:52.300" stop="00:00:53.300"><text style="Alice">Exactly so.</text></subtitle>
+<subtitle start="00:00:53.700" stop="00:00:56.200"><text style="March Hare">Then you should say what you mean.</text></subtitle>
+<subtitle start="00:00:56.600" stop="00:01:00.400"><text style="Alice">I do. At least, at least I mean what I say.<br/>That's the same thing, you know.</text></subtitle>
+<subtitle start="00:01:00.800" stop="00:01:02.200"><text style="Hatter">Not the same thing a bit!</text></subtitle>
+<subtitle start="00:01:02.600" stop="00:01:07.000"><text style="Hatter">You might just as well say that &quot;I see what I eat&quot;<br/>is the same thing as &quot;I eat what I see&quot;!</text></subtitle>
+<subtitle start="00:01:10.000" stop="00:01:12.400"><text style="Dormouse">I breathe when I sleep...</text></subtitle>
+<subtitle start="00:01:18.000" stop="00:01:20.000"><text style="Hatter">What day of the month is it?</text></subtitle>
+<subtitle start="00:01:22.400" stop="00:01:23.800"><text style="Alice">The fourth.</text></subtitle>
+<subtitle start="00:01:24.400" stop="00:01:28.000"><text style="Hatter">Two days wrong!<br/>I told you butter wouldn't suit the works!</text></subtitle>
+<subtitle start="00:01:28.800" stop="00:01:31.000"><text style="March Hare">It was the best butter.</text></subtitle>
+</subtitles>
+</USFSubtitles>

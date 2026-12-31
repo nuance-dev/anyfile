@@ -1,0 +1,22 @@
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.6
+Creation-Date: 2026-05-18T07:10:00+00:00
+
+====== A week at the lighthouse ======
+The boat leaves at six and **does not wait**. Three crates of books, one of oranges, and //the good lamp//.
+
+===== Before we sail =====
+[*] Oil for the lamp
+[*] Charts
+[ ] A new wick
+	[ ] Two, if they have them
+
+===== How the light speaks =====
+* One long flash: ''all well''
+* Two short: __come and look__
+
+'''
+flash 0.5 s
+dark  4.5 s
+'''
+More in [[Signals|the list of signals]].

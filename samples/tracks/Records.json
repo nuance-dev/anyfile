@@ -1,0 +1,2356 @@
+{
+ "locations": [
+  {
+   "latitudeE7": 387110000,
+   "longitudeE7": -91290000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T07:40:00.000Z"
+  },
+  {
+   "latitudeE7": 387112563,
+   "longitudeE7": -91296928,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T07:42:05.000Z"
+  },
+  {
+   "latitudeE7": 387107289,
+   "longitudeE7": -91308194,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T07:44:10.000Z"
+  },
+  {
+   "latitudeE7": 387097493,
+   "longitudeE7": -91333004,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T07:46:15.000Z"
+  },
+  {
+   "latitudeE7": 387094688,
+   "longitudeE7": -91349438,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T07:48:20.000Z"
+  },
+  {
+   "latitudeE7": 387104668,
+   "longitudeE7": -91343343,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T07:50:25.000Z"
+  },
+  {
+   "latitudeE7": 387119424,
+   "longitudeE7": -91340526,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T07:52:30.000Z"
+  },
+  {
+   "latitudeE7": 387125051,
+   "longitudeE7": -91364369,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T07:54:35.000Z"
+  },
+  {
+   "latitudeE7": 387116817,
+   "longitudeE7": -91394238,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T07:56:40.000Z"
+  },
+  {
+   "latitudeE7": 387103900,
+   "longitudeE7": -91402448,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T07:58:45.000Z"
+  },
+  {
+   "latitudeE7": 387098466,
+   "longitudeE7": -91400385,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T08:00:50.000Z"
+  },
+  {
+   "latitudeE7": 387102191,
+   "longitudeE7": -91410986,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T08:02:55.000Z"
+  },
+  {
+   "latitudeE7": 387106000,
+   "longitudeE7": -91427000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T08:05:00.000Z"
+  },
+  {
+   "latitudeE7": 387106000,
+   "longitudeE7": -91427000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T08:35:00.000Z"
+  },
+  {
+   "latitudeE7": 387128315,
+   "longitudeE7": -91423283,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T08:36:25.000Z"
+  },
+  {
+   "latitudeE7": 387141250,
+   "longitudeE7": -91424694,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T08:37:51.000Z"
+  },
+  {
+   "latitudeE7": 387148479,
+   "longitudeE7": -91442649,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T08:39:17.000Z"
+  },
+  {
+   "latitudeE7": 387163901,
+   "longitudeE7": -91450839,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T08:40:42.000Z"
+  },
+  {
+   "latitudeE7": 387195538,
+   "longitudeE7": -91430369,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T08:42:08.000Z"
+  },
+  {
+   "latitudeE7": 387234612,
+   "longitudeE7": -91412519,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T08:43:34.000Z"
+  },
+  {
+   "latitudeE7": 387262996,
+   "longitudeE7": -91430523,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T08:45:00.000Z"
+  },
+  {
+   "latitudeE7": 387271685,
+   "longitudeE7": -91460320,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T08:46:25.000Z"
+  },
+  {
+   "latitudeE7": 387270229,
+   "longitudeE7": -91458949,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T08:47:51.000Z"
+  },
+  {
+   "latitudeE7": 387276763,
+   "longitudeE7": -91435216,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T08:49:17.000Z"
+  },
+  {
+   "latitudeE7": 387299569,
+   "longitudeE7": -91429690,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T08:50:42.000Z"
+  },
+  {
+   "latitudeE7": 387330178,
+   "longitudeE7": -91445545,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T08:52:08.000Z"
+  },
+  {
+   "latitudeE7": 387354745,
+   "longitudeE7": -91453526,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T08:53:34.000Z"
+  },
+  {
+   "latitudeE7": 387370000,
+   "longitudeE7": -91450000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T08:55:00.000Z"
+  },
+  {
+   "latitudeE7": 387370000,
+   "longitudeE7": -91450000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T15:55:00.000Z"
+  },
+  {
+   "latitudeE7": 387354729,
+   "longitudeE7": -91444866,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T15:57:30.000Z"
+  },
+  {
+   "latitudeE7": 387344541,
+   "longitudeE7": -91437901,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T16:00:00.000Z"
+  },
+  {
+   "latitudeE7": 387338579,
+   "longitudeE7": -91420748,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T16:02:30.000Z"
+  },
+  {
+   "latitudeE7": 387329171,
+   "longitudeE7": -91406941,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T16:05:00.000Z"
+  },
+  {
+   "latitudeE7": 387309902,
+   "longitudeE7": -91411063,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T16:07:30.000Z"
+  },
+  {
+   "latitudeE7": 387283598,
+   "longitudeE7": -91417872,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T16:10:00.000Z"
+  },
+  {
+   "latitudeE7": 387261318,
+   "longitudeE7": -91402013,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T16:12:30.000Z"
+  },
+  {
+   "latitudeE7": 387252414,
+   "longitudeE7": -91371917,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T16:15:00.000Z"
+  },
+  {
+   "latitudeE7": 387255059,
+   "longitudeE7": -91361293,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T16:17:30.000Z"
+  },
+  {
+   "latitudeE7": 387256877,
+   "longitudeE7": -91375758,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T16:20:00.000Z"
+  },
+  {
+   "latitudeE7": 387245665,
+   "longitudeE7": -91381749,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T16:22:30.000Z"
+  },
+  {
+   "latitudeE7": 387220292,
+   "longitudeE7": -91358698,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T16:25:00.000Z"
+  },
+  {
+   "latitudeE7": 387191491,
+   "longitudeE7": -91330538,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T16:27:30.000Z"
+  },
+  {
+   "latitudeE7": 387171914,
+   "longitudeE7": -91326493,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T16:30:00.000Z"
+  },
+  {
+   "latitudeE7": 387165067,
+   "longitudeE7": -91336890,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T16:32:30.000Z"
+  },
+  {
+   "latitudeE7": 387163422,
+   "longitudeE7": -91333424,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T16:35:00.000Z"
+  },
+  {
+   "latitudeE7": 387156743,
+   "longitudeE7": -91314297,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T16:37:30.000Z"
+  },
+  {
+   "latitudeE7": 387141805,
+   "longitudeE7": -91300102,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T16:40:00.000Z"
+  },
+  {
+   "latitudeE7": 387123985,
+   "longitudeE7": -91296300,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T16:42:30.000Z"
+  },
+  {
+   "latitudeE7": 387110000,
+   "longitudeE7": -91290000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-02T16:45:00.000Z"
+  },
+  {
+   "latitudeE7": 387110000,
+   "longitudeE7": -91290000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T07:40:00.000Z"
+  },
+  {
+   "latitudeE7": 387108161,
+   "longitudeE7": -91297943,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T07:42:05.000Z"
+  },
+  {
+   "latitudeE7": 387100853,
+   "longitudeE7": -91316816,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T07:44:10.000Z"
+  },
+  {
+   "latitudeE7": 387098205,
+   "longitudeE7": -91336755,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T07:46:15.000Z"
+  },
+  {
+   "latitudeE7": 387106918,
+   "longitudeE7": -91336962,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T07:48:20.000Z"
+  },
+  {
+   "latitudeE7": 387120655,
+   "longitudeE7": -91330775,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T07:50:25.000Z"
+  },
+  {
+   "latitudeE7": 387125877,
+   "longitudeE7": -91347971,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T07:52:30.000Z"
+  },
+  {
+   "latitudeE7": 387116813,
+   "longitudeE7": -91380785,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T07:54:35.000Z"
+  },
+  {
+   "latitudeE7": 387102046,
+   "longitudeE7": -91395664,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T07:56:40.000Z"
+  },
+  {
+   "latitudeE7": 387094937,
+   "longitudeE7": -91391054,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T07:58:45.000Z"
+  },
+  {
+   "latitudeE7": 387099115,
+   "longitudeE7": -91395251,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T08:00:50.000Z"
+  },
+  {
+   "latitudeE7": 387105889,
+   "longitudeE7": -91413735,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T08:02:55.000Z"
+  },
+  {
+   "latitudeE7": 387106000,
+   "longitudeE7": -91427000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T08:05:00.000Z"
+  },
+  {
+   "latitudeE7": 387106000,
+   "longitudeE7": -91427000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T08:35:00.000Z"
+  },
+  {
+   "latitudeE7": 387123059,
+   "longitudeE7": -91424494,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T08:36:25.000Z"
+  },
+  {
+   "latitudeE7": 387133494,
+   "longitudeE7": -91435086,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T08:37:51.000Z"
+  },
+  {
+   "latitudeE7": 387149352,
+   "longitudeE7": -91447242,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T08:39:17.000Z"
+  },
+  {
+   "latitudeE7": 387179236,
+   "longitudeE7": -91435195,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T08:40:42.000Z"
+  },
+  {
+   "latitudeE7": 387216248,
+   "longitudeE7": -91414087,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T08:42:08.000Z"
+  },
+  {
+   "latitudeE7": 387243350,
+   "longitudeE7": -91422601,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T08:43:34.000Z"
+  },
+  {
+   "latitudeE7": 387251152,
+   "longitudeE7": -91454127,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T08:45:00.000Z"
+  },
+  {
+   "latitudeE7": 387248591,
+   "longitudeE7": -91462550,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T08:46:25.000Z"
+  },
+  {
+   "latitudeE7": 387254368,
+   "longitudeE7": -91438785,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T08:47:51.000Z"
+  },
+  {
+   "latitudeE7": 387278171,
+   "longitudeE7": -91424066,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T08:49:17.000Z"
+  },
+  {
+   "latitudeE7": 387311941,
+   "longitudeE7": -91438887,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T08:50:42.000Z"
+  },
+  {
+   "latitudeE7": 387340100,
+   "longitudeE7": -91455157,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T08:52:08.000Z"
+  },
+  {
+   "latitudeE7": 387356656,
+   "longitudeE7": -91452881,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T08:53:34.000Z"
+  },
+  {
+   "latitudeE7": 387370000,
+   "longitudeE7": -91450000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T08:55:00.000Z"
+  },
+  {
+   "latitudeE7": 387370000,
+   "longitudeE7": -91450000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T15:55:00.000Z"
+  },
+  {
+   "latitudeE7": 387357584,
+   "longitudeE7": -91444604,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T15:57:30.000Z"
+  },
+  {
+   "latitudeE7": 387349473,
+   "longitudeE7": -91432075,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T16:00:00.000Z"
+  },
+  {
+   "latitudeE7": 387339302,
+   "longitudeE7": -91416930,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T16:02:30.000Z"
+  },
+  {
+   "latitudeE7": 387320954,
+   "longitudeE7": -91415380,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T16:05:00.000Z"
+  },
+  {
+   "latitudeE7": 387296486,
+   "longitudeE7": -91422441,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T16:07:30.000Z"
+  },
+  {
+   "latitudeE7": 387275825,
+   "longitudeE7": -91413221,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T16:10:00.000Z"
+  },
+  {
+   "latitudeE7": 387267580,
+   "longitudeE7": -91384936,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T16:12:30.000Z"
+  },
+  {
+   "latitudeE7": 387269861,
+   "longitudeE7": -91367632,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T16:15:00.000Z"
+  },
+  {
+   "latitudeE7": 387270644,
+   "longitudeE7": -91377843,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T16:17:30.000Z"
+  },
+  {
+   "latitudeE7": 387258149,
+   "longitudeE7": -91389228,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T16:20:00.000Z"
+  },
+  {
+   "latitudeE7": 387231641,
+   "longitudeE7": -91372318,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T16:22:30.000Z"
+  },
+  {
+   "latitudeE7": 387202295,
+   "longitudeE7": -91341028,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T16:25:00.000Z"
+  },
+  {
+   "latitudeE7": 387183180,
+   "longitudeE7": -91330191,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T16:27:30.000Z"
+  },
+  {
+   "latitudeE7": 387177842,
+   "longitudeE7": -91341355,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T16:30:00.000Z"
+  },
+  {
+   "latitudeE7": 387178103,
+   "longitudeE7": -91344115,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T16:32:30.000Z"
+  },
+  {
+   "latitudeE7": 387172588,
+   "longitudeE7": -91325840,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T16:35:00.000Z"
+  },
+  {
+   "latitudeE7": 387157174,
+   "longitudeE7": -91306524,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T16:37:30.000Z"
+  },
+  {
+   "latitudeE7": 387137351,
+   "longitudeE7": -91301259,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T16:40:00.000Z"
+  },
+  {
+   "latitudeE7": 387121034,
+   "longitudeE7": -91299292,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T16:42:30.000Z"
+  },
+  {
+   "latitudeE7": 387110000,
+   "longitudeE7": -91290000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-03T16:45:00.000Z"
+  },
+  {
+   "latitudeE7": 387110000,
+   "longitudeE7": -91290000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T07:40:00.000Z"
+  },
+  {
+   "latitudeE7": 387105143,
+   "longitudeE7": -91302152,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T07:42:05.000Z"
+  },
+  {
+   "latitudeE7": 387102215,
+   "longitudeE7": -91321777,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T07:44:10.000Z"
+  },
+  {
+   "latitudeE7": 387108842,
+   "longitudeE7": -91329009,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T07:46:15.000Z"
+  },
+  {
+   "latitudeE7": 387120757,
+   "longitudeE7": -91323295,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T07:48:20.000Z"
+  },
+  {
+   "latitudeE7": 387125313,
+   "longitudeE7": -91333200,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T07:50:25.000Z"
+  },
+  {
+   "latitudeE7": 387115894,
+   "longitudeE7": -91365097,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T07:52:30.000Z"
+  },
+  {
+   "latitudeE7": 387100166,
+   "longitudeE7": -91387209,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T07:54:35.000Z"
+  },
+  {
+   "latitudeE7": 387092137,
+   "longitudeE7": -91383915,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T07:56:40.000Z"
+  },
+  {
+   "latitudeE7": 387097065,
+   "longitudeE7": -91381219,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T07:58:45.000Z"
+  },
+  {
+   "latitudeE7": 387106706,
+   "longitudeE7": -91398314,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T08:00:50.000Z"
+  },
+  {
+   "latitudeE7": 387109995,
+   "longitudeE7": -91418183,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T08:02:55.000Z"
+  },
+  {
+   "latitudeE7": 387106000,
+   "longitudeE7": -91427000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T08:05:00.000Z"
+  },
+  {
+   "latitudeE7": 387106000,
+   "longitudeE7": -91427000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T08:35:00.000Z"
+  },
+  {
+   "latitudeE7": 387119456,
+   "longitudeE7": -91429520,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T08:36:25.000Z"
+  },
+  {
+   "latitudeE7": 387135135,
+   "longitudeE7": -91441064,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T08:37:51.000Z"
+  },
+  {
+   "latitudeE7": 387162378,
+   "longitudeE7": -91437756,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T08:39:17.000Z"
+  },
+  {
+   "latitudeE7": 387196588,
+   "longitudeE7": -91418059,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T08:40:42.000Z"
+  },
+  {
+   "latitudeE7": 387222283,
+   "longitudeE7": -91417229,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T08:42:08.000Z"
+  },
+  {
+   "latitudeE7": 387229832,
+   "longitudeE7": -91445789,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T08:43:34.000Z"
+  },
+  {
+   "latitudeE7": 387227216,
+   "longitudeE7": -91463364,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T08:45:00.000Z"
+  },
+  {
+   "latitudeE7": 387233097,
+   "longitudeE7": -91444179,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T08:46:25.000Z"
+  },
+  {
+   "latitudeE7": 387258133,
+   "longitudeE7": -91421380,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T08:47:51.000Z"
+  },
+  {
+   "latitudeE7": 387294658,
+   "longitudeE7": -91430718,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T08:49:17.000Z"
+  },
+  {
+   "latitudeE7": 387325681,
+   "longitudeE7": -91453770,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T08:50:42.000Z"
+  },
+  {
+   "latitudeE7": 387342838,
+   "longitudeE7": -91457006,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T08:52:08.000Z"
+  },
+  {
+   "latitudeE7": 387353498,
+   "longitudeE7": -91448077,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T08:53:34.000Z"
+  },
+  {
+   "latitudeE7": 387370000,
+   "longitudeE7": -91450000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T08:55:00.000Z"
+  },
+  {
+   "latitudeE7": 387370000,
+   "longitudeE7": -91450000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T15:55:00.000Z"
+  },
+  {
+   "latitudeE7": 387359902,
+   "longitudeE7": -91441947,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T15:57:30.000Z"
+  },
+  {
+   "latitudeE7": 387349373,
+   "longitudeE7": -91428018,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T16:00:00.000Z"
+  },
+  {
+   "latitudeE7": 387332393,
+   "longitudeE7": -91421451,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T16:02:30.000Z"
+  },
+  {
+   "latitudeE7": 387310021,
+   "longitudeE7": -91426228,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T16:05:00.000Z"
+  },
+  {
+   "latitudeE7": 387290898,
+   "longitudeE7": -91422381,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T16:07:30.000Z"
+  },
+  {
+   "latitudeE7": 387282923,
+   "longitudeE7": -91398254,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T16:10:00.000Z"
+  },
+  {
+   "latitudeE7": 387284342,
+   "longitudeE7": -91376192,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T16:12:30.000Z"
+  },
+  {
+   "latitudeE7": 387283759,
+   "longitudeE7": -91380234,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T16:15:00.000Z"
+  },
+  {
+   "latitudeE7": 387270007,
+   "longitudeE7": -91394537,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T16:17:30.000Z"
+  },
+  {
+   "latitudeE7": 387242735,
+   "longitudeE7": -91385020,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T16:20:00.000Z"
+  },
+  {
+   "latitudeE7": 387213351,
+   "longitudeE7": -91353400,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T16:22:30.000Z"
+  },
+  {
+   "latitudeE7": 387195059,
+   "longitudeE7": -91335285,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T16:25:00.000Z"
+  },
+  {
+   "latitudeE7": 387191253,
+   "longitudeE7": -91344378,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T16:27:30.000Z"
+  },
+  {
+   "latitudeE7": 387193109,
+   "longitudeE7": -91353132,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T16:30:00.000Z"
+  },
+  {
+   "latitudeE7": 387188287,
+   "longitudeE7": -91338363,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T16:32:30.000Z"
+  },
+  {
+   "latitudeE7": 387172019,
+   "longitudeE7": -91314725,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T16:35:00.000Z"
+  },
+  {
+   "latitudeE7": 387150090,
+   "longitudeE7": -91305624,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T16:37:30.000Z"
+  },
+  {
+   "latitudeE7": 387131655,
+   "longitudeE7": -91306775,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T16:40:00.000Z"
+  },
+  {
+   "latitudeE7": 387119890,
+   "longitudeE7": -91301096,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T16:42:30.000Z"
+  },
+  {
+   "latitudeE7": 387110000,
+   "longitudeE7": -91290000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-04T16:45:00.000Z"
+  },
+  {
+   "latitudeE7": 387110000,
+   "longitudeE7": -91290000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T07:40:00.000Z"
+  },
+  {
+   "latitudeE7": 387106285,
+   "longitudeE7": -91305685,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T07:42:05.000Z"
+  },
+  {
+   "latitudeE7": 387110121,
+   "longitudeE7": -91318515,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T07:44:10.000Z"
+  },
+  {
+   "latitudeE7": 387119624,
+   "longitudeE7": -91316888,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T07:46:15.000Z"
+  },
+  {
+   "latitudeE7": 387123479,
+   "longitudeE7": -91321002,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T07:48:20.000Z"
+  },
+  {
+   "latitudeE7": 387114360,
+   "longitudeE7": -91348390,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T07:50:25.000Z"
+  },
+  {
+   "latitudeE7": 387098653,
+   "longitudeE7": -91376157,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T07:52:30.000Z"
+  },
+  {
+   "latitudeE7": 387090415,
+   "longitudeE7": -91377735,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T07:54:35.000Z"
+  },
+  {
+   "latitudeE7": 387096199,
+   "longitudeE7": -91369792,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T07:56:40.000Z"
+  },
+  {
+   "latitudeE7": 387108327,
+   "longitudeE7": -91381985,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T07:58:45.000Z"
+  },
+  {
+   "latitudeE7": 387114261,
+   "longitudeE7": -91406758,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T08:00:50.000Z"
+  },
+  {
+   "latitudeE7": 387110735,
+   "longitudeE7": -91420241,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T08:02:55.000Z"
+  },
+  {
+   "latitudeE7": 387106000,
+   "longitudeE7": -91427000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T08:05:00.000Z"
+  },
+  {
+   "latitudeE7": 387106000,
+   "longitudeE7": -91427000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T08:35:00.000Z"
+  },
+  {
+   "latitudeE7": 387120819,
+   "longitudeE7": -91433740,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T08:36:25.000Z"
+  },
+  {
+   "latitudeE7": 387144663,
+   "longitudeE7": -91437133,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T08:37:51.000Z"
+  },
+  {
+   "latitudeE7": 387175582,
+   "longitudeE7": -91422912,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T08:39:17.000Z"
+  },
+  {
+   "latitudeE7": 387200002,
+   "longitudeE7": -91415184,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T08:40:42.000Z"
+  },
+  {
+   "latitudeE7": 387208093,
+   "longitudeE7": -91436907,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T08:42:08.000Z"
+  },
+  {
+   "latitudeE7": 387206486,
+   "longitudeE7": -91460766,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T08:43:34.000Z"
+  },
+  {
+   "latitudeE7": 387213194,
+   "longitudeE7": -91449741,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T08:45:00.000Z"
+  },
+  {
+   "latitudeE7": 387239448,
+   "longitudeE7": -91422098,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T08:46:25.000Z"
+  },
+  {
+   "latitudeE7": 387278062,
+   "longitudeE7": -91422736,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T08:47:51.000Z"
+  },
+  {
+   "latitudeE7": 387311065,
+   "longitudeE7": -91449056,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T08:49:17.000Z"
+  },
+  {
+   "latitudeE7": 387328156,
+   "longitudeE7": -91460655,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T08:50:42.000Z"
+  },
+  {
+   "latitudeE7": 387335874,
+   "longitudeE7": -91449393,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T08:52:08.000Z"
+  },
+  {
+   "latitudeE7": 387348175,
+   "longitudeE7": -91443530,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T08:53:34.000Z"
+  },
+  {
+   "latitudeE7": 387370000,
+   "longitudeE7": -91450000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T08:55:00.000Z"
+  },
+  {
+   "latitudeE7": 387370000,
+   "longitudeE7": -91450000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T15:55:00.000Z"
+  },
+  {
+   "latitudeE7": 387359552,
+   "longitudeE7": -91439339,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T15:57:30.000Z"
+  },
+  {
+   "latitudeE7": 387344333,
+   "longitudeE7": -91429461,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T16:00:00.000Z"
+  },
+  {
+   "latitudeE7": 387324202,
+   "longitudeE7": -91430154,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T16:02:30.000Z"
+  },
+  {
+   "latitudeE7": 387306424,
+   "longitudeE7": -91429511,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T16:05:00.000Z"
+  },
+  {
+   "latitudeE7": 387298275,
+   "longitudeE7": -91410938,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T16:07:30.000Z"
+  },
+  {
+   "latitudeE7": 387298367,
+   "longitudeE7": -91386731,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T16:10:00.000Z"
+  },
+  {
+   "latitudeE7": 387296192,
+   "longitudeE7": -91383821,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T16:12:30.000Z"
+  },
+  {
+   "latitudeE7": 387281329,
+   "longitudeE7": -91398138,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T16:15:00.000Z"
+  },
+  {
+   "latitudeE7": 387253734,
+   "longitudeE7": -91396027,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T16:17:30.000Z"
+  },
+  {
+   "latitudeE7": 387224806,
+   "longitudeE7": -91367002,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T16:20:00.000Z"
+  },
+  {
+   "latitudeE7": 387207609,
+   "longitudeE7": -91342389,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T16:22:30.000Z"
+  },
+  {
+   "latitudeE7": 387205237,
+   "longitudeE7": -91346748,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T16:25:00.000Z"
+  },
+  {
+   "latitudeE7": 387208287,
+   "longitudeE7": -91360056,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T16:27:30.000Z"
+  },
+  {
+   "latitudeE7": 387203679,
+   "longitudeE7": -91350997,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T16:30:00.000Z"
+  },
+  {
+   "latitudeE7": 387186255,
+   "longitudeE7": -91324922,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T16:32:30.000Z"
+  },
+  {
+   "latitudeE7": 387162239,
+   "longitudeE7": -91310299,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T16:35:00.000Z"
+  },
+  {
+   "latitudeE7": 387142004,
+   "longitudeE7": -91312425,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T16:37:30.000Z"
+  },
+  {
+   "latitudeE7": 387129954,
+   "longitudeE7": -91311578,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T16:40:00.000Z"
+  },
+  {
+   "latitudeE7": 387121606,
+   "longitudeE7": -91300053,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T16:42:30.000Z"
+  },
+  {
+   "latitudeE7": 387110000,
+   "longitudeE7": -91290000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-05T16:45:00.000Z"
+  },
+  {
+   "latitudeE7": 387110000,
+   "longitudeE7": -91290000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T07:40:00.000Z"
+  },
+  {
+   "latitudeE7": 387110536,
+   "longitudeE7": -91305294,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T07:42:05.000Z"
+  },
+  {
+   "latitudeE7": 387117303,
+   "longitudeE7": -91310029,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T07:44:10.000Z"
+  },
+  {
+   "latitudeE7": 387120638,
+   "longitudeE7": -91311536,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T07:46:15.000Z"
+  },
+  {
+   "latitudeE7": 387112583,
+   "longitudeE7": -91332192,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T07:48:20.000Z"
+  },
+  {
+   "latitudeE7": 387097866,
+   "longitudeE7": -91362378,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T07:50:25.000Z"
+  },
+  {
+   "latitudeE7": 387090006,
+   "longitudeE7": -91370983,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T07:52:30.000Z"
+  },
+  {
+   "latitudeE7": 387096525,
+   "longitudeE7": -91361073,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T07:54:35.000Z"
+  },
+  {
+   "latitudeE7": 387110498,
+   "longitudeE7": -91366280,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T07:56:40.000Z"
+  },
+  {
+   "latitudeE7": 387118369,
+   "longitudeE7": -91392649,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T07:58:45.000Z"
+  },
+  {
+   "latitudeE7": 387114834,
+   "longitudeE7": -91412819,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T08:00:50.000Z"
+  },
+  {
+   "latitudeE7": 387107428,
+   "longitudeE7": -91418017,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T08:02:55.000Z"
+  },
+  {
+   "latitudeE7": 387106000,
+   "longitudeE7": -91427000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T08:05:00.000Z"
+  },
+  {
+   "latitudeE7": 387106000,
+   "longitudeE7": -91427000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T08:35:00.000Z"
+  },
+  {
+   "latitudeE7": 387125895,
+   "longitudeE7": -91433273,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T08:36:25.000Z"
+  },
+  {
+   "latitudeE7": 387153320,
+   "longitudeE7": -91426906,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T08:37:51.000Z"
+  },
+  {
+   "latitudeE7": 387176824,
+   "longitudeE7": -91416358,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T08:39:17.000Z"
+  },
+  {
+   "latitudeE7": 387186340,
+   "longitudeE7": -91429215,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T08:40:42.000Z"
+  },
+  {
+   "latitudeE7": 387186726,
+   "longitudeE7": -91455029,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T08:42:08.000Z"
+  },
+  {
+   "latitudeE7": 387194777,
+   "longitudeE7": -91453761,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T08:43:34.000Z"
+  },
+  {
+   "latitudeE7": 387221979,
+   "longitudeE7": -91425783,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T08:45:00.000Z"
+  },
+  {
+   "latitudeE7": 387261805,
+   "longitudeE7": -91416607,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T08:46:25.000Z"
+  },
+  {
+   "latitudeE7": 387295833,
+   "longitudeE7": -91441606,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T08:47:51.000Z"
+  },
+  {
+   "latitudeE7": 387312308,
+   "longitudeE7": -91462220,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T08:49:17.000Z"
+  },
+  {
+   "latitudeE7": 387317091,
+   "longitudeE7": -91453213,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T08:50:42.000Z"
+  },
+  {
+   "latitudeE7": 387325611,
+   "longitudeE7": -91439317,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T08:52:08.000Z"
+  },
+  {
+   "latitudeE7": 387345580,
+   "longitudeE7": -91443422,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T08:53:34.000Z"
+  },
+  {
+   "latitudeE7": 387370000,
+   "longitudeE7": -91450000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T08:55:00.000Z"
+  },
+  {
+   "latitudeE7": 387370000,
+   "longitudeE7": -91450000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T15:55:00.000Z"
+  },
+  {
+   "latitudeE7": 387356856,
+   "longitudeE7": -91439177,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T15:57:30.000Z"
+  },
+  {
+   "latitudeE7": 387338987,
+   "longitudeE7": -91435077,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T16:00:00.000Z"
+  },
+  {
+   "latitudeE7": 387322262,
+   "longitudeE7": -91435038,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T16:02:30.000Z"
+  },
+  {
+   "latitudeE7": 387313470,
+   "longitudeE7": -91422211,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T16:05:00.000Z"
+  },
+  {
+   "latitudeE7": 387311835,
+   "longitudeE7": -91398633,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T16:07:30.000Z"
+  },
+  {
+   "latitudeE7": 387307957,
+   "longitudeE7": -91389246,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T16:10:00.000Z"
+  },
+  {
+   "latitudeE7": 387292236,
+   "longitudeE7": -91400809,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T16:12:30.000Z"
+  },
+  {
+   "latitudeE7": 387264806,
+   "longitudeE7": -91404882,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T16:15:00.000Z"
+  },
+  {
+   "latitudeE7": 387236786,
+   "longitudeE7": -91380943,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T16:17:30.000Z"
+  },
+  {
+   "latitudeE7": 387220847,
+   "longitudeE7": -91351741,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T16:20:00.000Z"
+  },
+  {
+   "latitudeE7": 387219696,
+   "longitudeE7": -91349409,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T16:22:30.000Z"
+  },
+  {
+   "latitudeE7": 387223472,
+   "longitudeE7": -91364879,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T16:25:00.000Z"
+  },
+  {
+   "latitudeE7": 387218621,
+   "longitudeE7": -91362812,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T16:27:30.000Z"
+  },
+  {
+   "latitudeE7": 387199834,
+   "longitudeE7": -91336913,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T16:30:00.000Z"
+  },
+  {
+   "latitudeE7": 387173875,
+   "longitudeE7": -91316150,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T16:32:30.000Z"
+  },
+  {
+   "latitudeE7": 387152239,
+   "longitudeE7": -91316631,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T16:35:00.000Z"
+  },
+  {
+   "latitudeE7": 387140350,
+   "longitudeE7": -91320674,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T16:37:30.000Z"
+  },
+  {
+   "latitudeE7": 387133812,
+   "longitudeE7": -91311253,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T16:40:00.000Z"
+  },
+  {
+   "latitudeE7": 387124603,
+   "longitudeE7": -91297123,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T16:42:30.000Z"
+  },
+  {
+   "latitudeE7": 387110000,
+   "longitudeE7": -91290000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-06T16:45:00.000Z"
+  },
+  {
+   "latitudeE7": 387060000,
+   "longitudeE7": -91440000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T09:00:00.000Z"
+  },
+  {
+   "latitudeE7": 387050000,
+   "longitudeE7": -91560000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T09:04:00.000Z"
+  },
+  {
+   "latitudeE7": 387030000,
+   "longitudeE7": -91750000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T09:08:00.000Z"
+  },
+  {
+   "latitudeE7": 386965000,
+   "longitudeE7": -92060000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T09:12:00.000Z"
+  },
+  {
+   "latitudeE7": 386995000,
+   "longitudeE7": -92300000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T09:16:00.000Z"
+  },
+  {
+   "latitudeE7": 387010000,
+   "longitudeE7": -92660000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T09:20:00.000Z"
+  },
+  {
+   "latitudeE7": 386880000,
+   "longitudeE7": -92970000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T09:24:00.000Z"
+  },
+  {
+   "latitudeE7": 386850000,
+   "longitudeE7": -93340000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T09:28:00.000Z"
+  },
+  {
+   "latitudeE7": 386930000,
+   "longitudeE7": -93680000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T09:32:00.000Z"
+  },
+  {
+   "latitudeE7": 387010000,
+   "longitudeE7": -93980000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T09:36:00.000Z"
+  },
+  {
+   "latitudeE7": 386970000,
+   "longitudeE7": -94210000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T09:40:00.000Z"
+  },
+  {
+   "latitudeE7": 386970000,
+   "longitudeE7": -94210000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T13:40:00.000Z"
+  },
+  {
+   "latitudeE7": 386968088,
+   "longitudeE7": -94085376,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T13:41:56.000Z"
+  },
+  {
+   "latitudeE7": 386957776,
+   "longitudeE7": -93977165,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T13:43:53.000Z"
+  },
+  {
+   "latitudeE7": 386954038,
+   "longitudeE7": -93871316,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T13:45:50.000Z"
+  },
+  {
+   "latitudeE7": 386968450,
+   "longitudeE7": -93734359,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T13:47:46.000Z"
+  },
+  {
+   "latitudeE7": 386993382,
+   "longitudeE7": -93584036,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T13:49:43.000Z"
+  },
+  {
+   "latitudeE7": 387006405,
+   "longitudeE7": -93473071,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T13:51:40.000Z"
+  },
+  {
+   "latitudeE7": 386992107,
+   "longitudeE7": -93397384,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T13:53:36.000Z"
+  },
+  {
+   "latitudeE7": 386959307,
+   "longitudeE7": -93290659,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T13:55:33.000Z"
+  },
+  {
+   "latitudeE7": 386935091,
+   "longitudeE7": -93129671,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T13:57:30.000Z"
+  },
+  {
+   "latitudeE7": 386940280,
+   "longitudeE7": -92976533,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T13:59:26.000Z"
+  },
+  {
+   "latitudeE7": 386970080,
+   "longitudeE7": -92881199,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T14:01:23.000Z"
+  },
+  {
+   "latitudeE7": 386998957,
+   "longitudeE7": -92803630,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T14:03:20.000Z"
+  },
+  {
+   "latitudeE7": 387004702,
+   "longitudeE7": -92682139,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T14:05:16.000Z"
+  },
+  {
+   "latitudeE7": 386987823,
+   "longitudeE7": -92528951,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T14:07:13.000Z"
+  },
+  {
+   "latitudeE7": 386967902,
+   "longitudeE7": -92398397,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T14:09:10.000Z"
+  },
+  {
+   "latitudeE7": 386962296,
+   "longitudeE7": -92296290,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T14:11:06.000Z"
+  },
+  {
+   "latitudeE7": 386969903,
+   "longitudeE7": -92185662,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T14:13:03.000Z"
+  },
+  {
+   "latitudeE7": 386976000,
+   "longitudeE7": -92060000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T14:15:00.000Z"
+  },
+  {
+   "latitudeE7": 386976000,
+   "longitudeE7": -92060000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T16:15:00.000Z"
+  },
+  {
+   "latitudeE7": 386982322,
+   "longitudeE7": -92014632,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T16:17:30.000Z"
+  },
+  {
+   "latitudeE7": 386984444,
+   "longitudeE7": -91977471,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T16:20:00.000Z"
+  },
+  {
+   "latitudeE7": 386989852,
+   "longitudeE7": -91941491,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T16:22:30.000Z"
+  },
+  {
+   "latitudeE7": 387004336,
+   "longitudeE7": -91889957,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T16:25:00.000Z"
+  },
+  {
+   "latitudeE7": 387024080,
+   "longitudeE7": -91831740,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T16:27:30.000Z"
+  },
+  {
+   "latitudeE7": 387037869,
+   "longitudeE7": -91793202,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T16:30:00.000Z"
+  },
+  {
+   "latitudeE7": 387037998,
+   "longitudeE7": -91772303,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T16:32:30.000Z"
+  },
+  {
+   "latitudeE7": 387028876,
+   "longitudeE7": -91735885,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T16:35:00.000Z"
+  },
+  {
+   "latitudeE7": 387024046,
+   "longitudeE7": -91672335,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T16:37:30.000Z"
+  },
+  {
+   "latitudeE7": 387033918,
+   "longitudeE7": -91612711,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T16:40:00.000Z"
+  },
+  {
+   "latitudeE7": 387056095,
+   "longitudeE7": -91581988,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T16:42:30.000Z"
+  },
+  {
+   "latitudeE7": 387077812,
+   "longitudeE7": -91560148,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T16:45:00.000Z"
+  },
+  {
+   "latitudeE7": 387087962,
+   "longitudeE7": -91516347,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T16:47:30.000Z"
+  },
+  {
+   "latitudeE7": 387086801,
+   "longitudeE7": -91456698,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T16:50:00.000Z"
+  },
+  {
+   "latitudeE7": 387084117,
+   "longitudeE7": -91408365,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T16:52:30.000Z"
+  },
+  {
+   "latitudeE7": 387088593,
+   "longitudeE7": -91374256,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T16:55:00.000Z"
+  },
+  {
+   "latitudeE7": 387099674,
+   "longitudeE7": -91335887,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T16:57:30.000Z"
+  },
+  {
+   "latitudeE7": 387110000,
+   "longitudeE7": -91290000,
+   "accuracy": 12,
+   "source": "GPS",
+   "deviceTag": 1,
+   "timestamp": "2026-03-07T17:00:00.000Z"
+  }
+ ]
+}

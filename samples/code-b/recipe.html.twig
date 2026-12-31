@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ recipe.name }}{% endblock %}
+
+{% block body %}
+    <h1>{{ recipe.name|title }}</h1>
+    <p>{{ 'recipe.serves'|trans({'%count%': recipe.serves}) }}</p>
+
+    <ul>
+        {% for item in recipe.ingredients|sort((a, b) => b.amount <=> a.amount) %}
+            <li{% if item.optional %} class="optional"{% endif %}>
+                {{ item.amount|number_format(1) }} {{ item.unit }} {{ item.name }}
+            </li>
+        {% endfor %}
+    </ul>
+
+    <ol>
+        {% for step in recipe.steps %}
+            <li id="step-{{ loop.index }}">{{ step|markdown_to_html }}</li>
+        {% endfor %}
+    </ol>
+
+    {% if is_granted('EDIT', recipe) %}
+        <a href="{{ path('recipe_edit', {id: recipe.id}) }}">Edit</a>
+    {% endif %}
+
+    {{ include('recipe/_comments.html.twig', {comments: recipe.comments}, with_context = false) }}
+{% endblock %}

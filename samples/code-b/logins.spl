@@ -1,0 +1,11 @@
+index=auth sourcetype=linux_secure "Failed password" earliest=-24h
+| rex "from (?<ip>\d+\.\d+\.\d+\.\d+) port"
+| iplocation ip
+| stats count as attempts, dc(user) as users, earliest(_time) as first, latest(_time) as last by ip, Country
+| where attempts > 20 AND users > 3
+| eval minutes=round((last - first) / 60, 1), pace=round(attempts / minutes, 1)
+| lookup known_scanners.csv ip OUTPUT owner
+| fillnull value="unknown" owner
+| sort - attempts
+| table ip, Country, owner, attempts, users, minutes, pace
+| head 25

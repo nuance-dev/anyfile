@@ -1,0 +1,12 @@
+/* ==UserStyle==
+@name         Night plates
+@namespace    plates.example
+@version      1.0.0
+@description  The print room with the lights off
+@license      CC0-1.0
+==/UserStyle== */
+@-moz-document domain("plates.example") {
+  body { background: #0b1416; color: #cfd8d3; }
+  figure img { filter: brightness(.85) contrast(1.05); }
+  figcaption b { color: #e9dfc8; }
+}

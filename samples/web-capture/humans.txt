@@ -1,0 +1,12 @@
+/* TEAM */
+  Scans: The print room
+  Words: The night shift
+  From: A town with a harbour
+
+/* THANKS */
+  Everyone who kept a copy dry since 1904
+
+/* SITE */
+  Last update: 2026/12/12
+  Standards: HTML5, CSS3
+  Components: none, on purpose

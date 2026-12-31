@@ -1,0 +1,24 @@
+@layout.app({ title: 'Sign in' })
+  <h1>{{ t('login.title') }}</h1>
+
+  @if(flashMessages.has('error'))
+    @!component('components/alert', { type: 'error', text: flashMessages.get('error') })
+  @end
+
+  <form action="{{ route('session.store') }}" method="POST">
+    {{ csrfField() }}
+
+    @each(field in ['email', 'password'])
+      <label for="{{ field }}">{{ t(`login.${field}`) }}</label>
+      <input id="{{ field }}" name="{{ field }}" type="{{ field }}" value="{{ old(field) ?? '' }}" />
+    @end
+
+    @let(hour = new Date().getHours())
+    <button>{{ hour < 12 ? 'Good morning' : 'Come in' }}</button>
+  </form>
+
+  {{-- Shown only while developing --}}
+  @unless(app.inProduction)
+    <pre>{{{ inspect(auth) }}}</pre>
+  @end
+@end

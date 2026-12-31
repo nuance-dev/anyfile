@@ -1,0 +1,536 @@
+{
+  "bundle": {
+    "linux": {
+      "appimage": {
+        "bundleMediaFramework": true
+      }
+    },
+    "fileAssociations": [
+      {
+        "ext": [],
+        "mimeType": "application/octet-stream",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "text/plain",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "image/png",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "image/jpeg",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "image/gif",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "image/webp",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "image/bmp",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "image/tiff",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "image/svg+xml",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "image/heif",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "image/avif",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "image/jxl",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "image/jp2",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "image/x-icon",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "image/x-tga",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "image/x-exr",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "image/x-dds",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "image/x-xcf",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "image/x-dcraw",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "image/vnd.adobe.photoshop",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "image/vnd.dxf",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "image/vnd.dwg",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "image/vnd.djvu",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/pdf",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/postscript",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/illustrator",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/epub+zip",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/zip",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/x-tar",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/gzip",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/x-7z-compressed",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/vnd.rar",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/x-iso9660-image",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/json",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/xml",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/x-sqlite3",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/vnd.sqlite3",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/dicom",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/geo+json",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/vnd.google-earth.kml+xml",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/msword",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/vnd.ms-excel",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/vnd.ms-powerpoint",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/vnd.oasis.opendocument.text",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/vnd.oasis.opendocument.spreadsheet",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/vnd.oasis.opendocument.presentation",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "application/rtf",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "text/csv",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "text/markdown",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "text/html",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "text/calendar",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "text/vcard",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "message/rfc822",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "model/gltf-binary",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "model/gltf+json",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "model/stl",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "model/obj",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "model/3mf",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "audio/mpeg",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "audio/flac",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "audio/ogg",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "audio/mp4",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "audio/x-wav",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "audio/midi",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "video/mp4",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "video/webm",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "video/quicktime",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "video/x-matroska",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "font/ttf",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "font/otf",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "font/woff",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [],
+        "mimeType": "font/woff2",
+        "name": "File",
+        "role": "Viewer",
+        "rank": "Alternate"
+      }
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+[
+ {
+  "file": "car-concept.glb",
+  "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/glTF-Binary/CarConcept.glb",
+  "license": "CC BY 4.0"
+ },
+ {
+  "file": "damaged-helmet.glb",
+  "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/DamagedHelmet/glTF-Binary/DamagedHelmet.glb",
+  "license": "CC BY-NC 4.0, tests only"
+ },
+ {
+  "file": "milk-truck.glb",
+  "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CesiumMilkTruck/glTF-Binary/CesiumMilkTruck.glb",
+  "license": "CC BY 4.0, Cesium logo"
+ },
+ {
+  "file": "cesium-man.glb",
+  "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CesiumMan/glTF-Binary/CesiumMan.glb",
+  "license": "CC BY 4.0, Cesium logo"
+ },
+ {
+  "file": "chess-ktx-draco.glb",
+  "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ABeautifulGame/glTF-Binary-KTX-ETC1S-Draco/ABeautifulGame.glb",
+  "license": "CC BY 4.0"
+ },
+ {
+  "file": "toy-car.glb",
+  "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ToyCar/glTF-Binary/ToyCar.glb",
+  "license": "CC0"
+ },
+ {
+  "file": "shoe.glb",
+  "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/MaterialsVariantsShoe/glTF-Binary/MaterialsVariantsShoe.glb",
+  "license": "CC BY 4.0"
+ },
+ {
+  "file": "duck-1.0.glb",
+  "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/main/1.0/Duck/glTF-Binary/Duck.glb",
+  "license": "SCEA Shared Source, tests only"
+ },
+ {
+  "file": "seed-san.vrm",
+  "url": "https://raw.githubusercontent.com/vrm-c/vrm-specification/master/samples/Seed-san/vrm/Seed-san.vrm",
+  "license": "VRM Public License 1.0"
+ },
+ {
+  "file": "dragon.b3dm",
+  "url": "https://raw.githubusercontent.com/CesiumGS/3d-tiles-samples/main/1.0/TilesetWithDiscreteLOD/dragon_high.b3dm",
+  "license": "Apache-2.0"
+ },
+ {
+  "file": "minecraft.usdz",
+  "url": "https://raw.githubusercontent.com/usd-wg/assets/main/full_assets/McUsd/McUsd.usdz",
+  "license": "CC BY-NC-SA, tests only"
+ },
+ {
+  "file": "bike.usdz",
+  "url": "https://raw.githubusercontent.com/usd-wg/assets/main/full_assets/CarbonFrameBike/CarbonFrameBike.usdz",
+  "license": "see usd-wg/assets, tests only"
+ },
+ {
+  "file": "elephant.usdc",
+  "url": "https://raw.githubusercontent.com/usd-wg/assets/main/full_assets/ElephantWithMonochord/SoC-ElephantWithMonochord.usdc",
+  "license": "see usd-wg/assets, tests only"
+ },
+ {
+  "file": "suzanne-pbr.usda",
+  "url": "https://raw.githubusercontent.com/lighttransport/tinyusdz/release/models/suzanne-pbr.usda",
+  "license": "Apache-2.0"
+ },
+ {
+  "file": "skin.usdc",
+  "url": "https://raw.githubusercontent.com/lighttransport/tinyusdz/release/models/skintest.usdc",
+  "license": "Apache-2.0"
+ },
+ {
+  "file": "person.abc",
+  "url": "https://raw.githubusercontent.com/unity3d-jp/AlembicForUnity/main/com.unity.formats.alembic/Tests/Runtime/Data/DummyAlembic.abc",
+  "license": "Unity Companion License, tests only"
+ },
+ {
+  "file": "colours.abc",
+  "url": "https://raw.githubusercontent.com/unity3d-jp/AlembicForUnity/main/com.unity.formats.alembic/Tests/Runtime/Data/cubes_coloured.abc",
+  "license": "Unity Companion License, tests only"
+ },
+ {
+  "file": "curve.abc",
+  "url": "https://raw.githubusercontent.com/unity3d-jp/AlembicForUnity/main/com.unity.formats.alembic/Tests/Runtime/Data/singleCurve.abc",
+  "license": "Unity Companion License, tests only"
+ },
+ {
+  "file": "slime.abc",
+  "url": "https://raw.githubusercontent.com/unity3d-jp/AlembicForUnity/main/com.unity.formats.alembic/Tests/Editor/Fixtures/SlimeMolding.abc.bytes",
+  "license": "Unity Companion License, tests only"
+ }
+]

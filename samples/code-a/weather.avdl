@@ -1,0 +1,24 @@
+/** Readings from the stations on the roof. */
+@namespace("org.example.weather")
+protocol Weather {
+  import idl "units.avdl";
+
+  enum Sky { CLEAR, CLOUDY, RAIN, SNOW }
+
+  fixed StationId(6);
+
+  record Reading {
+    StationId station;
+    timestamp_ms takenAt;
+    /** In degrees Celsius. */
+    float temperature;
+    union { null, float } wind = null;
+    Sky sky = "CLEAR";
+    array<string> @order("ignore") notes = [];
+  }
+
+  error UnknownStation { string message; }
+
+  Reading latest(StationId station) throws UnknownStation;
+  void report(Reading reading) oneway;
+}

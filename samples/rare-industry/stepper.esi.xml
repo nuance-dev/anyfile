@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EtherCATInfo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Version="1.6">
+  <Vendor><Id>#x0000FFFF</Id><Name>Example Motion</Name></Vendor>
+  <Descriptions>
+    <Groups><Group><Type>Drives</Type><Name>Drives</Name></Group></Groups>
+    <Devices>
+      <Device Physics="YY">
+        <Type ProductCode="#x00001234" RevisionNo="#x00020000">SD-42</Type>
+        <Name LcId="1033">SD-42 stepper drive, two axes</Name>
+        <Info><Electrical><EBusCurrent>120</EBusCurrent></Electrical></Info>
+        <GroupType>Drives</GroupType>
+        <RxPdo Fixed="1" Sm="2"><Index>#x1600</Index><Name>Axis 1 command</Name>
+          <Entry><Index>#x6040</Index><SubIndex>0</SubIndex><BitLen>16</BitLen><Name>Control word</Name><DataType>UINT</DataType></Entry>
+          <Entry><Index>#x607A</Index><SubIndex>0</SubIndex><BitLen>32</BitLen><Name>Target position</Name><DataType>DINT</DataType></Entry>
+        </RxPdo>
+        <TxPdo Fixed="1" Sm="3"><Index>#x1A00</Index><Name>Axis 1 state</Name>
+          <Entry><Index>#x6041</Index><SubIndex>0</SubIndex><BitLen>16</BitLen><Name>Status word</Name><DataType>UINT</DataType></Entry>
+          <Entry><Index>#x6064</Index><SubIndex>0</SubIndex><BitLen>32</BitLen><Name>Actual position</Name><DataType>DINT</DataType></Entry>
+        </TxPdo>
+      </Device>
+      <Device Physics="YY">
+        <Type ProductCode="#x00001240" RevisionNo="#x00010000">IO-16</Type>
+        <Name LcId="1033">IO-16 sixteen inputs</Name>
+        <GroupType>Inputs</GroupType>
+        <TxPdo><Index>#x1A00</Index><Name>Inputs</Name><Entry><Index>#x6000</Index><SubIndex>1</SubIndex><BitLen>16</BitLen><Name>Inputs 1 to 16</Name><DataType>UINT</DataType></Entry></TxPdo>
+      </Device>
+    </Devices>
+  </Descriptions>
+</EtherCATInfo>

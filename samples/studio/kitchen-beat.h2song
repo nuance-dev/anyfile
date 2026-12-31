@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<song>
+ <version>1.2.0</version>
+ <bpm>104</bpm>
+ <volume>0.5</volume>
+ <name>Kitchen beat</name>
+ <author>Test pattern</author>
+ <instrumentList>
+  <instrument><id>0</id><name>Kick</name><volume>0.8</volume></instrument>
+  <instrument><id>1</id><name>Snare</name><volume>0.8</volume></instrument>
+  <instrument><id>2</id><name>Closed Hat</name><volume>0.8</volume></instrument>
+  <instrument><id>3</id><name>Open Hat</name><volume>0.8</volume></instrument>
+  <instrument><id>4</id><name>Crash</name><volume>0.8</volume></instrument>
+  <instrument><id>5</id><name>Tom High</name><volume>0.8</volume></instrument>
+  <instrument><id>6</id><name>Tom Mid</name><volume>0.8</volume></instrument>
+  <instrument><id>7</id><name>Tom Low</name><volume>0.8</volume></instrument>
+  <instrument><id>8</id><name>Tom Floor</name><volume>0.8</volume></instrument>
+ </instrumentList>
+ <patternList>
+  <pattern><name>Hats</name><info/><category>not_categorized</category><size>192</size><noteList><note><position>0</position><leadlag>0</leadlag><velocity>0.8</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>2</instrument></note><note><position>24</position><leadlag>0</leadlag><velocity>0.5</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>2</instrument></note><note><position>48</position><leadlag>0</leadlag><velocity>0.8</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>2</instrument></note><note><position>72</position><leadlag>0</leadlag><velocity>0.5</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>2</instrument></note><note><position>96</position><leadlag>0</leadlag><velocity>0.8</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>2</instrument></note><note><position>120</position><leadlag>0</leadlag><velocity>0.5</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>2</instrument></note><note><position>144</position><leadlag>0</leadlag><velocity>0.8</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>2</instrument></note><note><position>168</position><leadlag>0</leadlag><velocity>0.5</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>2</instrument></note></noteList></pattern>
+  <pattern><name>Kick and snare</name><info/><category>not_categorized</category><size>192</size><noteList><note><position>0</position><leadlag>0</leadlag><velocity>1</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>0</instrument></note><note><position>48</position><leadlag>0</leadlag><velocity>0.9</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>1</instrument></note><note><position>84</position><leadlag>0</leadlag><velocity>0.7</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>0</instrument></note><note><position>120</position><leadlag>0</leadlag><velocity>0.9</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>0</instrument></note><note><position>144</position><leadlag>0</leadlag><velocity>0.95</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>1</instrument></note></noteList></pattern>
+  <pattern><name>Busy kick</name><info/><category>not_categorized</category><size>192</size><noteList><note><position>0</position><leadlag>0</leadlag><velocity>1</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>0</instrument></note><note><position>36</position><leadlag>0</leadlag><velocity>0.7</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>0</instrument></note><note><position>48</position><leadlag>0</leadlag><velocity>0.9</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>1</instrument></note><note><position>108</position><leadlag>0</leadlag><velocity>0.8</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>0</instrument></note><note><position>120</position><leadlag>0</leadlag><velocity>0.9</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>0</instrument></note><note><position>144</position><leadlag>0</leadlag><velocity>0.95</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>1</instrument></note><note><position>180</position><leadlag>0</leadlag><velocity>0.5</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>1</instrument></note></noteList></pattern>
+  <pattern><name>Crash</name><info/><category>not_categorized</category><size>192</size><noteList><note><position>0</position><leadlag>0</leadlag><velocity>0.9</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>4</instrument></note></noteList></pattern>
+  <pattern><name>Fill</name><info/><category>not_categorized</category><size>192</size><noteList><note><position>0</position><leadlag>0</leadlag><velocity>0.6</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>5</instrument></note><note><position>12</position><leadlag>0</leadlag><velocity>0.62</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>5</instrument></note><note><position>24</position><leadlag>0</leadlag><velocity>0.64</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>6</instrument></note><note><position>36</position><leadlag>0</leadlag><velocity>0.6599999999999999</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>6</instrument></note><note><position>48</position><leadlag>0</leadlag><velocity>0.6799999999999999</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>7</instrument></note><note><position>60</position><leadlag>0</leadlag><velocity>0.7</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>7</instrument></note><note><position>72</position><leadlag>0</leadlag><velocity>0.72</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>8</instrument></note><note><position>84</position><leadlag>0</leadlag><velocity>0.74</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>8</instrument></note><note><position>96</position><leadlag>0</leadlag><velocity>0.76</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>5</instrument></note><note><position>108</position><leadlag>0</leadlag><velocity>0.78</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>6</instrument></note><note><position>120</position><leadlag>0</leadlag><velocity>0.8</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>7</instrument></note><note><position>132</position><leadlag>0</leadlag><velocity>0.82</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>8</instrument></note><note><position>144</position><leadlag>0</leadlag><velocity>0.84</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>1</instrument></note><note><position>156</position><leadlag>0</leadlag><velocity>0.86</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>1</instrument></note><note><position>168</position><leadlag>0</leadlag><velocity>0.88</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>1</instrument></note><note><position>180</position><leadlag>0</leadlag><velocity>0.8999999999999999</velocity><pan>0</pan><pitch>0</pitch><key>C0</key><length>-1</length><instrument>1</instrument></note></noteList></pattern>
+ </patternList>
+ <patternSequence>
+  <group><patternID>Hats</patternID></group>
+  <group><patternID>Hats</patternID></group>
+  <group><patternID>Hats</patternID><patternID>Kick and snare</patternID></group>
+  <group><patternID>Hats</patternID><patternID>Kick and snare</patternID></group>
+  <group><patternID>Hats</patternID><patternID>Kick and snare</patternID></group>
+  <group><patternID>Hats</patternID><patternID>Kick and snare</patternID></group>
+  <group><patternID>Hats</patternID><patternID>Kick and snare</patternID></group>
+  <group><patternID>Hats</patternID><patternID>Kick and snare</patternID></group>
+  <group><patternID>Fill</patternID><patternID>Crash</patternID></group>
+  <group><patternID>Hats</patternID><patternID>Busy kick</patternID><patternID>Crash</patternID></group>
+  <group><patternID>Hats</patternID><patternID>Busy kick</patternID></group>
+  <group><patternID>Hats</patternID><patternID>Busy kick</patternID></group>
+  <group><patternID>Hats</patternID><patternID>Busy kick</patternID></group>
+  <group><patternID>Hats</patternID><patternID>Busy kick</patternID></group>
+  <group><patternID>Hats</patternID><patternID>Busy kick</patternID></group>
+  <group><patternID>Hats</patternID><patternID>Busy kick</patternID></group>
+  <group><patternID>Fill</patternID></group>
+  <group><patternID>Hats</patternID><patternID>Kick and snare</patternID><patternID>Crash</patternID></group>
+  <group><patternID>Hats</patternID><patternID>Kick and snare</patternID></group>
+  <group><patternID>Hats</patternID><patternID>Kick and snare</patternID></group>
+  <group><patternID>Hats</patternID><patternID>Kick and snare</patternID></group>
+  <group><patternID>Crash</patternID></group>
+ </patternSequence>
+</song>

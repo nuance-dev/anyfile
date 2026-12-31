@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<VTKFile type="vtkMultiBlockDataSet" version="1.0" byte_order="LittleEndian">
+  <vtkMultiBlockDataSet>
+    <DataSet index="0" name="Sun" file="_gears/_0.vtp"/>
+    <DataSet index="1" name="Planet 1" file="_gears/_1.vtp"/>
+    <DataSet index="2" name="Planet 2" file="_gears/_2.vtp"/>
+    <DataSet index="3" name="Planet 3" file="_gears/_3.vtp"/>
+    <DataSet index="4" name="Housing" file="_gears/_4.vtp"/>
+  </vtkMultiBlockDataSet>
+</VTKFile>

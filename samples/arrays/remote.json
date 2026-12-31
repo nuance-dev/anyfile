@@ -1,0 +1,67 @@
+[
+ {
+  "file": "ligo-full.hdf5",
+  "url": "https://raw.githubusercontent.com/losc-tutorial/LOSC_Event_tutorial/master/H-H1_LOSC_4_V2-1126259446-32.hdf5",
+  "license": "CC BY 4.0"
+ },
+ {
+  "file": "uproot-hepdata-example.root",
+  "url": "https://raw.githubusercontent.com/scikit-hep/scikit-hep-testdata/main/src/skhep_testdata/data/uproot-hepdata-example.root",
+  "license": "BSD-3-Clause"
+ },
+ {
+  "file": "uproot-HZZ-lz4.root",
+  "url": "https://raw.githubusercontent.com/scikit-hep/scikit-hep-testdata/main/src/skhep_testdata/data/uproot-HZZ-lz4.root",
+  "license": "BSD-3-Clause"
+ },
+ {
+  "file": "uproot-Zmumu.root",
+  "url": "https://raw.githubusercontent.com/scikit-hep/scikit-hep-testdata/main/src/skhep_testdata/data/uproot-Zmumu.root",
+  "license": "BSD-3-Clause"
+ },
+ {
+  "file": "uproot-sample-6.20.04-uncompressed.root",
+  "url": "https://raw.githubusercontent.com/scikit-hep/scikit-hep-testdata/main/src/skhep_testdata/data/uproot-sample-6.20.04-uncompressed.root",
+  "license": "BSD-3-Clause"
+ },
+ {
+  "file": "uproot-issue-350.root",
+  "url": "https://raw.githubusercontent.com/scikit-hep/scikit-hep-testdata/main/src/skhep_testdata/data/uproot-issue-350.root",
+  "license": "BSD-3-Clause"
+ },
+ {
+  "file": "polar-graphs-demo.pxp",
+  "url": "https://raw.githubusercontent.com/AFM-analysis/igor2/master/tests/data/polar-graphs-demo.pxp",
+  "license": "LGPL-3.0, tests only"
+ },
+ {
+  "file": "packed-byteorder.pxt",
+  "url": "https://raw.githubusercontent.com/AFM-analysis/igor2/master/tests/data/packed-byteorder.pxt",
+  "license": "LGPL-3.0, tests only"
+ },
+ {
+  "file": "mac-version5.ibw",
+  "url": "https://raw.githubusercontent.com/AFM-analysis/igor2/master/tests/data/mac-version5.ibw",
+  "license": "LGPL-3.0, tests only"
+ },
+ {
+  "file": "win-textWave.ibw",
+  "url": "https://raw.githubusercontent.com/AFM-analysis/igor2/master/tests/data/win-textWave.ibw",
+  "license": "LGPL-3.0, tests only"
+ },
+ {
+  "file": "psp_fld_l2_mag_rtn_1min_20200104_v02.cdf",
+  "url": "https://raw.githubusercontent.com/MAVENSDC/cdflib/main/tests/testfiles/psp_fld_l2_mag_rtn_1min_20200104_v02.cdf",
+  "license": "MIT"
+ },
+ {
+  "file": "de2_ion2s_rpa_19830213_v01.cdf",
+  "url": "https://raw.githubusercontent.com/MAVENSDC/cdflib/main/tests/testfiles/de2_ion2s_rpa_19830213_v01.cdf",
+  "license": "MIT"
+ },
+ {
+  "file": "surf-window.fig",
+  "url": "https://raw.githubusercontent.com/chebfun/chebfun/master/%40chebfun3/surf.fig",
+  "license": "BSD-3-Clause"
+ }
+]

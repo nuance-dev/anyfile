@@ -1,0 +1,11 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "What the page may ask of the app. No network, no shell, no file system: files come only from the app's own commands, which check every path.",
+  "windows": ["*"],
+  "permissions": [
+    "core:event:allow-listen", "core:event:allow-unlisten",
+    "core:window:allow-start-dragging", "core:window:allow-internal-toggle-maximize",
+    "allow-read", "allow-sibling", "allow-step", "allow-title", "allow-shape", "allow-pick", "allow-first", "allow-ready", "allow-lights", "allow-close", "allow-quit"
+  ]
+}

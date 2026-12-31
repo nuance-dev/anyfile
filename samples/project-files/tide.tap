@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: height
+    # Subtest: starts at high water
+    ok 1 - starts at high water
+      ---
+      duration_ms: 0.523287
+      type: 'test'
+      ...
+    # Subtest: is low half a cycle later
+    ok 2 - is low half a cycle later
+      ---
+      duration_ms: 0.452373
+      type: 'test'
+      ...
+    # Subtest: comes back after one day
+    not ok 3 - comes back after one day
+      ---
+      duration_ms: 0.739069
+      type: 'test'
+      location: '/home/tide/tide.test.mjs:5:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        '0.91' !== '1.00'
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: '1.00'
+      actual: '0.91'
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///home/tide/tide.test.mjs:5:49)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+        Test.postRun (node:internal/test_runner/test:1173:19)
+        Test.run (node:internal/test_runner/test:1101:12)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..3
+not ok 1 - height
+  ---
+  duration_ms: 2.430877
+  type: 'suite'
+  location: '/home/tide/tide.test.mjs:2:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: names
+    # Subtest: high water
+    ok 1 - high water
+      ---
+      duration_ms: 0.096868
+      type: 'test'
+      ...
+    # Subtest: ebb
+    ok 2 - ebb
+      ---
+      duration_ms: 0.099664
+      type: 'test'
+      ...
+    # Subtest: slack water
+    ok 3 - slack water # SKIP no word for it yet
+      ---
+      duration_ms: 0.099354
+      type: 'test'
+      ...
+    1..3
+ok 2 - names
+  ---
+  duration_ms: 0.409209
+  type: 'suite'
+  ...
+1..2
+# tests 6
+# suites 2
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 165.435513
+# start of coverage report
+# --------------------------------------------------------------
+# file          | line % | branch % | funcs % | uncovered lines
+# --------------------------------------------------------------
+# tide.mjs      |  71.43 |    62.50 |   66.67 | 3-4 13-14
+# tide.test.mjs | 100.00 |   100.00 |   87.50 | 
+# --------------------------------------------------------------
+# all files     |  80.95 |    81.25 |   81.82 | 
+# --------------------------------------------------------------
+# end of coverage report

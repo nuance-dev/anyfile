@@ -1,0 +1,54 @@
+import type { Open } from '../../core/types.ts';
+const pick: Open = async (id, input) => {
+  const b = input.bytes;
+  switch (id) {
+    case 'fits': return (await import('./fits.ts')).open(b);
+    case 'xisf': return (await import('./sky.ts')).xisf(b);
+    case 'ser-film': return (await import('./sky.ts')).ser(b);
+    case 'votable': return (await import('./sky.ts')).votable(b);
+    case 'tle': return (await import('./sky.ts')).tle(input);
+    case 'grib': case 'grib2': return (await import('./grib.ts')).grib(b);
+    case 'nexrad2': return (await import('./radar.ts')).level2(b);
+    case 'nexrad3': return (await import('./radar.ts')).level3(b);
+    case 'radolan': return (await import('./radar.ts')).radolan(b);
+    case 'mseed': case 'seed': return (await import('./quake.ts')).mseed(b);
+    case 'sac': return (await import('./quake.ts')).sac(b);
+    case 'gse': return (await import('./quake.ts')).gse(b);
+    case 'quakeml': return (await import('./quake.ts')).quakeml(b);
+    case 'stationxml': return (await import('./quake.ts')).stations(b);
+    case 'iaga2002': return (await import('./quake.ts')).iaga(b);
+    case 'epw': return (await import('./quake.ts')).epw(b);
+    case 'segy': return (await import('./section.ts')).segy(b);
+    case 'su': return (await import('./section.ts')).su(b);
+    case 'seg2': return (await import('./section.ts')).seg2(b);
+    case 'dzt': return (await import('./section.ts')).dzt(b);
+    case 'dt1': return (await import('./section.ts')).dt1(input);
+    case 'rd3': return (await import('./section.ts')).rd3(input);
+    case 'las-log': return (await import('./well.ts')).las(b);
+    case 'dlis': return (await import('./well.ts')).dlis(b);
+    case 'lis': return (await import('./well.ts')).lis(b);
+    case 'gef': return (await import('./well.ts')).gef(b);
+    case 'ags': return (await import('./well.ts')).ags(b);
+    case 'hgt': return (await import('./ground.ts')).hgt(input);
+    case 'arcgrid': case 'grass-ascii': return (await import('./ground.ts')).asc(input);
+    case 'dted': return (await import('./ground.ts')).dted(b);
+    case 'usgs-dem': return (await import('./ground.ts')).usgs(b);
+    case 'surfer': return (await import('./ground.ts')).surfer(b);
+    case 'bil': case 'gridfloat': return (await import('./ground.ts')).bil(input);
+    case 'terrain-bt': return (await import('./ground.ts')).bt(b);
+    case 'ntv2': return (await import('./ground.ts')).ntv2(b);
+    case 'zmap': return (await import('./ground.ts')).zmap(b);
+    case 'geotiff': return (await import('./ground.ts')).geotiff(input);
+    case 'metar': case 'taf': return (await import('./words.ts')).reports(b);
+    case 'hurdat': return (await import('./words.ts')).hurdat(b);
+    case 'atcf': return (await import('./words.ts')).atcf(b);
+    case 'cap-alert': return (await import('./words.ts')).alert(b);
+    case 'multibeam': return (await import('./sonar.ts')).all(b);
+    case 'xtf': return (await import('./sonar.ts')).xtf(b);
+    case 'bufr': return (await import('./bufr.ts')).bufr(b);
+  }
+  throw new Error('unknown type');
+};
+/** A damaged file trips the readers in many places. Whoever opened it needs only one sentence. */
+const open: Open = async (id, input) => { try { return await pick(id, input); } catch (e) { const m = (e as Error)?.message ?? ''; if (!m || e instanceof TypeError || e instanceof RangeError || /^past the end/.test(m)) throw new Error('This file is damaged or cut short'); throw e; } };
+export default open;

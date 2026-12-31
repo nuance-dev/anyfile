@@ -1,0 +1,55 @@
+6 1 Filelabel: Palmer penguins
+_SPECIES       1   1   30  24   1    1  10  112 Species
+_ISLAND        1   2   30  24   2    1  10  112 Island
+_BILL          1   3   30  24   3  101   5  112 Bill length (mm)
+_FLIPPER       1   4   30  24   4    0   3  112 Flipper length (mm)
+_MASS          1   5   30  24   5    0   4  112 Body mass (g)
+_YEAR          1   6   30  24   6    0   4  112 Study year
+Adelie    Torgersen  39.118137502007!
+Adelie    Torgersen  41.118232002007!
+Adelie    Torgersen  46.019442002007!
+Adelie    Biscoe     40.618335502007!
+Adelie    Dream      40.918439002007!
+Adelie    Dream      36.518231502007!
+Adelie    Dream      36.019034502007!
+Adelie    Biscoe     41.419137002008!
+Adelie    Biscoe     37.618536002008!
+Adelie    Torgersen  41.819844502008!
+Adelie    Torgersen  40.919137002008!
+Adelie    Torgersen  35.119342002008!
+Adelie    Dream      35.720235502008!
+Adelie    Dream      40.319643502008!
+Adelie    Biscoe     37.919329252009!
+Adelie    Biscoe     45.619146002009!
+Adelie    Torgersen  35.718933502009!
+Adelie    Torgersen  40.619940002009!
+Adelie    Dream      36.819335002009!
+Adelie    Dream      39.719342502009!
+Adelie    Dream      39.219042502009!
+Gentoo    Biscoe     50.023057002007!
+Gentoo    Biscoe     43.320944002007!
+Gentoo    Biscoe     49.321758502007!
+Gentoo    Biscoe     46.521344002007!
+Gentoo    Biscoe     47.322252502007!
+Gentoo    Biscoe     44.421952502008!
+Gentoo    Biscoe     50.522255502008!
+Gentoo    Biscoe     48.522053002008!
+Gentoo    Biscoe     43.220844502008!
+Gentoo    Biscoe     49.823057002008!
+Gentoo    Biscoe     46.521752002008!
+Gentoo    Biscoe     49.121246252009!
+Gentoo    Biscoe     51.321853002009!
+Gentoo    Biscoe     44.521448502009!
+Gentoo    Biscoe     55.922856002009!
+Gentoo    Biscoe     48.120955002009!
+Gentoo    Biscoe     48.822260002009!
+Chinstrap Dream      50.019639002007!
+Chinstrap Dream      46.019541502007!
+Chinstrap Dream      50.520140502007!
+Chinstrap Dream      43.218729002007!
+Chinstrap Dream      52.820545502008!
+Chinstrap Dream      47.619538502008!
+Chinstrap Dream      45.519635002008!
+Chinstrap Dream      48.119933252009!
+Chinstrap Dream      49.320340502009!
+Chinstrap Dream      43.520234002009!

@@ -1,0 +1,32 @@
+# A silicon waveguide on glass, and light running along it
+switchtolayout;
+deleteall;
+
+width  = 450e-9;
+height = 220e-9;
+length_x = 10e-6;
+
+addrect;
+set("name", "core");
+set("x", 0);        set("x span", length_x);
+set("y", 0);        set("y span", width);
+set("z", 0);        set("z span", height);
+set("material", "Si (Silicon) - Palik");
+
+addfdtd;
+set("dimension", "3D");
+set("x span", length_x * 0.8);
+set("y span", 2e-6);
+set("z span", 1.5e-6);
+
+addmode;
+set("injection axis", "x");
+set("x", -3e-6);
+set("wavelength start", 1.5e-6);
+set("wavelength stop", 1.6e-6);
+
+run;
+T = transmission("monitor");
+f = getdata("monitor", "f");
+plot(c / f * 1e6, T, "wavelength (um)", "transmission");
+?"Best: " + num2str(max(T));

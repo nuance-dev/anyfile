@@ -1,0 +1,15 @@
+;; A museum catalogue
+{:museum/name "Museum of Small Machines"
+ :museum/opened #inst "1987-05-14T10:00:00.000-00:00"
+ :museum/id #uuid "f81d4fae-7dec-11d0-a765-00a0c91e6bf6"
+ :rooms #{:clocks :engines :instruments}
+ :visitors 48210N
+ :ticket {:adult 12.50M, :child 0, :currency "EUR"}
+ :pieces
+ [{:id 1 :title "Pocket sundial" :year 1650 :room :clocks :working? true}
+  {:id 2 :title "Toy steam engine" :year 1892 :room :engines :working? true}
+  {:id 3 :title "Brass sextant" :year 1788 :room :instruments :working? false}
+  {:id 4 :title "Marine chronometer" :year 1815 :room :clocks :working? true}]
+ #_#_:draft "not shown"
+ :curator nil
+ :size #museum/area [320 "m2"]}

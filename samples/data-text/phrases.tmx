@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE tmx SYSTEM "tmx14.dtd">
+<tmx version="1.4">
+  <header creationtool="Example Memory" creationtoolversion="1.0" segtype="sentence" o-tmf="none" adminlang="en" srclang="en" datatype="plaintext"/>
+  <body>
+    <tu><tuv xml:lang="en"><seg>Where is the station?</seg></tuv><tuv xml:lang="fr"><seg>Où est la gare ?</seg></tuv><tuv xml:lang="de"><seg>Wo ist der Bahnhof?</seg></tuv><tuv xml:lang="ja"><seg>駅はどこですか。</seg></tuv></tu>
+    <tu><tuv xml:lang="en"><seg>Two tickets, please.</seg></tuv><tuv xml:lang="fr"><seg>Deux billets, s'il vous plaît.</seg></tuv><tuv xml:lang="de"><seg>Zwei Fahrkarten, bitte.</seg></tuv><tuv xml:lang="ja"><seg>切符を二枚ください。</seg></tuv></tu>
+    <tu><note>Heard on platforms</note><tuv xml:lang="en"><seg>The train is <bpt i="1">&lt;b&gt;</bpt>late<ept i="1">&lt;/b&gt;</ept>.</seg></tuv><tuv xml:lang="fr"><seg>Le train est <bpt i="1">&lt;b&gt;</bpt>en retard<ept i="1">&lt;/b&gt;</ept>.</seg></tuv><tuv xml:lang="de"><seg>Der Zug hat <bpt i="1">&lt;b&gt;</bpt>Verspätung<ept i="1">&lt;/b&gt;</ept>.</seg></tuv></tu>
+    <tu><tuv xml:lang="en"><seg>Thank you very much.</seg></tuv><tuv xml:lang="fr"><seg>Merci beaucoup.</seg></tuv><tuv xml:lang="de"><seg>Vielen Dank.</seg></tuv><tuv xml:lang="ja"><seg>どうもありがとうございます。</seg></tuv></tu>
+  </body>
+</tmx>

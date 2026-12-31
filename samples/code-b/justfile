@@ -1,0 +1,34 @@
+set dotenv-load
+set shell := ["bash", "-uc"]
+
+version := `git describe --tags --always`
+export RUST_BACKTRACE := "1"
+
+# Show this list
+default:
+    @just --list
+
+# Run the program while the code changes
+watch *args:
+    cargo watch -x 'run -- {{args}}'
+
+# Check everything a reviewer would
+check: lint test
+    @echo "{{ style("command") }}All good{{ NORMAL }}"
+
+lint:
+    cargo fmt --check
+    cargo clippy --all-targets -- -D warnings
+
+test filter="":
+    cargo test {{filter}}
+
+# Build for one system and pack the result
+[confirm("Really release {{version}}?")]
+release target=(arch() + "-unknown-linux-musl"): check
+    cargo build --release --target {{target}}
+    tar czf tides-{{version}}-{{target}}.tar.gz -C target/{{target}}/release tides
+
+[linux]
+install:
+    install -Dm755 target/release/tides ~/.local/bin/tides

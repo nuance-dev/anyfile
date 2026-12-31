@@ -1,0 +1,25 @@
+service: tides
+frameworkVersion: "4"
+provider:
+  name: aws
+  runtime: nodejs22.x
+  region: eu-west-1
+functions:
+  harbours:
+    handler: src/harbours.list
+    events:
+      - httpApi: GET /harbours
+  day:
+    handler: src/tides.day
+    timeout: 10
+    events:
+      - httpApi:
+          method: GET
+          path: /harbours/{id}/tides/{day}
+  tables:
+    handler: src/tables.make
+    timeout: 300
+    events:
+      - schedule: rate(1 day)
+      - sqs:
+          arn: arn:aws:sqs:eu-west-1:000000000000:make-tables

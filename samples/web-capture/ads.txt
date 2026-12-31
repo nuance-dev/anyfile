@@ -1,0 +1,6 @@
+# Authorised sellers for plates.example
+admarket.example, 10442, DIRECT, f08c47fec0942fa0
+bigexchange.example, pub-20881, RESELLER, 5d62403b186f2ace
+smallshop.example, 77, DIRECT
+prints.example, plates-01, RESELLER # winter only
+contact=ads@plates.example

@@ -1,0 +1,21 @@
+%META:TOPICINFO{author="GardenGroup" date="1709251200" format="1.1" version="4"}%
+---+!! The roof garden
+%TOC%
+
+---++ What grows up here
+   * *Rosemary*, because nothing stops it
+   * _Tomatoes_, in the corner without wind
+      * the small ones only
+   * =mint=, in a pot, *never* outside the pot
+
+---++ Watering
+| *Day* | *Who* | *Litres* |
+| Monday | Third floor | 40 |
+| Thursday | Second floor | 40 |
+| Sunday | Rain, with luck | 0 |
+
+<verbatim>
+if (rain > 5) { skip(); }
+</verbatim>
+
+Questions go to the [[https://example.org/board][board downstairs]].

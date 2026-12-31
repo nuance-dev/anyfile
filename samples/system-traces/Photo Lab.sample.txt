@@ -1,0 +1,32 @@
+Analysis of sampling Photo Lab (pid 512) every 1 millisecond
+Process:         Photo Lab [512]
+Path:            /Applications/Photo Lab.app/Contents/MacOS/Photo Lab
+Identifier:      com.example.photolab
+Version:         4.2 (118)
+Date/Time:       2026-02-11 17:02:10.500 +0000
+OS Version:      macOS 15.3 (24D60)
+----
+
+Call graph:
+    842 Thread_8812   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 842 start  (in dyld) + 2840  [0x18a1b2c3d]
+    +   842 main  (in Photo Lab) + 24  [0x100404018]
+    +     842 NSApplicationMain  (in AppKit) + 880  [0x18e0a1b2c]
+    +       530 -[NSView display]  (in AppKit) + 320  [0x18e0b1b2c]
+    +       ! 402 EditorView.draw(_:)  (in Photo Lab) + 96  [0x100412018]
+    +       ! : 260 Histogram.draw(in:)  (in Photo Lab) + 212  [0x100413018]
+    +       ! : | 188 Histogram.bin(at:)  (in Photo Lab) + 40  [0x100413118]
+    +       ! : | 72 CGContextFillRects  (in CoreGraphics) + 144  [0x18c0b1b2c]
+    +       ! : 142 CGContextDrawImage  (in CoreGraphics) + 472  [0x18c0b2b2c]
+    +       ! 128 -[NSTextField drawRect:]  (in AppKit) + 88  [0x18e0b9b2c]
+    +       312 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x18a0b1b2c]
+    842 Thread_8820: Thumbnail maker
+      600 ThumbnailQueue.run()  (in Photo Lab) + 120  [0x100422018]
+      + 420 resize(_:to:)  (in Photo Lab) + 300  [0x100422118]
+      + 180 CGImageDestinationFinalize  (in ImageIO) + 200  [0x18f0b1b2c]
+      242 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x18a0b2b2c]
+
+Total number in stack (recursive counted multiple, when >=5):
+
+Sort by top of stack, same collapsed (when >= 5):
+        __psynch_cvwait  (in libsystem_kernel.dylib)        242

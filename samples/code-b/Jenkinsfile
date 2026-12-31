@@ -1,0 +1,47 @@
+pipeline {
+    agent none
+
+    options {
+        timeout(time: 30, unit: 'MINUTES')
+        buildDiscarder(logRotator(numToKeepStr: '20'))
+    }
+
+    parameters {
+        choice(name: 'TARGET', choices: ['staging', 'production'], description: 'Where to deploy')
+    }
+
+    stages {
+        stage('Build') {
+            agent { docker { image 'node:22-slim' } }
+            steps {
+                sh 'npm ci && npm run build'
+                stash name: 'site', includes: 'dist/**'
+            }
+        }
+        stage('Check') {
+            parallel {
+                stage('Tests') {
+                    agent any
+                    steps { sh 'npm test' }
+                    post { always { junit 'reports/*.xml' } }
+                }
+                stage('Links') {
+                    agent any
+                    steps { sh 'npx linkinator dist --recurse' }
+                }
+            }
+        }
+        stage('Deploy') {
+            when { branch 'main' }
+            agent any
+            steps {
+                unstash 'site'
+                withCredentials([string(credentialsId: 'deploy-token', variable: 'TOKEN')]) {
+                    sh "./deploy.sh ${params.TARGET}"
+                }
+            }
+        }
+    }
+
+    post { failure { echo "Build ${env.BUILD_NUMBER} failed" } }
+}
