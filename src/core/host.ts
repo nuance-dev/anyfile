@@ -5,7 +5,7 @@ export interface PillSpec {
   text?: string;
   /** One value to drag: time, page, slice. */
   scrub?: { value: number; max: number; step?: number; on(v: number): void };
-  play?: { on: boolean; toggle(): void };
+  play?: { on: boolean; toggle(): void; /** Nothing moves until this is pressed: the pill stays. */ wait?: boolean };
   tabs?: { names: string[]; active: number; on(i: number): void };
 }
 export interface Ctx {

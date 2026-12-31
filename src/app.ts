@@ -19,7 +19,7 @@ if (/[?&]open=/.test(location.search)) { empty.hidden = true; setTimeout(() => {
 setTimeout(async () => { if (now || task) return; spare ??= born(); (await import('./wall.ts')).default(empty); }, 350);
 
 /* The pill and the name. Both appear when the pointer moves and leave by themselves. */
-const shown = (e: HTMLElement) => { let t = 0; const on = (ms = 1600) => { if (!e.childElementCount) return; e.classList.add('on'); clearTimeout(t); t = window.setTimeout(() => { if (e.matches(':hover') && !touch.matches || e.querySelector(':focus-visible') || e === pill && !find.hidden) on(); else e.classList.remove('on'); }, ms); }; e.addEventListener('focusin', () => on()); return { on, off: () => { clearTimeout(t); e.classList.remove('on'); } }; };
+const shown = (e: HTMLElement) => { let t = 0; const on = (ms = 1600) => { if (!e.childElementCount) return; e.classList.add('on'); clearTimeout(t); t = window.setTimeout(() => { if (e.matches(':hover') && !touch.matches || e.querySelector(':focus-visible') || e === pill && (!find.hidden || 'stay' in pill.dataset)) on(); else e.classList.remove('on'); }, ms); }; e.addEventListener('focusin', () => on()); return { on, off: () => { clearTimeout(t); e.classList.remove('on'); } }; };
 const bar = shown(pill), title = shown(top), wake = bar.on;
 for (const e of [pill, top]) { e.addEventListener('mousedown', x => { if (!(x.target as Element).matches('input')) x.preventDefault(); }); e.addEventListener('pointerup', x => { if ((x.target as Element).matches('input')) (x.target as HTMLElement).blur(); }); } // a press must not take the keyboard from the file
 addEventListener('pointermove', e => { if (!e.movementX && !e.movementY && e.pointerType !== 'touch') return; wake(); if (e.pointerType !== 'touch' && e.clientY < 52 && !e.buttons) title.on(); });
@@ -40,7 +40,7 @@ const tell = (s: string) => void import('./reach.ts').then(r => r.tell(s));
 let shapeOf = '';
 /** Other ways to see the same file sit at the end of the pill: press one to see it, press it again to go back. */
 function setPill(p: PillSpec | null) {
-  const also = now?.reply.also ?? []; if (!p && also.length) p = {}; if (!p) { shapeOf = ''; pill.replaceChildren(); return; }
+  const also = now?.reply.also ?? []; if (!p && also.length) p = {}; pill.toggleAttribute('data-stay', !!p?.play?.wait); if (!p) { shapeOf = ''; pill.replaceChildren(); return; }
   const k = [p.play && 'p', p.scrub && 's' + p.scrub.max, p.tabs && 't' + p.tabs.names.join('\n'), p.text !== undefined && 'x', also.map(a => a.name).join('\n')].join('|');
   if (k !== shapeOf) {
     shapeOf = k; pill.replaceChildren();
