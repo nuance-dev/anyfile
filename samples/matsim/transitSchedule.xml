@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE transitSchedule SYSTEM "https://www.matsim.org/files/dtd/transitSchedule_v2.dtd">
+<transitSchedule>
+  <transitStops>
+    <stopFacility id="A" x="0" y="0" linkRefId="11" name="Depot"/>
+    <stopFacility id="B" x="800" y="0" linkRefId="12" name="Arts &amp; Crafts"/>
+    <stopFacility id="C" x="1600" y="400" linkRefId="13" name="Glassworks"/>
+    <stopFacility id="D" x="2400" y="400" linkRefId="14" name="Observatory"/>
+  </transitStops>
+  <transitLine id="N4" name="Night shuttle">
+    <transitRoute id="Local">
+      <transportMode>bus</transportMode>
+      <routeProfile>
+        <stop refId="A" departureOffset="00:00:00" allowAlighting="false"/>
+        <stop refId="B" arrivalOffset="00:04:30" departureOffset="00:05:00" awaitDeparture="true"/>
+        <stop refId="C" arrivalOffset="00:09:00" departureOffset="00:09:30" onDemand="true"/>
+        <stop refId="D" arrivalOffset="00:14:00" allowBoarding="false"/>
+      </routeProfile>
+      <route>
+        <link refId="11"/>
+        <link refId="12"/>
+        <link refId="13"/>
+        <link refId="14"/>
+      </route>
+      <departures>
+        <departure id="N403" departureTime="24:10:00" vehicleRefId="bus3"/>
+        <departure id="N401" departureTime="23:30:00" vehicleRefId="bus1"/>
+        <departure id="N402" departureTime="23:50:00" vehicleRefId="bus2"/>
+      </departures>
+    </transitRoute>
+    <transitRoute id="Express">
+      <transportMode>bus</transportMode>
+      <routeProfile>
+        <stop refId="A" departureOffset="00:00:00"/>
+        <stop refId="D" arrivalOffset="00:09:00"/>
+      </routeProfile>
+      <route>
+        <link refId="11"/>
+        <link refId="12"/>
+        <link refId="13"/>
+        <link refId="14"/>
+      </route>
+      <departures>
+        <departure id="X401" departureTime="23:40:00" vehicleRefId="bus4"/>
+        <departure id="X402" departureTime="24:00:00" vehicleRefId="bus5"/>
+      </departures>
+    </transitRoute>
+  </transitLine>
+</transitSchedule>
