@@ -29,8 +29,9 @@ function old(b: Bytes): [string, string] {
   return best;
 }
 
-export interface Source { text: string; encoding?: string; /** Bytes left unread because the file is enormous. */ rest?: Bytes; packed?: boolean }
-export async function source(b: Bytes, say?: string): Promise<Source> {
+export interface Source { text: string; encoding?: string; /** Bytes left unread because the file is enormous. */ rest?: Bytes; packed?: boolean; /** The file itself, when the text is all of it. */ raw?: Bytes }
+export async function source(b: Bytes, say?: string): Promise<Source> { const s = await decoded(b, say); if (!s.packed && !s.rest) s.raw = b; return s; }
+async function decoded(b: Bytes, say?: string): Promise<Source> {
   let packed = false; if (b[0] === 0x1f && b[1] === 0x8b) { b = await inflate(b, 'gzip', BYTES).catch(() => { throw new Error('The compressed part of this file is damaged'); }); packed = true; }
   { const n = Math.min(b.length, 65536), wide = b[0] >= 0xfe && b[1] >= 0xfe; let odd = 0; for (let i = 0; i < n; i++) { const c = b[i]; if (c && c < 28 && c !== 1 && (c < 9 || c > 13) && c !== 26 && c !== 23 && c !== 4) odd++; } if (!wide && odd > 4 && odd > n / 60) throw new Error('This is not a text table'); }
   let rest: Bytes | undefined; if (b.length > BYTES) { let e = BYTES; while (e > BYTES - 1e6 && b[e - 1] !== 10) e--; rest = b.subarray(e); b = b.subarray(0, e); }

@@ -1,5 +1,5 @@
 import { el, type Mount } from '../core/host.ts';
-import type { Cell } from '../core/types.ts';
+import type { Cell, Change } from '../core/types.ts';
 import { blank, columns, decimals, line, looksHeaded, show, tsv, Type, type Col } from './table-cells.ts';
 
 const ROW = 28, HEAD = 34, SIDE = 8, IN = 12, FOOT = 64;
@@ -38,7 +38,7 @@ const mount: Mount<'table'> = (host, view, ctx) => {
   const fromBar = (b: number) => { if (!far()) return b / z; const H = high() * z - vh * z, B = TALL - vh * z; return (b <= EDGE ? b : b >= B - EDGE ? H - (B - b) : EDGE + (b - EDGE) * (H - 2 * EDGE) / (B - 2 * EDGE)) / z; };
   const go = (top: number, left = s.left) => { s.top = Math.max(0, Math.min(maxTop(), top)); s.left = Math.max(0, Math.min(maxLeft(), left)); sc.scrollTop = toBar(s.top); sc.scrollLeft = s.left * z; last = sc.scrollTop; paint(); };
   sc.addEventListener('scroll', () => {
-    const b = sc.scrollTop, d = b - last; last = b; s.left = Math.max(0, Math.min(maxLeft(), sc.scrollLeft / z)); if (d) shut();
+    shutBox(true); const b = sc.scrollTop, d = b - last; last = b; s.left = Math.max(0, Math.min(maxLeft(), sc.scrollLeft / z)); if (d) shut();
     if (!far()) { if (d) s.top = Math.max(0, Math.min(maxTop(), b / z)); } else if (d) {
       s.top = Math.max(0, Math.min(maxTop(), Math.abs(d) > vh * z * 3 || b <= 0 || b >= TALL - vh * z - 1 ? fromBar(b) : s.top + d / z)); clearTimeout(settle); settle = window.setTimeout(() => { sc.scrollTop = toBar(s.top); last = sc.scrollTop; }, 180);
     }
@@ -132,9 +132,43 @@ const mount: Mount<'table'> = (host, view, ctx) => {
   const lift = () => { drag = null; cancelAnimationFrame(pull); }; sc.addEventListener('pointerup', lift); sc.addEventListener('pointercancel', lift);
   sc.addEventListener('pointerleave', () => { hoverAt = null; if (hover >= 0) { hover = -1; paint(); } });
   sc.addEventListener('click', e => { if (touch) press(e); });
-  sc.addEventListener('dblclick', e => { const c = edge(where(e)); if (c >= 0) { s.col[c].w = Math.min(1200, s.col[c].need); s.col[c].set = true; layout(); paint(); } else if (where(e)[1] / z >= headH()) expand(); });
+  sc.addEventListener('dblclick', e => { if (ed && !hit(where(e)).off && edge(where(e)) < 0) { const h = hit(where(e)); if (h.head) { s.sel = { r: -1, c: h.c, r2: -1, c2: h.c }; } void begin(); return; } const c = edge(where(e)); if (c >= 0) { s.col[c].w = Math.min(1200, s.col[c].need); s.col[c].set = true; layout(); paint(); } else if (where(e)[1] / z >= headH()) expand(); });
   sc.addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); scale(z * Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * .01), where(e)); }, { passive: false });
   function scale(to: number, [x, y] = [0, headH() * z] as [number, number]) { const n = Math.max(.4, Math.min(4, Math.abs(to - 1) < .02 ? 1 : to)); if (n === z) return; const X = s.left + x / z, Yy = s.top + y / z; shut(); z = n; vw = sc.clientWidth / z; vh = sc.clientHeight / z; layout(); go(Yy - y / z, X - x / z); }
+
+  /* Changing. A press twice on a cell, or just typing, opens it; the file itself changes only when it is saved. */
+  const ed = ctx.edit; let box_: HTMLTextAreaElement | null = null, open = false, steps = 0, savedAt = 0, chain: Promise<unknown> = Promise.resolve();
+  const step = (n: number) => { steps = n; ctx.draft(steps === savedAt ? null : () => { shutBox(true); return chain.then(() => ed!.save()); }); };
+  /** One after another: a change waits for the one before it. */
+  const queue = <T>(f: () => Promise<T>) => { const p = chain.then(f); chain = p.catch(() => {}); return p; };
+  function land_(l: Change[] | null, look = true) {
+    if (!l || dead) return; let wide = false; for (const { s: i, r, c, v } of l) { const t = sheets[i] ?? view.sheets[i], rows = t.rows; while (rows.length <= r) rows.push([]); const row = rows[r].length ? rows[r] : rows[r] = []; while (row.length < c) row.push(null); row[c] = v; const q = sheets[i]; if (!q) continue; q.n = Math.max(q.n, rows.length - q.from); if (c >= q.cols) { widen(q, c + 1); wide = true; } if (!q.col[c].set && !blank(v)) { const w = body.width(line(show(v))) + IN * 2; if (w > q.col[c].need) q.col[c].need = w; if (typeof v === 'number' && w > q.col[c].w) { q.col[c].w = w; wide = true; } } }
+    if (wide || look) layout(); const late = l.filter(x => x.late).length; if (late) say(`${many(late, 'formula')} will be worked out when Excel opens this file`, 4000); else tell(); paint();
+  }
+  const widen = (q: Sheet, n: number) => { while (q.cols < n) { q.col.push({ num: false, need: 96, w: 96, dec: 0 }); q.cols++; } const x = new Float64Array(q.cols + 1); x.set(q.x.subarray(0, Math.min(q.x.length, x.length))); q.x = x; };
+  const change = (l: { r: number; c: number; t: string }[]) => { if (!l.length) return; const i = at, from = s.from; void queue(async () => { try { const got = await ed!.set(l.map(x => ({ s: i, r: x.r + from, c: x.c, t: x.t }))); if (got.length) { land_(got); if (savedAt > steps) savedAt = -1; step(steps + 1); } } catch (e) { ctx.tell((e as Error).message); paint(); } }); };
+  const undo = (again: boolean) => { if (!ed) return; void queue(async () => { const l = await (again ? ed.redo() : ed.undo()); if (!l) return; land_(l); step(steps + (again ? 1 : -1)); const f = l[0]; if (f && f.s !== at) show2(f.s); if (f && f.r - s.from >= 0) select({ r: f.r - s.from, c: f.c, r2: f.r - s.from, c2: f.c }); }); };
+  function shutBox(keep: boolean) { const b = box_; if (!b) return; box_ = null; const { r, c, was } = b.dataset as Record<string, string>; const t = b.value; b.remove(); if (open) { open = false; if (keep && t !== was) change([{ r: +r, c: +c, t }]); } paint(); }
+  /** The cell under the hand, as a field of the same type in the same place. */
+  async function begin(first?: string) {
+    const q = s.sel; if (!ed || !q) return; shutBox(true); shut(); const r = q.r, c = q.c; reveal(r, c); select({ r, c, r2: r, c2: c }, false); const b = box_ = el('textarea', 'text-ok', host), i = at; b.rows = 1; b.spellcheck = false; b.autocomplete = 'off'; b.ariaLabel = s.head ? show(s.head[c]) || 'Cell' : 'Cell'; Object.assign(b.dataset, { r: String(r), c: String(c), was: '' });
+    const fit = () => { const x = (s.x[c] - s.left) * z, y = r < 0 ? (inset + 3) * z : (headH() + r * ROW - s.top) * z, w0 = (s.x[c + 1] - s.x[c]) * z, h0 = (ROW - 1) * z, most = Math.max(w0, Math.min(520 * z, host.clientWidth - x - 12)), need = Math.max(0, ...b.value.split('\n', 50).map(l => body.width(l.slice(0, 400)))) * z + (IN * 2 + 10) * z; b.style.left = `${x}px`; b.style.width = `${Math.min(most, Math.max(w0, need))}px`; b.style.height = `${h0}px`; const h = Math.min(Math.max(h0, b.scrollHeight), host.clientHeight * .6); b.style.height = `${h}px`; b.style.top = `${Math.max(0, Math.min(y, host.clientHeight - h - 8))}px`; b.style.overflowY = b.scrollHeight > h + 2 ? 'auto' : 'hidden'; };
+    b.style.cssText = `position:absolute;z-index:3;box-sizing:border-box;margin:0;border:0;outline:0;resize:none;border-radius:${5 * z}px;padding:${4 * z}px ${IN * z}px;font:13px/${19 * z}px ${css.fontFamily};font-size:${13 * z}px;color:var(--ink);caret-color:var(--accent);background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--accent),0 6px 24px #0002;white-space:pre-wrap;overflow-wrap:anywhere`;
+    b.oninput = fit; b.onblur = () => shutBox(true); b.onkeydown = e => {
+      if (e.isComposing) return; const k = e.key, go = (dr: number, dc: number) => { e.preventDefault(); e.stopPropagation(); shutBox(true); sc.focus({ preventScroll: true }); move(dr, dc, false); };
+      if (k === 'Enter' && (e.altKey || e.ctrlKey || e.metaKey)) { e.preventDefault(); b.setRangeText('\n', b.selectionStart, b.selectionEnd, 'end'); fit(); } else if (k === 'Enter') go(e.shiftKey ? -1 : 1, 0); else if (k === 'Tab') go(0, e.shiftKey ? -1 : 1); else if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); shutBox(false); sc.focus({ preventScroll: true }); } else if (first !== undefined && /^Arrow(Up|Down)$/.test(k)) go(k === 'ArrowUp' ? -1 : 1, 0); else if (!(e.metaKey || e.ctrlKey)) e.stopPropagation();
+    };
+    open = true; if (first !== undefined) { b.value = first; b.dataset.was = '\0'; fit(); b.focus({ preventScroll: true }); b.setSelectionRange(first.length, first.length); return; }
+    b.style.visibility = 'hidden'; fit(); let t = show(cell(r, c)); try { t = await ed.raw(i, r + s.from, c); } catch { /* what is shown will do */ } if (box_ !== b) return; b.value = b.dataset.was = t; b.style.visibility = ''; fit(); b.focus({ preventScroll: true }); b.setSelectionRange(t.length, t.length);
+  }
+  const wipe = () => { const q = s.sel && box(s.sel); if (!q) return; const l: { r: number; c: number; t: string }[] = []; for (let r = q.a; r <= q.b; r++) for (let c = q.l; c <= q.m; c++) if (!blank(cell(r, c))) l.push({ r, c, t: '' }); if (l.length > 2e5) return ctx.tell('Too many cells to clear at once.'); change(l); };
+  /** Cells out of another spreadsheet come as lines with tabs. */
+  const onPaste = (e: ClipboardEvent) => {
+    if (!ed || !s.sel || box_ || own(e) || e.clipboardData?.files.length) return; const t = e.clipboardData?.getData('text/plain'); if (!t) return; e.preventDefault(); e.stopPropagation(); const q = box(s.sel), g: string[][] = [[]]; const RE = /(?:"((?:[^"]|"")*)"(?=[\t\r\n]|$)|([^\t\r\n]*))(\t|\r\n|\n|\r|$)/g; for (let m; (m = RE.exec(t));) { g[g.length - 1].push(m[1] !== undefined && /[\t\n\r]|""/.test(m[1]) ? m[1].replace(/""/g, '"') : m[1] !== undefined ? `"${m[1]}"` : m[2]); if (!m[3]) break; if (m[3] !== '\t') { if (RE.lastIndex >= t.length) break; g.push([]); } }
+    if (g.length * g[0].length > 2e5) return ctx.tell('Too much to paste at once.'); const one = g.length === 1 && g[0].length === 1, l: { r: number; c: number; t: string }[] = []; if (one) for (let r = q.a; r <= q.b; r++) for (let c = q.l; c <= q.m; c++) l.push({ r, c, t: g[0][0] }); else g.forEach((w, y) => w.forEach((v, x) => l.push({ r: q.a + y, c: q.l + x, t: v }))); change(l); if (!one) select({ r: q.a, c: q.l, r2: q.a + g.length - 1, c2: q.l + Math.max(...g.map(w => w.length)) - 1 }, false);
+  };
+  const onCut = (e: ClipboardEvent) => { if (!ed || !s.sel || box_ || own(e)) return; onCopy(e); wipe(); };
+  if (ed) { document.addEventListener('paste', onPaste); document.addEventListener('cut', onCut); }
 
   /* Copy */
   const grab = () => { const b = s.sel && box(s.sel); if (!b) return ''; const L: string[] = []; if (s.head && b.a === 0 && b.b === s.n - 1 && s.n > 1) { const r: string[] = []; for (let c = b.l; c <= b.m; c++) r.push(tsv(s.head[c])); L.push(r.join('\t')); } for (let r = b.a; r <= b.b; r++) { const o: string[] = []; for (let c = b.l; c <= b.m; c++) o.push(tsv(cell(r, c))); L.push(o.join('\t')); } return L.join('\n'); };
@@ -143,9 +177,11 @@ const mount: Mount<'table'> = (host, view, ctx) => {
   const done = () => { const b = box(s.sel!); flash = performance.now(); paint(); say(`Copied ${many((b.b - b.a + 1) * (b.m - b.l + 1), 'cell')}`, 1600); };
 
   /* Keys */
-  const move = (dr: number, dc: number, grow: boolean) => { const q = s.sel; if (!q) { const r = Math.min(s.n - 1, Math.max(0, Math.ceil(s.top / ROW))); return select({ r, c: colAt(s.left + SIDE), r2: r, c2: colAt(s.left + SIDE) }); } let c2 = Math.max(0, Math.min(s.cols - 1, q.c2 + dc)); while (!s.col[c2].w && c2 + Math.sign(dc) >= 0 && c2 + Math.sign(dc) < s.cols && dc) c2 += Math.sign(dc); const r2 = Math.max(0, Math.min(s.n - 1, q.r2 + dr)); select(grow ? { ...q, r2, c2 } : { r: r2, c: c2, r2, c2 }); };
+  const move = (dr: number, dc: number, grow: boolean) => { const q = s.sel;
+    if (ed && q && !grow && !hunt) { if (dr === 1 && q.r2 === s.n - 1 && s.n < 1048575 && (s.rows[s.n - 1 + s.from] ?? []).some(v => !blank(v))) { s.rows.push([]); s.n++; layout(); } if (dc === 1 && q.c2 === s.cols - 1 && s.cols < 16384 && (!blank(s.head?.[q.c2]) || s.rows.some(r => !blank(r?.[q.c2])))) { widen(s, s.cols + 1); layout(); } } if (!q) { const r = Math.min(s.n - 1, Math.max(0, Math.ceil(s.top / ROW))); return select({ r, c: colAt(s.left + SIDE), r2: r, c2: colAt(s.left + SIDE) }); } let c2 = Math.max(0, Math.min(s.cols - 1, q.c2 + dc)); while (!s.col[c2].w && c2 + Math.sign(dc) >= 0 && c2 + Math.sign(dc) < s.cols && dc) c2 += Math.sign(dc); const r2 = Math.max(0, Math.min(s.n - 1, q.r2 + dr)); select(grow ? { ...q, r2, c2 } : { r: r2, c: c2, r2, c2 }); };
   const page = () => Math.max(1, Math.floor((vh - headH()) / ROW) - 1);
   const key = (e: KeyboardEvent) => {
+    if (ed && s.sel && !e.altKey && s.n && (e.key === 'Enter' || e.key === 'F2')) { void begin(); return true; } if (ed && s.sel && e.key === 'Tab') { move(0, e.shiftKey ? -1 : 1, false); return true; }
     if (e.altKey || !s.n || !s.cols) return false; const k = e.key, g = e.shiftKey;
     if (k === 'ArrowDown') move(1, 0, g); else if (k === 'ArrowUp') move(-1, 0, g); else if (k === 'ArrowLeft' || k === 'ArrowRight') { if (!s.sel) return false; move(0, k === 'ArrowLeft' ? -1 : 1, g); }
     else if (k === 'PageDown' || k === ' ' && !g) s.sel ? move(page(), 0, g) : go(s.top + page() * ROW); else if (k === 'PageUp' || k === ' ') s.sel ? move(-page(), 0, g && k !== ' ') : go(s.top - page() * ROW);
@@ -153,6 +189,7 @@ const mount: Mount<'table'> = (host, view, ctx) => {
   };
   const onKey = (e: KeyboardEvent) => {
     if ((e.target as Element | null)?.matches?.('input,textarea')) return;
+    if (ed && s.sel && !e.metaKey && !e.ctrlKey && !document.querySelector('#facts.on') && !(e.target as Element | null)?.closest?.('#pill,#top')) { if (e.key.length === 1 && e.key !== ' ' && !(e.altKey && /Mac/.test(navigator.userAgent) && e.key.charCodeAt(0) < 128)) { e.preventDefault(); e.stopPropagation(); return void begin(e.key); } if (e.key === 'Process' || e.key === 'Dead') return void begin(''); if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); e.stopPropagation(); return wipe(); } }
     if (e.key === 'Escape' && (card || s.sel) && !document.querySelector('#facts.on')) { if (card) shut(); else select(null); e.stopPropagation(); return; }
     if (!(e.metaKey || e.ctrlKey) || e.altKey || !s.n || !s.cols) return; const k = e.key.toLowerCase(), g = e.shiftKey;
     if (k === 'a') select({ r: 0, c: 0, r2: s.n - 1, c2: s.cols - 1 }, false); else if (k === 'c' && s.sel && !own(e)) { copied = false; document.execCommand('copy'); if (!copied) { try { void navigator.clipboard?.writeText(grab()).then(done, () => {}); } catch { say('Too much to copy', 2000); } } }
@@ -184,6 +221,6 @@ const mount: Mount<'table'> = (host, view, ctx) => {
 
   const fit = () => { vw = sc.clientWidth / z; vh = sc.clientHeight / z; layout(); vw = sc.clientWidth / z; vh = sc.clientHeight / z; s.top = Math.min(s.top, maxTop()); s.left = Math.min(s.left, maxLeft()); cancelAnimationFrame(raf); draw(); };
   s = sheet(0); const ro = new ResizeObserver(fit); ro.observe(host); fit(); tell(); ctx.shape(Math.max(360, Math.min(1600, wide())), Math.max(240, Math.min(1000, high() - FOOT + 12)));
-  return { key, find, zoom: by => scale(by === 'fit' || by === 'actual' ? 1 : z * by, [vw * z / 2, vh * z / 2]), dispose() { dead = true; turn++; ro.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(pull); clearTimeout(settle); clearTimeout(quiet); clearTimeout(slow); document.removeEventListener('keydown', onKey); document.removeEventListener('copy', onCopy); } };
+  return { key, find, undo: ed ? undo : undefined, saved() { savedAt = steps; }, commit: () => { shutBox(true); return chain.then(() => {}); }, zoom: by => scale(by === 'fit' || by === 'actual' ? 1 : z * by, [vw * z / 2, vh * z / 2]), dispose() { shutBox(false); document.removeEventListener('paste', onPaste); document.removeEventListener('cut', onCut); dead = true; turn++; ro.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(pull); clearTimeout(settle); clearTimeout(quiet); clearTimeout(slow); document.removeEventListener('keydown', onKey); document.removeEventListener('copy', onCopy); } };
 };
 export default mount;

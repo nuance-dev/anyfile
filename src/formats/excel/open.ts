@@ -1,7 +1,7 @@
 import { inflate, Reader, Zip } from '../../core/bytes.ts';
 import { sane, uncoil } from './sane.ts';
 import type { WorkBook, WorkSheet } from '@e965/xlsx';
-import type { Bytes, Cell, Open, Opened } from '../../core/types.ts';
+import type { Bytes, Cell, Editor, Open, Opened } from '../../core/types.ts';
 import { charts } from './charts.ts';
 import { biff2 } from './biff2.ts';
 import { sc, visicalc } from './early.ts';
@@ -57,27 +57,32 @@ const open: Open = async (id, { bytes }) => {
 
   // Workbooks from old Macs count days from 1904. Lengths of time count from nothing.
   const mac = !!wb.Workbook?.WBProps?.date1904, days = (z: string) => mac && F.isDateFormat(z) && !SPAN.test(z) ? 1462 : 0;
-  const grids: Grid[] = [], sums: Grid[] = []; let hidden = 0, rowsOff = 0, formulas = 0;
+  const grids: Grid[] = [], sums: Grid[] = [], kept: { name: string; rows: number[] }[] = []; let hidden = 0, rowsOff = 0, formulas = 0;
   wb.SheetNames.forEach((name, i) => {
     if (wb.Workbook?.Sheets?.[i]?.Hidden) { hidden++; return; } const ws = wb.Sheets[name] as Dense, data = ws?.['!data'] ?? []; if (!ws || ws['!type'] === 'chart' && !data.length) return;
-    const rows: Cell[][] = [], code: Cell[][] = [], info = ws['!rows'] ?? []; let cols = 0, y = 0;
+    const rows: Cell[][] = [], code: Cell[][] = [], at: number[] = [], info = ws['!rows'] ?? []; let cols = 0, y = 0;
     for (let r = 0; r < Math.min(data.length, 1048576); r++) {
-      if (info[r]?.hidden) { rowsOff++; continue; } const line = data[r], out: Cell[] = rows[y] = []; const f: Cell[] = code[y++] = []; if (!line) continue;
+      if (info[r]?.hidden) { rowsOff++; continue; } const line = data[r], out: Cell[] = rows[y] = []; at[y] = r; const f: Cell[] = code[y++] = []; if (!line) continue;
       for (let c = 0; c < Math.min(line.length, 16384); c++) { const q = line[c]; if (!q) continue; if (c >= cols) cols = c + 1; out[c] = f[c] = value(q, format, days); if (q.f) { f[c] = '=' + q.f; formulas++; } }
     }
     const wide = (ws['!cols'] ?? []).slice(0, cols), widths: number[] = []; for (let c = 0; c < wide.length; c++) { const w = wide[c]; if (w?.hidden) widths[c] = 0; else if (w?.wpx && w.wpx > 90) widths[c] = Math.min(700, Math.round(w.wpx * 1.05 + 18)); }
     const full = ws['!fullref'] && cap ? X.utils.decode_range(ws['!fullref']).e.r + 1 : 0, filter = ws['!autofilter']?.ref, header = filter && /^\$?[A-Z]+\$?1(:|$)/.test(filter) ? true : undefined;
-    const title = /[\x00-\x1f\ufffd]/.test(name) ? `Sheet${i + 1}` : name; grids.push({ name: title, rows, widths: widths.length ? Array.from(widths) : undefined, header, total: full > rows.length ? full : undefined }); sums.push({ name: title, rows: code, header });
+    const title = /[\x00-\x1f\ufffd]/.test(name) ? `Sheet${i + 1}` : name; grids.push({ name: title, rows, widths: widths.length ? Array.from(widths) : undefined, header, total: full > rows.length ? full : undefined }); sums.push({ name: title, rows: code, header }); kept.push({ name, rows: at });
   });
   if (!grids.length) throw new Error(hidden ? HIDDEN : EMPTY);
   trimmed(grids); sums.length = grids.length;
-  return done(grids, { Formulas: formulas || undefined, 'Hidden sheets': hidden || undefined, 'Hidden rows': rowsOff || undefined, Macros: wb.vbaraw || id === 'xlsm' ? 'Not run' : undefined }, formulas && formulas < 2e5 ? [...pictures, { name: 'Formulas', view: { kind: 'table', sheets: sums.map((g, i) => square(g, corner(grids[i]))) } }] : pictures);
+  const o = done(grids, { Formulas: formulas || undefined, 'Hidden sheets': hidden || undefined, 'Hidden rows': rowsOff || undefined, Macros: wb.vbaraw || id === 'xlsm' ? 'Not run' : undefined }, formulas && formulas < 2e5 ? [...pictures, { name: 'Formulas', view: { kind: 'table', sheets: sums.map((g, i) => square(g, corner(grids[i]))) } }] : pictures);
+  if (/^xl[st][xm]$/.test(id) && !heavy && o.view.kind === 'table') {   // the reader that can also write is only fetched for the first change
+    const shown = o.view.sheets.map(s => s.rows.length), corners = grids.map(corner), tools = { F, shift: mac ? 1462 : 0, value: (q: Parameters<typeof value>[0]) => value(q, format, days) }; let ed: Promise<Editor> | undefined;
+    const get = () => ed ??= import('./edit.ts').then(m => m.workbook(bytes, wb, kept.slice(0, grids.length).map((k, i) => ({ name: k.name, left: corners[i][1], rows: k.rows.slice(corners[i][0], corners[i][0] + shown[i]) })), tools)); o.edit = { raw: async (...a) => (await get()).raw(...a), set: async a => (await get()).set(a), undo: async () => (await get()).undo(), redo: async () => (await get()).redo(), save: async () => (await get()).save() };
+  } return o;
 };
 const ERR: Record<number, string> = { 0: '#NULL!', 7: '#DIV/0!', 15: '#VALUE!', 23: '#REF!', 29: '#NAME?', 36: '#NUM!', 42: '#N/A', 43: '#GETTING_DATA' };
 function value(q: { t: string; v?: unknown; w?: string; z?: string | number }, format: Format, days: (z: string) => number): Cell {
   if (q.t === 'z' || q.v === undefined || q.v === null) return null; if (q.t === 'b') return q.v ? 'TRUE' : 'FALSE'; if (q.t === 'e') return ERR[q.v as number] ?? '#ERROR!'; let z = String(q.z ?? 'General');
   // The short system date has no four digit year of its own; the library marks it only in the text it made.
   if (z === 'm/d/yy' && q.w && /\/\d{4}$/.test(q.w)) z = 'm/d/yyyy';
+  if (q.t === 'n' && q.z === undefined && q.w?.includes('$')) return tidy(q.w);   // the money formats every Excel has built in come without their code
   if (q.t === 'n') return tidy(format(z, (q.v as number) + (mac(z) ? days(z) : 0))); const s = String(q.v); return z.includes('@') && z !== '@' || /^;;;/.test(z) ? format(z, s).trimEnd() : s;
 }
 const mac = (z: string) => z !== 'General';

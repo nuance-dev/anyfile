@@ -10,16 +10,17 @@ pub fn menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
     let own = |id: &str, text: &str, key: &str| MenuItem::with_id(app, id, text, true, Some(key));
     let line = || Item::separator(app);
     Menu::with_items(app, &[
-        &Submenu::with_items(app, "Muestro", true, &[&Item::about(app, Some("About Muestro"), Some(about))?, &line()?, &Item::hide(app, None)?, &Item::hide_others(app, None)?, &line()?, &Item::quit(app, None)?])?,
-        &Submenu::with_items(app, "File", true, &[&own("open", "Open…", "Cmd+O")?, &line()?, &Item::close_window(app, Some("Close"))?])?,
-        &Submenu::with_items(app, "Edit", true, &[&Item::copy(app, None)?, &Item::select_all(app, None)?])?,
+        &Submenu::with_items(app, "Muestro", true, &[&Item::about(app, Some("About Muestro"), Some(about))?, &line()?, &Item::hide(app, None)?, &Item::hide_others(app, None)?, &line()?, &own("quit", "Quit Muestro", "Cmd+Q")?])?,
+        &Submenu::with_items(app, "File", true, &[&own("open", "Open…", "Cmd+O")?, &line()?, &Item::close_window(app, Some("Close"))?, &own("s", "Save", "Cmd+S")?])?,
+        &Submenu::with_items(app, "Edit", true, &[&Item::undo(app, None)?, &Item::redo(app, None)?, &line()?, &Item::cut(app, None)?, &Item::copy(app, None)?, &Item::paste(app, None)?, &Item::select_all(app, None)?])?,
         &Submenu::with_items(app, "View", true, &[&own("0", "Fit", "Cmd+0")?, &own("1", "Actual Size", "Cmd+1")?, &own("=", "Zoom In", "Cmd+=")?, &own("-", "Zoom Out", "Cmd+-")?])?,
     ])
 }
 
 pub fn on_menu(app: &AppHandle, event: MenuEvent) {
     let id = event.id().as_ref();
-    if id == "open" {
+    if id == "quit" { crate::leave_all(app); }
+    else if id == "open" {
         let to = app.clone();
         app.dialog().file().pick_files(move |files| { let files: Vec<_> = files.into_iter().flatten().filter_map(|f| f.into_path().ok()).collect(); thread::spawn(move || open(&to, files, None)); });
     } else if let Some(w) = app.webview_windows().into_values().find(|w| w.is_focused().unwrap_or(false)) {

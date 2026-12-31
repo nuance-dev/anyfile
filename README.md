@@ -17,7 +17,9 @@
 
 Drop a file. That is the whole interface.
 
-Files never leave your computer.
+Files never leave your computer. [Check it](SECURITY.md).
+
+Spreadsheets, tables, text and code can be changed too. Double-click a cell, save with `⌘S`.
 
 `←` `→` next file · `I` facts · `⌘F` find
 

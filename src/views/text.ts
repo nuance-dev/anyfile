@@ -1,4 +1,5 @@
-import { el, type Mount } from '../core/host.ts';
+import { encoder, whole } from '../core/encode.ts';
+import { el, type Mount, type Mounted } from '../core/host.ts';
 import { Heights, Lines } from './text-lines.ts';
 import { css, term256 } from './text-theme.ts';
 
@@ -14,7 +15,7 @@ let worker: Worker | null = null, session = 0; let hear: ((m: { opened?: boolean
 const painter = () => { if (!worker) { worker = new Worker(new URL('./text-worker.ts', import.meta.url), { type: 'module' }); worker.onmessage = ({ data }) => { if (data.s === session) hear?.(data); }; worker.onerror = () => { worker?.terminate(); worker = null; }; } return worker; };
 
 const mount: Mount<'text'> = async (host, v, ctx) => {
-  const text = v.text, me = ++session, quiet = matchMedia('(prefers-reduced-motion: reduce)'); el('style', '', host, css(ctx.dark));
+  const text = whole(v.text, ctx.bytes), me = ++session, quiet = matchMedia('(prefers-reduced-motion: reduce)'); el('style', '', host, css(ctx.dark));
   const box = el('div', 'scroll text-ok tx', host), inner = el('div', 'tx-in', box), layer = el('div', 'tx-rows', inner), marks = el('div', '', layer); box.tabIndex = 0; marks.ariaHidden = 'true';
   if (!text.length) { el('div', 'tx-none', host, 'Empty'); return {}; }
   const ansi = v.lang === 'ansi' || !v.lang && /\x1b\[[\d;]*m/.test(text.slice(0, 65536)), plain = ansi || /^(text|txt|plain|plaintext)$/.test(v.lang ?? '');
@@ -166,10 +167,14 @@ const mount: Mount<'text'> = async (host, v, ctx) => {
   { const n = Math.min(lines.n, 3000), l = new Uint32Array(n); for (let i = 0; i < n; i++) l[i] = lines.end(i) - lines.starts[i]; l.sort(); ctx.shape(Math.round(reads && wrap ? 88 * cw + 96 : clamp(gut + pad + (l[Math.floor(n * .97)] ?? 0) * cw, 520, 1080)), Math.round(clamp(total(), 220, 860))); }
   if (!plain) { painter().postMessage({ open: me, lang: v.lang, ext: v.wrap ? undefined : ctx.ext, head: text.slice(0, 2000) }); await Promise.race([first, new Promise(r => setTimeout(r, 260))]); }
   box.focus({ preventScroll: true });
+  // Text that is the file itself, letter for letter, can be changed. Text that was made out of a file cannot.
+  const code = !ansi && text.length < 2e7 ? encoder(text, ctx.bytes) : null; let ed: Mounted | null = null; const quit = () => { dead = true; if (me === session) { hear = null; if (busy) { worker?.terminate(); worker = null; } } clearTimeout(tick); clearTimeout(idle); clearTimeout(scan); clearTimeout(slow); clearTimeout(dog); cancelAnimationFrame(frame); ro.disconnect(); document.removeEventListener('copy', copy); removeEventListener('pointerdown', press, true); removeEventListener('pointerup', lift); removeEventListener('pointercancel', lift); removeEventListener('keydown', keys, true); };
   return {
-    find, zoom: by => { want = 0; if (typeof by !== 'number') return resize(base); resize((by > 1 ? SIZES.find(x => x > size + .1) : SIZES.findLast(x => x < size - .1)) ?? size); },
-    key(e) { if (e.key === 'w') { wrap = !wrap; layout(); return true; } if (/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(e.key)) box.focus({ preventScroll: true }); },
-    dispose() { dead = true; if (me === session) { hear = null; if (busy) { worker?.terminate(); worker = null; } } clearTimeout(tick); clearTimeout(idle); clearTimeout(scan); clearTimeout(slow); clearTimeout(dog); cancelAnimationFrame(frame); ro.disconnect(); document.removeEventListener('copy', copy); removeEventListener('pointerdown', press, true); removeEventListener('pointerup', lift); removeEventListener('pointercancel', lift); removeEventListener('keydown', keys, true); },
+    edit: code ? async () => { const m = await import('./text-edit.ts'), k = ends(), at = ([i, o]: [number, number]) => Math.min(lines.end(i), lines.starts[i] + o), first = lines.starts[rowAt(top - PT + 1)] ?? 0, a = k ? at(k.a) : first, b = k ? at(k.f) : first; if (dead) return; quit(); box.remove(); ed = m.editor(host, text, code, { size, LH, gut, pad, wrap, digits, lang: v.lang, ext: v.wrap ? undefined : ctx.ext, top: top < PT ? 0 : first, from: a, to: b }, ctx); } : undefined,
+    undo: a => ed?.undo?.(a), saved: () => ed?.saved?.(),
+    find: (q, n, b) => ed ? ed.find!(q, n, b) : find(q, n), zoom: by => { if (ed) return ed.zoom!(by); want = 0; if (typeof by !== 'number') return resize(base); resize((by > 1 ? SIZES.find(x => x > size + .1) : SIZES.findLast(x => x < size - .1)) ?? size); },
+    key(e) { if (ed) return ed.key!(e); if (e.key === 'w') { wrap = !wrap; layout(); return true; } if (/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(e.key)) box.focus({ preventScroll: true }); },
+    dispose() { if (ed) ed.dispose!(); else quit(); },
   };
 };
 /** One terminal colour command. */

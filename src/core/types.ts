@@ -82,6 +82,17 @@ export type View =
 /** to: how far the film has been written, in seconds. */
 export interface Reel { data: Bytes; to: number; end: boolean }
 
+/** One cell of the view, as it reads after a change elsewhere. */
+export interface Change { s: number; r: number; c: number; v: Cell; /** It could not be worked out here: the number is from before the change. */ late?: boolean }
+/** A table that can be changed and saved. Sheets, rows and columns are those of the view. set throws one plain sentence when something cannot be changed. */
+export interface Editor {
+  /** What a person changes: the formula, or the value with every digit. */
+  raw(s: number, r: number, c: number): string | Promise<string>;
+  set(cells: { s: number; r: number; c: number; t: string }[]): Change[] | Promise<Change[]>;
+  undo(): Change[] | null | Promise<Change[] | null>; redo(): Change[] | null | Promise<Change[] | null>;
+  save(): Bytes | Promise<Bytes>;
+}
+
 /** What open() returns. Functions stay in the worker; views reach them through ctx.call. */
 export interface Opened {
   view: View;
@@ -91,6 +102,7 @@ export interface Opened {
   page?(i: number): Promise<Page> | Page;
   /** The next piece of a streamed film. With a time, from the last whole picture before it. */
   film?(from: number | null): Promise<Reel> | Reel;
+  edit?: Editor;
   /** Other ways to see the same file, e.g. the source of an SVG. */
   also?: { name: string; view: View }[];
 }

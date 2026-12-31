@@ -1,5 +1,5 @@
 //! What a window may read: the files a person gave it, and what lies in the same folder. The page is never trusted with a path of its own.
-use std::{cmp::Ordering, collections::HashMap, ffi::OsStr, fs, io::{Read, Seek, SeekFrom}, iter::Peekable, path::{Component, Path, PathBuf}, str::Chars};
+use std::{cmp::Ordering, collections::HashMap, ffi::OsStr, fs, io::{self, Read, Seek, SeekFrom, Write}, iter::Peekable, path::{Component, Path, PathBuf}, str::Chars, time::SystemTime};
 
 pub const LIMIT: u64 = 1 << 31;
 pub const PIECE: u64 = 1 << 30;
@@ -136,9 +136,32 @@ pub fn piece(path: &Path, at: u64, n: u64) -> Result<Vec<u8>, No> {
     Ok(out)
 }
 
+/// What a file looked like when it was read, to notice that somebody else has changed it since.
+pub fn mark(path: &Path) -> Option<(u64, SystemTime)> { fs::metadata(path).ok().and_then(|m| Some((m.len(), m.modified().ok()?))) }
+
+/// Puts new contents in an old file. They are written beside it first, so that a full disk or a crash never leaves half a file; then into the file itself, which keeps its tags, rights and place.
+pub fn write(path: &Path, data: &[u8]) -> io::Result<()> {
+    if fs::metadata(path).is_ok_and(|m| m.permissions().readonly()) { return Err(io::ErrorKind::PermissionDenied.into()); }
+    let real = fs::canonicalize(path)?; let name = real.file_name().unwrap_or_default().to_string_lossy().into_owned();
+    let safe = real.with_file_name(format!(".{name}.muestro-{}", std::process::id()));
+    let put = |to: &Path, new: bool| { let mut f = fs::OpenOptions::new().write(true).truncate(!new).create_new(new).open(to)?; f.write_all(data)?; f.sync_all() };
+    let beside = put(&safe, true); if let Err(e) = &beside { if e.kind() != io::ErrorKind::PermissionDenied { let _ = fs::remove_file(&safe); return Err(io::Error::new(e.kind(), e.to_string())); } }
+    let old = if beside.is_err() { fs::read(&real).ok() } else { None };   // no room beside it: the old contents are kept in memory instead
+    let done = put(&real, false);
+    match (&done, old) { (Ok(()), _) => { let _ = fs::remove_file(&safe); } (Err(_), Some(o)) => { let _ = fs::write(&real, o); } _ => {} }
+    done
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test] fn writes_in_place() {
+        let root = place("write"); let f = root.join("in/model.obj"); let before = mark(&f); write(&f, b"new contents").unwrap();
+        assert_eq!(fs::read(&f).unwrap(), b"new contents"); assert_ne!(before, mark(&f)); assert!(!fs::read_dir(root.join("in")).unwrap().flatten().any(|e| e.file_name().to_string_lossy().contains("muestro-")));
+        let mut p = fs::metadata(&f).unwrap().permissions(); p.set_readonly(true); fs::set_permissions(&f, p).unwrap(); assert!(write(&f, b"x").is_err()); assert_eq!(fs::read(&f).unwrap(), b"new contents");
+        #[cfg(unix)] { std::os::unix::fs::symlink(root.join("in/model.mtl"), root.join("in/link")).unwrap(); write(&root.join("in/link"), b"through").unwrap(); assert_eq!(fs::read(root.join("in/model.mtl")).unwrap(), b"through"); assert!(fs::symlink_metadata(root.join("in/link")).unwrap().is_symlink()); }
+    }
 
     /// A folder of its own for each test: a secret outside, a file inside.
     fn place(name: &str) -> PathBuf {

@@ -93,11 +93,14 @@ jobs:
     needs: build
     if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
-    permissions: { contents: write }
+    permissions: { contents: write, id-token: write, attestations: write }
     env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
     steps:
       - uses: actions/download-artifact@v8
         with: { path: out, merge-multiple: true }
+      # anyone can check that these came from this code: gh attestation verify <file> --repo nuance-dev/muestro
+      - uses: actions/attest-build-provenance@v4
+        with: { subject-path: 'out/Muestro-windows*,out/Muestro-linux*' }
       - run: cd out && sha256sum -- * > checksums.txt && cat checksums.txt
       # a draft: people see it when it is published by hand
       - run: gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --draft --title "Muestro ${GITHUB_REF_NAME#v}" --notes ''

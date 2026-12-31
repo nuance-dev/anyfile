@@ -10,7 +10,7 @@ const get = async (c: string, a: Record<string, unknown>) => new Uint8Array(awai
 const beginning = async (path: string, size: number) => { const url = `${convertFileSrc('', 'piece')}?path=${encodeURIComponent(path)}`, r = await fetch(`${url}&at=0&n=${HEAD}`); if (!r.ok) throw new Error('not read'); return { bytes: new Uint8Array(await r.arrayBuffer()), far: { size, url }, whole: () => get('read', { path }) }; };
 const load = async (path: string): Promise<Source> => { const size = await invoke<number>('weigh', { path }).catch(() => 0); return ({
   name: path.split(mac ? '/' : /[\\/]/).pop()!, ...(size > FAR ? await beginning(path, size) : { bytes: await get('read', { path }) }),
-  sibling: name => get('sibling', { path, name }).catch(() => null),
+  path, sibling: name => get('sibling', { path, name }).catch(() => null),
   step: async by => { const p = await invoke<string | null>('step', { path, by }); return p ? load(p) : null; },
 }); };
 /** The invitation is for an empty window, not for one whose file is still on its way. */
@@ -29,6 +29,12 @@ if (mac) {
 
 export default {
   frame: () => convertFileSrc('', 'page'),
+  async save(s: Source, b: Uint8Array): Promise<boolean | Partial<Source>> {
+    const send = (c: string, path: string) => invoke<string | null>(c, b, { headers: { path: encodeURIComponent(path) } });
+    if (s.path) return await send('write', s.path) !== null; const path = await send('keep', s.name.split('/').pop()!); return path !== null && { path, name: path.split(mac ? '/' : /[\\/]/).pop()! };
+  },
+  dirty(on: boolean) { say('dirty', { on }); }, ask: (name: string) => invoke<'save' | 'drop' | 'stay'>('ask', { name }).catch(() => 'stay' as const),
+  leaving(may: () => Promise<boolean>) { void here.listen('leave', async () => say('left', { go: await may() })); },
   title(t: string) { say('title', { title: t }); }, shape(w: number, h: number) { say('shape', { w, h }); },
   async pick() { const p = await invoke<string | null>('pick'); return p ? load(p) : null; },
   async start(go: (s: Source) => void) {

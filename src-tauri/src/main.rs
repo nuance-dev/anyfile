@@ -6,9 +6,9 @@ mod disk;
 mod mac;
 
 use disk::{Given, No};
-use std::{collections::HashMap, path::{Path, PathBuf}, sync::Mutex, thread, time::{Duration, Instant}};
-use tauri::{http, AppHandle, DragDropEvent, Emitter, EventTarget, LogicalPosition, LogicalSize, Manager, PhysicalSize, State, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent, ipc::Response, webview::{Color, NewWindowResponse}, window::Monitor};
-use tauri_plugin_dialog::{DialogExt, MessageDialogKind};
+use std::{collections::HashMap, path::{Path, PathBuf}, sync::{atomic::{AtomicBool, Ordering}, Mutex}, thread, time::{Duration, Instant, SystemTime}};
+use tauri::{http, AppHandle, DragDropEvent, Emitter, EventTarget, LogicalPosition, LogicalSize, Manager, PhysicalSize, State, WebviewUrl, WebviewWindow, WebviewWindowBuilder, WindowEvent, ipc::{InvokeBody, Request, Response}, webview::{Color, NewWindowResponse}, window::Monitor};
+use tauri_plugin_dialog::{DialogExt, MessageDialogButtons, MessageDialogKind, MessageDialogResult};
 
 const LEAST: (f64, f64) = (420., 320.);
 
@@ -30,16 +30,23 @@ struct Pane {
     /// The middle of the window where the app last put it.
     mid: Option<(f64, f64)>,
     size: Option<PhysicalSize<u32>>,
+    /// How each file looked when it was read.
+    seen: HashMap<String, (u64, SystemTime)>,
+    /// There are changes that nobody has saved.
+    dirty: bool,
+    /// The window was asked to close and the page is asking the person; `asked_close` says that the question is on screen.
+    leaving: bool,
+    asked_close: bool,
 }
 
 #[derive(Default)]
-struct Desk { panes: Mutex<HashMap<String, Pane>>, made: Mutex<u32> }
+struct Desk { panes: Mutex<HashMap<String, Pane>>, made: Mutex<u32>, quitting: AtomicBool }
 
 impl Desk {
     /// A name for a new window, written down while the list is still held, so that two starts at once cannot both make the first one.
     fn name(&self, panes: &mut HashMap<String, Pane>) -> String {
         let n = { let mut made = self.made.lock().unwrap(); *made += 1; *made }; let label = format!("w{n}");
-        panes.insert(label.clone(), Pane { given: Given::default(), taken: false, full: false, asked: false, waiting: None, shown: false, sized: false, ours: Instant::now() + Duration::from_secs(2), want: (0., 0.), mid: None, size: None });
+        panes.insert(label.clone(), Pane { given: Given::default(), taken: false, full: false, asked: false, waiting: None, shown: false, sized: false, ours: Instant::now() + Duration::from_secs(2), want: (0., 0.), mid: None, size: None, seen: HashMap::new(), dirty: false, leaving: false, asked_close: false });
         label
     }
     /// An empty window or a new name, spoken for while the list is still held: a second file that arrives a moment later must not take the same one.
@@ -57,7 +64,7 @@ impl Desk {
 fn read(window: WebviewWindow, desk: State<Desk>, path: String) -> Result<Response, String> {
     let got = desk.with(window.label(), |p| p.given.file(&path)).unwrap_or(Err(No::Unknown)).and_then(|f| disk::read(&f));
     // when the first file fails the window is empty again
-    desk.with(window.label(), |p| { p.full |= got.is_ok(); p.taken = p.full; });
+    desk.with(window.label(), |p| { p.full |= got.is_ok(); p.taken = p.full; if let Some(m) = p.given.file(&path).ok().and_then(|f| disk::mark(&f)) { p.seen.insert(path.clone(), m); } });
     got.map(Response::new).map_err(|e| {
         let name = Path::new(&path).file_name().unwrap_or_default().to_string_lossy();
         let why = match e { No::TooLarge => format!("“{name}” is too large to open. The limit is 2 GB."), _ => format!("“{name}” could not be read.") };
@@ -133,11 +140,65 @@ fn lights(window: WebviewWindow) {
     let _ = window;
 }
 
+/// The page sends the whole file as it should be, and in a header which one it is.
+fn sent<'a>(request: &'a Request<'_>) -> Result<(String, &'a [u8]), String> {
+    let path = request.headers().get("path").and_then(|h| h.to_str().ok()).map(|h| percent_encoding::percent_decode_str(h).decode_utf8_lossy().into_owned()).ok_or("no path")?;
+    match request.body() { InvokeBody::Raw(b) => Ok((path, b)), _ => Err("This could not be saved.".into()) }
+}
+fn unwritten(name: &str, e: &std::io::Error) -> String {
+    match e.kind() { std::io::ErrorKind::PermissionDenied | std::io::ErrorKind::ReadOnlyFilesystem => format!("“{name}” is read-only."), std::io::ErrorKind::StorageFull => "The disk is full.".into(), _ => format!("“{name}” could not be saved.") }
+}
+fn called(path: &Path) -> String { path.file_name().unwrap_or_default().to_string_lossy().into_owned() }
+
+/// Saves an opened file. None: it had changed on the disk in the meantime, and the person kept that.
+#[tauri::command(async)]
+fn write(window: WebviewWindow, desk: State<Desk>, request: Request<'_>) -> Result<Option<String>, String> {
+    let (path, data) = sent(&request)?;
+    let (file, seen) = desk.with(window.label(), |p| p.given.file(&path).map(|f| (f, p.seen.get(&path).copied()))).unwrap_or(Err(No::Unknown)).map_err(|_| "This could not be saved.")?;
+    let name = called(&file); let now = disk::mark(&file);
+    if now.is_some() && now != seen && !window.dialog().message(format!("Another app has changed “{name}” since it was opened. Save over it?")).title("Muestro").kind(MessageDialogKind::Warning).buttons(MessageDialogButtons::OkCancelCustom("Save".into(), "Cancel".into())).parent(&window).blocking_show() { return Ok(None); }
+    let done = if now.is_none() { std::fs::write(&file, data) } else { disk::write(&file, data) }; done.map_err(|e| unwritten(&name, &e))?;
+    desk.with(window.label(), |p| if let Some(m) = disk::mark(&file) { p.seen.insert(path.clone(), m); }); Ok(Some(path))
+}
+
+/// Saves something that has no place on the disk yet, such as a file out of an archive.
+#[tauri::command(async)]
+fn keep(window: WebviewWindow, desk: State<Desk>, request: Request<'_>) -> Result<Option<String>, String> {
+    let (name, data) = sent(&request)?; let Some(to) = window.dialog().file().set_file_name(called(Path::new(&name))).set_parent(&window).blocking_save_file().and_then(|f| f.into_path().ok()) else { return Ok(None) };
+    std::fs::write(&to, data).map_err(|e| unwritten(&called(&to), &e))?;
+    Ok(desk.with(window.label(), |p| { let t = p.given.give(&to)?; if let Some(m) = disk::mark(&to) { p.seen.insert(t.clone(), m); } Some(t) }).flatten())
+}
+
+#[tauri::command(async)]
+fn dirty(window: WebviewWindow, desk: State<Desk>, on: bool) { desk.with(window.label(), |p| p.dirty = on); }
+
+/// Save, throw away, or stay: before a changed file goes.
+#[tauri::command(async)]
+fn ask(window: WebviewWindow, desk: State<Desk>, name: String) -> &'static str {
+    desk.with(window.label(), |p| p.asked_close = true); let _ = window.set_focus();
+    let (yes, no, stay) = ("Save", "Don’t Save", "Cancel");
+    let got = window.dialog().message("Your changes will be lost if you don’t save them.").title(format!("Save the changes to “{name}”?")).kind(MessageDialogKind::Info).buttons(MessageDialogButtons::YesNoCancelCustom(yes.into(), no.into(), stay.into())).parent(&window).blocking_show_with_result();
+    desk.with(window.label(), |p| p.asked_close = false);
+    match got { MessageDialogResult::Yes => "save", MessageDialogResult::No => "drop", MessageDialogResult::Custom(s) if s == yes => "save", MessageDialogResult::Custom(s) if s == no => "drop", _ => "stay" }
+}
+
+/// The answer to "leave": the window may close, or it stays.
+#[tauri::command(async)]
+fn left(window: WebviewWindow, desk: State<Desk>, go: bool) {
+    desk.with(window.label(), |p| { p.leaving = false; if go { p.dirty = false; } });
+    if go { let _ = window.close(); if desk.quitting.load(Ordering::Acquire) { let app = window.app_handle().clone(); let label = window.label().to_owned(); thread::spawn(move || { for _ in 0..40 { if app.get_webview_window(&label).is_none() { break; } thread::sleep(Duration::from_millis(50)); } leave_all(&app); }); } } else { desk.quitting.store(false, Ordering::Release); }
+}
+/// Quits, after every window with changes has been asked about, one at a time.
+pub(crate) fn leave_all(app: &AppHandle) {
+    let desk = app.state::<Desk>(); let next = desk.panes.lock().unwrap().iter().find(|(_, p)| p.dirty).map(|(l, _)| l.clone());
+    match next.and_then(|l| app.get_webview_window(&l)) { Some(w) => { desk.quitting.store(true, Ordering::Release); let _ = w.unminimize(); let _ = w.set_focus(); let _ = w.close(); } None => app.exit(0) }
+}
+
 #[tauri::command(async)]
 fn close(window: WebviewWindow) { let _ = window.close(); }
 
 #[tauri::command(async)]
-fn quit(app: AppHandle) { app.exit(0); }
+fn quit(app: AppHandle) { leave_all(&app); }
 
 /* Windows */
 
@@ -234,6 +295,8 @@ fn on_event(window: &WebviewWindow, event: &WindowEvent) {
         WindowEvent::DragDrop(DragDropEvent::Enter { .. }) => over(true),
         WindowEvent::DragDrop(DragDropEvent::Leave) => over(false),
         WindowEvent::DragDrop(DragDropEvent::Drop { paths, .. }) => { over(false); let (app, paths, label) = (app.clone(), paths.clone(), label.to_owned()); thread::spawn(move || open(&app, paths, Some(label))); }
+        // a second try while no question is on screen closes the window anyway: the page may be stuck
+        WindowEvent::CloseRequested { api, .. } => if desk.with(label, |p| { let stay = p.dirty && (!p.leaving || p.asked_close); p.leaving |= stay; stay }) == Some(true) { api.prevent_close(); let _ = app.emit_to(EventTarget::webview_window(label), "leave", ()); },
         WindowEvent::Destroyed => { desk.panes.lock().unwrap().remove(label); }
         _ => {}
     }
@@ -264,7 +327,7 @@ fn main() {
         .register_asynchronous_uri_scheme_protocol("piece", |ctx, ask, answer| { let (app, label) = (ctx.app_handle().clone(), ctx.webview_label().to_owned()); thread::spawn(move || answer.respond(piece(&app, &label, &ask.uri().to_string()))); })
         // the empty frame that somebody else's page runs in: another address than the app's, so none of the app's rules or powers come with it
         .register_uri_scheme_protocol("page", |_, _| http::Response::builder().header("content-type", "text/html; charset=utf-8").body(include_bytes!("../../public/live.html").to_vec()).unwrap())
-        .invoke_handler(tauri::generate_handler![read, weigh, sibling, step, title, shape, pick, first, ready, lights, close, quit])
+        .invoke_handler(tauri::generate_handler![read, weigh, sibling, step, title, shape, pick, first, ready, lights, close, quit, write, keep, dirty, ask, left])
         .setup(|app| {
             let app = app.handle();
             // a Mac may already have sent the file that started the app

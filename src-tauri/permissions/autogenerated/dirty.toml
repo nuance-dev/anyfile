@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-dirty"
+description = "Enables the dirty command without any pre-configured scope."
+commands.allow = ["dirty"]
+
+[[permission]]
+identifier = "deny-dirty"
+description = "Denies the dirty command without any pre-configured scope."
+commands.deny = ["dirty"]

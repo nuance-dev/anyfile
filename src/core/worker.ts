@@ -34,7 +34,7 @@ async function open(name: string, bytes: Bytes, first?: string, password?: strin
   const some = plain && found.some(f => f.meta.far === 'lines') ? lines(big!, TEXT) : null, shown = { Shown: some && !some.all ? `the first ${human(some.bytes.length)}` : undefined };
   for (const f of found.slice(0, 6)) {
     const part = big && f.meta.far === 'lines'; if (big && !can(f)) { why ||= `${f.meta.name}: too big`; continue; }
-    try { const o = await (await load(f.family))(f.meta.id, part ? { ...input, bytes: some!.bytes, far: undefined } : input); if (!o?.view) continue; checked(o); live = o; const t = [...buffers(o.view)].filter(b => b !== kept) as ArrayBuffer[]; return post({ ok: true, id: f.meta.id, format: f.meta.name, group: f.meta.group, view: o.view, facts: Object.fromEntries(Object.entries({ ...part ? shown : {}, ...o.facts }).filter(([, v]) => v !== undefined && v !== '')), also: o.also, can: { read: !!o.read, page: !!o.page, film: !!o.film } }, t); }
+    try { const o = await (await load(f.family))(f.meta.id, part ? { ...input, bytes: some!.bytes, far: undefined } : input); if (!o?.view) continue; checked(o); live = o; const t = [...buffers(o.view)].filter(b => b !== kept) as ArrayBuffer[]; return post({ ok: true, id: f.meta.id, format: f.meta.name, group: f.meta.group, view: o.view, facts: Object.fromEntries(Object.entries({ ...part ? shown : {}, ...o.facts }).filter(([, v]) => v !== undefined && v !== '')), also: o.also, can: { read: !!o.read, page: !!o.page, film: !!o.film, edit: !!o.edit } }, t); }
     catch (e) { why ||= `${f.meta.name}: ${(e as Error).message}`; }
   }
   if (big && big.size <= MOST) return post({ whole: true });
@@ -46,5 +46,5 @@ async function open(name: string, bytes: Bytes, first?: string, password?: strin
 self.onmessage ??= async ({ data: m }) => {
   if (m.open) return open(m.name, m.bytes, m.first, m.password, m.far).catch(e => post({ ok: false, why: String(e) }));
   if (m.answer) { asks.get(m.answer)?.(m.bytes); asks.delete(m.answer); return; }
-  if (m.call) { try { const r: any = await (m.fn === 'read' ? live!.read!(m.arg) : m.fn === 'film' ? live!.film!(m.arg) : live!.page!(m.arg)); post({ call: m.call, r }, m.fn === 'film' ? [r.data.buffer] : []); } catch (e) { post({ call: m.call, e: (e as Error).message }); } }
+  if (m.call) { try { const r: any = await (m.fn === 'edit' ? (live!.edit as unknown as Record<string, (...a: unknown[]) => unknown>)[m.arg[0]](...m.arg.slice(1)) : m.fn === 'read' ? live!.read!(m.arg) : m.fn === 'film' ? live!.film!(m.arg) : live!.page!(m.arg)); post({ call: m.call, r }, m.fn === 'film' ? [r.data.buffer] : []); } catch (e) { post({ call: m.call, e: (e as Error).message }); } }
 };

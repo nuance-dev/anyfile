@@ -45,21 +45,22 @@ const mount: Mount<'video'> = async (host, v, ctx) => {
   el('style', '', host, CSS); const box = el('div', 'vid wait', host), glow = el('canvas', '', box), film = el('video', '', box), was = places.get(ctx.bytes); glow.width = 32; glow.height = 18; const g = glow.getContext('2d')!;
   film.playsInline = true; film.preload = 'auto'; film.disableRemotePlayback = true; film.muted = was?.muted ?? false; let unfeed: (() => void) | null = null;
   if ('stream' in v) { let u = ''; const stop = feed(film, v.stream, v.seconds, ctx.film, m => u = URL.createObjectURL(m)); unfeed = () => { stop?.(); URL.revokeObjectURL(u); }; } else film.src = 'self' in v ? ctx.self(v.self) : ctx.url(v.blob);
-  let gone = false, length = 0, want: number | null = null, frame = 1 / 30, last = -1, raf = 0, seekable = true;
+  let gone = false, length = 0, want: number | null = null, asked: number | null = null, frame = 1 / 30, last = -1, raf = 0, seekable = true;
   const until = (name: string, ms: number) => new Promise<void>(ok => { const t = setTimeout(done, ms); function done() { clearTimeout(t); film.removeEventListener(name, done); film.removeEventListener('error', done); ok(); } film.addEventListener(name, done); film.addEventListener('error', done); });
   const stop = () => { gone = true; unfeed?.(); cancelAnimationFrame(raf); clearTimeout(idle); film.pause(); film.removeAttribute('src'); film.load(); };
   let idle = 0, wait = false;
 
   if (film.src && film.readyState < 1) await until('loadedmetadata', 15000);
   if (film.error || film.readyState < 1) { film.remove(); glow.remove(); box.classList.remove('wait'); el('p', '', box, 'This video needs a decoder that is missing here'); return { dispose: stop }; }
+  if ('stream' in v && !film.videoWidth && !film.error) await until('loadeddata', 8000);   // Safari knows the length of a streamed film before its size
   if ('stream' in v) seekable = v.seconds > 0; else if (film.duration === Infinity) { film.currentTime = 1e9; await until('durationchange', 4000); if (film.duration === Infinity) seekable = false; else { film.currentTime = 0; await until('seeked', 4000); } }   // recordings that never wrote their length
   length = Number.isFinite(film.duration) ? film.duration : 0; if (film.videoWidth) ctx.shape(film.videoWidth, film.videoHeight); else { film.remove(); glow.remove(); el('p', '', box, 'Sound only'); }
 
   const long = length >= 3600, now = () => want ?? film.currentTime;
   const pill = () => { if (!gone) ctx.pill({ play: { on: !film.paused && !film.ended, toggle, wait }, ...(seekable && length ? { scrub: { value: Math.min(now(), length), max: length, on: seek } } : {}), text: length ? `${clock(now(), long)} / ${clock(length, long)}` : clock(now(), long) }); };
   // A drag asks for more places than a decoder can reach: only the newest waits.
-  function seek(t: number) { want = Math.min(Math.max(0, t), length || t); if (!film.seeking) film.currentTime = want; pill(); }
-  film.addEventListener('seeked', () => { if (want !== null) { if (Math.abs(film.currentTime - want) > .002 && want < length - .05) film.currentTime = want; else want = null; } paint(true); pill(); });
+  function seek(t: number) { want = Math.min(Math.max(0, t), length || t); if (!film.seeking) film.currentTime = asked = want; pill(); }
+  film.addEventListener('seeked', () => { if (want !== null) { if (want !== asked) film.currentTime = asked = want; else want = asked = null; } paint(true); pill(); });
   function toggle() { if (film.paused || film.ended) { if (film.ended) film.currentTime = 0; film.play().catch(() => {}); } else film.pause(); pill(); }
   const step = (n: number) => { film.pause(); seek(Math.min((Math.floor(now() / frame + .01) + n + .5) * frame, length - frame / 2)); };
 

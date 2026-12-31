@@ -104,6 +104,11 @@ Everything `package.json` brings into the app, with what it brings along.
 | @audio/decode-wavpack | BSD-3-Clause | https://github.com/audiojs/decode |
 | @babel/runtime | MIT | https://github.com/babel/babel |
 | @caitun/speex | MIT | https://github.com/caitunai/speex |
+| @codemirror/commands | MIT | https://code.haverbeke.berlin/codemirror/commands |
+| @codemirror/language | MIT | https://code.haverbeke.berlin/codemirror/language |
+| @codemirror/state | MIT | https://code.haverbeke.berlin/codemirror/state |
+| @codemirror/streamparser | MIT | https://code.haverbeke.berlin/codemirror/streamparser |
+| @codemirror/view | MIT | https://code.haverbeke.berlin/codemirror/view |
 | @coderline/alphatab | MPL-2.0 | https://github.com/CoderLine/alphaTab |
 | @cornerstonejs/codec-charls | MIT | https://github.com/cornerstonejs/codecs |
 | @cornerstonejs/codec-openjpeg | MIT | https://github.com/cornerstonejs/codecs |
@@ -118,7 +123,11 @@ Everything `package.json` brings into the app, with what it brings along.
 | @jitl/quickjs-ffi-types | MIT | https://github.com/justjake/quickjs-emscripten |
 | @jitl/quickjs-wasmfile-release-sync | MIT | https://github.com/justjake/quickjs-emscripten |
 | @jscad/modeling | MIT | https://github.com/jscad/OpenJSCAD.org |
+| @lezer/common | MIT | https://code.haverbeke.berlin/lezer/common |
+| @lezer/highlight | MIT | https://code.haverbeke.berlin/lezer/highlight |
+| @lezer/lr | MIT | https://code.haverbeke.berlin/lezer/lr |
 | @lottiefiles/dotlottie-web | MIT | https://github.com/LottieFiles/dotlottie-web |
+| @marijn/find-cluster-break | MIT | https://code.haverbeke.berlin/marijn/find-cluster-break |
 | @myriaddreamin/typst-ts-web-compiler | Apache-2.0 | https://github.com/Myriad-Dreamin/typst.ts |
 | @petamoriken/float16 | MIT | https://github.com/petamoriken/float16 |
 | @rive-app/canvas-advanced | MIT | https://github.com/rive-app/rive-wasm/tree/master/js |
@@ -145,6 +154,7 @@ Everything `package.json` brings into the app, with what it brings along.
 | character-entities-legacy | MIT | https://github.com/wooorm/character-entities-legacy |
 | chiptune3 | MIT | https://github.com/DrSnuggles/chiptune |
 | comma-separated-tokens | MIT | https://github.com/wooorm/comma-separated-tokens |
+| crelt | MIT | https://code.haverbeke.berlin/marijn/crelt |
 | dequal | MIT | https://github.com/lukeed/dequal |
 | devlop | MIT | https://github.com/wooorm/devlop |
 | dompurify | (MPL-2.0 OR Apache-2.0) | https://github.com/cure53/DOMPurify |
@@ -214,6 +224,7 @@ Everything `package.json` brings into the app, with what it brings along.
 | smol-toml | BSD-3-Clause | https://github.com/squirrelchat/smol-toml |
 | space-separated-tokens | MIT | https://github.com/wooorm/space-separated-tokens |
 | stringify-entities | MIT | https://github.com/wooorm/stringify-entities |
+| style-mod | MIT | https://code.haverbeke.berlin/marijn/style-mod |
 | temml | MIT | https://github.com/ronkok/Temml |
 | textile-js | MIT | https://github.com/borgar/textile-js |
 | texture2ddecoder-wasm | MIT | https://github.com/fatal10110/unity-asset-reader |
@@ -227,6 +238,7 @@ Everything `package.json` brings into the app, with what it brings along.
 | verovio | LGPL-3.0-only | https://github.com/rism-digital/verovio |
 | vfile | MIT | https://github.com/vfile/vfile |
 | vfile-message | MIT | https://github.com/vfile/vfile-message |
+| w3c-keyname | MIT | https://github.com/marijnh/w3c-keyname |
 | web-ifc | MPL-2.0 | https://github.com/ThatOpen/engine_web-ifc |
 | web-worker | Apache-2.0 | https://github.com/developit/web-worker |
 | wkt-parser | MIT | https://github.com/proj4js/wkt-parser |

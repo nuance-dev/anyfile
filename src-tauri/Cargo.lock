@@ -1843,11 +1843,12 @@ dependencies = [
 
 [[package]]
 name = "muestro"
-version = "1.2.0"
+version = "1.3.0"
 dependencies = [
  "objc2",
  "objc2-app-kit",
  "open",
+ "percent-encoding",
  "tauri",
  "tauri-build",
  "tauri-plugin-dialog",

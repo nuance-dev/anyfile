@@ -1,15 +1,16 @@
 // Text cut into cells by a character: which character, which quotes, which line is the header, and the reading itself.
 import type { Cell, Opened } from '../../core/types.ts';
+import { editor } from './edit.ts';
 import { CELLS, count, notes, table, type Facts, type Sheet, type Source } from './text.ts';
 
 export interface Dialect { d: string; q?: string; esc?: boolean }
 /** Reads rows from `from` until `most` cells or `lines` rows. Stray quotes are common in real files, so a quote only counts when it closes properly. */
-export function rows(t: string, { d, q = '"', esc }: Dialect, from = 0, most = CELLS, lines = Infinity, mark = false): { rows: string[][]; at: number } {
-  const D = d === ' ' ? 32 : d.charCodeAt(0), Q = q ? q.charCodeAt(0) : -1, out: string[][] = [], n = t.length, gaps = d === ' '; let i = from, cells = 0, lost = 0, row: string[] = [];
+export function rows(t: string, { d, q = '"', esc }: Dialect, from = 0, most = CELLS, lines = Infinity, mark = false, spans?: number[][]): { rows: string[][]; at: number } {
+  const D = d === ' ' ? 32 : d.charCodeAt(0), Q = q ? q.charCodeAt(0) : -1, out: string[][] = [], n = t.length, gaps = d === ' '; let i = from, cells = 0, lost = 0, row: string[] = [], where: number[] = [];
   const end = (c: number) => c === D || c === 10 || c === 13 || c !== c;
   while (i < n && out.length < lines && cells < most) {
     if (gaps) while (t.charCodeAt(i) === 32 || t.charCodeAt(i) === 9) i++;
-    let c = t.charCodeAt(i), cell: string | undefined, s = i; if (c === 32 && Q > 0 && !gaps) { while (t.charCodeAt(s) === 32) s++; if (t.charCodeAt(s) !== Q) s = i; else c = Q; }
+    const began = i; let c = t.charCodeAt(i), cell: string | undefined, s = i; if (c === 32 && Q > 0 && !gaps) { while (t.charCodeAt(s) === 32) s++; if (t.charCodeAt(s) !== Q) s = i; else c = Q; }
     if (c === Q) {
       let e = s + 1, twice = false, odd = false; const line = lost > 3 ? ((x: number) => x < 0 ? n : x)(t.indexOf('\n', s)) : n;
       for (;;) {
@@ -19,10 +20,10 @@ export function rows(t: string, { d, q = '"', esc }: Dialect, from = 0, most = C
       if (cell !== undefined) { if (twice) cell = cell.replaceAll(q + q, q); if (esc) cell = cell.replace(/\\(["'\\])/g, '$1'); if (mark) cell = '\0' + cell; }
     }
     if (cell === undefined) { let e = i; if (gaps) for (; e < n; e++) { const k = t.charCodeAt(e); if (k === 32 || k === 9 || k === 10 || k === 13) break; } else for (; e < n; e++) { const k = t.charCodeAt(e); if (k === D || k === 10 || k === 13) break; } cell = t.slice(i, e); i = e; if (gaps) while (t.charCodeAt(i) === 32 || t.charCodeAt(i) === 9) i++; }
-    row.push(cell); c = t.charCodeAt(i); if (c === D && !gaps) { i++; if (i < n) continue; row.push(''); } else if (gaps && c === c && c !== 10 && c !== 13) continue;
-    if (c === 13 && t.charCodeAt(i + 1) === 10) i++; if (c === 10 || c === 13) i++; if (row.length > 1 || row[0] !== '') { out.push(row); cells += row.length; } row = [];
+    row.push(cell); if (spans) where.push(began, i); c = t.charCodeAt(i); if (c === D && !gaps) { i++; if (i < n) continue; row.push(''); if (spans) where.push(n, n); } else if (gaps && c === c && c !== 10 && c !== 13) continue;
+    if (c === 13 && t.charCodeAt(i + 1) === 10) i++; if (c === 10 || c === 13) i++; if (row.length > 1 || row[0] !== '') { out.push(row); spans?.push(where); cells += row.length; } row = []; where = [];
   }
-  if (row.length) out.push(row); return { rows: out, at: i };
+  if (row.length) { out.push(row); spans?.push(where); } return { rows: out, at: i };
 }
 
 const NUM = /^[-+(]?\s?[$€£¥₹]?\s?[-+]?(\d{1,3}([,.' \u00a0\u202f]\d{3})+|\d+)?([.,]\d*)?(e[-+]?\d+)?\s?[%€$£]?\)?$/i, DATE = /^(\d{4}[-/.]\d{1,2}([-/.]\d{1,2})?|\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4}|\d{1,2}[- ][A-Za-z]{3}[- ]\d{2,4})([T ]\d{1,2}:\d{2}(:\d{2}([.,]\d+)?)?\s?(Z|[AP]M|[-+]\d{2}:?\d{2})?)?$|^\d{1,2}:\d{2}(:\d{2}([.,]\d+)?)?$/i, NONE = /^(|na|n\/a|nan|null|none|nil|-+|\.|\?|true|false|yes|no|inf|-inf)$/i;
@@ -62,15 +63,17 @@ export function cut(src: Source, hope: string[], lang: string | undefined, opt: 
   const sep = /^"?sep=(.)"?\r?\n/i.exec(t.slice(i, i + 12)); if (sep) { dia ??= { d: sep[1] }; i += sep[0].length; }
   for (let k = 0; k < 2000 && t[i] === '#' && !/^#[a-z]+[^\s]*[+\w]*,/i.test(t.slice(i, i + 60)); k++) { let e = t.indexOf('\n', i); if (e < 0) e = t.length; hash = t.slice(i, e).trimEnd(); said.push(hash.replace(/^#+ ?/, '')); i = e + 1; }
   const look = dia ? { ...dia, score: 1, cols: 2 } : sniff(t, hope, i); if (opt.strict && look.cols < 2) throw new Error('No columns were found'); if (look.cols < 2) look.d = hope[0];
-  let { rows: r, at } = rows(t, look, i); if (!r.length && !said.length) throw new Error('This table is empty'); const [wide] = mode(r.slice(0, 300).map(x => x.length));
+  let { rows: r, at } = rows(t, look, i); if (!r.length && !said.length) throw new Error('This table is empty'); const [wide] = mode(r.slice(0, 300).map(x => x.length)), every = r.slice(), start = i;
   // Column names behind a # belong to the table, a title above the header does not.
-  if (hash) { const h = rows(hash.replace(/^#+ ?/, ''), look).rows[0]; if (h && h.length === wide && wide > 1 && !headed(r, false)) { r.unshift(h.map(x => x.trim())); said.pop(); opt.header ??= true; } }
+  let lifted: string[] | null = null; if (hash) { const h = rows(hash.replace(/^#+ ?/, ''), look).rows[0]; if (h && h.length === wide && wide > 1 && !headed(r, false)) { r.unshift(lifted = h.map(x => x.trim())); said.pop(); opt.header ??= true; } }
   let top = 0; if (wide > 2) while (top < Math.min(20, r.length - 2)) { const f = r[top].filter(x => x.trim()).length; if (f > Math.max(1, wide / 3) || r[top].length > wide) break; top++; } if (top && r[top].filter(x => x.trim()).length >= wide * .6) for (const x of r.splice(0, top)) said.push(x.filter(Boolean).join('   '));
   if (look.d !== ' ' && wide > 1) { let a = 0, b = 0; for (const x of r.slice(0, 200)) for (let c = 1; c < x.length; c++) if (x[c]) { b++; if (x[c][0] === ' ') a++; } if (a > b * .8) for (const x of r) for (let c = 0; c < x.length; c++) x[c] = x[c].trim(); }
   // HXL: a row of #tags stands right under the names; a row of group headings may stand above them.
   const tag = r.slice(0, 25).findIndex(x => x.filter(v => /^#[a-z]\w*( *\+[a-z]\w*)*$/i.test(v.trim())).length > 1 && x.every(v => !v.trim() || v.trim()[0] === '#')); if (tag >= 0) { if (tag > 1) for (const x of r.splice(0, tag - 1)) said.push(x.filter(v => v.trim()).join('   ')); opt.header ??= true; }
-  const hdr = opt.header ?? headed(r); if (wide > 1 && r.every(x => x.length <= wide && !x[wide - 1])) for (const x of r) x.length = Math.min(x.length, wide - 1); if (hdr) r[0] = r[0].map(x => x.trim());
+  const lock = +(r[0] === lifted), hdr = opt.header ?? headed(r); if (wide > 1 && r.every(x => x.length <= wide && !x[wide - 1])) for (const x of r) x.length = Math.min(x.length, wide - 1); if (hdr) r[0] = r[0].map(x => x.trim());
   let left = at < t.length ? countRest(t, at, look.q ?? '"') : 0; if (src.rest) { let n = 0; for (let k = 0; k < src.rest.length; k++) if (src.rest[k] === 10) n++; left += n; }
   const n = r.length - (hdr ? 1 : 0), cols = r.reduce((a, x) => Math.max(a, x.length), 0);
-  return table([{ name: opt.name ?? 'Table', rows: r, header: hdr, total: left ? n + left : undefined }, ...(opt.extra ?? []), ...notes(said)], { ...opt.facts, Rows: src.rest ? `about ${count(+(n + left).toPrecision(3))}` : count(n + left), Columns: count(cols), Separator: cols > 1 ? NAMES[look.d] ?? look.d : undefined }, src, lang);
+  const o = table([{ name: opt.name ?? 'Table', rows: r, header: hdr, total: left ? n + left : undefined }, ...(opt.extra ?? []), ...notes(said)], { ...opt.facts, Rows: src.rest ? `about ${count(+(n + left).toPrecision(3))}` : count(n + left), Columns: count(cols), Separator: cols > 1 ? NAMES[look.d] ?? look.d : undefined }, src, lang);
+  // Only what is on the screen from the first row to the last can be changed.
+  const first = every.length - r.length; if (src.raw && !left && !opt.extra && look.d !== ' ' && r.length && every[every.length - 1] === r[r.length - 1]) o.edit = editor(t, src.raw, look, start, first, lock); return o;
 }

@@ -127,3 +127,9 @@ export function format(v: number, f: string): string {
   n = +n.toPrecision(15); let [q, r = ''] = n < 1e21 ? (Math.round(+(n + 'e' + hi)) + 'e-' + hi, n.toFixed(Math.min(hi, 20)).split('.')) : [String(n)]; const up = +`${Math.round(+`${n}e${hi}`)}e-${hi}`; if (Number.isFinite(up) && n < 1e15 && !/e/.test(String(n))) [q, r = ''] = up.toFixed(Math.min(hi, 20)).split('.'); while (r.length > lo && r.endsWith('0')) r = r.slice(0, -1); q = q.padStart(w.replace(/[^0]/g, '').length, '0'); if (q === '0' && !w.includes('0')) q = ''; if (/[0#?],[0#?]/.test(w)) q = q.replace(/\B(?=(\d{3})+$)/g, ','); o = q + (r ? '.' + r : ''); if (!/[1-9]/.test(o)) sign = '';
   return sign + bits.map((b, i) => i === at ? o : places.includes(i) ? '' : text(b)).join('').trim();
 }
+
+/** The cells a formula looks at. sure is false when only working it out would tell. */
+export function refs(f: string, name: (n: string) => string | undefined, deep = 0): { refs: Ref[]; sure: boolean } {
+  const out: Ref[] = []; let sure = true; const walk = (n: Node) => { if (n.k === 'ref') out.push(n.ref); else if (n.k === 'name') { const g = name(n.n); if (g === undefined || deep > 8) sure = false; else { const r = refs(g, name, deep + 1); out.push(...r.refs); sure &&= r.sure; } } else if (n.k === 'op') { walk(n.a); walk(n.b); } else if (n.k === 'neg' || n.k === 'pct' || n.k === 'pos') walk(n.a); else if (n.k === 'fn') { if (/^(INDIRECT|OFFSET|CELL|INFO)$/.test(n.n)) sure = false; n.a.forEach(walk); } };
+  try { walk(parse(f)); } catch { sure = false; } return { refs: out, sure };
+}
