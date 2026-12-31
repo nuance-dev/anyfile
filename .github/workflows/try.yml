@@ -1,0 +1,37 @@
+# Starts the published Windows app on a real Windows desktop, opens a few files and keeps the pictures.
+name: Try
+on:
+  workflow_dispatch:
+  release: { types: [published] }
+  push: { paths: [.github/workflows/try.yml] }
+permissions: { contents: read }
+jobs:
+  windows:
+    strategy: { fail-fast: false, matrix: { include: [ { os: windows-latest, arch: windows }, { os: windows-11-arm, arch: windows-arm64 } ] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - shell: pwsh
+        env: { GH_TOKEN: '${{ github.token }}', ARCH: '${{ matrix.arch }}' }
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          New-Item -ItemType Directory shots | Out-Null
+          function Shot($name) {
+            $r = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = New-Object System.Drawing.Bitmap $r.Width, $r.Height
+            [System.Drawing.Graphics]::FromImage($b).CopyFromScreen($r.Location, [System.Drawing.Point]::Empty, $r.Size); $b.Save("$PWD/shots/$name.png")
+          }
+          gh release download --pattern "Anyfile-$env:ARCH*.exe" --dir app
+          $files = 'samples/scenes-modern/fox.glb','samples/photoshop/three-inks.psd','samples/cad-apps/enclosure.sldasm','samples/powerpoint/solar-system.pptx','samples/video-common/sunset.ts','samples/video-retro/ringed-planet.vid'
+          foreach ($f in $files) {
+            $p = Start-Process "app/Anyfile-$env:ARCH-portable.exe" -ArgumentList (Resolve-Path $f).Path -PassThru; Start-Sleep 14
+            Shot ((Split-Path $f -Leaf) + '-portable'); "$f running: $(-not $p.HasExited)"
+            Get-Process | Where-Object { $_.ProcessName -like 'Anyfile*' } | Stop-Process -Force; Start-Sleep 2
+          }
+          Start-Process "app/Anyfile-$env:ARCH.exe" -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA", "$env:ProgramFiles" -Filter 'anyfile.exe' -Recurse -Depth 2 -ErrorAction SilentlyContinue | Select-Object -First 1
+          "installed at: $($exe.FullName)"; if (-not $exe) { exit 1 }
+          Start-Process $exe.FullName -ArgumentList (Resolve-Path $files[0]).Path; Start-Sleep 12; Shot 'installed'
+      - if: always()
+        uses: actions/upload-artifact@v5
+        with: { name: 'shots-${{ matrix.arch }}', path: shots }
