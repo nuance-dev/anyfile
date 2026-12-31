@@ -100,14 +100,14 @@ fn sibling(window: WebviewWindow, desk: State<Desk>, path: String, name: String)
     let file = desk.with(window.label(), |p| p.given.file(&path).map(|_| p.given.beside(&path, &name))).ok_or(())?.map_err(|_| ())?.map_err(|_| ())?;
     // it is there, but the App Store's app has not been allowed to look beside the file yet
     #[cfg(target_os = "macos")]
-    if mac::boxed() && std::fs::File::open(&file).is_err() { if let Some(f) = Path::new(&path).parent() { mac::room(&window, f, &format!("“{}” has parts in this folder. Allow Muestro to open them.", called(Path::new(&path)))); } }
+    if mac::boxed() && std::fs::File::open(&file).is_err() { if let Some(f) = Path::new(&path).parent() { mac::room(&window, f, &format!("“{}” has parts in this folder. Press Open to let Muestro read them.", called(Path::new(&path)))); } }
     disk::read(&file).map(Response::new).map_err(|_| ())
 }
 
 #[tauri::command(async)]
 fn step(window: WebviewWindow, desk: State<Desk>, path: String, by: i64) -> Option<String> {
     #[cfg(target_os = "macos")]
-    if let Some(f) = desk.with(window.label(), |p| p.given.file(&path).ok())?.as_deref().and_then(Path::parent) { mac::room(&window, f, "Allow Muestro to open the other files in this folder."); }
+    if let Some(f) = desk.with(window.label(), |p| p.given.file(&path).ok())?.as_deref().and_then(Path::parent) { mac::room(&window, f, "Press Open to let Muestro read the other files in this folder."); }
     desk.with(window.label(), |p| p.given.step(&path, by))?
 }
 
