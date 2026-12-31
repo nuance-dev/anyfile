@@ -1,0 +1,101 @@
+PATH OF DATASET:
+/experiment.ds
+
+
+NUMBER OF MARKERS:
+4
+
+
+CLASSGROUPID:
++3
+NAME:
+Cue
+COMMENT:
+Start cue
+COLOR:
+green
+EDITABLE:
+Yes
+CLASSID:
+1
+NUMBER OF SAMPLES:
+6
+LIST OF SAMPLES:
+TRIAL NUMBER    TIME FROM SYNC POINT (in seconds)
++0              +0.000
++1              +0.000
++2              +0.000
++3              +0.000
++4              +0.000
++5              +0.000
+
+
+CLASSGROUPID:
++3
+NAME:
+Key press
+COMMENT:
+Button switch
+COLOR:
+blue
+EDITABLE:
+Yes
+CLASSID:
+2
+NUMBER OF SAMPLES:
+5
+LIST OF SAMPLES:
+TRIAL NUMBER    TIME FROM SYNC POINT (in seconds)
++0              +0.324
++1              +0.415
++2              +0.390
++4              +0.308
++5              +0.357
+
+
+CLASSGROUPID:
++3
+NAME:
+Fixation
+COMMENT:
+
+COLOR:
+orange
+EDITABLE:
+Yes
+CLASSID:
+3
+NUMBER OF SAMPLES:
+6
+LIST OF SAMPLES:
+TRIAL NUMBER    TIME FROM SYNC POINT (in seconds)
++0              -0.250
++1              -0.250
++2              -0.250
++3              -0.250
++4              -0.250
++5              -0.250
+
+
+CLASSGROUPID:
++3
+NAME:
+Flash
+COMMENT:
+Visual target
+COLOR:
+red
+EDITABLE:
+Yes
+CLASSID:
+4
+NUMBER OF SAMPLES:
+3
+LIST OF SAMPLES:
+TRIAL NUMBER    TIME FROM SYNC POINT (in seconds)
++1              +0.000
++3              +0.000
++5              +0.000
+
+
+
