@@ -82,7 +82,7 @@
     "quickjs-emscripten-core": "^0.32.0",
     "rhino3dm": "^9.2.0",
     "roughjs": "^4.6.6",
-    "satellite.js": "^5.0.0",
+    "satellite.js": "^7.2.0",
     "shiki": "^4.8.3",
     "smol-toml": "^1.9.1",
     "temml": "^0.14.1",

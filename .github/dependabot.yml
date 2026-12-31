@@ -16,3 +16,4 @@ updates:
     schedule: { interval: monthly }
     cooldown: { default-days: 7 }
     groups: { cargo: { patterns: ['*'] } }
+    ignore: [{ dependency-name: windows-sys }]   # the version Tauri uses, or there are two of them in the app
