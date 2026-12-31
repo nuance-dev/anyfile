@@ -1,0 +1,19 @@
+encoding: utf-8
+
+fam Loom Thimble #occu Weaver 1762 1835 +1788 Flax Shuttle 1766 1848
+comm The first pair to weave the silver thread.
+beg
+- h Spindle 1789 1861
+- f Twill 1792 1856
+end
+
+fam Loom Spindle +12/4/1814 Reed Weft #occu Pattern_maker 1791 1867
+beg
+- h Spindle.1 1817 1888
+- f Indigo_Silk 1819 1892
+end
+
+fam Loom Spindle.1 +1841 Warp Satín 1821 1898
+beg
+- f Velvet 1846
+end
