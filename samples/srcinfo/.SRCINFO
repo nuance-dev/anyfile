@@ -1,0 +1,26 @@
+pkgbase = mosaic
+	pkgdesc = Tile rendering toolkit
+	pkgver = 3.2.0
+	pkgrel = 2
+	epoch = 1
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cmake>=3.25
+	checkdepends = python-pytest
+	depends = glibc>=2.35
+	depends = libpng
+	depends_x86_64 = libjpeg-turbo>=3
+	optdepends = imagemagick: Export layered images
+
+pkgname = mosaic
+	provides = tile-renderer=3.2.0
+	conflicts = mosaic-git
+
+pkgname = mosaic-tools
+	pkgdesc = Command line tile converters
+	depends = mosaic=1:3.2.0-2
+	depends = python>=3.11
+	depends_x86_64 =
+	optdepends =
+	replaces = mosaic-cli<3.0
