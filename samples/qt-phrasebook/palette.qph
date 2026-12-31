@@ -1,0 +1,41 @@
+<!DOCTYPE QPH>
+<QPH language="fr" sourcelanguage="en">
+<phrase>
+    <source>New palette</source>
+    <target>Nouvelle palette</target>
+    <definition>Create an empty set of colors</definition>
+</phrase>
+<phrase>
+    <source>&amp;Add swatch</source>
+    <target>&amp;Ajouter une nuance</target>
+    <definition>Menu action with a keyboard shortcut</definition>
+</phrase>
+<phrase>
+    <source>Pick a color</source>
+    <target>Choisir une couleur</target>
+</phrase>
+<phrase>
+    <source>Light</source>
+    <target>Clair</target>
+    <definition>Theme opposite to dark</definition>
+</phrase>
+<phrase>
+    <source>Light</source>
+    <target>Lumière</target>
+    <definition>Illumination in the preview</definition>
+</phrase>
+<phrase>
+    <source>Opacity &lt; %1%</source>
+    <target>Opacité &lt; %1 %</target>
+    <definition>Filter by threshold</definition>
+</phrase>
+<phrase>
+    <source>Copy %1 to %2</source>
+    <target>Copier %1 vers %2</target>
+    <definition>Swatch and destination palette</definition>
+</phrase>
+<phrase>
+    <source>Reset changes</source>
+    <target>Annuler les modifications</target>
+</phrase>
+</QPH>
