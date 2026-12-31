@@ -3,7 +3,7 @@ import { openFiles, type Source } from './app.ts';
 import type { Bytes, Entry } from './core/types.ts';
 import { tell } from './reach.ts';
 
-const go = (window as unknown as { anyfile: { open(s: Source, name?: string, way?: 'drop'): void } }).anyfile.open, home = new URL('./', location.href.split(/[?#]/)[0]).href;
+const go = (window as unknown as { muestro: { open(s: Source, name?: string, way?: 'drop'): void } }).muestro.open, home = new URL('./', location.href.split(/[?#]/)[0]).href;
 let back: string | null = null; try { back = sessionStorage.getItem('empty'); sessionStorage.removeItem('empty'); } catch { /* storage is turned off */ }   // came back to the empty window on purpose: a reload must not bring the last file again
 
 /* Without a connection. Every piece is kept the first time it is used (public/sw.js); the few that every file needs are fetched ahead. */
@@ -17,7 +17,7 @@ let quiet = false; const ahead = async () => {
   try { await Promise.all([views, read]); const main = document.querySelector<HTMLScriptElement>('script[type=module][src]')?.src.split('/').pop(); sw.controller?.postMessage({ done: main }); } catch { /* the next visit gets the rest */ } finally { quiet = false; w.terminate(); }
 };
 if (sw) {
-  sw.addEventListener('message', ({ data }) => { if (data === 'offline' && !quiet) tell('This kind of file needs a connection the first time.'); if (data === 'old') tell('There is a newer Anyfile. Press here to load it.', () => location.reload()); });
+  sw.addEventListener('message', ({ data }) => { if (data === 'offline' && !quiet) tell('This kind of file needs a connection the first time.'); if (data === 'old') tell('There is a newer Muestro. Press here to load it.', () => location.reload()); });
   sw.register(home + 'sw.js', { scope: home, updateViaCache: 'none' }).then(() => sw.ready).then(async r => {
     if (!sw.controller) await new Promise<void>(ok => { sw.addEventListener('controllerchange', () => ok(), { once: true }); setTimeout(ok, 3000); });
     r.active?.postMessage({ keep: [home, ...performance.getEntriesByType('resource').map(e => e.name).filter(u => u.startsWith(home))] }); idle(() => void ahead());
@@ -25,7 +25,7 @@ if (sw) {
 }
 if (matchMedia('(display-mode: standalone)').matches) void navigator.storage?.persist?.().catch(() => false);
 
-/* Files the system hands over: opened with Anyfile, or shared to it from a phone */
+/* Files the system hands over: opened with Muestro, or shared to it from a phone */
 type Handle = { kind: string; getFile(): Promise<File> };
 const queue = (window as unknown as { launchQueue?: { setConsumer(f: (p: { files?: Handle[] }) => void): void } }).launchQueue; let again = !!back;
 queue?.setConsumer(async p => { if (again) { again = false; return; } const l = (p.files ?? []).filter(h => h.kind === 'file'); if (l.length) await openFiles(await Promise.all(l.map(h => h.getFile()))).catch(() => tell('This file could not be read.')); });

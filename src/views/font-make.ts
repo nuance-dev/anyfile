@@ -43,7 +43,7 @@ function build(glyphs: Glyph[], em: number, asc: number, desc: number, palette: 
     maxp: new Out().u16(1, 0, all.length, 65000, 4000, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0), name: new Out(), post: new Out().u16(3, 0).u32(0).u16(0, 0).u32(0, 0, 0, 0, 0),
   };
   for (const g of groups.slice(1)) T.cmap.u32(...g);
-  const nm = [[1, 'Anyfile'], [2, 'Regular'], [4, 'Anyfile'], [6, 'Anyfile']] as const, text = new Out(); T.name.u16(0, nm.length, 6 + nm.length * 12); for (const [id, s] of nm) { T.name.u16(3, 1, 0x409, id, s.length * 2, text.n); for (const c of s) text.u16(c.charCodeAt(0)); } T.name.put(text.done);
+  const nm = [[1, 'Muestro'], [2, 'Regular'], [4, 'Muestro'], [6, 'Muestro']] as const, text = new Out(); T.name.u16(0, nm.length, 6 + nm.length * 12); for (const [id, s] of nm) { T.name.u16(3, 1, 0x409, id, s.length * 2, text.n); for (const c of s) text.u16(c.charCodeAt(0)); } T.name.put(text.done);
   if (nb) { T.COLR = new Out().u16(0, nb).u32(14, 14 + base.n).u16(nl).put(base.done).put(layers.done); T.CPAL = new Out().u16(0, palette.length, 1, palette.length).u32(14).u16(0); for (const [r, g, b, a] of palette) T.CPAL.u8(b).u8(g).u8(r).u8(a); }
   const tags = Object.keys(T).sort(), out = new Out(), p2 = 2 ** Math.floor(Math.log2(tags.length)), sum = (b: Uint8Array) => { let s = 0; for (let i = 0; i < b.length; i += 4) s = s + ((b[i] << 24 | (b[i + 1] ?? 0) << 16 | (b[i + 2] ?? 0) << 8 | (b[i + 3] ?? 0)) >>> 0) >>> 0; return s; };
   out.u32(0x10000).u16(tags.length, p2 * 16, Math.log2(p2), tags.length * 16 - p2 * 16); let at = 12 + tags.length * 16; for (const t of tags) { out.str(t.padEnd(4)).u32(sum(T[t].done), at, T[t].n); at += T[t].n + 3 & ~3; } for (const t of tags) out.put(T[t].done).pad();

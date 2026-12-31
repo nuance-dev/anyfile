@@ -50,7 +50,7 @@ export class Webm {
     }
     const o = this.out.sort((a, b) => a.ms - b.ms || a.track - b.track), dw = Math.round(this.w * (this.aspect || 1)), skip = head ? (head as Uint8Array)[10] | (head as Uint8Array)[11] << 8 : 0;
     const colour = el(0x55b0, uint(0x55b1, this.space.matrix === 'bt709' ? 1 : 6), uint(0x55b9, this.space.fullRange ? 2 : 1), uint(0x55ba, this.space.matrix === 'bt709' ? 1 : 6), uint(0x55bb, this.space.matrix === 'bt709' ? 1 : 6));
-    const info = el(0x1549a966, uint(0x2ad7b1, 1e6), f64(0x4489, length), text(0x4d80, 'Anyfile'), text(0x5741, 'Anyfile'));
+    const info = el(0x1549a966, uint(0x2ad7b1, 1e6), f64(0x4489, length), text(0x4d80, 'Muestro'), text(0x5741, 'Muestro'));
     const tracks = el(0x1654ae6b, el(0xae, uint(0xd7, 1), uint(0x73c5, 1), uint(0x9c, 0), uint(0x83, 1), uint(0x23e383, this.each), text(0x86, 'V_VP8'), el(0xe0, uint(0xb0, this.w), uint(0xba, this.h), uint(0x54b0, dw), uint(0x54ba, this.h), colour)),
       ...(head ? [el(0xae, uint(0xd7, 2), uint(0x73c5, 2), uint(0x9c, 0), uint(0x83, 2), text(0x86, 'A_OPUS'), uint(0x56aa, skip / 48 * 1e6), uint(0x56bb, 80e6), el(0x63a2, head), el(0xe1, f64(0xb5, 48000), uint(0x9f, n)))] : []));
     const clusters: Uint8Array[] = [], cues: Uint8Array[] = []; let at = info.length + tracks.length, i = 0;

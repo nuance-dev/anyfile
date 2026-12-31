@@ -14,7 +14,7 @@ const load = async (path: string): Promise<Source> => ({
 const invite = (on: boolean) => { const e = document.getElementById('empty'); if (e) e.style.visibility = on ? '' : 'hidden'; };
 
 addEventListener('contextmenu', e => { if (!(e.target as Element).closest?.('input,textarea') && getSelection()?.isCollapsed !== false) e.preventDefault(); });
-addEventListener('anyfile', () => say('ready'));
+addEventListener('muestro', () => say('ready'));
 if (mac) {
   const d = document.createElement('div'); d.id = 'drag'; d.dataset.tauriDragRegion = ''; d.style.zIndex = '19'; document.body.append(d); // under the find field and the facts
   let last = 0; addEventListener('pointermove', e => { if (e.clientY < 48 && e.timeStamp - last > 300) { last = e.timeStamp; say('lights'); } }, { passive: true });

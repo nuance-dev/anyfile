@@ -21,7 +21,7 @@ const roles: [name: string, light: string, dark: string, scopes: string[], style
 ];
 const hex = (n: number) => '#' + (n + 1).toString(16).padStart(6, '0');
 /** The number after # is the role plus one. */
-export const theme = { name: 'anyfile', type: 'light' as const, fg: '#00ffff', bg: '#ffffff', settings: [{ settings: { foreground: '#00ffff', background: '#ffffff' } }, ...roles.map(([, , , scope, fontStyle], i) => ({ scope, settings: { foreground: hex(i), ...(fontStyle ? { fontStyle } : {}) } }))] };
+export const theme = { name: 'muestro', type: 'light' as const, fg: '#00ffff', bg: '#ffffff', settings: [{ settings: { foreground: '#00ffff', background: '#ffffff' } }, ...roles.map(([, , , scope, fontStyle], i) => ({ scope, settings: { foreground: hex(i), ...(fontStyle ? { fontStyle } : {}) } }))] };
 /** 1 is the first role, 0 is plain ink. */
 export const roleOf = (colour: string | undefined) => { const n = parseInt((colour ?? '').slice(1, 7), 16); return n > 0 && n <= roles.length ? n : 0; };
 

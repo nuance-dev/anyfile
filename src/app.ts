@@ -81,7 +81,7 @@ function begin(name: string) {
   if (document.body.classList.contains('waiting')) { clearTimeout(late); more(); } else late = window.setTimeout(more, 260); return t;
 }
 function settle() { clearTimeout(late); document.body.classList.remove('waiting'); task = null; }
-function stop() { if (!task) return; turn++; if (task instanceof Worker) task.terminate(); settle(); aim = now?.src ?? null; const n = now ? base(now.src.name) : ''; document.title = n || 'Anyfile'; shell.title(n); if (now) setName(now.src.name); else empty.hidden = false; }
+function stop() { if (!task) return; turn++; if (task instanceof Worker) task.terminate(); settle(); aim = now?.src ?? null; const n = now ? base(now.src.name) : ''; document.title = n || 'Muestro'; shell.title(n); if (now) setName(now.src.name); else empty.hidden = false; }
 wait.onclick = stop;
 
 export async function open(from: Source | Promise<Source>, o: { name?: string; first?: string; password?: string; trail?: Source[]; way?: Way } = {}) {
@@ -90,7 +90,7 @@ export async function open(from: Source | Promise<Source>, o: { name?: string; f
   if (t !== turn) return; aim = src; const r = read(src, o.first, o.password), get = (p: string): Promise<Bytes> => src.read ? src.read(p) : r.call('read', p); task = r.w; let reply: Reply;
   try { reply = src.reply ?? await r.done; } catch (e) { reply = { ok: true, id: 'unknown', format: 'Unknown', group: 'other', view: { kind: 'hex' }, facts: {}, why: String(e), can: {} }; }
   if (t !== turn) return r.w.terminate(); task = null;
-  if (reply.why) console.info('[anyfile]', reply.why);
+  if (reply.why) console.info('[muestro]', reply.why);
   if (reply.id === 'unknown' && reply.why && reply.view.kind === 'hex') reply.view.note ??= reply.format === 'Unknown' ? 'This file could not be read' : `${reply.format}, damaged or in a version that cannot be read yet`;
   const old = now, asked = asking() && (o.way === 'next' || o.way === 'prev'), box = el('div', 'view'), urls: string[] = [], me: Now = now = { src, reply, box, urls, w: r.w, off: false, other: -1, show: async () => {} };
   trail = o.trail ?? []; if (o.way) box.dataset.way = o.way; setPill(null); if (!asked) showFacts(false); closeFind(); setName(src.name);
@@ -105,7 +105,7 @@ export async function open(from: Source | Promise<Source>, o: { name?: string; f
   if (now !== me) return end(me); if (t === turn) settle(); empty.remove();
   me.show = async i => { const to = me.other = me.other === i ? -1 : i, v = to < 0 ? reply.view : reply.also![to].view; me.m?.dispose?.(); me.m = undefined; box.replaceChildren(); box.classList.remove('in'); delete box.dataset.way; setPill(null); try { await mount(v); } catch (e) { console.error(e); if (to >= 0) { tell(`${reply.also![to].name} could not be shown.`); return me.show(to); } } box.classList.add('in'); setName(src.name); const m = me.m as Mounted | undefined; if (!find.hidden) m?.find ? m.find(find.value) : closeFind(); };
   setName(src.name); if (asked) showFacts(true); box.classList.add('in'); live.add(me); setTimeout(() => { for (const x of live) if (x !== now && x !== me) end(x); if (old && old !== now) end(old); }, 340);
-  document.body.dataset.ready = reply.id; dispatchEvent(new CustomEvent('anyfile', { detail: { id: reply.id, kind: reply.view.kind, why: reply.why, name: src.name, format: reply.format, depth: trail.length, broke: 'broke' in box.dataset } })); setTimeout(() => { if (now === me && !task) spare ??= born(); }, 2500);
+  document.body.dataset.ready = reply.id; dispatchEvent(new CustomEvent('muestro', { detail: { id: reply.id, kind: reply.view.kind, why: reply.why, name: src.name, format: reply.format, depth: trail.length, broke: 'broke' in box.dataset } })); setTimeout(() => { if (now === me && !task) spare ??= born(); }, 2500);
 }
 const live = new Set<Now>();
 function end(o: Now) { if (!o.off) { o.off = true; o.m?.dispose?.(); o.box.remove(); o.urls.forEach(u => URL.revokeObjectURL(u)); live.delete(o); kept.push(o); } for (const k of kept.splice(0)) if (trail.includes(k.src)) kept.push(k); else k.w.terminate(); } // a file inside a file still asks its parent for things
@@ -169,5 +169,5 @@ addEventListener('dragover', e => { e.preventDefault(); if (carries(e)) { e.data
 addEventListener('drop', e => { e.preventDefault(); over(false); stage.style.setProperty('--at', `${e.clientX}px ${e.clientY}px`); void openFiles([...(e.dataTransfer?.files ?? [])], 'drop'); });
 addEventListener('paste', e => { const f = [...(e.clipboardData?.files ?? [])]; if (f.length) void openFiles(f); });
 shell.start(go); void import('./reach.ts'); if (import.meta.env.PROD && !('__TAURI_INTERNALS__' in window)) void import('./pwa.ts');
-Object.assign(window, { anyfile: { open: go, openFiles } });
+Object.assign(window, { muestro: { open: go, openFiles } });
 export type { Source };

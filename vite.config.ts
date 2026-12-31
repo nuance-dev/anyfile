@@ -4,7 +4,7 @@ import { defineConfig, type Plugin } from 'vite';
 
 /** While developing: a new view or family is seen without a restart, and samples are served as plain bytes whatever they are called. */
 const dev: Plugin = {
-  name: 'anyfile-dev', apply: 'serve',
+  name: 'muestro-dev', apply: 'serve',
   configureServer(s) {
     const fresh = (f: string) => { if (!/\/src\/(views\/[^/]+|formats\/[^/]+\/(meta|open))\.ts$/.test(f)) return; const g = s.environments.client.moduleGraph; for (const m of ['src/app.ts', 'src/core/registry.ts', 'src/core/worker.ts']) g.getModulesByFile(`${s.config.root}/${m}`)?.forEach(x => g.invalidateModule(x)); };
     s.watcher.on('add', fresh).on('unlink', fresh);
@@ -13,7 +13,7 @@ const dev: Plugin = {
 };
 /** The workers are built in one piece with the page, not each on its own: what they share is in the build once. */
 const together: Plugin = {
-  name: 'anyfile-together', apply: 'build', enforce: 'pre',
+  name: 'muestro-together', apply: 'build', enforce: 'pre',
   transform(code, id) {
     if (id === '\0vite/preload-helper.js') return { code: code.replaceAll('window.', 'self.'), map: null };   // a worker has no window
     if (!/\/src\/[^?]+\.ts$/.test(id) || !code.includes('new Worker(')) return;

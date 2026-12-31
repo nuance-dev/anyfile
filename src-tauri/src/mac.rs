@@ -6,11 +6,11 @@ use tauri::{AppHandle, Emitter, EventTarget, Manager, RunEvent, Wry, WebviewWind
 use tauri_plugin_dialog::DialogExt;
 
 pub fn menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
-    let about = AboutMetadata { name: Some("Anyfile".into()), version: Some(app.package_info().version.to_string()), ..Default::default() };
+    let about = AboutMetadata { name: Some("Muestro".into()), version: Some(app.package_info().version.to_string()), ..Default::default() };
     let own = |id: &str, text: &str, key: &str| MenuItem::with_id(app, id, text, true, Some(key));
     let line = || Item::separator(app);
     Menu::with_items(app, &[
-        &Submenu::with_items(app, "Anyfile", true, &[&Item::about(app, Some("About Anyfile"), Some(about))?, &line()?, &Item::hide(app, None)?, &Item::hide_others(app, None)?, &line()?, &Item::quit(app, None)?])?,
+        &Submenu::with_items(app, "Muestro", true, &[&Item::about(app, Some("About Muestro"), Some(about))?, &line()?, &Item::hide(app, None)?, &Item::hide_others(app, None)?, &line()?, &Item::quit(app, None)?])?,
         &Submenu::with_items(app, "File", true, &[&own("open", "Open…", "Cmd+O")?, &line()?, &Item::close_window(app, Some("Close"))?])?,
         &Submenu::with_items(app, "Edit", true, &[&Item::copy(app, None)?, &Item::select_all(app, None)?])?,
         &Submenu::with_items(app, "View", true, &[&own("0", "Fit", "Cmd+0")?, &own("1", "Actual Size", "Cmd+1")?, &own("=", "Zoom In", "Cmd+=")?, &own("-", "Zoom Out", "Cmd+-")?])?,

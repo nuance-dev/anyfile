@@ -61,7 +61,7 @@ fn read(window: WebviewWindow, desk: State<Desk>, path: String) -> Result<Respon
     got.map(Response::new).map_err(|e| {
         let name = Path::new(&path).file_name().unwrap_or_default().to_string_lossy();
         let why = match e { No::TooLarge => format!("“{name}” is too large to open. The limit is 2 GB."), _ => format!("“{name}” could not be read.") };
-        if e != No::Unknown { show(&window); window.dialog().message(&why).title("Anyfile").kind(MessageDialogKind::Warning).parent(&window).show(|_| {}); }
+        if e != No::Unknown { show(&window); window.dialog().message(&why).title("Muestro").kind(MessageDialogKind::Warning).parent(&window).show(|_| {}); }
         why
     })
 }
@@ -76,7 +76,7 @@ fn sibling(window: WebviewWindow, desk: State<Desk>, path: String, name: String)
 fn step(window: WebviewWindow, desk: State<Desk>, path: String, by: i64) -> Option<String> { desk.with(window.label(), |p| p.given.step(&path, by))? }
 
 #[tauri::command(async)]
-fn title(window: WebviewWindow, title: String) { let _ = window.set_title(if title.is_empty() { "Anyfile" } else { &title }); }
+fn title(window: WebviewWindow, title: String) { let _ = window.set_title(if title.is_empty() { "Muestro" } else { &title }); }
 
 #[tauri::command(async)]
 fn shape(window: WebviewWindow, desk: State<Desk>, w: f64, h: f64) {
@@ -180,7 +180,7 @@ fn make(app: &AppHandle) -> tauri::Result<String> { let desk = app.state::<Desk>
 /// The window for a name that `Desk::name` has given out.
 fn build(app: &AppHandle, label: String) -> tauri::Result<String> {
     let desk = app.state::<Desk>();
-    let b = WebviewWindowBuilder::new(app, &label, WebviewUrl::default()).title("Anyfile").inner_size(860., 620.).min_inner_size(LEAST.0, LEAST.1).center().visible(false)
+    let b = WebviewWindowBuilder::new(app, &label, WebviewUrl::default()).title("Muestro").inner_size(860., 620.).min_inner_size(LEAST.0, LEAST.1).center().visible(false)
         .on_navigation(|u| u.scheme() == "tauri" || u.host_str() == Some("tauri.localhost") || (cfg!(debug_assertions) && u.host_str() == Some("localhost")))
         .on_new_window(|_, _| NewWindowResponse::Deny)
         .on_download(|_, _| false);
@@ -283,7 +283,7 @@ mod tests {
     }
     #[cfg(target_os = "linux")]
     #[test] fn command_line() {
-        let a: Vec<String> = ["anyfile", "null", "file:///dev/zero", "/dev/none", "--flag"].map(String::from).into();
+        let a: Vec<String> = ["muestro", "null", "file:///dev/zero", "/dev/none", "--flag"].map(String::from).into();
         assert_eq!(named(&a, Path::new("/dev")), [PathBuf::from("/dev/null"), PathBuf::from("/dev/zero")]);
     }
 }

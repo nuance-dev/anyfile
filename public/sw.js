@@ -1,6 +1,6 @@
-// Keeps Anyfile working without a connection. Every piece is stored the first time it is used; nothing is fetched just in case.
+// Keeps Muestro working without a connection. Every piece is stored the first time it is used; nothing is fetched just in case.
 // Pieces carry a fingerprint in their name, so a stored one is never wrong. The page itself is always asked for first, and a new page starts a new store.
-const HOME = new URL('./', self.location.href).href, PIECES = HOME + 'assets/', STORE = 'anyfile-';
+const HOME = new URL('./', self.location.href).href, PIECES = HOME + 'assets/', STORE = 'muestro-';
 const stores = async () => (await caches.keys()).filter(k => k.startsWith(STORE)).sort((a, b) => +a.slice(STORE.length) - +b.slice(STORE.length));
 let first; const newest = async () => caches.open((await stores()).at(-1) ?? (first ??= STORE + Date.now()));
 const find = async url => { for (const k of (await stores()).reverse()) { const r = await (await caches.open(k)).match(url); if (r) return r; } };

@@ -1,4 +1,4 @@
-The licences of everything Anyfile is built from. NOTICE.md says what each part is and where its source is.
+The licences of everything Muestro is built from. NOTICE.md says what each part is and where its source is.
 
 ==============================================================================
 @alexaltea/capstone-js (LICENSE)

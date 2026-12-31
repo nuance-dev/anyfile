@@ -1,2 +1,2 @@
 // Type check, one at a time, showing only the files that match. node scripts/types.mjs <part of a path>
-import { spawnSync } from 'node:child_process'; const r = spawnSync('flock', ['/tmp/anyfile-tsc.lock', 'npx', 'tsc', '--noEmit'], { encoding: 'utf8' }); const l = r.stdout.split('\n').filter(x => x && (!process.argv[2] || x.includes(process.argv[2]))); console.log(l.length ? l.slice(0, 40).join('\n') : 'types ok');
+import { spawnSync } from 'node:child_process'; const r = spawnSync('flock', ['/tmp/muestro-tsc.lock', 'npx', 'tsc', '--noEmit'], { encoding: 'utf8' }); const l = r.stdout.split('\n').filter(x => x && (!process.argv[2] || x.includes(process.argv[2]))); console.log(l.length ? l.slice(0, 40).join('\n') : 'types ok');

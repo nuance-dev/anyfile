@@ -8,7 +8,7 @@ export async function desk() {
   const files = await (await fetch('files.json')).json(), list = document.getElementById('files'), app = document.getElementById('app'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width: 760px)'), touch = matchMedia('(hover: none)');
   let open = [], turn = 0, top = 10;
   const pick = b => { list.querySelectorAll('.on').forEach(x => x.classList.remove('on')); b?.classList.add('on'); };
-  const front = w => { open = open.filter(x => x !== w); if (w) { open.push(w); w.style.zIndex = ++top; } open.forEach(x => { x.classList.toggle('front', x === w); x.classList.toggle('back', x !== w); }); app.textContent = w ? 'Anyfile' : 'Finder'; };
+  const front = w => { open = open.filter(x => x !== w); if (w) { open.push(w); w.style.zIndex = ++top; } open.forEach(x => { x.classList.toggle('front', x === w); x.classList.toggle('back', x !== w); }); app.textContent = w ? 'Muestro' : 'Finder'; };
   const close = w => { open = open.filter(x => x !== w); w.remove(); front(open.at(-1)); };
   const show = f => {
     const same = open.find(w => w.dataset.name === f.name); if (same) return front(same);

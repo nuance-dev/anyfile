@@ -81,13 +81,13 @@ jobs:
         run: |
           mkdir out; B="$OUT/bundle"
           case "$NAME" in
-            mac) cp "$B"/dmg/*.dmg out/Anyfile-mac.dmg ;;
-            windows*) cp "$B"/nsis/*-setup.exe "out/Anyfile-$NAME.exe"; cp "$OUT/anyfile.exe" "out/Anyfile-$NAME-portable.exe" ;;
-            linux*) for k in deb rpm; do cp "$B/$k"/*."$k" "out/Anyfile-$NAME.$k"; done; cp "$B"/appimage/*.AppImage "out/Anyfile-$NAME.AppImage" ;;
+            mac) cp "$B"/dmg/*.dmg out/Muestro-mac.dmg ;;
+            windows*) cp "$B"/nsis/*-setup.exe "out/Muestro-$NAME.exe"; cp "$OUT/muestro.exe" "out/Muestro-$NAME-portable.exe" ;;
+            linux*) for k in deb rpm; do cp "$B/$k"/*."$k" "out/Muestro-$NAME.$k"; done; cp "$B"/appimage/*.AppImage "out/Muestro-$NAME.AppImage" ;;
           esac
           ls -l out
       - uses: actions/upload-artifact@v7
-        with: { name: 'anyfile-${{ matrix.name }}', path: out/*, if-no-files-found: error, compression-level: 0 }
+        with: { name: 'muestro-${{ matrix.name }}', path: out/*, if-no-files-found: error, compression-level: 0 }
 
   release:
     needs: build
@@ -100,5 +100,5 @@ jobs:
         with: { path: out, merge-multiple: true }
       - run: cd out && sha256sum -- * > checksums.txt && cat checksums.txt
       # a draft: people see it when it is published by hand
-      - run: gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --draft --title "Anyfile ${GITHUB_REF_NAME#v}" --notes ''
+      - run: gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --draft --title "Muestro ${GITHUB_REF_NAME#v}" --notes ''
       - run: gh release upload "$GITHUB_REF_NAME" out/* --clobber

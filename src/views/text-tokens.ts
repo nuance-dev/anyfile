@@ -18,7 +18,7 @@ export const known = (s: string | undefined) => s ? names.get(s.toLowerCase()) :
 
 export async function grammar(lang: string) {
   const h = await (core ??= createHighlighterCore({ themes: [theme], langs: [], engine: createJavaScriptRegexEngine({ forgiving: true }), warnings: false }));
-  await h.loadLanguage(bundledLanguages[lang as keyof typeof bundledLanguages]); const g = h.getLanguage(lang), roles = h.setTheme('anyfile').colorMap.map(roleOf);
+  await h.loadLanguage(bundledLanguages[lang as keyof typeof bundledLanguages]); const g = h.getLanguage(lang), roles = h.setTheme('muestro').colorMap.map(roleOf);
   return (text: string, stack: Stack): { tokens: Uint32Array; stack: Stack } => {
     let out = new Uint32Array(4096), n = 0, last = -1, at = 0;
     while (at < text.length) {

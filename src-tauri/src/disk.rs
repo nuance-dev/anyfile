@@ -130,7 +130,7 @@ mod tests {
 
     /// A folder of its own for each test: a secret outside, a file inside.
     fn place(name: &str) -> PathBuf {
-        let root = std::env::temp_dir().join(format!("anyfile-test-{}-{name}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("muestro-test-{}-{name}", std::process::id()));
         let _ = fs::remove_dir_all(&root);
         fs::create_dir_all(root.join("in/textures")).unwrap();
         for f in ["secret.txt", "in/model.obj", "in/model.mtl", "in/textures/Wood.PNG", "in/.hidden", "in/10.png", "in/9.png"] { fs::write(root.join(f), f).unwrap(); }

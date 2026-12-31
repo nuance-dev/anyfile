@@ -43,7 +43,7 @@ export class Tiles {
   /** Everything in sight is sharp, so what lay under it can go. */
   private covered(l: Layer) { for (const o of this.layers.slice()) if (o !== l && o !== this.base) this.kill(o); this.waiting.splice(0).forEach(f => f()); }
   get ready() { return new Promise<void>(r => this.waiting.push(r)); }
-  private pump() { while (!this.gone && this.jobs < 3) { const n = this.next(); if (!n) return; this.jobs++; void this.paint(...n).catch(e => console.info('[anyfile] tile', String(e))).finally(() => { n[1].busy = false; n[1].done = true; this.jobs--; if (!this.gone) { if (n[0].dead) free(n[1].c); this.pump(); } }); } }
+  private pump() { while (!this.gone && this.jobs < 3) { const n = this.next(); if (!n) return; this.jobs++; void this.paint(...n).catch(e => console.info('[muestro] tile', String(e))).finally(() => { n[1].busy = false; n[1].done = true; this.jobs--; if (!this.gone) { if (n[0].dead) free(n[1].c); this.pump(); } }); } }
   private async paint(l: Layer, t: Tile) {
     const { C, B, d, arts, paper } = this, n = Math.round((C + B) * d), k = l.s * d, wx = l.x + t.i * C / l.s, wy = l.y + t.j * C / l.s, side = n / k, c = document.createElement('canvas'), g = c.getContext('2d', { alpha: false })!, first = l === this.base; t.c = c;
     c.width = c.height = n; c.style.cssText = `left:${t.i * C}px;top:${t.j * C}px;width:${C + B}px;height:${C + B}px`; g.fillStyle = paper.desk; g.fillRect(0, 0, n, n); if (first) l.el.append(c);

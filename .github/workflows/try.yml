@@ -21,15 +21,15 @@ jobs:
             $r = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = New-Object System.Drawing.Bitmap $r.Width, $r.Height
             [System.Drawing.Graphics]::FromImage($b).CopyFromScreen($r.Location, [System.Drawing.Point]::Empty, $r.Size); $b.Save("$PWD/shots/$name.png")
           }
-          gh release download --pattern "Anyfile-$env:ARCH*.exe" --dir app
+          gh release download --pattern "Muestro-$env:ARCH*.exe" --dir app
           $files = 'samples/scenes-modern/fox.glb','samples/photoshop/three-inks.psd','samples/cad-apps/enclosure.sldasm','samples/powerpoint/solar-system.pptx','samples/video-common/sunset.ts','samples/video-retro/ringed-planet.vid'
           foreach ($f in $files) {
-            $p = Start-Process "app/Anyfile-$env:ARCH-portable.exe" -ArgumentList (Resolve-Path $f).Path -PassThru; Start-Sleep 14
+            $p = Start-Process "app/Muestro-$env:ARCH-portable.exe" -ArgumentList (Resolve-Path $f).Path -PassThru; Start-Sleep 14
             Shot ((Split-Path $f -Leaf) + '-portable'); "$f running: $(-not $p.HasExited)"
-            Get-Process | Where-Object { $_.ProcessName -like 'Anyfile*' } | Stop-Process -Force; Start-Sleep 2
+            Get-Process | Where-Object { $_.ProcessName -like 'Muestro*' } | Stop-Process -Force; Start-Sleep 2
           }
-          Start-Process "app/Anyfile-$env:ARCH.exe" -ArgumentList '/S' -Wait
-          $exe = Get-ChildItem "$env:LOCALAPPDATA", "$env:ProgramFiles" -Filter 'anyfile.exe' -Recurse -Depth 2 -ErrorAction SilentlyContinue | Select-Object -First 1
+          Start-Process "app/Muestro-$env:ARCH.exe" -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA", "$env:ProgramFiles" -Filter 'muestro.exe' -Recurse -Depth 2 -ErrorAction SilentlyContinue | Select-Object -First 1
           "installed at: $($exe.FullName)"; if (-not $exe) { exit 1 }
           Start-Process $exe.FullName -ArgumentList (Resolve-Path $files[0]).Path; Start-Sleep 12; Shot 'installed'
       - if: always()

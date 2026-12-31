@@ -2,7 +2,7 @@ import { el, type Mount } from '../core/host.ts';
 import { Heights, Lines } from './text-lines.ts';
 import { css, term256 } from './text-theme.ts';
 
-const CAP = 8e6, EDGE = 2e5, CHUNK = 16384, LONG = 2000, SIZES = [8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 25, 28, 32, 36, 42, 48, 60, 72], KEY = 'anyfile:type';
+const CAP = 8e6, EDGE = 2e5, CHUNK = 16384, LONG = 2000, SIZES = [8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 25, 28, 32, 36, 42, 48, 60, 72], KEY = 'muestro:type';
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 const ESC = /\x1b\[([\d;:]*)[ -/]*([@-~])|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)?|\x1b[()][\dA-Z]|\x1b./g;
 /** Same length as the source, so a place on screen is always a place in the file. */

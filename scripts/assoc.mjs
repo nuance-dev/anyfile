@@ -1,4 +1,4 @@
-// Tells the desktop which files Anyfile can open, from the formats themselves. Run it before packaging: node scripts/assoc.mjs
+// Tells the desktop which files Muestro can open, from the formats themselves. Run it before packaging: node scripts/assoc.mjs
 // It only ever offers: on a Mac as an alternate viewer, on Windows and Linux under "Open with". No file changes the app it opens in.
 import { readdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 const F = 'src/formats', conf = 'src-tauri/tauri.conf.json', hook = 'src-tauri/windows/open-with.nsh';
@@ -40,15 +40,15 @@ writeFileSync(hook, `; Written by scripts/assoc.mjs
 !macro NSIS_HOOK_POSTINSTALL
   WriteRegStr SHCTX "${key}" "FriendlyAppName" "\${PRODUCTNAME}"
   WriteRegStr SHCTX "${key}\\shell\\open\\command" "" '"$INSTDIR\\\${MAINBINARYNAME}.exe" "%1"'
-  WriteRegStr SHCTX "Software\\Classes\\Anyfile.File\\shell\\open\\command" "" '"$INSTDIR\\\${MAINBINARYNAME}.exe" "%1"'
-  WriteRegStr SHCTX "Software\\Classes\\Anyfile.File\\shell\\open" "FriendlyAppName" "\${PRODUCTNAME}"
-${all.map(e => `  WriteRegStr SHCTX "${key}\\SupportedTypes" ".${q(e)}" ""\n  WriteRegNone SHCTX "Software\\Classes\\.${q(e)}\\OpenWithProgids" "Anyfile.File"`).join('\n')}
+  WriteRegStr SHCTX "Software\\Classes\\Muestro.File\\shell\\open\\command" "" '"$INSTDIR\\\${MAINBINARYNAME}.exe" "%1"'
+  WriteRegStr SHCTX "Software\\Classes\\Muestro.File\\shell\\open" "FriendlyAppName" "\${PRODUCTNAME}"
+${all.map(e => `  WriteRegStr SHCTX "${key}\\SupportedTypes" ".${q(e)}" ""\n  WriteRegNone SHCTX "Software\\Classes\\.${q(e)}\\OpenWithProgids" "Muestro.File"`).join('\n')}
   System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, p 0, p 0)'
 !macroend
 !macro NSIS_HOOK_POSTUNINSTALL
   DeleteRegKey SHCTX "${key}"
-  DeleteRegKey SHCTX "Software\\Classes\\Anyfile.File"
-${all.map(e => `  DeleteRegValue SHCTX "Software\\Classes\\.${q(e)}\\OpenWithProgids" "Anyfile.File"`).join('\n')}
+  DeleteRegKey SHCTX "Software\\Classes\\Muestro.File"
+${all.map(e => `  DeleteRegValue SHCTX "Software\\Classes\\.${q(e)}\\OpenWithProgids" "Muestro.File"`).join('\n')}
   System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, p 0, p 0)'
 !macroend
 `);

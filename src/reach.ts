@@ -20,7 +20,7 @@ const name = (s: Seen) => {
 };
 let from: Element | null = null; const shown = () => { const on = facts.classList.contains('on'); if (facts.inert === !on) return; facts.inert = !on; if (on) { from = document.activeElement; facts.focus({ preventScroll: true }); } else if (from instanceof HTMLElement && from.isConnected) from.focus({ preventScroll: true }); };
 facts.inert = !facts.classList.contains('on'); new MutationObserver(shown).observe(facts, { attributes: true, attributeFilter: ['class'] });
-addEventListener('anyfile', e => { const s = (e as CustomEvent<Seen>).detail; kind = s.kind; name(s); if (s.broke) lacking(s); });
+addEventListener('muestro', e => { const s = (e as CustomEvent<Seen>).detail; kind = s.kind; name(s); if (s.broke) lacking(s); });
 
 /* One plain sentence, for what this machine or browser cannot do */
 let line: HTMLElement | null = null, gone = 0;
@@ -69,7 +69,7 @@ facts.addEventListener('click', e => { if ((e as PointerEvent).pointerType === '
 
 /* The back button and the back swipe of a phone lead out of an archive, and from the first file to the empty window. */
 let deep = 0, own = false; const start = new URLSearchParams(location.search).has('open'); if (history.state?.deep) { own = true; history.go(-history.state.deep); }   // after a reload the files are gone, and so are the steps that led to them
-addEventListener('anyfile', e => {
+addEventListener('muestro', e => {
   const d = (e as CustomEvent<Seen>).detail.depth + (start ? 0 : 1); if (d === deep) return; if ('__TAURI_INTERNALS__' in window) return;
   if (d > deep) { while (deep < d) history.pushState({ deep: ++deep }, ''); } else { own = true; history.go(d - deep); deep = d; }
 });

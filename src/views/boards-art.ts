@@ -52,7 +52,7 @@ export class Arts {
   ready(i: number, s: number): Art | null { const a = this.kept.get(i); if (!a || (a.hair && a.hair !== this.step(i, s))) return null; this.kept.delete(i); this.kept.set(i, a); return a; }
   get(i: number, s: number): Promise<Art | null> {
     if (this.bad.has(i)) return Promise.resolve(null); const a = this.ready(i, s); if (a) return Promise.resolve(a); const key = `${i} ${this.step(i, s)}`; let p = this.asked.get(key);
-    if (!p) { const u = this.sets.get(i); p = (u ? this.set(u) : this.load(i, s)).then(a => { this.cost += a.cost - (this.kept.get(i)?.cost ?? 0); this.kept.delete(i); this.kept.set(i, a); for (const [k, o] of this.kept) { if (this.kept.size <= 400 && this.cost < 160e6 || k === i) break; this.kept.delete(k); this.cost -= o.cost; } return a; }).catch(e => { console.info('[anyfile] board', this.boards[i].name ?? i + 1, String(e)); this.bad.add(i); return null; }).finally(() => this.asked.delete(key)); this.asked.set(key, p); }
+    if (!p) { const u = this.sets.get(i); p = (u ? this.set(u) : this.load(i, s)).then(a => { this.cost += a.cost - (this.kept.get(i)?.cost ?? 0); this.kept.delete(i); this.kept.set(i, a); for (const [k, o] of this.kept) { if (this.kept.size <= 400 && this.cost < 160e6 || k === i) break; this.kept.delete(k); this.cost -= o.cost; } return a; }).catch(e => { console.info('[muestro] board', this.boards[i].name ?? i + 1, String(e)); this.bad.add(i); return null; }).finally(() => this.asked.delete(key)); this.asked.set(key, p); }
     return p;
   }
   get lost() { return this.bad.size === this.boards.length; }

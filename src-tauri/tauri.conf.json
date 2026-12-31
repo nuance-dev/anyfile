@@ -1,8 +1,8 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "Anyfile",
+  "productName": "Muestro",
   "version": "../package.json",
-  "identifier": "dev.nuance.anyfile",
+  "identifier": "dev.nuance.muestro",
   "build": {
     "beforeBuildCommand": "npm run build",
     "beforeDevCommand": "npm run dev",
@@ -23,7 +23,7 @@
     "copyright": "Nuanced. MIT licence.",
     "category": "Utility",
     "shortDescription": "Opens any file.",
-    "longDescription": "Anyfile opens any file. The window is the file.",
+    "longDescription": "Muestro opens any file. The window is the file.",
     "targets": "all",
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
     "macOS": {

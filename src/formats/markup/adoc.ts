@@ -3,7 +3,7 @@ import { aside, esc, finish, front, noteList, noteRef, plain, texMark, textOf } 
 
 async function asciidoc(input: Input): Promise<Opened> {
   const source = textOf(input), A = await import('@asciidoctor/core'); (A as unknown as { LoggerManager: { logger: unknown } }).LoggerManager.logger = new (A as unknown as { NullLogger: new () => unknown }).NullLogger();
-  const d = await A.load(source, { safe: 'secure', attributes: { experimental: '', stem: 'latexmath', 'relfileprefix@': '', 'sectanchors!': '', 'icons!': '', 'source-highlighter!': '', 'env-anyfile': '' } }) as unknown as { convert(): Promise<string>; getAttribute(n: string): string | undefined; getDocumentTitle(): string | undefined };
+  const d = await A.load(source, { safe: 'secure', attributes: { experimental: '', stem: 'latexmath', 'relfileprefix@': '', 'sectanchors!': '', 'icons!': '', 'source-highlighter!': '', 'env-muestro': '' } }) as unknown as { convert(): Promise<string>; getAttribute(n: string): string | undefined; getDocumentTitle(): string | undefined };
   let t = await d.convert(); const title = d.getDocumentTitle(), a = (k: string) => { const v = d.getAttribute(k); return v ? esc(plain(String(v))) : undefined; };
   t = t.replace(/<pre class="[^"]*"><code class="(language-[^"\s]+)[^"]*"[^>]*>/g, '<pre><code class="$1">').replace(/<b class="conum">\((\d+)\)<\/b>/g, '($1)');
   // Notes are drawn as tables. Those have no tbody, which tells them from real ones.

@@ -70,7 +70,7 @@ const mount: Mount<'pages'> = async (host, v, ctx) => {
       const p = l.page = await get(l.i); if (leaves.get(l.i) !== l) return;
       const w = good(p.w, W[l.i]), h = good(p.h, H[l.i]); if (Math.abs(w - W[l.i]) > .5 || Math.abs(h - H[l.i]) > .5) { W[l.i] = w; H[l.i] = h; stay(measure); }
       const k = await ink({ ...p, w, h }, l.box, ctx, fonts); if (leaves.get(l.i) !== l) return k.drop(); l.ink = k; if (slow) l.box.classList.add('new'); place(l); mark(l);
-    } catch (e) { console.info('[anyfile] page', l.i + 1, String(e)); if (leaves.get(l.i) === l) { l.ink = { drop() {} }; el('div', 'pages-lost', l.box, 'This page could not be read'); } }
+    } catch (e) { console.info('[muestro] page', l.i + 1, String(e)); if (leaves.get(l.i) === l) { l.ink = { drop() {} }; el('div', 'pages-lost', l.box, 'This page could not be read'); } }
     finally { l.busy = false; if (seen(l.i)) first(); queueMicrotask(pump); }
   }
 

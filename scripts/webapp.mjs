@@ -19,7 +19,7 @@ for (let i = 0; pick.size < MOST && left.some(l => l.length > i); i++) for (cons
 const accept = {}; for (const e of pick) (accept[MIME[e] ?? `application/x-${e}`] ??= []).push('.' + e);
 const icon = (n, purpose) => ({ src: `icons/${purpose ? purpose + '-' : ''}${n}.png`, sizes: `${n}x${n}`, type: 'image/png', ...(purpose && { purpose }) });
 writeFileSync('public/manifest.webmanifest', JSON.stringify({
-  name: 'Anyfile', short_name: 'Anyfile', description: 'Opens any file.', lang: 'en', dir: 'ltr', start_url: './', scope: './', display: 'standalone', background_color: '#ffffff', theme_color: '#ffffff', categories: ['utilities', 'productivity'],
+  name: 'Muestro', short_name: 'Muestro', description: 'Opens any file.', lang: 'en', dir: 'ltr', start_url: './', scope: './', display: 'standalone', background_color: '#ffffff', theme_color: '#ffffff', categories: ['utilities', 'productivity'],
   icons: [icon(192), icon(512), icon(192, 'maskable'), icon(512, 'maskable')],
   launch_handler: { client_mode: 'navigate-new' },   // one window, one file
   file_handlers: [{ action: './', accept, launch_type: 'single-client' }],

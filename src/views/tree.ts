@@ -25,7 +25,7 @@ const css = (d: boolean) => `
 .tr-none { position: absolute; inset: 0; display: grid; place-items: center; font-size: 15px; color: var(--faint); }`;
 const CHEV = '<svg width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 1 5.7 4 2.5 7"/></svg>';
 const COLOUR = /^(#([\da-f]{6}|[\da-f]{8})|#(?=.*[a-f])[\da-f]{3}|(rgb|hsl)a?\([\d.,%\s/-]+\))$/i, WHEN = /(time|date|stamp|created|modified|updated|expires|accessed|_at|[a-z]At|^ts|^iat|^exp)$/, PIC = /^data:(image\/[\w+.-]+);base64,/;
-const SIZES = [9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 23, 26, 30], IN = 20, KEY = 'anyfile:tree';
+const SIZES = [9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 23, 26, 30], IN = 20, KEY = 'muestro:tree';
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v)), tidy = (s: string) => s.replace(/\r?\n/g, ' ↵ ').replace(/[\t\x00-\x1f]/g, ' ');
 const when = (k: string, v: number) => { if (!WHEN.test(k)) return ''; const ms = v > 6e11 && v < 4.2e12 ? v : v > 6e8 && v < 4.2e9 ? v * 1000 : 0; return ms ? new Date(ms).toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : ''; };
 const plain = (v: unknown) => typeof v === 'string' ? v : v === null || v === undefined ? 'null' : String(v);
