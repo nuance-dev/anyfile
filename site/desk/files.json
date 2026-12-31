@@ -1,0 +1,17 @@
+[
+  { "name": "Design system.fig", "from": "samples-big/figma/simple-design-system.fig", "w": 1080, "h": 675 },
+  { "name": "Concept car.glb", "from": "samples-big/scenes-modern/car-concept.glb", "w": 1040, "h": 680 },
+  { "name": "Bouquet.pes", "from": "samples/embroidery-craft/bouquet.pes", "w": 640, "h": 700 },
+  { "name": "Aurora.dng", "from": "samples/raw-a/aurora.dng", "w": 1060, "h": 705 },
+  { "name": "Enclosure.sldasm", "from": "samples/cad-apps/enclosure.sldasm", "w": 960, "h": 680 },
+  { "name": "Deer.procreate", "from": "samples-big/art-tablet/deer.procreate", "w": 1000, "h": 700 },
+  { "name": "Haemoglobin.pdb", "from": "samples/molecules/haemoglobin.pdb.gz", "w": 860, "h": 680 },
+  { "name": "Bird.riv", "from": "samples-big/vector-web/bird.riv", "w": 700, "h": 700 },
+  { "name": "Villa.skp", "from": "samples-big/cad-apps/villa.skp", "w": 980, "h": 680 },
+  { "name": "Self portrait.gun", "from": "samples/image-8bit/self-portrait.gun", "w": 814, "h": 550 },
+  { "name": "Andromeda.fits", "from": "samples/sky-earth/andromeda-infrared.fits", "w": 700, "h": 700 },
+  { "name": "Lighthouse.io", "from": "samples/voxels-blocks/brick-lighthouse.io", "w": 860, "h": 680 },
+  { "name": "Moonlit bay.sfc", "from": "samples/roms/moonlit-bay.sfc", "w": 820, "h": 574 },
+  { "name": "Ruler.kicad_pcb", "from": "samples/boards-kicad/ruler.kicad_pcb", "w": 1000, "h": 640 },
+  { "name": "Nabla.ttf", "from": "samples/fonts/nabla.ttf", "w": 900, "h": 640 }
+]

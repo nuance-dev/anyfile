@@ -42,6 +42,11 @@ impl Desk {
         panes.insert(label.clone(), Pane { given: Given::default(), taken: false, full: false, asked: false, waiting: None, shown: false, sized: false, ours: Instant::now() + Duration::from_secs(2), want: (0., 0.), mid: None, size: None });
         label
     }
+    /// An empty window or a new name, spoken for while the list is still held: a second file that arrives a moment later must not take the same one.
+    fn claim(&self, panes: &mut HashMap<String, Pane>) -> (String, bool) {
+        let free = panes.iter().find(|(_, p)| !p.taken).map(|(l, _)| l.clone()); let new = free.is_none(); let label = free.unwrap_or_else(|| self.name(panes));
+        if let Some(p) = panes.get_mut(&label) { p.taken = true; } (label, new)
+    }
     fn with<T>(&self, label: &str, f: impl FnOnce(&mut Pane) -> T) -> Option<T> { self.panes.lock().unwrap().get_mut(label).map(f) }
     fn ours(&self, label: &str) { self.with(label, |p| p.ours = Instant::now() + Duration::from_millis(700)); }
 }
@@ -154,14 +159,13 @@ fn show(window: &WebviewWindow) {
 fn open(app: &AppHandle, files: Vec<PathBuf>, mut into: Option<String>) {
     let desk = app.state::<Desk>();
     for file in files {
-        let label = into.take().or_else(|| {
+        let mut claimed = false; let label = into.take().or_else(|| {
             let mut panes = desk.panes.lock().unwrap();
-            if let Some(l) = panes.iter().find(|(_, p)| !p.taken).map(|(l, _)| l.clone()) { return Some(l); }
-            let l = desk.name(&mut panes); drop(panes);
-            build(app, l).ok()
+            let (l, new) = desk.claim(&mut panes); drop(panes); claimed = true;
+            if new { build(app, l).ok() } else { Some(l) }
         });
         let Some(label) = label else { continue };
-        let Some(tell) = desk.with(&label, |p| { let t = p.given.give(&file)?; p.taken = true; if p.asked { Some(Some(t)) } else { p.waiting = Some(t); Some(None) } }) else { continue };
+        let Some(tell) = desk.with(&label, |p| { let Some(t) = p.given.give(&file) else { if claimed { p.taken = false; } return None; }; p.taken = true; if p.asked { Some(Some(t)) } else { p.waiting = Some(t); Some(None) } }) else { continue };
         let Some(window) = app.get_webview_window(&label) else { continue };
         match tell {
             Some(Some(path)) => { let _ = window.unminimize(); let _ = window.set_focus(); let _ = app.emit_to(EventTarget::webview_window(&label), "open", path); }
@@ -271,6 +275,11 @@ mod tests {
         assert_eq!(fit(1000., 9000., 1600., 900.), (420., 900.));
         assert_eq!(fit(16., 16., 1600., 900.), LEAST);
         assert_eq!((within(-50., 0., 200.), within(500., 0., 200.), within(9., 30., -10.)), (0., 200., 30.));
+    }
+    #[test] fn two_files_at_once() {
+        let desk = Desk::default(); let mut panes = desk.panes.lock().unwrap(); let first = desk.claim(&mut panes); let second = desk.claim(&mut panes);
+        assert!(first.1 && second.1 && first.0 != second.0);
+        panes.get_mut(&first.0).unwrap().taken = false; assert_eq!(desk.claim(&mut panes), (first.0, false));
     }
     #[cfg(target_os = "linux")]
     #[test] fn command_line() {

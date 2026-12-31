@@ -239,3 +239,5 @@ Everything `package.json` brings into the app, with what it brings along.
 ## Shown in the pictures
 
 `docs/` shows files opened in Anyfile. Two are not in `samples/`: Simple Design System by Figma (CC BY 4.0, Figma Community) and Car Concept from the Khronos glTF Sample Assets (CC BY 4.0, 2024 Darmstadt Graphics Group GmbH). The others are listed, with their authors, in the `SOURCES.md` of each sample folder.
+
+The desktop at https://nuance-dev.github.io/anyfile/desk/ and the film of it open fifteen files: the two above, Deer (Procreate), Villa (SketchUp) and Bird (Rive), all MIT, the KiCad ruler (CC BY 4.0), Nabla (OFL 1.1), and others in the public domain, under CC0 or made for Anyfile. Authors and sources are in the `SOURCES.md` or `remote.json` of each sample folder. The wallpaper was drawn for Anyfile.
