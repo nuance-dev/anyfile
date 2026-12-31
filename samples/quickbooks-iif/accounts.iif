@@ -1,0 +1,5 @@
+!ACCNT	NAME	ACCNTTYPE	DESC	ACCNUM
+ACCNT	Studio checking	BANK	Operating account	1010
+ACCNT	Teaching income	INC	Workshop fees	4010
+ACCNT	Materials	EXP	Studio supplies	5100
+ACCNT	Delivery	EXP	Couriers and postage	5120
