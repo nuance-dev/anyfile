@@ -2,6 +2,8 @@ import type { Open } from '../../core/types.ts';
 import { said } from './see.ts';
 const read: Open = async (id, input) => {
   if (id === 'sldprt' || id === 'sldasm') return (await import('./solidworks-show.ts')).solidworks(id, input);
+  if (id === 'slddrw') return (await import('./sheets.ts')).drawing(input);
+  if (id === 'iam') return (await import('./iam.ts')).assembly(input);
   if (id === 'catpart') return (await import('./translate.ts')).model('catia', input.bytes, 'z');
   if (id === 'f3d') return (await import('./translate.ts')).model('f3d', input.bytes, 'z');
   if (id === 'ipt') return (await import('./translate.ts')).model('inventor', input.bytes, 'z');

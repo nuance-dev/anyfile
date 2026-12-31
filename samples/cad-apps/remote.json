@@ -9,5 +9,8 @@
   { "file": "circle.vwx", "url": "https://raw.githubusercontent.com/rgm/marionette/ef6d5a4e75a18d0f63befdab187a90210d4ad53e/1-a-parametric-circle/circle.vwx", "license": "MIT" },
   { "file": "table.rfa", "url": "https://media.githubusercontent.com/media/phi-ag/rvt/main/examples/Autodesk/racbasicsamplefamily-2020.rfa", "license": "Autodesk sample file, licence not stated" },
   { "file": "empty.rvt", "url": "https://raw.githubusercontent.com/DynamoDS/DynamoRevit/master/test/System/empty.rvt", "license": "Apache-2.0" },
-  { "file": "chair.gsm", "url": "https://raw.githubusercontent.com/runxel/archicad-objects/master/Objects/Gartenstuhl/Gartenstuhl.gsm", "license": "Not stated for this object" }
+  { "file": "chair.gsm", "url": "https://raw.githubusercontent.com/runxel/archicad-objects/master/Objects/Gartenstuhl/Gartenstuhl.gsm", "license": "Not stated for this object" },
+  { "file": "electronics.iam", "url": "https://media.githubusercontent.com/media/RespiraWorks/Ventilator/HEAD/manufacturing/internals/electronics/electronics_panel.iam", "license": "Apache-2.0" },
+  { "file": "dribbler.iam", "url": "https://media.githubusercontent.com/media/robotics-erlangen/hardware/HEAD/pasta/mechanics/Dribbler/Dribbler_assembly.iam", "license": "Not stated" },
+  { "file": "spindle.slddrw", "url": "https://media.githubusercontent.com/media/ARIG-Robotique/cad-projects/HEAD/2019_all/20190124-0048.SLDDRW", "license": "MIT" }
 ]

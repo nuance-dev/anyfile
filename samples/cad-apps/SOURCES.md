@@ -12,6 +12,8 @@
 | chain.f3d | cadmpeg corpus, `corpus/f3d/path_pattern_start_chain.f3d` | CC0 |
 | shapes.fcstd | cadmpeg corpus, `corpus/freecad_fcstd/fixtures/core_operations.FCStd` | CC0 |
 | plan.vwx | VectorScriptTools, `KludgeMacor Demo Version.vwx`, github.com/brudgers/VectorScriptTools, as shipped by github.com/lkraider/vwx-export with the licence token blanked | Unlicense |
+| fan.iam | RespiraWorks ventilator, `manufacturing/enclosure/cooling_fan/cooling_fan.iam`, github.com/RespiraWorks/Ventilator | Apache-2.0 |
+| rod.slddrw | ARIG Robotique, `2020_all/GL-191020-1112_rond15.5.SLDDRW`, github.com/ARIG-Robotique/cad-projects | MIT |
 
 Bigger ones, and those without a stated licence, are in `remote.json` and stay out of the repository.
 

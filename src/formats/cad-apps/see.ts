@@ -22,11 +22,15 @@ export function pictures(b: Bytes, max = 200): Bytes[] {
   const out: Bytes[] = []; for (let p = 0; p + 16 < b.length && out.length < max; p++) { const c = b[p]; if (c !== 0x89 && c !== 0xff) continue; const g = c === 0x89 ? b[p + 1] === 0x50 ? png(b, p) : null : b[p + 1] === 0xd8 ? jpeg(b, p) : null; if (!g) continue; const [w, h] = sizeOf(g); if (w > 1 && h > 1 && w < 2e4 && h < 2e4) out.push(g); p += g.length - 1; }
   const area = (g: Bytes) => { const [w, h] = sizeOf(g); return w * h; }; return out.sort((a, z) => area(z) - area(a));
 }
+/** Rows packed as "so many of this colour", the way Windows bitmaps do it. */
+function runs(b: Bytes, p: number, row: number, h: number): Uint8Array {
+  const o = new Uint8Array(row * h); let x = 0, y = 0; while (p + 1 < b.length && y < h) { const n = b[p], c = b[p + 1]; p += 2; if (n) { o.fill(c, y * row + x, Math.min(y * row + x + n, o.length)); x += n; } else if (!c) { x = 0; y++; } else if (c === 1) break; else if (c === 2) { x += b[p]; y += b[p + 1]; p += 2; } else { o.set(b.subarray(p, p + Math.min(c, o.length - y * row - x)), y * row + x); x += c; p += c + (c & 1); } } return o;
+}
 /** A Windows bitmap without its file header, found by the size of that header. */
 export function dib(b: Bytes, p = 0): Bitmap | null {
   try {
     const r = new Reader(b, true, p); if (r.u32() !== 40) return null; const w = r.i32(), H = r.i32(), h = Math.abs(H), planes = r.u16(), bits = r.u16(), packed = r.u32(); r.skip(12); let used = r.u32(); r.skip(4);
-    if (planes !== 1 || w < 8 || h < 8 || w > 8192 || h > 8192 || packed || ![4, 8, 16, 24, 32].includes(bits)) return null; if (bits > 8) used = 0; else used ||= 1 << bits; if (used > 256) return null; const pal = r.bytes(used * 4), row = (w * bits + 31 >> 5) * 4, d = r.bytes(row * h), rgba = new Uint8Array(w * h * 4);
+    if (planes !== 1 || w < 8 || h < 8 || w > 8192 || h > 8192 || packed && !(packed === 1 && bits === 8) || ![4, 8, 16, 24, 32].includes(bits)) return null; if (bits > 8) used = 0; else used ||= 1 << bits; if (used > 256) return null; const pal = r.bytes(used * 4), row = (w * bits + 31 >> 5) * 4, d = packed ? runs(b, r.pos, row, h) : r.bytes(row * h), rgba = new Uint8Array(w * h * 4);
     for (let y = 0; y < h; y++) for (let x = 0, s = (H > 0 ? h - 1 - y : y) * row, t = y * w * 4; x < w; x++, t += 4) {
       if (bits <= 8) { const i = (bits === 8 ? d[s + x] : x & 1 ? d[s + (x >> 1)] & 15 : d[s + (x >> 1)] >> 4) * 4; rgba[t] = pal[i + 2]; rgba[t + 1] = pal[i + 1]; rgba[t + 2] = pal[i]; }
       else if (bits === 16) { const v = d[s + x * 2] | d[s + x * 2 + 1] << 8; rgba[t] = (v >> 10 & 31) * 255 / 31; rgba[t + 1] = (v >> 5 & 31) * 255 / 31; rgba[t + 2] = (v & 31) * 255 / 31; }
