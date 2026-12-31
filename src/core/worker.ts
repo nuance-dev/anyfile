@@ -2,7 +2,7 @@
 import { detect, looksText } from './detect.ts';
 import { decodeText, size as human } from './bytes.ts';
 import { far, lines } from './far.ts';
-import { checked } from './possible.ts';
+import { checked, page } from './possible.ts';
 import { all, load } from './registry.ts';
 import type { Bytes, Far, Input, Meta, Opened } from './types.ts';
 
@@ -46,5 +46,5 @@ async function open(name: string, bytes: Bytes, first?: string, password?: strin
 self.onmessage ??= async ({ data: m }) => {
   if (m.open) return open(m.name, m.bytes, m.first, m.password, m.far).catch(e => post({ ok: false, why: String(e) }));
   if (m.answer) { asks.get(m.answer)?.(m.bytes); asks.delete(m.answer); return; }
-  if (m.call) { try { const r: any = await (m.fn === 'edit' ? (live!.edit as unknown as Record<string, (...a: unknown[]) => unknown>)[m.arg[0]](...m.arg.slice(1)) : m.fn === 'read' ? live!.read!(m.arg) : m.fn === 'film' ? live!.film!(m.arg) : live!.page!(m.arg)); post({ call: m.call, r }, m.fn === 'film' ? [r.data.buffer] : []); } catch (e) { post({ call: m.call, e: (e as Error).message }); } }
+  if (m.call) { try { const r: any = await (m.fn === 'edit' ? (live!.edit as unknown as Record<string, (...a: unknown[]) => unknown>)[m.arg[0]](...m.arg.slice(1)) : m.fn === 'read' ? live!.read!(m.arg) : m.fn === 'film' ? live!.film!(m.arg) : live!.page!(m.arg)); if (m.fn === 'page' && r) page(r); post({ call: m.call, r }, m.fn === 'film' ? [r.data.buffer] : []); } catch (e) { post({ call: m.call, e: (e as Error).message }); } }
 };
