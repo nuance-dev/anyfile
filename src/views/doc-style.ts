@@ -16,7 +16,8 @@ export const SHELL = (dark: boolean) => `
 .doc-wide { overflow: auto hidden; scrollbar-width: thin; scrollbar-color: var(--faint) transparent; margin-block: 1.5em; } .doc-wide > table { margin-block: 0; }
 .doc-wide.out { display: grid; grid-template-columns: minmax(0, 1fr) minmax(auto, var(--m, 100%)) minmax(0, 1fr); margin-inline: calc((100% - var(--wide)) / 2); } .doc-wide.out > table { grid-column: 2; justify-self: start; }
 .doc-gone { color: var(--soft); font-style: italic; } img[data-img] { cursor: zoom-in; } a img[data-img] { cursor: inherit; }
-img.turn, .dark .doc svg { filter: invert(1) hue-rotate(180deg); } img.sheet { background: #f4f4f2; box-shadow: 0 0 0 8px #f4f4f2; border-radius: 1px; }
+:where(.scroller.dark .doc svg:not(svg svg)) { background-color: #f4f4f2; color: #1c1c1f; }
+:where(.scroller.dark .doc img.doc-sheet) { background-color: #f4f4f2; }
 `;
 
 export const TYPE = `

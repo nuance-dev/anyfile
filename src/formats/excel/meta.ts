@@ -1,22 +1,78 @@
 import type { Bytes, Meta } from '../../core/types.ts';
 const text = (b: Bytes, n = 4096) => { let s = ''; for (let i = 0; i < Math.min(n, b.length); i++) if (b[i]) s += String.fromCharCode(b[i]); return s; };
-/** Names of the files in a ZIP whose local headers are near the start. */
-const zipped = (b: Bytes) => { const out: string[] = []; if (b[0] !== 0x50 || b[1] !== 0x4b) return out; for (let i = 0; i + 30 < b.length && out.length < 200; i++) if (b[i] === 0x50 && b[i + 1] === 0x4b && b[i + 2] === 3 && b[i + 3] === 4) { const n = b[i + 26] | b[i + 27] << 8; out.push(text(b.subarray(i + 30, i + 30 + n), 300)); i += 29 + n; } return out; };
-const book = (b: Bytes) => { const n = zipped(b); return n.some(x => x.startsWith('xl/')) && !n.some(x => /^(word|ppt)\//.test(x)); }, binary = (b: Bytes) => book(b) && zipped(b).some(x => /^xl\/.*\.bin$/.test(x) && !/printerSettings|vbaProject/i.test(x));
-/** Names in the first directory block of a compound file, when it is near the start. */
-const inside = (b: Bytes) => { const out: string[] = []; if (b[0] !== 0xd0 || b[1] !== 0xcf) return out; const z = 1 << Math.min(12, b[30]), p = ((b[48] | b[49] << 8 | b[50] << 16) + 1) * z; for (let i = p; i < p + z && i + 128 <= b.length; i += 128) out.push(text(b.subarray(i, i + Math.min(64, b[i + 64])), 64)); return out; };
+/** Skip ZIP payloads, including embedded workbooks. Streaming writers put the size after the data. */
+function book(b: Bytes, name: string) {
+  if (b[0] !== 0x50 || b[1] !== 0x4b) return;
+  const v = new DataView(b.buffer, b.byteOffset, b.length), u32 = (p: number) => v.getUint32(p, true);
+  let xml = false, binary = false, macro = false;
+  for (let p = 0, i = 0; i < 200 && p + 30 <= b.length && u32(p) === 0x04034b50; i++) {
+    const n = v.getUint16(p + 26, true), start = p + 30 + n + v.getUint16(p + 28, true);
+    if (start > b.length) break;
+    const path = String.fromCharCode(...b.subarray(p + 30, p + 30 + Math.min(n, 300)));
+    if (/^(word|ppt)\//.test(path)) return;
+    if (/^xl\/(workbook\.xml|_rels\/workbook\.xml\.rels|worksheets\/[^/]+\.xml)$/.test(path)) xml = true;
+    if (/^xl\/(workbook\.bin|_rels\/workbook\.bin\.rels|worksheets\/[^/]+\.bin)$/.test(path)) binary = true;
+    if (path === 'xl/vbaProject.bin') macro = true;
+    if (b[p + 6] & 8) {
+      // With or without a descriptor signature, the packed length is eight bytes before the next header.
+      p = start + 12;
+      while (p + 4 <= b.length) {
+        if (u32(p) === 0x04034b50) {
+          const end = start + u32(p - 8);
+          if (end === p - 12 || end === p - 16 && u32(end) === 0x08074b50) break;
+        }
+        p++;
+      }
+    } else p = start + u32(p + 18);
+  }
+  if (binary) return 'xlsb';
+  if (xml) return /\.xlt[xm]$/i.test(name) ? 'xltx' : macro || /\.xl[as]m$/i.test(name) ? 'xlsm' : 'xlsx';
+}
+
+/** A storage named Workbook is a directory, not a BIFF stream. */
+function inside(b: Bytes) {
+  const out: string[] = [];
+  if (b.length < 512 || b[0] !== 0xd0 || b[1] !== 0xcf) return out;
+  const v = new DataView(b.buffer, b.byteOffset, b.length), shift = v.getUint16(30, true);
+  if (v.getUint32(0) !== 0xd0cf11e0 || v.getUint32(4) !== 0xa1b11ae1 || shift !== 9 && shift !== 12) return out;
+  const z = 1 << shift, p = (v.getUint32(48, true) + 1) * z;
+  for (let i = p; i < p + z && i + 128 <= b.length; i += 128) {
+    const n = v.getUint16(i + 64, true), type = b[i + 66];
+    if (n < 4 || n > 64 || n % 2 || v.getUint16(i + n - 2, true)) continue;
+    let key = '';
+    for (let k = 0; k < n - 2; k += 2) key += String.fromCharCode(v.getUint16(i + k, true));
+    if (type === 2 || type === 1 && key === 'PerfectOffice_OBJECTS') out.push(key);
+  }
+  return out;
+}
+
+/** Only the document element can declare this file a SpreadsheetML workbook. */
+function spreadsheet(b: Bytes) {
+  const s = text(b);
+  if (!s.includes('urn:schemas-microsoft-com:office:spreadsheet')) return false;
+  const skip = /\s+|<\?[^]*?\?>|<!--[^]*?-->/y;
+  let i = /^(?:\xef\xbb\xbf|\xff\xfe|\xfe\xff)/.exec(s)?.[0].length ?? 0;
+  skip.lastIndex = i;
+  while (skip.test(s)) i = skip.lastIndex;
+  const root = /^<(?:([\w.-]+):)?Workbook(?=\s)/.exec(s.slice(i));
+  if (!root) return false;
+  const key = root[1] ? 'xmlns:' + root[1] : 'xmlns', attr = /\s+([\w.:-]+)\s*=\s*(["'])(.*?)\2/sy;
+  attr.lastIndex = i + root[0].length;
+  for (let a; (a = attr.exec(s));) if (a[1] === key) return a[3] === 'urn:schemas-microsoft-com:office:spreadsheet';
+  return false;
+}
 const OLE = [{ is: 'D0 CF 11 E0 A1 B1 1A E1' }], has = (b: Bytes, ...n: string[]) => { const l = inside(b); return n.some(x => l.includes(x)); }, works = (b: Bytes) => inside(b).some(x => /^W(or)?ksSSWorkBook$/i.test(x));
 export default [
-  { id: 'xlsx', name: 'Excel workbook', ext: ['xlsx'], group: 'table', sniff: b => book(b) && !binary(b) },
-  { id: 'xlsm', name: 'Excel workbook with macros', ext: ['xlsm', 'xlam'], group: 'table', sniff: (b, n) => book(b) && (/\.xl[as]m$/i.test(n) || zipped(b).includes('xl/vbaProject.bin')) },
-  { id: 'xltx', name: 'Excel template', ext: ['xltx', 'xltm'], group: 'table', sniff: (b, n) => book(b) && /\.xlt[xm]$/i.test(n) },
-  { id: 'xlsb', name: 'Excel binary workbook', ext: ['xlsb'], group: 'table', sniff: binary },
+  { id: 'xlsx', name: 'Excel workbook', ext: ['xlsx'], group: 'table', sniff: (b, n) => book(b, n) === 'xlsx' },
+  { id: 'xlsm', name: 'Excel workbook with macros', ext: ['xlsm', 'xlam'], group: 'table', sniff: (b, n) => book(b, n) === 'xlsm' },
+  { id: 'xltx', name: 'Excel template', ext: ['xltx', 'xltm'], group: 'table', sniff: (b, n) => book(b, n) === 'xltx' },
+  { id: 'xlsb', name: 'Excel binary workbook', ext: ['xlsb'], group: 'table', sniff: (b, n) => book(b, n) === 'xlsb' },
   { id: 'xls', name: 'Excel 97-2003 workbook', ext: ['xls', 'xlt', 'xla'], group: 'table', magic: OLE, sniff: b => has(b, 'Workbook', 'WORKBOOK') && !works(b) },
   { id: 'excel-95', name: 'Excel 5.0/95 workbook', ext: ['xls'], group: 'table', magic: [...OLE, { is: '09 08 ?? 00 00 05' }], sniff: b => has(b, 'Book', 'BOOK') && !has(b, 'Workbook', 'WORKBOOK') },
   { id: 'excel-4', name: 'Excel 4.0 worksheet', ext: ['xls', 'xlw'], group: 'table', magic: [{ is: '09 04 06 00 ?? ?? 10 00' }, { is: '09 04 06 00 ?? ?? 00 01' }] },
   { id: 'excel-3', name: 'Excel 3.0 worksheet', ext: ['xls'], group: 'table', magic: [{ is: '09 02 06 00 ?? ?? 10 00' }] },
   { id: 'excel-2', name: 'Excel 2.x worksheet', ext: ['xls'], group: 'table', magic: [{ is: '09 00 04 00 ?? ?? 10 00' }, { is: '09 00 06 00 ?? ?? 10 00' }] },
-  { id: 'excel-xml', name: 'Excel 2003 XML spreadsheet', ext: ['xml', 'xls'], group: 'table', sniff: b => { const t = text(b); return /<(\w+:)?Workbook[\s>]/.test(t) && t.includes('urn:schemas-microsoft-com:office:spreadsheet'); } },
+  { id: 'excel-xml', name: 'Excel 2003 XML spreadsheet', ext: ['xml', 'xls'], group: 'table', sniff: spreadsheet },
   { id: 'excel-html', name: 'Excel web page', ext: ['xls'], group: 'table', sniff: b => { const t = text(b); return /<html/i.test(t) && t.includes('schemas-microsoft-com:office:excel'); } },
   { id: 'lotus-wks', name: 'Lotus 1-2-3 worksheet (release 1A)', ext: ['wks'], group: 'table', magic: [{ is: '00 00 02 00 04 04' }] },
   { id: 'lotus-wk1', name: 'Lotus 1-2-3 worksheet (release 2)', ext: ['wk1', 'wk2'], group: 'table', magic: [{ is: '00 00 02 00 06 04' }] },

@@ -60,13 +60,72 @@ export function ntv2(b: Bytes): Opened {
 }
 export function zmap(b: Bytes): Opened { const l = lines(b, b.length); let i = 0; while (l[i]?.startsWith('!')) i++; const c = l[i + 1].split(',').map(Number); const wide = c[0], nul = c[1] || Number(l[i + 1].split(',')[2]), [h, w, x0, x1, y0, y1] = l[i + 2].split(',').map(Number), n = area(w, h); let p = i + 3; while (p < l.length && !l[p].trim().startsWith('@')) p++; const vals: number[] = []; for (p++; p < l.length && vals.length < n; p++) { const s = l[p]; if (s.startsWith('!')) continue; if (wide > 0) for (let q = 0; q + 1 < s.length && s.slice(q).trim(); q += wide) vals.push(+s.slice(q, q + wide)); else for (const t of s.trim().split(/\s+/)) if (t) vals.push(+t); } if (vals.length < n) throw new Error('the grid is cut short'); const z = new Float32Array(n); for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) { const v = vals[x * h + y]; z[y * w + x] = v === nul || Math.abs(v) >= 1e30 ? NaN : v; } return show({ w, h, z, ...cells(x0, x1, y0, y1, w, h) }); }
 
+// The footprint uses the full raster, even when an overview supplies the pixels.
+// A point sample sits at the centre of its pixel, an area sample starts at its corner.
+function geoGrid(im: import('geotiff').GeoTIFFImage, keys: Record<string, unknown>, w: number, h: number) {
+  const dir = im.fileDirectory, m = dir.getValue('ModelTransformation'), s = dir.getValue('ModelPixelScale'), t = dir.getValue('ModelTiepoint');
+  if (keys.GTRasterTypeGeoKey !== undefined && keys.GTRasterTypeGeoKey !== 1 && keys.GTRasterTypeGeoKey !== 2) return;
+  const W = im.getWidth(), H = im.getHeight(), shift = keys.GTRasterTypeGeoKey === 2 ? .5 : 0;
+  let a: number, b: number, x: number, d: number, e: number, y: number;
+  if (m) {
+    if (s || m.length !== 16 || m[12] !== 0 || m[13] !== 0 || m[14] !== 0 || m[15] !== 1) return;
+    [a, b, , x, d, e, , y] = m;
+  } else {
+    if (s?.length !== 3 || t?.length !== 6) return;
+    a = s[0]; b = d = 0; e = -s[1];
+    x = t[3] - a * t[0]; y = t[4] - e * t[1];
+  }
+  const det = a * e - b * d;
+  if (!Number.isFinite(det) || !det) return;
+  x -= shift * (a + b); y -= shift * (d + e);
+  const cx = x + (a * W + b * H) / 2, cy = y + (d * W + e * H) / 2;
+  const rx = (Math.abs(a * W) + Math.abs(b * H)) / 2, ry = (Math.abs(d * W) + Math.abs(e * H)) / 2;
+  const xmin = cx - rx, ymin = cy - ry, xmax = cx + rx, ymax = cy + ry;
+  if (![xmin, ymin, xmax, ymax].every(Number.isFinite) || xmin >= xmax || ymin >= ymax) return;
+
+  // The lengths of the column and row vectors determine relief spacing. A rotated
+  // grid's axis-aligned bounding box cannot be used to infer its cell dimensions.
+  const deg = keys.GTModelTypeGeoKey === 2;
+  if (deg && (Math.abs(cy) > 90 || keys.GeogAngularUnitsGeoKey !== undefined && keys.GeogAngularUnitsGeoKey !== 9102)) return;
+  const mx = deg ? 111320 * Math.cos(cy * Math.PI / 180) : 1, my = deg ? 111320 : 1;
+  const dx = Math.hypot(a * mx, d * my) * W / w, dy = Math.hypot(b * mx, e * my) * H / h;
+  if (![dx, dy].every(v => v > 0 && Number.isFinite(v))) return;
+  const facts: NonNullable<Opened['facts']> = {};
+  if (deg) {
+    const lon = cx < -180 || cx > 180 ? ((cx % 360 + 540) % 360) - 180 : cx;
+    facts.Place = `${LL(cy, 'N', 'S')} ${LL(lon, 'E', 'W')}`;
+  } else {
+    const low = `${Math.round(xmin)}, ${Math.round(ymin)}`;
+    if (a * d < 0 || b * e < 0) facts.Bounds = `${low} to ${Math.round(xmax)}, ${Math.round(ymax)}`;
+    else facts.Corner = low;
+  }
+  return { dx, dy, deg, facts };
+}
+
 /** GeoTIFF that holds measurements: heights, not colours. */
 export async function geotiff(i: Input): Promise<Opened> {
-  const { fromArrayBuffer } = await import('geotiff'), b = i.bytes, t = await fromArrayBuffer(b.slice().buffer as ArrayBuffer), im = await t.getImage(), W = im.getWidth(), H = im.getHeight(), bands = im.getSamplesPerPixel(), bits = im.getBitsPerSample(), count = await t.getImageCount(); if (!(W > 0 && H > 0) || W * H > 4e8) throw new Error('bad size'); let level = im; for (let k = 1; k < Math.min(count, 12) && level.getWidth() * level.getHeight() > 2.5e7; k++) { const q = await t.getImage(k); if (q.getWidth() < level.getWidth() && Math.abs(q.getWidth() / q.getHeight() - W / H) < .02) level = q; } const f = Math.max(1, Math.ceil(Math.max(level.getWidth(), level.getHeight()) / 5000)), w = Math.floor(level.getWidth() / f), h = Math.floor(level.getHeight() / f), no = im.getGDALNoData();
-  const keys = (im.getGeoKeys() ?? {}) as Record<string, unknown>, deg = keys.GTModelTypeGeoKey === 2, box = (() => { try { return im.getBoundingBox(); } catch { return null; } })(), dx = box ? (box[2] - box[0]) / w : 1, dy = box ? (box[3] - box[1]) / h : 1, name = [keys.GTCitationGeoKey, keys.PCSCitationGeoKey, keys.GeogCitationGeoKey].find(v => typeof v === 'string') as string | undefined, facts = { Map: name?.replace(/\|.*$/s, '').trim().slice(0, 60), ...(box && !deg ? { Corner: `${Math.round(box[0])}, ${Math.round(box[1])}` } : {}) };
-  if (bands >= 3 && bits <= 16) { const px = await level.readRGB({ width: w, height: h, interleave: true, enableAlpha: false }) as unknown as ArrayLike<number>, o = new Uint8ClampedArray(w * h * 4), full = bits > 8 ? quantiles(px, [.995])[0] || 1 : 255; for (let k = 0, q = 0; q < o.length; q += 4) { let s = 0; for (let c = 0; c < 3; c++) { const v = px[k++]; s += v; o[q + c] = v / full * 255; } o[q + 3] = no !== null && s === no * 3 && no !== 255 ? 0 : 255; } return { view: { kind: 'image', w, h, rgba: o }, facts: { Dimensions: `${W} × ${H}`, ...facts, Place: box && deg ? `${LL((box[1] + box[3]) / 2, 'N', 'S')} ${LL((box[0] + box[2]) / 2, 'E', 'W')}` : undefined } }; }
+  const { fromArrayBuffer } = await import('geotiff'), b = i.bytes, t = await fromArrayBuffer(b.slice().buffer as ArrayBuffer), im = await t.getImage(), W = im.getWidth(), H = im.getHeight(), bands = im.getSamplesPerPixel(), bits = im.getBitsPerSample();
+  if (!(W > 0 && H > 0) || W * H > 4e8) throw new Error('bad size');
+  // Counting the directories first would follow even a cyclic chain without a limit.
+  let level = im, next = im.fileDirectory.nextIFDByteOffset;
+  const seen = new Set<number>();
+  for (let k = 1; k < 12 && next && !seen.has(next) && level.getWidth() * level.getHeight() > 2.5e7; k++) {
+    seen.add(next);
+    const q = await t.getImage(k);
+    next = q.fileDirectory.nextIFDByteOffset;
+    if (q.getWidth() > 0 && q.getHeight() > 0 && q.getWidth() < level.getWidth() && q.getHeight() <= level.getHeight() &&
+        Math.abs(q.getWidth() / q.getHeight() - W / H) < .02) level = q;
+  }
+  const f = Math.max(1, Math.ceil(Math.max(level.getWidth(), level.getHeight()) / 5000));
+  const w = Math.max(1, Math.floor(level.getWidth() / f)), h = Math.max(1, Math.floor(level.getHeight() / f)), no = im.getGDALNoData();
+  const keys = (im.getGeoKeys() ?? {}) as Record<string, unknown>, grid = geoGrid(im, keys, w, h);
+  const name = [keys.GTCitationGeoKey, keys.PCSCitationGeoKey, keys.GeogCitationGeoKey].find(v => typeof v === 'string') as string | undefined;
+  const facts = { Map: name?.replace(/\|.*$/s, '').trim().slice(0, 60), ...grid?.facts, Georeferencing: grid ? undefined : 'Grid location unavailable' };
+  if (bands >= 3 && bits <= 16) { const px = await level.readRGB({ width: w, height: h, interleave: true, enableAlpha: false }) as unknown as ArrayLike<number>, o = new Uint8ClampedArray(w * h * 4), full = bits > 8 ? quantiles(px, [.995])[0] || 1 : 255; for (let k = 0, q = 0; q < o.length; q += 4) { let s = 0; for (let c = 0; c < 3; c++) { const v = px[k++]; s += v; o[q + c] = v / full * 255; } o[q + 3] = no !== null && s === no * 3 && no !== 255 ? 0 : 255; } return { view: { kind: 'image', w, h, rgba: o }, facts: { Dimensions: `${W} × ${H}`, ...facts } }; }
   const [d] = await level.readRasters({ samples: [0], width: w, height: h }) as unknown as ArrayLike<number>[], z = Float32Array.from(d, v => v === no || no !== null && Math.abs(v - no) < Math.abs(no) * 1e-6 || v <= -1e30 ? NaN : v), pal = im.fileDirectory as unknown as { ColorMap?: ArrayLike<number>; getValue?(k: string): unknown }, map = (pal.ColorMap ?? pal.getValue?.('ColorMap')) as ArrayLike<number> | undefined;
   if (map?.length && bits <= 8) { const n = map.length / 3, o = new Uint8ClampedArray(w * h * 4); for (let k = 0; k < w * h; k++) { const v = d[k]; for (let c = 0; c < 3; c++) o[k * 4 + c] = map[c * n + v] / 257; o[k * 4 + 3] = v === no ? 0 : 255; } return { view: { kind: 'image', w, h, rgba: o, pixelated: w < 600 }, facts: { Dimensions: `${W} × ${H}`, ...facts } }; }
   if (bits <= 8) { const [lo, hi] = quantiles(z, [.002, .998]), p = colour(w, h, z, bits === 1 ? 0 : lo, bits === 1 ? 1 : hi, 'grey'); return { view: { kind: 'image', w, h, rgba: p.rgba }, facts: { Dimensions: `${W} × ${H}`, ...facts } }; }
-  const [a, e] = quantiles(z, [.001, .999]), heights = a > -12000 && e < 9000 && e - a > 5; const o = show({ w, h, z, dx, dy, deg, lat: deg && box ? (box[1] + box[3]) / 2 : undefined, lon: deg && box ? (box[0] + box[2]) / 2 : undefined, flat: !heights, metres: keys.ProjLinearUnitsGeoKey === 9001, facts }); return o;
+  const [a, e] = quantiles(z, [.001, .999]), heights = a > -12000 && e < 9000 && e - a > 5;
+  return show({ w, h, z, dx: grid?.dx ?? 1, dy: grid?.dy ?? 1, flat: !heights, metres: keys.ProjLinearUnitsGeoKey === 9001,
+    facts: { ...facts, ...(grid?.deg ? { 'One cell': `about ${num(grid.dy, 2)} m` } : {}) } });
 }

@@ -2,6 +2,7 @@
 
 | File | From | Licence |
 |---|---|---|
+| orchard.mmd | Original flowchart for the viewer accessibility test | MIT |
 | access.dmn | [camunda-consulting/camunda-7-code-examples](https://github.com/camunda-consulting/camunda-7-code-examples/blob/c9ef30b62a47a7063c077397cb3340b28fb4cc3c/snippets/DMN-DRD-Showcase/src/main/resources/DetermineAccess.dmn) | Apache-2.0 |
 | agents.drawio | [aws-samples/agentic-architecture-using-bedrock](https://github.com/aws-samples/agentic-architecture-using-bedrock/blob/b03951f814f470b6dfea2fe35fd2a46a2e8124e0/images/AgenticDemo.drawio) | MIT |
 | benchmark.gliffy | [elastic/rally](https://github.com/elastic/rally/blob/8e899779e2c07c6eedbaeafecb14ceb9b75dad85/docs/benchmark_distributed_load.gliffy) | Apache-2.0 |

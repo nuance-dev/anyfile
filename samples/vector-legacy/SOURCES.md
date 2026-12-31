@@ -3,6 +3,7 @@
 | File | Source | Licence |
 | --- | --- | --- |
 | corvette.cgm | LibreOffice, `sd/qa/unit/data/cgm/pass/binary_corvette.cgm` | MPL-2.0 |
+| controls.fxg | Original hand-written clip and winding test paired with vector-web/controls.svg | CC0-1.0 |
 | crest.cmx | LibreOffice, `writerperfect/qa/unit/data/draw/libcdr-cmx/pass/fdo63782-1.cmx` | MPL-2.0 |
 | diamond.cdr | LibreOffice, `writerperfect/qa/unit/data/draw/libcdr/pass/fdo65220-2.cdr` | MPL-2.0 |
 | router.vsd | Apache POI, `test-data/diagram/44594.vsd` | Apache-2.0 |

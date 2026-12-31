@@ -1,0 +1,25 @@
+{
+  "root": { "nodes": [{ "$ref": "mol0" }] },
+  "mol0": {
+    "type": "molecule",
+    "atoms": [
+      { "label": "Cl", "location": [-0.75, -1.299, 0] },
+      { "label": "C",  "location": [0, 0, 0] },
+      { "label": "C",  "location": [1.5, 0, 0] },
+      { "label": "C",  "location": [2.25, 1.299, 0] },
+      { "label": "Br", "location": [1.5, 2.598, 0] },
+      { "label": "F",  "location": [3, 2.598, 0] },
+      { "label": "C",  "location": [3.75, 1.299, 0] },
+      { "label": "N",  "location": [5.25, 1.299, 0] }
+    ],
+    "bonds": [
+      { "type": 1, "atoms": [0, 1] },
+      { "type": 2, "atoms": [1, 2], "stereo": 3 },
+      { "type": 1, "atoms": [2, 3] },
+      { "type": 1, "atoms": [3, 4], "stereo": 1 },
+      { "type": 1, "atoms": [3, 5], "stereo": 6 },
+      { "type": 1, "atoms": [3, 6] },
+      { "type": 3, "atoms": [6, 7] }
+    ]
+  }
+}

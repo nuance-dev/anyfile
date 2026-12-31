@@ -1,0 +1,77 @@
+{
+  "resourceSpans": [
+    {
+      "resource": { "attributes": [{ "key": "service.name", "value": { "stringValue": "gateway" } }] },
+      "scopeSpans": [{
+        "scope": { "name": "http" },
+        "spans": [
+          {
+            "traceId": "1234567890abcdef1234567890abcdef",
+            "spanId": "1000000000000001",
+            "name": "GET /catalog",
+            "kind": 2,
+            "startTimeUnixNano": "1700000000000000001",
+            "endTimeUnixNano": "1700000000120000001",
+            "attributes": [{ "key": "http.response.status_code", "value": { "intValue": "200" } }],
+            "status": { "code": 1 }
+          },
+          {
+            "traceId": "1234567890abcdef1234567890abcdef",
+            "spanId": "1000000000000002",
+            "parentSpanId": "1000000000000001",
+            "name": "Read catalog cache",
+            "kind": 3,
+            "startTimeUnixNano": "1700000000008000001",
+            "endTimeUnixNano": "1700000000038000001",
+            "status": { "code": 2, "message": "Timeout" }
+          },
+          {
+            "traceId": "1234567890abcdef1234567890abcdef",
+            "spanId": "1000000000000003",
+            "parentSpanId": "1000000000000001",
+            "name": "Fetch items",
+            "kind": 3,
+            "startTimeUnixNano": "1700000000040000001",
+            "endTimeUnixNano": "1700000000112000001"
+          }
+        ]
+      }]
+    },
+    {
+      "resource": { "attributes": [{ "key": "service.name", "value": { "stringValue": "inventory" } }] },
+      "scopeSpans": [{
+        "scope": { "name": "catalog" },
+        "spans": [
+          {
+            "traceId": "1234567890abcdef1234567890abcdef",
+            "spanId": "1000000000000004",
+            "parentSpanId": "1000000000000003",
+            "name": "List items",
+            "kind": 2,
+            "startTimeUnixNano": "1700000000042000001",
+            "endTimeUnixNano": "1700000000110000001",
+            "events": [{ "name": "Index ready", "timeUnixNano": "1700000000045000001" }]
+          },
+          {
+            "traceId": "1234567890abcdef1234567890abcdef",
+            "spanId": "1000000000000005",
+            "parentSpanId": "1000000000000004",
+            "name": "Read prices",
+            "kind": 1,
+            "startTimeUnixNano": "1700000000051000001",
+            "endTimeUnixNano": "1700000000099000001"
+          },
+          {
+            "traceId": "1234567890abcdef1234567890abcdef",
+            "spanId": "1000000000000006",
+            "parentSpanId": "1000000000000004",
+            "name": "Read stock",
+            "kind": 1,
+            "startTimeUnixNano": "1700000000048000001",
+            "endTimeUnixNano": "1700000000080000001"
+          }
+        ]
+      }]
+    }
+  ]
+}

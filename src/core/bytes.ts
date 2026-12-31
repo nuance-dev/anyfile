@@ -41,23 +41,64 @@ export function decodeText(b: Bytes): string {
 
 export function concat(parts: Bytes[]): Uint8Array { let n = 0; for (const p of parts) n += p.length; const out = new Uint8Array(n); n = 0; for (const p of parts) { out.set(p, n); n += p.length; } return out; }
 
-/** Native inflate. kind: "gzip", "deflate" (zlib) or "deflate-raw". Keeps what it got when the end is damaged. */
-export async function inflate(b: Bytes, kind: 'gzip' | 'deflate' | 'deflate-raw' = 'deflate', max = 1 << 29): Promise<Uint8Array> {
-  const ds = new DecompressionStream(kind), w = ds.writable.getWriter(); w.write(b as BufferSource).catch(() => {}); w.close().catch(() => {});
-  w.closed.catch(() => {}); w.ready.catch(() => {}); const r = ds.readable.getReader(), out: Uint8Array[] = []; let n = 0;
-  try { for (;;) { const { done, value } = await r.read(); if (done) break; out.push(value); if ((n += value.length) > max) { r.cancel(); break; } } } catch (e) { if (!n) throw e; }
+type Compression = 'gzip' | 'deflate' | 'deflate-raw';
+export function inflate(b: Bytes, kind: Compression = 'deflate', max = 1 << 29): Promise<Uint8Array> {
+  return inflateParts(b.length, (at, n) => b.subarray(at, at + n), kind, max, true);
+}
+
+/** Feed the decoder in pieces so a single write cannot queue the whole expansion.
+ * A damaged end can be recovered, but crossing the byte limit always fails. */
+async function inflateParts(length: number, get: Far['get'], kind: Compression, max: number, recover: boolean): Promise<Uint8Array> {
+  if (!Number.isFinite(max) || max < 0) throw new RangeError('invalid unpacking limit');
+  let pos = 0, n = 0;
+  const input = new ReadableStream<BufferSource>({ pull(c) {
+    if (pos >= length) return c.close();
+    const count = Math.min(length - pos, 16384), chunk = get(pos, count);
+    if (chunk.length !== count) throw new Error('damaged compressed data');
+    c.enqueue(chunk as BufferSource); pos += count;
+  } });
+  const r = input.pipeThrough(new DecompressionStream(kind)).getReader(), out: Uint8Array[] = [];
+  for (;;) {
+    let part;
+    try { part = await r.read(); } catch (e) { if (!recover || !n) throw e; break; }
+    if (part.done) break;
+    if (part.value.length > max - n) { await r.cancel().catch(() => {}); throw new RangeError('too big to unpack here'); }
+    out.push(part.value); n += part.value.length;
+  }
   return concat(out);
+}
+
+/** Stored and deflated members with a central directory. Check bounds before
+ * asking a disk-backed source for the payload. Data descriptors are allowed. */
+export async function readZipEntry(src: Far, f: { at: number; packed: number; size: number; method: number }, end: number, max = 1 << 29): Promise<Uint8Array> {
+  if (!Number.isFinite(max) || f.size > max) throw new RangeError('too big to unpack here');
+  if (f.at < 0 || f.at + 30 > end || end > src.size || (f.method === 0 && f.packed !== f.size)) throw new Error('damaged ZIP entry');
+  const h = new Reader(src.get(f.at, 30));
+  if (h.u32() !== 0x04034b50 || h.seek(8).u16() !== f.method) throw new Error('damaged ZIP entry');
+  const from = f.at + 30 + h.seek(26).u16() + h.u16();
+  if (f.packed > end - from) throw new Error('damaged ZIP entry');
+  if (f.method === 0) {
+    const raw = src.get(from, f.packed);
+    if (raw.length !== f.packed) throw new Error('damaged ZIP entry');
+    return raw.slice();
+  }
+  if (!f.size && !f.packed) return new Uint8Array();
+  const data = await inflateParts(f.packed, (at, n) => src.get(from + at, n), 'deflate-raw', f.size, false);
+  if (data.length !== f.size) throw new Error('damaged ZIP entry');
+  return data;
 }
 
 /** A small ZIP reader for the many formats that are ZIP inside. Lists from the central directory, reads on demand. */
 export class Zip {
   entries = new Map<string, { path: string; size: number; packed: number; method: number; at: number; date: number; dir: boolean; encrypted: boolean }>();
-  private readonly f: Far;
+  private readonly f: Far; private readonly directory: number;
   constructor(b: Bytes | Far) {
     const f = this.f = 'get' in b ? b : { size: b.length, get: (at, n) => b.subarray(at, at + n) }, low = 'get' in b ? Math.max(0, f.size - 66000) : 0; let r = new Reader(f.get(low, f.size - low)), e = r.b.length - 22; while (e >= 0 && r.v.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw new Error('not a zip');
     let n = r.seek(e + 10).u16(), at = r.seek(e + 16).u32(), end = low + e;
     if ((at === 0xffffffff || n === 0xffff) && e >= 20 && r.v.getUint32(e - 20, true) === 0x07064b50) { const z = r.seek(e - 12).u64(), q = new Reader(f.get(z, 56)); n = q.seek(32).u64(); at = q.seek(48).u64(); end = z; }
-    r = new Reader(f.get(at, 'get' in b ? end - at : f.size - at));
+    if (at > end || end > f.size) throw new Error('damaged ZIP directory');
+    this.directory = at;
+    r = new Reader(f.get(at, end - at));
     for (let i = 0; i < n && r.left >= 46; i++) {
       if (r.u32() !== 0x02014b50) break; r.skip(4); const flag = r.u16(), method = r.u16(), t = r.u16(), d = r.u16(); r.skip(4); let packed = r.u32(), size = r.u32(); const nl = r.u16(), xl = r.u16(), cl = r.u16(); r.skip(8); let off = r.u32();
       const nb = r.bytes(nl), path = (flag & 0x800 ? utf8.decode(nb) : decodeText(nb)).replace(/\\/g, '/'), xe = r.pos + xl;
@@ -72,8 +113,8 @@ export class Zip {
   /** The bytes of a file as they lie in the archive. */
   packed(p: string) { return this.f.get(this.start(p), this.entries.get(p)!.packed); }
   async read(p: string, max?: number): Promise<Uint8Array> {
-    const f = this.entries.get(p); if (!f) throw new Error(`no ${p}`); if (f.encrypted) throw new Error('locked'); const raw = this.packed(p);
-    if (f.method === 0) return raw.slice(); if (f.method === 8) return f.size ? inflate(raw, 'deflate-raw', max) : new Uint8Array(); throw new Error(`zip method ${f.method}`);
+    const f = this.entries.get(p); if (!f) throw new Error(`no ${p}`); if (f.encrypted) throw new Error('locked');
+    if (f.method === 0 || f.method === 8) return readZipEntry(this.f, f, this.directory, max); throw new Error(`zip method ${f.method}`);
   }
   async text(p: string) { return decodeText(await this.read(p, 1 << 28)); }
 }

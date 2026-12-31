@@ -14,7 +14,12 @@ export function rows(t: string, { d, q = '"', esc }: Dialect, from = 0, most = C
     if (c === Q) {
       let e = s + 1, twice = false, odd = false; const line = lost > 3 ? ((x: number) => x < 0 ? n : x)(t.indexOf('\n', s)) : n;
       for (;;) {
-        e = t.indexOf(q, e); if (e < 0 || e >= line) { e = -1; lost++; break; } if (esc && t.charCodeAt(e - 1) === 92 && t.charCodeAt(e - 2) !== 92) { twice = true; e++; continue; } if (t.charCodeAt(e + 1) === Q) { twice = true; e += 2; continue; }
+        e = t.indexOf(q, e); if (e < 0 || e >= line) { e = -1; lost++; break; }
+        if (esc && t.charCodeAt(e - 1) === 92) {
+          let b = e - 1; while (b > s + 1 && t.charCodeAt(b - 1) === 92) b--;
+          if ((e - b) % 2) { e++; continue; }
+        }
+        if (t.charCodeAt(e + 1) === Q) { twice = true; e += 2; continue; }
         let a = e + 1; if (!gaps) while (t.charCodeAt(a) === 32) a++; if (end(t.charCodeAt(a)) || gaps && t.charCodeAt(a) === 9) { cell = t.slice(s + 1, e); if (odd && /[\n\r]/.test(cell)) { cell = undefined; break; } i = a; break; } odd = true; e++;
       }
       if (cell !== undefined) { if (twice) cell = cell.replaceAll(q + q, q); if (esc) cell = cell.replace(/\\(["'\\])/g, '$1'); if (mark) cell = '\0' + cell; }
@@ -31,9 +36,26 @@ export const isNum = (s: string) => s.length < 40 && /\d/.test(s) && NUM.test(s.
 const NAMES: Record<string, string> = { ',': 'comma', ';': 'semicolon', '\t': 'tab', '|': 'vertical bar', ' ': 'space', ':': 'colon', '^': 'caret', '~': 'tilde', '\x01': 'control-A', '\x1f': 'unit separator', '¦': 'broken bar', '§': 'section sign' };
 const mode = (n: number[]) => { const m = new Map<number, number>(); for (const x of n) m.set(x, (m.get(x) ?? 0) + 1); return [...m].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0] ?? [0, 0]; };
 
+// A literal backslash may precede a closing quote or a pair of quotes.
+// In the latter case even a newline can still be part of the field.
+function backslashQuotes(head: string, cut: boolean): boolean {
+  if (!head.includes('\\"')) return false;
+  let needsCloser = false;
+  for (const m of head.matchAll(/("+)[ ]*/g)) {
+    const slash = head[m.index - 1] === '\\';
+    if (m[1].length % 2 === 0) { needsCloser ||= slash; continue; }
+    if (!slash && !needsCloser) continue;
+    const next = head[m.index + m[0].length];
+    if (next && !',;\t|\r\n'.includes(next)) return true;
+    needsCloser = false;
+  }
+  // A final \" followed by the closing quote leaves no separate closer.
+  return needsCloser && !cut;
+}
+
 /** Tries each separator and keeps the one whose cells look most like cells: even rows, and nothing left inside that wants cutting. */
 export function sniff(t: string, hope: string[], from = 0): Dialect & { score: number; cols: number } {
-  const head = t.slice(from, from + 65536), cut = head.length < t.length - from, esc = /\\"/.test(head) && !/[^\\]""[^,;\t|\r\n]/.test(head), single = !head.includes('"') && (head.match(/(^|[,;\t|])'[^'\n]*'(?=[,;\t|\r\n])/gm)?.length ?? 0) > 5; let best = { d: hope[0], score: 0, cols: 1 };
+  const head = t.slice(from, from + 65536), cut = head.length < t.length - from, esc = backslashQuotes(head, cut) && !/[^\\]""[^,;\t|\r\n]/.test(head), single = !head.includes('"') && (head.match(/(^|[,;\t|])'[^'\n]*'(?=[,;\t|\r\n])/gm)?.length ?? 0) > 5; let best = { d: hope[0], score: 0, cols: 1 };
   const test = (d: string, plus: number) => {
     const r = rows(head, { d, esc, q: single ? "'" : '"' }, 0, 20000, 300, true).rows; if (cut && r.length > 1) r.pop(); const c = r.map(x => x.length), [k, m] = mode(c); if (k < 2) return; const first = Math.max(0, c.findIndex(x => x >= k * .6)), n = r.length - first, even = Math.min(1, m / n); let good = 0, all = 0; const other = [',', ';', '\t', '|'].filter(x => x !== d);
     for (const x of r) for (const v of x) { all++; good += v[0] === '\0' || isNone(v) || isNum(v) || isDate(v) ? 1 : other.some(o => v.includes(o)) ? v.includes(';') || v.includes('\t') || v.includes('|') ? .1 : .6 : .93; }

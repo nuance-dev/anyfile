@@ -6,7 +6,7 @@ import { clock, cut, day, lines, plain, wall, type Line } from './text.ts';
 
 interface Comp { name: string; props: Line[]; kids: Comp[] }
 interface Ev { kind: string; title: string; start: number; end: number; all: boolean; place: string; note: string; who: string[]; by: string; url: string; state: string; tag: string; colour: string; rule?: Rule; ex: Set<number>; more: number[]; uid: string; rid: number; due: number; done: string; zone: string }
-interface Rule { freq: string; every: number; count: number; until: number; days: { n: number; d: number }[]; dates: number[]; months: number[]; pos: number[] }
+interface Rule { freq: string; weekStart: number; every: number; count: number; until: number; days: { n: number; d: number }[]; dates: number[]; months: number[]; pos: number[] }
 const DAY = 864e5, WEEK = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
 
 function grow(ls: Line[]): Comp { const root: Comp = { name: '', props: [], kids: [] }, st = [root]; for (const l of ls) { const top = st[st.length - 1]; if (l.name === 'BEGIN') { const c: Comp = { name: l.v.trim().toUpperCase(), props: [], kids: [] }; top.kids.push(c); if (st.length < 20) st.push(c); } else if (l.name === 'END') { const n = l.v.trim().toUpperCase(); for (let i = st.length - 1; i > 0; i--) if (st[i].name === n) { st.length = i; break; } } else top.props.push(l); } return root; }
@@ -19,21 +19,50 @@ const span = (s: string) => { const m = /^([+-])?P(?:(\d+)W)?(?:(\d+)D)?(?:T(?:(
 /** A time as the calendar's owner sees it. Times fixed to UTC move to the calendar's zone, or to yours. */
 function time(s: string, tz?: string): { t: number; all: boolean } { const m = /^\s*(\d{4})-?(\d\d)-?(\d\d)(?:T(\d\d):?(\d\d)(?::?(\d\d))?(?:\.\d+)?(Z)?)?/i.exec(s); if (!m) return { t: NaN, all: false }; const t = Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] ?? 0), +(m[5] ?? 0), +(m[6] ?? 0)); return { t: m[7] ? wall(t, tz) : t, all: m[4] === undefined }; }
 function rule(s: string, tz?: string): Rule | undefined {
-  const r: Rule = { freq: '', every: 1, count: 0, until: NaN, days: [], dates: [], months: [], pos: [] }, days = (v: string) => v.split(',').flatMap(x => { const m = /^([+-]?\d+)?\s*(SU|MO|TU|WE|TH|FR|SA)$/i.exec(x.trim()); return m ? [{ n: +(m[1] ?? 0), d: WEEK.indexOf(m[2].toUpperCase()) }] : []; }), nums = (v: string) => v.split(',').map(Number).filter(n => Number.isInteger(n) && n);
+  const r: Rule = { freq: '', weekStart: 1, every: 1, count: 0, until: NaN, days: [], dates: [], months: [], pos: [] }, days = (v: string) => v.split(',').flatMap(x => { const m = /^([+-]?\d+)?\s*(SU|MO|TU|WE|TH|FR|SA)$/i.exec(x.trim()); return m ? [{ n: +(m[1] ?? 0), d: WEEK.indexOf(m[2].toUpperCase()) }] : []; }), nums = (v: string) => v.split(',').map(Number).filter(n => Number.isInteger(n) && n);
   const old = /^(D|W|MP|MD|YM|YD)(\d+)\s*(.*)$/i.exec(s.trim()); if (old) {   // vCalendar 1.0: "W2 MO WE #10"
     r.freq = ({ D: 'DAILY', W: 'WEEKLY', M: 'MONTHLY', Y: 'YEARLY' } as Record<string, string>)[old[1][0].toUpperCase()]; r.every = +old[2] || 1; r.count = 2; let nth: number[] = [];
     for (const t of old[3].split(/\s+/)) { if (/^#\d+$/.test(t)) r.count = +t.slice(1); else if (/^\d{8}T/.test(t)) { r.until = time(t, tz).t; r.count = 0; } else if (/^\d[+-]$/.test(t)) nth.push(t[1] === '-' ? -+t[0] : +t[0]); else if (/^(SU|MO|TU|WE|TH|FR|SA)$/i.test(t)) { const d = WEEK.indexOf(t.toUpperCase()); if (/mp/i.test(old[1]) && nth.length) for (const n of nth) r.days.push({ n, d }); else r.days.push({ n: 0, d }); } else if (/^\d+$/.test(t)) (/ym/i.test(old[1]) ? r.months : /md/i.test(old[1]) ? r.dates : []).push(+t); } nth = []; return r;
   }
-  for (const x of s.split(';')) { const [k, v = ''] = x.split('='); switch (k.trim().toUpperCase()) { case 'FREQ': r.freq = v.toUpperCase(); break; case 'INTERVAL': r.every = Math.max(1, +v || 1); break; case 'COUNT': r.count = +v || 0; break; case 'UNTIL': { const u = time(v, tz); r.until = u.all ? u.t + DAY - 1 : u.t; break; } case 'BYDAY': r.days = days(v); break; case 'BYMONTHDAY': r.dates = nums(v); break; case 'BYMONTH': r.months = nums(v); break; case 'BYSETPOS': r.pos = nums(v); } } return /^(DAILY|WEEKLY|MONTHLY|YEARLY)$/.test(r.freq) ? r : undefined;
+  for (const x of s.split(';')) {
+    const [k, v = ''] = x.split('=');
+    switch (k.trim().toUpperCase()) {
+      case 'FREQ': r.freq = v.toUpperCase(); break;
+      case 'INTERVAL': r.every = Math.max(1, +v || 1); break;
+      case 'COUNT': r.count = +v || 0; break;
+      case 'UNTIL': { const u = time(v, tz); r.until = u.all ? u.t + DAY - 1 : u.t; break; }
+      case 'WKST': { const d = WEEK.indexOf(v.trim().toUpperCase()); if (d >= 0) r.weekStart = d; break; }
+      case 'BYDAY': r.days = days(v); break;
+      case 'BYMONTHDAY': r.dates = nums(v); break;
+      case 'BYMONTH': r.months = nums(v); break;
+      case 'BYSETPOS': r.pos = nums(v);
+    }
+  }
+  return /^(DAILY|WEEKLY|MONTHLY|YEARLY)$/.test(r.freq) ? r : undefined;
 }
 /** When a series happens, up to a last day. */
 function* series(start: number, r: Rule, last: number): Generator<number> {
   const s = new Date(start), tod = start - Math.floor(start / DAY) * DAY, Y = s.getUTCFullYear(), M = s.getUTCMonth(), D = s.getUTCDate(), end = Math.min(last, Number.isNaN(r.until) ? Infinity : r.until); let n = 0;
-  const inMonth = (y: number, m: number): number[] => { const a = Date.UTC(y, m, 1), len = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(), out: number[] = []; for (let d = 1; d <= len; d++) { const w = (new Date(a).getUTCDay() + d - 1) % 7; if (r.dates.length && !r.dates.some(x => (x < 0 ? len + 1 + x : x) === d)) continue; if (r.days.length && !r.days.some(x => x.d === w && (!x.n || (x.n > 0 ? Math.ceil(d / 7) === x.n : Math.ceil((len - d + 1) / 7) === -x.n)))) continue; if (!r.days.length && !r.dates.length && d !== D) continue; out.push(a + (d - 1) * DAY + tod); } return out; };
+  const monthLength = (y: number, m: number) => new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  const dates = new Set<number>();
+  for (const date of r.dates) if (Math.abs(date) <= 31) dates.add(date);
+  const matchesDate = (d: number, len: number) => dates.has(d) || dates.has(d - len - 1);
+  // Anchor intervals and order BYDAY candidates relative to WKST before applying BYSETPOS.
+  const offset = (day: number) => (day - r.weekStart + 7) % 7, firstWeek = start - offset(s.getUTCDay()) * DAY;
+  const weekdays = new Set<number>();
+  if (r.freq === 'WEEKLY') {
+    for (const day of r.days) weekdays.add(offset(day.d));
+    if (!weekdays.size) weekdays.add(offset(s.getUTCDay()));
+  }
+  const offsets = [...weekdays].sort((a, b) => a - b);
+  const inMonth = (y: number, m: number): number[] => { const a = Date.UTC(y, m, 1), len = monthLength(y, m), out: number[] = []; for (let d = 1; d <= len; d++) { const w = (new Date(a).getUTCDay() + d - 1) % 7; if (r.dates.length && !matchesDate(d, len)) continue; if (r.days.length && !r.days.some(x => x.d === w && (!x.n || (x.n > 0 ? Math.ceil(d / 7) === x.n : Math.ceil((len - d + 1) / 7) === -x.n)))) continue; if (!r.days.length && !r.dates.length && d !== D) continue; out.push(a + (d - 1) * DAY + tod); } return out; };
   for (let i = 0; i < 40000; i++) {
     let set: number[] = [], from: number; const k = i * r.every;
-    if (r.freq === 'DAILY') { from = start + k * DAY; const d = new Date(from); if ((!r.months.length || r.months.includes(d.getUTCMonth() + 1)) && (!r.days.length || r.days.some(x => x.d === d.getUTCDay())) && (!r.dates.length || r.dates.includes(d.getUTCDate()))) set = [from]; }
-    else if (r.freq === 'WEEKLY') { const mon = start - (s.getUTCDay() + 6) % 7 * DAY; from = mon + k * 7 * DAY; set = (r.days.length ? r.days.map(x => (x.d + 6) % 7) : [(s.getUTCDay() + 6) % 7]).sort((a, b) => a - b).map(d => from + d * DAY).filter(t => !r.months.length || r.months.includes(new Date(t).getUTCMonth() + 1)); }
+    if (r.freq === 'DAILY') {
+      from = start + k * DAY; const d = new Date(from);
+      if ((!r.months.length || r.months.includes(d.getUTCMonth() + 1)) && (!r.days.length || r.days.some(x => x.d === d.getUTCDay())) && (!r.dates.length || matchesDate(d.getUTCDate(), monthLength(d.getUTCFullYear(), d.getUTCMonth())))) set = [from];
+    }
+    else if (r.freq === 'WEEKLY') { from = firstWeek + k * 7 * DAY; set = offsets.map(d => from + d * DAY).filter(t => !r.months.length || r.months.includes(new Date(t).getUTCMonth() + 1)); }
     else if (r.freq === 'MONTHLY') { from = Date.UTC(Y, M + k, 1); const m = new Date(from); if (!r.months.length || r.months.includes(m.getUTCMonth() + 1)) set = inMonth(m.getUTCFullYear(), m.getUTCMonth()); }
     else { from = Date.UTC(Y + k, 0, 1); set = (r.months.length ? [...r.months].sort((a, b) => a - b) : [M + 1]).flatMap(m => inMonth(Y + k, m - 1)); }
     if (r.pos.length) set = r.pos.map(p => set[p > 0 ? p - 1 : set.length + p]).filter(x => x !== undefined).sort((a, b) => a - b);

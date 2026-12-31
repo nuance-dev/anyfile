@@ -1,4 +1,4 @@
-import { Xml, Zip } from '../../core/bytes.ts';
+import { decodeText, Xml, Zip } from '../../core/bytes.ts';
 import type { Bitmap, Bytes, Opened, Page, View } from '../../core/types.ts';
 import { compose, knows, type Layer } from './blend.ts';
 import { png, isPng, tiff } from './png.ts';
@@ -18,10 +18,72 @@ export function picture(b: Bytes): Extract<View, { kind: 'image' }> { const type
 const OPS: Record<string, string> = { 'src-over': 'normal', 'dst-in': 'in', 'dst-out': 'erase', 'src-atop': 'atop', 'dst-over': 'behind', plus: 'merge', 'color-dodge': 'dodge', 'color-burn': 'burn', 'hard-light': 'hardlight', 'soft-light': 'softlight' };
 /** OpenRaster: the finished picture is in there; when it is not, the layers are put together here. */
 export async function ora(b: Bytes): Promise<Opened> {
-  const z = new Zip(b), img = Xml.parse(await z.text('stack.xml')).find('image'); if (!img) throw new Error('no layer list'); const W = +img.attr.w, H = +img.attr.h, all = img.all('layer'), facts: Opened['facts'] = { Dimensions: `${W} × ${H}`, Layers: all.length, Annotations: img.all('a').length || undefined };
-  if (z.has('mergedimage.png')) try { const view = picture(await z.read('mergedimage.png')); if (view.w === W && view.h === H) return { view, facts }; } catch { /* fall through to the layers */ }
-  let left = false; const build = async (s: Xml, x: number, y: number, d: number): Promise<Layer[]> => { const out: Layer[] = []; if (d > 24) return out; for (const n of [...s.nodes].reverse()) { const a = n.attr; if (a.visibility === 'hidden') continue; const op = (a['composite-op'] ?? 'svg:src-over').replace(/^.*:/, ''), mode = OPS[op] ?? op, base = { x: x + (+a.x || 0), y: y + (+a.y || 0), w: 0, h: 0, opacity: Math.min(1, +(a.opacity ?? 1)), mode: knows(mode) ? mode : 'normal' }; if (n.is('stack')) out.push({ ...base, kids: await build(n, base.x, base.y, d + 1), through: a.isolation !== 'isolate' && mode === 'normal' && base.opacity === 1 }); else if (n.is('layer')) try { const p = png(await z.read(a.src)); out.push({ ...base, w: p.w, h: p.h, rows: p.h, band: () => p.rgba }); } catch { left = true; } } return out; };
-  const root = img.one('stack'); if (!root) throw new Error('no layer list'); return { view: { kind: 'image', w: W, h: H, rgba: compose(W, H, await build(root, 0, 0, 0)) }, facts: { ...facts, 'Not shown': left ? 'some layers' : undefined } };
+  const z = new Zip(b);
+  async function read(path: string, max: number) {
+    const e = z.entries.get(path);
+    if (!e || e.size > max || e.packed > max) throw new Error('missing or oversized OpenRaster entry');
+    const bytes = await z.read(path, e.size);
+    if (bytes.length !== e.size) throw new Error('damaged OpenRaster entry');
+    return bytes;
+  }
+  const img = Xml.parse(decodeText(await read('stack.xml', 4 << 20))).one('image');
+  if (!img) throw new Error('no layer list');
+  const W = +img.attr.w, H = +img.attr.h;
+  if (![W, H].every(n => Number.isSafeInteger(n) && n > 0)) throw new Error('bad image dimensions');
+  // Count even the hidden layers without recursing through untrusted XML.
+  let count = 0, annotations = 0;
+  const pending = [img];
+  for (let i = 0; i < pending.length; i++) {
+    for (const n of pending[i].nodes) {
+      if (pending.length >= 65536) throw new Error('too many OpenRaster elements');
+      pending.push(n);
+      if (n.is('layer')) count++;
+      if (n.is('a')) annotations++;
+    }
+  }
+  const facts: Opened['facts'] = { Dimensions: `${W} × ${H}`, Layers: count, Annotations: annotations || undefined };
+  if (z.has('mergedimage.png')) try { const view = picture(await read('mergedimage.png', 256 << 20)); if (view.w === W && view.h === H) return { view, facts }; } catch { /* fall through to the layers */ }
+  const root = img.one('stack'); if (!root) throw new Error('no layer list');
+  if (W * H > 64e6 || W > 300000 || H > 300000) throw new Error('too big to rebuild from layers');
+  // Bound retained PNG pixels and the canvas passes needed for isolated groups.
+  let pixels = 64e6, passes = 256e6, remaining = 256 << 20, left = false;
+  async function build(s: Xml, out: Layer[], inherited: number, depth: number) {
+    if (depth > 24) { left = true; return; }
+    for (const n of s.nodes.reverse()) {
+      const a = n.attr;
+      if (a.visibility === 'hidden' || !(n.is('stack') || n.is('layer'))) continue;
+      const opacity = inherited * Math.min(1, +(a.opacity ?? 1));
+      if (!Number.isFinite(opacity)) { left = true; continue; }
+      if (opacity <= 0) continue;
+      // Only auto stacks share the backdrop. Their opacity applies to each child.
+      if (n.is('stack') && a.isolation === 'auto') { await build(n, out, opacity, depth + 1); continue; }
+      const value = a['composite-op'] ?? 'svg:src-over', op = value.slice(value.lastIndexOf(':') + 1);
+      const mode = Object.hasOwn(OPS, op) ? OPS[op] : op;
+      const base = { opacity, mode: knows(mode) ? mode : 'normal' };
+      if (n.is('stack')) {
+        if ((passes -= W * H) < 0) throw new Error('too many isolated groups');
+        const kids: Layer[] = [];
+        await build(n, kids, 1, depth + 1);
+        out.push({ ...base, x: 0, y: 0, w: 0, h: 0, kids });
+      } else {
+        // OpenRaster coordinates are canvas-relative. Legacy stack offsets are ignored.
+        const x = +(a.x ?? 0), y = +(a.y ?? 0);
+        if (!Number.isSafeInteger(x) || !Number.isSafeInteger(y)) { left = true; continue; }
+        try {
+          const entry = z.entries.get(a.src);
+          if (!entry) { left = true; continue; }
+          remaining -= Math.max(entry.size, entry.packed);
+          if (remaining < 0) { left = true; continue; }
+          const p = png(await read(a.src, 128 << 20), pixels);
+          pixels -= p.w * p.h;
+          out.push({ ...base, x, y, w: p.w, h: p.h, rows: p.h, band: () => p.rgba });
+        } catch { left = true; }
+      }
+    }
+  }
+  const layers: Layer[] = [];
+  await build(root, layers, 1, 0);
+  return { view: { kind: 'image', w: W, h: H, rgba: compose(W, H, layers) }, facts: { ...facts, 'Not shown': left ? 'some layers' : undefined } };
 }
 
 /** Krita: its own finished picture when it saved one, otherwise the layers. */

@@ -39,10 +39,13 @@ export function esds(b: Bytes): { type: number; config: Bytes } {
 
 /** Sound described by a WAV "fmt " header. Also used by Wave64, RF64 and Matroska. */
 export async function wave(f: Bytes, d: Bytes, le = true): Promise<Song> {
-  const v = new DataView(f.buffer, f.byteOffset, f.byteLength); if (f.length < 14) throw new Error('The sound is not described'); let tag = v.getUint16(0, le); const ch = v.getUint16(2, le), rate = v.getUint32(4, le), bytes = v.getUint32(8, le), block = v.getUint16(12, le), depth = f.length >= 16 ? v.getUint16(14, le) : 8, extra = f.length > 18 ? f.subarray(18, 18 + v.getUint16(16, le)) : new Uint8Array(); let bits = depth;
+  const v = new DataView(f.buffer, f.byteOffset, f.byteLength); if (f.length < 14) throw new Error('The sound is not described'); let tag = v.getUint16(0, le); const ch = v.getUint16(2, le), rate = v.getUint32(4, le), bytes = v.getUint32(8, le), block = v.getUint16(12, le), depth = f.length >= 16 ? v.getUint16(14, le) : tag === 1 ? 0 : 8, extra = f.length > 18 ? f.subarray(18, 18 + v.getUint16(16, le)) : new Uint8Array(); let bits = depth;
   if (tag === 0xfffe && extra.length >= 8) { tag = extra[6] | extra[7] << 8; if (extra[0] && extra[0] <= depth) bits = extra[0]; } if (!ch || ch > 256 || !rate || rate > 6144000) throw new Error('The sound is not described'); const base = { rate, ch };
+  // Never reinterpret padding between PCM frames as another channel or sample.
+  if (tag === 1 && !depth) bits = block * 8 / ch;
+  if ((tag === 1 || tag === 3) && (!block || block !== ch * Math.ceil((depth || bits) / 8))) throw new Error('The sound is not described');
   switch (tag) {
-    case 1: { const size = Math.ceil(depth / 8) || Math.round(block / ch); if (size === 2 && ch === 2) for (let i = 0; i < Math.min(d.length - 6, 16384); i += 2) if (dtsKind(d, i) >= 0 && dtsKind(d, i) < 4) try { return await dtsSong(d.subarray(i)); } catch { break; } return { ...base, bits, sound: pcm(d, rate, ch, size, { unsigned: size === 1 }) }; }
+    case 1: { const size = block / ch; if (size === 2 && ch === 2) for (let i = 0; i < Math.min(d.length - 6, 16384); i += 2) if (dtsKind(d, i) >= 0 && dtsKind(d, i) < 4) try { return await dtsSong(d.subarray(i)); } catch { break; } return { ...base, bits, sound: pcm(d, rate, ch, size, { unsigned: size === 1 }) }; }
     case 3: return { ...base, bits: depth, sound: pcm(d, rate, ch, depth / 8, { float: true }) };
     case 6: case 7: return { ...base, bits: 8, sound: law(d, rate, ch, tag === 6) };
     case 2: return { ...base, kbps: bytes * 8 / 1000, sound: msWav(d, rate, ch, block, extra) };

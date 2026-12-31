@@ -53,12 +53,17 @@ export const finish = (p: Pic): Opened => ({ view: view(p), facts: { Dimensions:
 
 export interface Range { lo: number; hi: number; ms: number; back?: boolean }
 /** Colour cycling: water, fire and stars that move because the palette turns while the picture stays still. */
-export function cycle(idx: Uint8Array, pal: Pal, w: number, h: number, ranges: Range[], sx = 1, sy = 1): { name: string; pic: Pic }[] {
+export function cycle(idx: Uint8Array, pal: Pal, w: number, h: number, ranges: Range[], sx = 1, sy = 1, alphaFrom?: Uint8Array): { name: string; pic: Pic }[] {
   const n = pal.length / 3, used = new Uint8Array(256); for (const v of idx) used[v] = 1;
   const rs = ranges.filter(r => r.hi > r.lo && r.hi < n && r.ms >= 8 && r.ms < 5000 && used.subarray(r.lo, r.hi + 1).some(v => v)); if (!rs.length) return [];
   const dt = Math.max(16, Math.min(...rs.map(r => r.ms))), most = Math.min(128, Math.floor(16e6 / (w * h * 4 * sx * sy))), len = Math.max(...rs.map(r => Math.round((r.hi - r.lo + 1) * r.ms / dt))); if (len > most || len < 2) return [];
   let total = len; const good = (t: number) => rs.every(r => Math.abs((t * dt / r.ms) % (r.hi - r.lo + 1)) < 0.5); for (let t = len; t <= most; t++) if (good(t)) { total = t; break; }
-  const frames = Array.from({ length: total }, (_, k) => { const p = pal.slice(); for (const r of rs) { const m = r.hi - r.lo + 1, s = Math.floor(k * dt / r.ms + 1e-6) % m; for (let i = 0; i < m; i++) { const from = r.lo + (r.back ? (i + s) % m : (i - s + m) % m); p.set(pal.subarray(from * 3, from * 3 + 3), (r.lo + i) * 3); } } return { rgba: paint(idx, p), ms: dt }; });
+  const frames = Array.from({ length: total }, (_, k) => { const p = pal.slice(); for (const r of rs) { const m = r.hi - r.lo + 1, s = Math.floor(k * dt / r.ms + 1e-6) % m; for (let i = 0; i < m; i++) { const from = r.lo + (r.back ? (i + s) % m : (i - s + m) % m); p.set(pal.subarray(from * 3, from * 3 + 3), (r.lo + i) * 3); } }
+    // The palette moves, but the source indices and mask stay in place.
+    const rgba = paint(idx, p);
+    if (alphaFrom) for (let i = 3; i < rgba.length; i += 4) rgba[i] = alphaFrom[i];
+    return { rgba, ms: dt };
+  });
   return [{ name: 'Colours moving', pic: { w, h, sx, sy, rgba: frames[0].rgba, frames } }];
 }
 

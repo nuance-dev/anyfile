@@ -4,7 +4,7 @@ import { be16, be32, need } from './paint.ts';
 /** PackBits. Stops when `size` bytes are out or the data ends; `at` comes back through the result. */
 export function packbits(b: Bytes, at: number, size: number, end = b.length): { out: Uint8Array; at: number; got: number } {
   const out = new Uint8Array(size); let o = 0;
-  while (o < size && at < end) { const c = b[at++]; if (c < 128) { const n = Math.min(c + 1, size - o, end - at); out.set(b.subarray(at, at + n), o); at += c + 1; o += n; } else if (c > 128) { const n = Math.min(257 - c, size - o); out.fill(b[at++] ?? 0, o, o + n); o += n; } } return { out, at, got: o };
+  while (o < size && at < end) { const c = b[at++]; if (c < 128) { const n = Math.min(c + 1, size - o, end - at); out.set(b.subarray(at, at + n), o); at += c + 1; o += n; } else if (c > 128) { if (at >= end) break; const n = Math.min(257 - c, size - o); out.fill(b[at++], o, o + n); o += n; } } return { out, at, got: o };
 }
 /** The CrackArt packer, also used by DelmPaint: runs spread over the screen a fixed step apart. */
 export function crack(b: Bytes, at: number, end: number, size = 32000): Uint8Array {

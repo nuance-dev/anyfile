@@ -23,6 +23,7 @@ Each writer follows the published description of its format and shares no code w
 
 ## Made for the test, with invented content
 
+- GPS: broken-ascent.gpx, level-unknown.gpx and paused-ride.tcx. Original, hand-written tracks with invented coordinates, times and sensor readings (MIT).
 - Flying: julian-alps.cup, julian-alps.cupx, takeoffs-geo.wpt, julian-race.tsk, open-distance.xctsk, harbour-airspace.txt, midlands.sua, harbour.aip, irish-sea.sbs. The airspace is not real.
 - Flight plans, all the same route: seattle-san-francisco.fpl, .pln and .fgfp, old-seattle-san-francisco.pln, down-the-coast.lnmpln, KSEAKSFO.fms.
 - Drones: lake-survey.plan, lake-survey.waypoints, round-the-lake.mission, round-the-lake-litchi.csv, airdata-lake.csv, 00000042.BIN, lake-flight.log, lake-flight.tlog, lake-flight.ulg.

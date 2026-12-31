@@ -197,8 +197,12 @@ export class Body implements Host {
     const mar = (m: Xml | undefined, o: Record<string, number>) => { for (const [n, a] of sides) { const w = m?.one(`w:${n}`) ?? m?.one(`w:${a}`); if (w && A(w, 'type') !== 'pct') o[n] = tw(len(A(w, 'w')) ?? 0); } return o; }, base = { top: 0, bottom: 0, left: tw(108), right: tw(108) } as Record<string, number>; for (const s of chain) mar(s.x.one('w:tblPr')?.one('w:tblCellMar'), base); mar(pr?.one('w:tblCellMar'), base);
     const conds = new Map<string, { r: RP; p: PP; tc?: Xml; tb?: Xml }[]>(); for (const s of chain) for (const c of s.x.of('w:tblStylePr')) { const t = A(c, 'type') ?? '', a = conds.get(t) ?? []; a.push({ r: readR(c.one('w:rPr'), T), p: readP(c.one('w:pPr'), T), tc: c.one('w:tcPr'), tb: c.one('w:tblPr')?.one('w:tblBorders') }); conds.set(t, a); }
     const r0: RP = Object.assign({}, ...chain.map(s => s.r)), p0 = chain.reduce((a, s) => mergeP(a, s.p), {} as PP); let len1 = 0, html = ''; const nR = rows.length;
+    // Only consecutive repeating rows at the start of the table are column headers.
+    let header = true;
     cells.forEach((row, i) => {
-      const tp = rows[i].one('w:trPr'), h = tp?.one('w:trHeight') ?? undefined, hv = tw(len(val(h)) ?? 0), ex = rows[i].one('w:tblPrEx'), bi = i - (L.fr ? 1 : 0), gone = tp?.one('w:del') ? ' class="gone"' : tp?.one('w:ins') && !this.s.clean ? ' class="new"' : ''; let cellsHtml = ''; const start = row[0]?.col ?? 0; if (start) cellsHtml += `<td class="off" colspan="${start}"></td>`;
+      const tp = rows[i].one('w:trPr');
+      header = header && !!on(tp?.one('w:tblHeader'));
+      const tag = header ? 'th' : 'td', h = tp?.one('w:trHeight') ?? undefined, hv = tw(len(val(h)) ?? 0), ex = rows[i].one('w:tblPrEx'), bi = i - (L.fr ? 1 : 0), gone = tp?.one('w:del') ? ' class="gone"' : tp?.one('w:ins') && !this.s.clean ? ' class="new"' : ''; let cellsHtml = ''; const start = row[0]?.col ?? 0; if (start) cellsHtml += `<td class="off" colspan="${start}"></td>`;
       for (const c of row) {
         if (!c.rows) continue; const endC = c.col + c.span, endR = i + c.rows, bc = c.col - (L.fc ? 1 : 0), on1: [string, number, number, number, number][] = [['wholeTable', 0, nR, 0, cols]]; const add = (n: string, a: number, b: number, d: number, e: number) => { if (conds.has(n)) on1.push([n, a, b, d, e]); };
         if (L.v && bc >= 0 && !(L.lc && endC === cols)) { const q = Math.floor(bc / cb); add(q & 1 ? 'band2Vert' : 'band1Vert', 0, nR, q * cb + (L.fc ? 1 : 0), Math.min(cols, (q + 1) * cb + (L.fc ? 1 : 0))); } if (L.h && bi >= 0 && !(L.lr && i === nR - 1)) { const q = Math.floor(bi / rb); add(q & 1 ? 'band2Horz' : 'band1Horz', q * rb + (L.fr ? 1 : 0), Math.min(nR, (q + 1) * rb + (L.fr ? 1 : 0)), 0, cols); }
@@ -210,7 +214,7 @@ export class Body implements Host {
         const cp = c.pr, tcb = cp?.one('w:tcBorders'); fill = shade(cp?.one('w:shd'), T) ?? fill; if (fill === 'none') fill = undefined; va = val(cp?.one('w:vAlign')) ?? va; for (const [n, a] of sides) { const v = B(tcb, n, a); if (v) bd[n] = v; } mar(cp?.one('w:tcMar'), pad); if (c.rows > 1) { const lastC = cells[endR - 1]?.find(q => q.col === c.col), v = B(lastC?.pr?.one('w:tcBorders'), 'bottom'); if (v) bd.bottom = v; }
         const w = cw.slice(c.col, endC).reduce((a, b) => a + b, 0) || env.w / cols * c.span, dir = val(cp?.one('w:textDirection')), inner = Math.max(8, (dir && !/^lr|^tbLrV/.test(dir) && hv ? hv : w) - pad.left - pad.right), [text, n, tail] = this.flow(c.x.nodes.filter(q => q !== cp), { ...env, w: inner, table: { r: rr, p: pp }, tone: fill ?? env.tone, deep: env.deep + 1, cell: true }); len1 += n;
         const o: Css = { padding: `${px(pad.top)} ${px(pad.right)} ${px(pad.bottom + tail)} ${px(pad.left)}` }; for (const [q] of sides) if (bd[q] && bd[q] !== 'none') o[`border-${q}`] = bd[q]!; if (fill) o['background-color'] = fill; if (va === 'center' || va === 'bottom') o['vertical-align'] = va === 'center' ? 'middle' : 'bottom'; if (on(cp?.one('w:noWrap')) && !known) o['white-space'] = 'nowrap'; const turned = dir === 'btLr' || dir === 'lr' || dir === 'bt-lr' ? 'writing-mode:vertical-rl;transform:rotate(180deg);' : /^(tbRl|rl|tb-rl)/.test(dir ?? '') ? 'writing-mode:vertical-rl;' : ''; const d1 = tcb && ['tl2br', 'tr2bl'].map((q, z) => { const v = B(tcb, q); return v && v !== 'none' ? `linear-gradient(to ${z ? 'bottom right' : 'top right'},transparent calc(50% - .6px),${/#\w+/.exec(v)![0]} calc(50% - .6px) calc(50% + .6px),transparent calc(50% + .6px))` : ''; }).filter(Boolean).join(','); if (d1) o['background-image'] = d1;
-        cellsHtml += `<td${this.at(css(o))}${c.span > 1 ? ` colspan="${c.span}"` : ''}${c.rows > 1 ? ` rowspan="${c.rows}"` : ''}>${turned ? `<div style="${turned}${hv ? `max-height:${px(hv)};` : ''}margin-inline:auto">${text}</div>` : text}</td>`;
+        cellsHtml += `<${tag}${header ? ' scope="col"' : ''}${this.at(css(o))}${c.span > 1 ? ` colspan="${c.span}"` : ''}${c.rows > 1 ? ` rowspan="${c.rows}"` : ''}>${turned ? `<div style="${turned}${hv ? `max-height:${px(hv)};` : ''}margin-inline:auto">${text}</div>` : text}</${tag}>`;
       }
       html += `<tr${gone}${hv ? ` style="height:${px(hv)}"` : ''}>${cellsHtml}</tr>`;
     });
@@ -305,7 +309,8 @@ export const BASE = (w: number, look: string, hang = -1) => `${hang < 0 ? '' : `
 p,h1,h2,h3,h4,h5,h6{margin:0;white-space:pre-wrap;color:inherit;font-weight:400;letter-spacing:0;text-wrap:wrap}
 h1,h2,h3,h4,h5,h6{font-size:inherit;line-height:inherit}
 table{border-collapse:collapse;margin:0;font-size:inherit;line-height:inherit;font-variant-numeric:normal;hyphens:inherit}
-td{padding:0;border:0;vertical-align:top;text-align:start;overflow-wrap:break-word}
+td,th{padding:0;border:0;vertical-align:top;text-align:start;overflow-wrap:break-word}
+th{font-weight:inherit;color:inherit;text-wrap:wrap}
 img{display:inline-block;vertical-align:baseline;margin:0;border-radius:0;height:auto}
 .doc img{display:inline-block;margin-inline:0}
 .doc-wide{margin-block:0;margin-inline:-24px;padding-inline:24px}

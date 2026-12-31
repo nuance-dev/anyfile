@@ -18,6 +18,7 @@ Written from the public description of each format, not saved by the program it 
 
 - Models: ring-coloured.stl, spot.mtl, paint-box.mtl, knot.ply, football.off, vase.gts, wreath.ctm, wreath-mg1.ctm, balls.amf, painted-ball.3mf
 - Scenes: train.wrl (VRML 1), flower.wrz (VRML 2, packed), lamp.x3dv, island.x3d, boat.iv
+- fold.x3d and fold.wrl: original hand-written folded cards, with normals indexed by corner and by face respectively. Run `node --test scripts/mesh.test.mjs` to check their geometry.
 - Filament prints: lamp.gcode, shade.bgcode, cup.ufp, bowl.gx, pen-holder.makerbot, star-box.x3g, stripes.gcode.3mf
 - Milling: plate.nc
 - Resin prints: gyroid.ctb, vase.cbddlp, knot.phz, heart.fdg, rook.pwmo, gear.pws, lattice.goo, dice.lgs, tower.sl1, honeycomb.cws, star.zcodex

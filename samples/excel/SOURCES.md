@@ -12,5 +12,6 @@ Made for the test, public domain (CC0):
 - `planets.xlsx`, `planets.xls`, `planets.xltx`, `planets.dif`: saved by LibreOffice 24.2.
 - `landings.wks`, `landings.wrk`, `landings.wq1`, `landings.wb1`, `landings.wk3`, `landings.123`, `works-landings.wks`: written record by record with a separate script, no original program at hand. LibreOffice 24.2 reads the same text and numbers in all of them.
 - `mountains-2.xls`, `lighthouses.xml`, `scoreboard.xls` (a web page as Excel saves it), `bridges.slk`, `tides.eth`, `loan.vc`, `garden.sc`: written by hand from the format descriptions.
+- `balance.xlsx`, `balance.xls`: original, fictional opening balances (CC0). Generated with XlsxWriter and xlwt, respectively, in the 1904 date system. The BIFF8 formula cache was filled with the computed double, 1999999987.75. See also `samples/opendocument/balance.ods`.
 
 Names, folders and addresses of the people who saved these files were blanked in these copies.

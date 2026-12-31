@@ -19,6 +19,19 @@ const cross = (a: number[], b: number[]): V3 => [a[1] * b[2] - a[2] * b[1], a[2]
 function plane(n: V3): T3 { if (n[0] === 0 && n[1] === 0 && n[2] > 0) return I3; const z = unit(n), x = unit(Math.abs(z[0]) < 1 / 64 && Math.abs(z[1]) < 1 / 64 ? cross([0, 1, 0], z) : cross([0, 0, 1], z)), y = unit(cross(z, x)); return [...x, ...y, ...z, 0, 0, 0]; }
 const normal = (e: Ent): V3 => { const n: V3 = [e.num(210), e.num(220), e.num(230, e.has(210) ? 0 : 1)]; return n[0] || n[1] || n[2] ? n : [0, 0, 1]; };
 
+/** INSERT spacing rotates in the insertion plane, but only the block itself is scaled. */
+function* placements(e: Ent, b: Block, t: T3, budget: { count: number }): Generator<T3> {
+  const cols = Math.max(1, Math.trunc(e.num(70, 1))), rows = Math.max(1, Math.trunc(e.num(71, 1)));
+  if (cols > 5000 || rows > 5000 || (budget.count += rows * cols) > 3e6) throw new Error('This drawing is too big to show.');
+  const p = e.point(10), a = e.num(50) * RAD, C = Math.cos(a), S = Math.sin(a), dx = e.num(44), dy = e.num(45);
+  const sx = e.num(41, 1) || 1, sy = e.num(42, 1) || 1, sz = e.num(43, 1) || 1;
+  const offset: T3 = [1, 0, 0, 0, 1, 0, 0, 0, 1, -b.base[0], -b.base[1], -b.base[2]];
+  for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {
+    const x = j * dx, y = i * dy;
+    yield by(t, by([C * sx, S * sx, 0, -S * sy, C * sy, 0, 0, 0, sz, p[0] + x * C - y * S, p[1] + x * S + y * C, p[2]], offset));
+  }
+}
+
 interface Ctx { t: T3; color: string; layer: string; ltype: string; lw: number; depth: number; path: Block[] }
 interface Look { color: string; ltype: string; lw: number; layer: string; scale: number }
 
@@ -129,8 +142,12 @@ class Drawer {
   }
   insert(e: Ent, on: Sheet, c: Ctx, t: T3, k: Look) {
     const b = this.d.blocks.get(e.str(2).toLowerCase()); if (b) {
-      const p = e.point(10), a = e.num(50) * RAD, C = Math.cos(a), S = Math.sin(a), sx = e.num(41, 1) || 1, sy = e.num(42, 1) || 1, sz = e.num(43, 1) || 1, cols = Math.min(5000, Math.max(1, e.num(70, 1))), rows = Math.min(5000, Math.max(1, e.num(71, 1))), dx = e.num(44), dy = e.num(45); if (b.flags & 4 && !b.ents.length) this.miss('XREF');
-      const clip = this.clipOf(e); for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) { if (++this.count > 3e6) throw new Error('This drawing is too big to show.'); const x = j * dx, y = i * dy, m = by(t, by([C * sx, S * sx, 0, -S * sy, C * sy, 0, 0, 0, sz, p[0] + x * C - y * S, p[1] + x * S + y * C, p[2]], [1, 0, 0, 0, 1, 0, 0, 0, 1, -b.base[0], -b.base[1], -b.base[2]])); if (clip) { const s = new Sheet(on.root); this.block(b, s, { ...c, t: m }, k); on.clip(mapped(clip, this.flatten(m)), s); } else this.block(b, on, { ...c, t: m }, k); }
+      if (b.flags & 4 && !b.ents.length) this.miss('XREF');
+      const clip = this.clipOf(e);
+      for (const m of placements(e, b, t, this)) {
+        if (clip) { const s = new Sheet(on.root); this.block(b, s, { ...c, t: m }, k); on.clip(mapped(clip, this.flatten(m)), s); }
+        else this.block(b, on, { ...c, t: m }, k);
+      }
     } this.all(e.sub.filter(x => x.type === 'ATTRIB'), on, { ...c, layer: k.layer, color: k.color });
   }
   /** XCLIP: found through the insert's own dictionary. */
@@ -210,14 +227,20 @@ const ctx0 = (t: T3, dark: boolean): Ctx => ({ t, color: dark ? '#ffffff' : '#00
 
 /** The model as a solid thing, when it is made of faces. */
 function solid(d: Doc, D: Drawer): { meshes: Mesh[]; deep: boolean } | null {
-  const by_ = new Map<string, number[]>(); let n = 0, lo = Infinity, hi = -Infinity, ox = 0, oy = 0, oz = 0, first = true;
-  const face_ = (c: string, p: V3[]) => { if (n > 6e6) return; let a = by_.get(c); if (!a) by_.set(c, a = []); for (let i = 1; i + 1 < p.length; i++) for (const v of [p[0], p[i], p[i + 1]]) { if (first) { [ox, oy, oz] = v; first = false; } a.push(v[0] - ox, v[1] - oy, v[2] - oz); if (v[2] < lo) lo = v[2]; if (v[2] > hi) hi = v[2]; n++; } };
-  const go = (ents: Ent[], c: Ctx) => { for (const e of ents) { if (D.hidden(e, c)) continue; const k = D.look(e, c), T = (p: V3) => to(c.t, p);
+  const by_ = new Map<string, number[]>(), budget = { count: 0 }; let n = 0, lo = Infinity, hi = -Infinity, ox = 0, oy = 0, oz = 0, first = true;
+  const face_ = (c: string, p: V3[]) => { if (n + 3 * (p.length - 2) > 6e6) throw new Error('This drawing is too big to show.'); let a = by_.get(c); if (!a) by_.set(c, a = []); for (let i = 1; i + 1 < p.length; i++) for (const v of [p[0], p[i], p[i + 1]]) { if (first) { [ox, oy, oz] = v; first = false; } a.push(v[0] - ox, v[1] - oy, v[2] - oz); if (v[2] < lo) lo = v[2]; if (v[2] > hi) hi = v[2]; n++; } };
+  const go = (ents: Ent[], c: Ctx) => { for (const e of ents) { if (++budget.count > 3e6) throw new Error('This drawing is too big to show.'); if (D.hidden(e, c)) continue; const k = D.look(e, c), T = (p: V3) => to(c.t, p);
     if (e.type === '3DFACE') { const p = [10, 11, 12, 13].filter(q => e.has(q)).map(q => T(e.point(q))); face_(k.color, p); }
     else if (e.type === 'POLYLINE' && e.num(70) & 64) { const v: V3[] = []; for (const s of e.sub) { const g = s.num(70); if (g & 64) v.push(T(s.point(10))); else if (g & 128) { const p = [71, 72, 73, 74].map(q => v[Math.abs(s.num(q)) - 1]).filter(Boolean); if (p.length > 2) face_(s.has(62) && s.num(62) < 256 ? D.aci(s.num(62)) : k.color, p); } } }
     else if (e.type === 'POLYLINE' && e.num(70) & 16) { const f = e.num(70), M_ = f & 4 && e.num(73) || e.num(71), N = f & 4 && e.num(74) || e.num(72), p = e.sub.filter(v => !(f & 4) || !(v.num(70) & 16)).map(v => T(v.point(10))); if (M_ > 0 && N > 0 && M_ * N <= p.length) for (let i = 0; i < M_ - (f & 1 ? 0 : 1); i++) for (let j = 0; j < N - (f & 32 ? 0 : 1); j++) { const a = (i + 1) % M_, b = (j + 1) % N; face_(k.color, [p[i * N + j], p[i * N + b], p[a * N + b], p[a * N + j]]); } }
     else if (e.type === 'MESH') { const p = e.points(10).map(T), f = e.c.indexOf(93), end = f + 1 + e.num(93); let i = f + 1; while (f > 0 && i < end && i < e.c.length) { const m = +e.v[i++]; const a: V3[] = []; for (let j = 0; j < m && i < e.c.length; j++) { const v = p[+e.v[i++]]; if (v) a.push(v); } if (a.length > 2) face_(k.color, a); } }
-    else if (e.type === 'INSERT' && c.depth < 24) { const b = d.blocks.get(e.str(2).toLowerCase()); if (!b || c.path.includes(b)) continue; const p = e.point(10), a = e.num(50) * RAD, C = Math.cos(a), S = Math.sin(a), sx = e.num(41, 1) || 1, sy = e.num(42, 1) || 1; go(b.ents, { ...c, t: by(by(c.t, plane(normal(e))), by([C * sx, S * sx, 0, -S * sy, C * sy, 0, 0, 0, e.num(43, 1) || 1, ...p], [1, 0, 0, 0, 1, 0, 0, 0, 1, -b.base[0], -b.base[1], -b.base[2]])), color: k.color, layer: k.layer, depth: c.depth + 1, path: [...c.path, b] }); }
+    else if (e.type === 'INSERT' && c.depth < 24) {
+      const b = d.blocks.get(e.str(2).toLowerCase()); if (!b || c.path.includes(b)) continue;
+      const path = [...c.path, b];
+      for (const t of placements(e, b, by(c.t, plane(normal(e))), budget)) {
+        go(b.ents, { ...c, t, color: k.color, layer: k.layer, depth: c.depth + 1, path });
+      }
+    }
   } };
   go(d.model, ctx0(I3, true)); if (!n || !(hi - lo > 1e-9)) return null; const c = (s: string): [number, number, number] => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16) / 255) as [number, number, number];
   return { deep: true, meshes: [...by_].map(([k, p]) => ({ positions: new Float32Array(p), color: k === '#ffffff' ? [.82, .83, .85] : c(k) })) };
@@ -236,7 +259,13 @@ export async function dxf(b: Bytes, input: Input): Promise<Opened> {
   if (!flatView) throw new Error('This drawing is empty.'); return { view: flatView, facts, page, also: f ? [{ name: '3D', view: { kind: 'mesh', meshes: f.meshes, up: 'z' } }] : undefined };
 }
 const NAMES: Record<string, [string, string]> = { '3DSOLID': ['solid', 'solids'], REGION: ['region', 'regions'], BODY: ['solid', 'solids'], SURFACE: ['surface', 'surfaces'], EXTRUDEDSURFACE: ['surface', 'surfaces'], LOFTEDSURFACE: ['surface', 'surfaces'], REVOLVEDSURFACE: ['surface', 'surfaces'], SWEPTSURFACE: ['surface', 'surfaces'], PLANESURFACE: ['surface', 'surfaces'], IMAGE: ['picture kept in another file', 'pictures kept in other files'], XREF: ['linked drawing', 'linked drawings'], DIMENSION: ['dimension', 'dimensions'], ACAD_PROXY_ENTITY: ['object from an add-on', 'objects from an add-on'], OLE2FRAME: ['embedded document', 'embedded documents'], SHAPE: ['shape', 'shapes'], 'HATCH pattern': ['hatch', 'hatches'], HATCH: ['hatch', 'hatches'] };
-const VERSION: Record<string, string> = { AC1004: '9', AC1006: '10', AC1009: '11 and 12', AC1012: '13', AC1014: '14', AC1015: '2000', AC1018: '2004', AC1021: '2007', AC1024: '2010', AC1027: '2013', AC1032: '2018' }, UNITS: Record<number, string> = { 1: 'inches', 2: 'feet', 3: 'miles', 4: 'millimetres', 5: 'centimetres', 6: 'metres', 7: 'kilometres', 10: 'yards', 14: 'decimetres', 21: 'US survey feet' };
+const VERSION: Record<string, string> = { AC1004: '9', AC1006: '10', AC1009: '11 and 12', AC1012: '13', AC1014: '14', AC1015: '2000', AC1018: '2004', AC1021: '2007', AC1024: '2010', AC1027: '2013', AC1032: '2018' };
+const UNITS: Record<number, string> = {
+  1: 'inches', 2: 'feet', 3: 'miles', 4: 'millimetres', 5: 'centimetres', 6: 'metres', 7: 'kilometres',
+  8: 'microinches', 9: 'mils', 10: 'yards', 11: 'angstroms', 12: 'nanometres', 13: 'microns', 14: 'decimetres',
+  15: 'decametres', 16: 'hectometres', 17: 'gigametres', 18: 'astronomical units', 19: 'light years', 20: 'parsecs',
+  21: 'US survey feet', 22: 'US survey inches', 23: 'US survey yards', 24: 'US survey miles',
+};
 
 /** The window that shows the paper itself. */
 const whole = (e: Ent, i: number) => e.type === 'VIEWPORT' && (e.num(69) === 1 || (e.num(69) === 0 && i < 3 && Math.abs(e.num(12) - e.num(10)) + Math.abs(e.num(22) - e.num(20)) + Math.abs(e.num(45) - e.num(41)) < 1e-6));

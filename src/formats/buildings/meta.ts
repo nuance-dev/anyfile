@@ -17,6 +17,8 @@ export default [
   { id: 'energyplus', name: 'EnergyPlus building', ext: ['idf', 'imf'], group: 'cad', sniff: h => { const s = txt(h).replace(/!.*/g, '').replace(/\s+/g, ' '); return !/(^|;) ?OS:/.test(s) && /(^|;) ?(Version|Zone|Building|Material|Schedule:\w+|RunPeriod|SimulationControl|Timestep|GlobalGeometryRules|BuildingSurface:Detailed) ?,[^;]*;/i.test(s); } },
   { id: 'epjson', name: 'EnergyPlus building (JSON)', ext: ['epjson', 'json'], group: 'cad', sniff: json(/"(BuildingSurface:Detailed|SimulationControl|GlobalGeometryRules|RunPeriod|Schedule:Compact)"\s*:\s*\{|"version_identifier"\s*:/, /"(Building|Version|BuildingSurface:Detailed|Zone|AirLoopHVAC|Construction)"\s*:\s*\{/) },
   { id: 'openstudio', name: 'OpenStudio building', ext: ['osm', 'osc'], group: 'cad', sniff: has(/^[ \t]*OS:[A-Z]\w+(:\w+)*[ \t]*,/m) },
+  // Both Dragonfly and Honeybee use ModelProperties. Check for the Room2D hierarchy first.
+  { id: 'dragonfly', name: 'Dragonfly floor plans', ext: ['dfjson', 'json'], group: 'cad', sniff: json(/"buildings"\s*:\s*\[/, /"unique_stories"\s*:\s*\[/, /"room_2ds"\s*:\s*\[/, /"type"\s*:\s*"Room2D"/) },
   { id: 'honeybee', name: 'Honeybee building', ext: ['hbjson', 'json'], group: 'cad', sniff: json(/"type"\s*:\s*"(Model|Room|Face3D)"/, /"(rooms|faces|orphaned_faces|energy|radiance)"\s*:|"ModelProperties"/, /"(boundary|identifier|ModelEnergyProperties)"/) },
   { id: 'citygml', name: 'City model (CityGML)', ext: ['gml', 'citygml', 'xml'], group: 'map', sniff: xml(/<(\w+:)?CityModel[\s>]/) },
   { id: 'cityjson', name: 'City model (CityJSON)', ext: ['city.json', 'cityjson', 'json'], group: 'map', sniff: json(/"type"\s*:\s*"CityJSON"|"CityObjects"\s*:/) },

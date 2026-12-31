@@ -1,0 +1,35 @@
+From port@example.org Fri Jul 10 18:00:00 2026
+From: Port <port@example.org>
+To: Crew <crew@example.org>
+Subject: Tide <board> & rain
+Date: Fri, 10 Jul 2026 18:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary=jetty
+
+--jetty
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+Mar=E9e =
+basse.
+>From the inlet
+>>From an earlier note
+--jetty
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: attachment; filename="tide.txt"
+Content-Transfer-Encoding: base64
+
+MDY6MDAgMS41bQo=
+--jetty--
+
+From crew@example.org Sat Jul 11 06:00:00 2026
+From: Crew <crew@example.org>
+To: Port <port@example.org>
+Subject: =?utf-8?Q?D=C3=A9part?=
+Date: Sat, 11 Jul 2026 06:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: base64
+
+PHA+QWxsIDxiPmFib2FyZDwvYj4gJmFtcDsgcHLDqnQhPC9wPg
+==

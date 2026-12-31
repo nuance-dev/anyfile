@@ -12,7 +12,44 @@ const xml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&
 const zip = o => zipSync(Object.fromEntries(Object.entries(o).map(([k, v]) => [k, strToU8(v)])));
 const svg = n => `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="100" onload="${js(n)}"><style>@import url(${OUT}/${n}/import);text{fill:url(${OUT}/${n}/fill#a)}</style><script>${js(n)}</script><rect width="200" height="100" fill="#fc0"/><image href="${OUT}/${n}/img" width="9" height="9"/><image xlink:href="${OUT}/${n}/xlink" width="9" height="9"/><use href="${OUT}/${n}/use#a"/><foreignObject width="99" height="50"><div xmlns="http://www.w3.org/1999/xhtml"><img src="${OUT}/${n}/fo"/><iframe src="${OUT}/${n}/frame"/></div></foreignObject><a href="javascript:top.ran='${n}'"><text y="40">press</text></a><set attributeName="onmouseover" to="${js(n)}"/></svg>`;
 const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', DRAW = 'http://schemas.openxmlformats.org/drawingml/2006';
+// Original field report and drawings for this suite (MIT). Only the archive copies contain
+// active HTML. An interactive standalone page deliberately takes the separate live.html path.
+const badge = n => `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="24">
+  <circle cx="18" cy="12" r="10" fill="#287b84"/><script>${js(n)}</script>
+  <image href="${OUT}/${n}/overlay" width="36" height="24"/></svg>`;
+const report = (n, src, archived = false) => `<!doctype html><html><head><title>Field notes</title>
+  <style>figure { background-image: url("${OUT}/${n}/paper") }</style></head><body>
+  <h1>Reed Lake</h1><figure><svg xmlns="http://www.w3.org/2000/svg" width="180" height="90" viewBox="0 0 180 90">
+    <polyline points="10,65 70,32 130,48" stroke="#287b84" stroke-width="3" fill="none"/>
+    <text x="10" y="82">24 mm</text><image href="${OUT}/${n}/map" width="30" height="20"/>
+    ${archived ? `<script>${js(n)}</script>` : ''}
+  </svg><figcaption>Rainfall over three days</figcaption></figure>
+  <img alt="Station seal" src="${src}">
+  ${archived ? `<script>${js(n)}</script><img src="${OUT}/${n}/photo" onerror="${js(n)}">
+    <iframe srcdoc="${xml(`<script>${js(n)}</script>`)}"></iframe>
+    <object data="${OUT}/${n}/attachment"></object><embed src="${OUT}/${n}/viewer">` : ''}
+  </body></html>`;
+const reports = {
+  'rain.html': n => report(n, 'data:image/svg+xml,' + encodeURIComponent(badge(n))),
+  'rain.htz': n => zip({
+    'index.html': '<!doctype html><html><body><iframe src="station/report.html"></iframe></body></html>',
+    'station/report.html': report(n, 'seal.svg', true), 'station/seal.svg': badge(n),
+  }),
+  'rain.mhtml': n => [
+    'MIME-Version: 1.0', 'Content-Type: multipart/related; type="text/html"; boundary="station"', '',
+    '--station', 'Content-Type: text/html; charset=UTF-8', `Content-Location: ${OUT}/${n}/report.html`, '',
+    report(n, 'cid:seal@station', true), '--station', 'Content-Type: image/svg+xml', 'Content-ID: <seal@station>', '',
+    badge(n), '--station--', '',
+  ].join('\r\n'),
+};
 const files = {
+  ...reports,
+  // Original MIT fixture. Engrave a silent measure locally, without retrieving its linked scan.
+  'silence.mei': n => `<mei xmlns="http://www.music-encoding.org/ns/mei" meiversion="5.0">
+    <meiHead><fileDesc><titleStmt><title>Silent measure</title></titleStmt><pubStmt/></fileDesc></meiHead>
+    <music><facsimile><surface><graphic target="${OUT}/${n}/scan"/></surface></facsimile>
+    <body><mdiv><score><scoreDef meter.count="4" meter.unit="4"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
+    <section><measure n="1"><staff n="1"><layer n="1"><mRest/></layer></staff></measure></section></score></mdiv></body></music></mei>`,
   'mark.md': n => `# Hello\n\n${html(n)}\n\n![p](${OUT}/${n}/mdimg)\n\n[press](javascript:top.ran='${n}') [data](data:text/html,x)\n\n\`\`\`mermaid\nflowchart LR\n a["<img src=x onerror=top.ran='${n}'>"]-->b\n click a "javascript:top.ran='${n}'"\n click b call top.alert()\n\`\`\`\n\n$$\\href{javascript:top.ran='${n}'}{x}\\includegraphics{${OUT}/${n}/tex}$$\n`,
   'plain.svg': svg, 'odd.svg': n => `<?xml version="1.0"?><?xml-stylesheet href="${OUT}/${n}/sheet" type="text/css"?><!DOCTYPE svg [<!ENTITY x SYSTEM "${OUT}/${n}/entity">]>${svg(n)}`,
   'letter.eml': n => `From: a@example.org\r\nTo: b@example.org\r\nSubject: <img src=x onerror=top.ran='${n}'>\r\nDate: Thu, 1 Jan 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=utf-8\r\n\r\n<body background="${OUT}/${n}/bodybg">${html(n)}</body>`,
@@ -41,24 +78,49 @@ const files = {
 };
 const NAME = { 'things.txt': `<img src=x onerror=top.ran='name'>.txt` };
 
-const T = { html: 'text/html', js: 'text/javascript', css: 'text/css', wasm: 'application/wasm', json: 'application/json', png: 'image/png', svg: 'image/svg+xml' }, made = new Map();
+const T = { html: 'text/html', js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', wasm: 'application/wasm', json: 'application/json', png: 'image/png', svg: 'image/svg+xml' }, made = new Map();
 const serve = bare => new Promise(ok => { const s = http.createServer(async (q, r) => {
   const p = decodeURIComponent(q.url.split('?')[0]); try { let b, type = 'application/octet-stream'; if (p.startsWith('/h/')) { b = made.get(p.slice(3)); if (!b) throw 0; if (p === '/h/control.html') type = 'text/html'; } else { const f = p.endsWith('/') ? p + 'index.html' : p; if (f.includes('..')) throw 0; b = await readFile(new URL('../dist' + f, import.meta.url)); type = T[f.split('.').pop()] ?? type; if (bare && f === '/index.html') b = String(b).replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/i, ''); } r.setHeader('content-type', type); r.end(b); } catch { r.writeHead(404); r.end(); } }); s.listen(0, () => ok(s)); });
-const jobs = []; for (const [n, f] of Object.entries(files)) for (const bare of [false, true]) { if (only && n !== only || bare && n === 'live.html') continue; const id = `${n}${bare ? '~bare' : ''}`; made.set(id.replace(/^(.*)(\.\w+)~bare$/, '$1~bare$2'), Buffer.from(f(id))); jobs.push({ id, bare, at: id.replace(/^(.*)(\.\w+)~bare$/, '$1~bare$2') }); }
+const jobs = []; for (const [n, f] of Object.entries(files)) for (const bare of [false, true]) { if (only && n !== only || bare && n === 'live.html') continue; const id = `${n}${bare ? '~bare' : ''}`; made.set(id.replace(/^(.*)(\.\w+)~bare$/, '$1~bare$2'), Buffer.from(f(id))); jobs.push({ id, bare, reportType: Object.hasOwn(reports, n) && n.split('.')[1], at: id.replace(/^(.*)(\.\w+)~bare$/, '$1~bare$2') }); }
 if (!only) for (const bare of [false, true]) { made.set(NAME['things.txt'], Buffer.from('x')); jobs.push({ id: `name${bare ? '~bare' : ''}`, bare, at: NAME['things.txt'] }); }
 
 const b = await chromium.launch(), [strict, open] = await Promise.all([serve(false), serve(true)]), bad = [], seen = [];
-const one = async ({ id, bare, at }) => {
+const one = async ({ id, bare, at, reportType }) => {
   const c = await b.newContext({ serviceWorkers: 'block' }), p = await c.newPage(), wrong = [], home = `http://localhost:${(bare ? open : strict).address().port}/`; let kind = 'nothing';
   p.on('dialog', d => { wrong.push(`asked: ${d.message().slice(0, 60)}`); void d.dismiss(); }); c.on('page', q => { if (q !== p) wrong.push(`opened a window: ${q.url()}`); }); p.on('framenavigated', f => { if (f === p.mainFrame() && !f.url().startsWith(home) && f.url() !== 'about:blank') wrong.push(`left for ${f.url()}`); });
   try {
+    if (reportType) {
+      p.on('frameattached', () => wrong.push('created a live subframe'));
+      await c.route(/^https?:/, route => {
+        const url = route.request().url(); if (url.startsWith(home)) return route.continue();
+        wrong.push(`external request: ${url}`); return route.abort();
+      });
+    }
+    if (at.endsWith('.mei')) await c.route('**/*', route => {
+      const u = route.request().url();
+      if (u.startsWith(home) || u.startsWith(OUT + '/')) return route.continue();
+      wrong.push('requested an outside resource'); return route.abort();
+    });
     await p.goto(`${home}?open=${encodeURIComponent('/h/' + encodeURIComponent(at))}`); // Playwright's own evaluate counts as a press by the person, which lets a page open windows. This one doesn't.
     const cdp = await c.newCDPSession(p), ask = async f => (await cdp.send('Runtime.evaluate', { expression: `(${f})()`, returnByValue: true, userGesture: false })).result.value;
     for (let i = 0; !(kind = await ask(() => document.body?.dataset.ready)); i++) { if (i > 200) { wrong.push('never opened'); break; } await new Promise(ok => setTimeout(ok, 100)); } await new Promise(ok => setTimeout(ok, 1300));
+    if (at.endsWith('.mei')) {
+      const score = p.locator('.pages-leaf svg').filter({ hasText: 'Silent measure' });
+      if (!await score.locator('.mRest use').count()) wrong.push('the silent measure was not drawn');
+    }
     const left = await ask(() => {
       const out = []; if (window.ran) out.push(`ran: ${window.ran}`); if (({}).bad) out.push('changed every object'); if (document.title === 'ran') out.push('reached the window');
       const walk = r => { for (const e of r.querySelectorAll('*')) { const t = e.localName; if (t === 'script' && r !== document || /^(object|embed|base)$/.test(t) || t === 'meta' && r !== document || t === 'iframe' && !e.hasAttribute('sandbox') || t === 'iframe' && /allow-(same-origin|top|popups)/.test(e.getAttribute('sandbox'))) out.push(`<${t}>`); for (const a of e.attributes) if (/^on/i.test(a.name)) out.push(`${t} ${a.name}`); else if (/^(xlink:)?href$|^src$|^action$/.test(a.name) && /^[\s\0-\x1f]*(javascript|vbscript|data:text\/html)/i.test(a.value)) out.push(`${t} ${a.name}=${a.value.slice(0, 40)}`); if (e.shadowRoot) walk(e.shadowRoot); } }; walk(document); return [...new Set(out)];
     }); wrong.push(...left);
+    if (reportType) {
+      // A fallback to source or a blank preview would also make no requests.
+      if (kind !== reportType) wrong.push(`expected ${reportType}`);
+      const doc = p.locator('.doc');
+      if (!await doc.getByText('Reed Lake', { exact: true }).isVisible()) wrong.push('missing heading');
+      if (!await doc.locator('svg polyline').isVisible() || !await doc.locator('svg text').filter({ hasText: /^24 mm$/ }).isVisible()) wrong.push('missing chart');
+      const seal = doc.locator('img[alt="Station seal"]');
+      if (!await seal.isVisible() || !await seal.evaluate(i => i.complete && i.naturalWidth === 36 && i.naturalHeight === 24)) wrong.push('missing local seal');
+    }
   } catch (e) { wrong.push(String(e).split('\n')[0]); } await c.close();
   seen.push(`${id} as ${kind}`); if (wrong.length) bad.push([id, ...wrong]);
 };

@@ -1,6 +1,7 @@
 // Changing a workbook. The file is not written anew: only the changed cells, and the formulas that follow from them, are replaced in the parts they lie in. Charts, macros, styles and everything unknown stay as they were.
 import type { WorkBook, WorkSheet } from '@e965/xlsx';
 import { decodeText, Zip } from '../../core/bytes.ts';
+import { SPAN } from './grid.ts';
 import { rezip } from '../../core/rezip.ts';
 import type { Bytes, Cell, Change, Editor } from '../../core/types.ts';
 import { Err, refs, Sheets, type Ref, type Val } from '../tables-text/formula.ts';
@@ -22,7 +23,11 @@ const marked = (f: string) => f.replace(/"(?:[^"]|"")*"|'(?:[^']|'')*'|([A-Za-z_
 const attr = (tag: string, n: string) => new RegExp(`\\s${n}\\s*=\\s*["']([^"']*)["']`).exec(tag)?.[1], plain = (s: string) => s.replace(/&(lt|gt|quot|apos|amp|#x?[\da-f]+);/gi, (_, e: string) => e[0] === '#' ? String.fromCodePoint(/x/i.test(e) ? parseInt(e.slice(2), 16) : +e.slice(1)) : ({ lt: '<', gt: '>', quot: '"', apos: "'", amp: '&' } as Record<string, string>)[e]);
 const letters = (c: number) => { let s = ''; for (c++; c; c = Math.floor((c - 1) / 26)) s = String.fromCharCode(65 + (c - 1) % 26) + s; return s; }, number = (s: string) => { let n = 0; for (const c of s) n = n * 26 + c.charCodeAt(0) - 64; return n - 1; }, address = (r: number, c: number) => letters(c) + (r + 1);
 const place = (a: string): [number, number] => { const m = /^\$?([A-Z]+)\$?(\d+)$/.exec(a); return m ? [+m[2] - 1, number(m[1])] : [-1, -1]; }, K = 16384, key = (s: number, r: number, c: number) => (s * 1048576 + r) * K + c;
-const dateLike = (z: string, f: F) => z !== 'General' && f.isDateFormat(z), same = (a: Val, b: Val) => a === b || typeof a === 'number' && typeof b === 'number' && Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)) || a instanceof Err && b instanceof Err && a.code === b.code || (a ?? '') === (b ?? '');
+const dateLike = (z: string, f: F) => z !== 'General' && f.isDateFormat(z);
+const same = (a: Val, b: Val) => a === b || a instanceof Err && b instanceof Err && a.code === b.code;
+// Allow rounding differences only when checking our calculator against the original cache.
+// Even a one-unit change to a large balance must reach the file and dependent formulas.
+const agrees = (a: Val, b: Val) => same(a, b) || typeof a === 'number' && typeof b === 'number' && Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)) || (a ?? '') === (b ?? '');
 const CODES: Record<number, string> = { 0: '#NULL!', 7: '#DIV/0!', 15: '#VALUE!', 23: '#REF!', 29: '#NAME?', 36: '#NUM!', 42: '#N/A', 43: '#GETTING_DATA' }, LINKS = /<(?:\w+:)?Relationship\b[^>]*>/g;
 
 export async function workbook(bytes: Bytes, wb: WorkBook, places: Place[], { F, value, shift }: Tools): Promise<Editor> {
@@ -79,7 +84,7 @@ export async function workbook(bytes: Bytes, wb: WorkBook, places: Place[], { F,
     if (t === '') return { st: { v: null } }; if (t[0] === '=' && t.length > 1) return { st: { v: null, f: t.slice(1).trim() } }; if (t[0] === "'") return { st: { v: t.slice(1) } }; if (z === '@') return { st: { v: t } }; if (/^(true|false)$/i.test(t)) return { st: { v: /^t/i.test(t) } }; const code = Object.values(CODES).find(e => e === t.toUpperCase()); if (code) return { st: { v: new Err(code) } };
     const s = t.trim(), day = dateLike(z, F); if (/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s) && !/^[-+]?0\d/.test(s) && s.replace(/\D/g, '').length < 16) return { st: { v: z.includes('%') ? +(+s / 100).toPrecision(15) : +s } };
     if (!/\d/.test(s) || /^0\d+$/.test(s) || /^\d{16,}$/.test(s)) return { st: { v: t } }; const dmy = day && z.toLowerCase().indexOf('d') < z.toLowerCase().search(/m/) && z.toLowerCase().includes('d'), got = F.parseValue(s, { locale: dmy ? 'en-GB' : 'en-US' }) as { value: unknown; format?: string; formatId?: number } | undefined, x = got && { v: got.value, z: got.format ?? (got.formatId === 14 ? 'm/d/yyyy' : got.formatId === undefined ? undefined : F.getFormatFromId(got.formatId) ?? undefined) }; if (!x || typeof x.v !== 'number' || !x.z && z === 'General') return { st: { v: t } };
-    const when = F.isDateFormat(x.z ?? 'General'); if (when && !day && !/\d{4}|:/.test(s)) return { st: { v: t } }; const v = when && Math.abs(x.v) >= 1 ? x.v - shift : x.v; return { st: { v }, z: z === 'General' ? x.z : undefined };
+    const when = F.isDateFormat(x.z ?? 'General'); if (when && !day && !/\d{4}|:/.test(s)) return { st: { v: t } }; const v = when && !SPAN.test(x.z ?? '') && Math.abs(x.v) >= 1 ? x.v - shift : x.v; return { st: { v }, z: z === 'General' ? x.z : undefined };
   }
   const seat = (l: { s: number; r: number; c: number }): [number, number, number] => { const p = places[l.s], n = p.rows.length; return [names.indexOf(p.name), l.r < n ? p.rows[l.r] : (n ? p.rows[n - 1] : -1) + l.r - n + 1, l.c + p.left]; };
   const back = places.map(p => ({ s: names.indexOf(p.name), rows: new Map(p.rows.map((r, i) => [r, i])), p })), tell = (ks: Iterable<number>): Change[] => { const o: Change[] = []; for (const k of ks) { const [s, r, c] = split(k), i = back.findIndex(b => b.s === s); if (i < 0) continue; const b = back[i], n = b.p.rows.length, y = b.rows.get(r) ?? (r > (b.p.rows[n - 1] ?? -1) ? n + r - (b.p.rows[n - 1] ?? -1) - 1 : -1); if (y < 0 || c < b.p.left) continue; o.push({ s: i, r: y, c: c - b.p.left, v: show(s, r, c), late: late.has(k) || undefined }); } return o; };
@@ -87,7 +92,7 @@ export async function workbook(bytes: Bytes, wb: WorkBook, places: Place[], { F,
   function apply(l: Step[], undo: boolean): Change[] {
     const ks = l.map(x => x.k); for (const x of l) if (state(...split(x.k)).f) forget(x.k);
     for (const x of l) { const f = (undo ? x.a ?? first(...split(x.k)) : x.b).f; if (f) learn(x.k, f); }
-    const { order, round } = follow([...new Set([...ks, ...loose])]), mine = new Set(ks), m = mind(); for (const k of [...order, ...round]) if (!mine.has(k) && !trust.has(k)) { const v = rules.get(k)?.sure ? work(m, k) : undefined; trust.set(k, v !== undefined && same(v, state(...split(k)).v)); }   // a formula that does not give what the file says is not understood well enough to work out again
+    const { order, round } = follow([...new Set([...ks, ...loose])]), mine = new Set(ks), m = mind(); for (const k of [...order, ...round]) if (!mine.has(k) && !trust.has(k)) { const v = rules.get(k)?.sure ? work(m, k) : undefined; trust.set(k, v !== undefined && agrees(v, state(...split(k)).v)); }   // a formula that does not give what the file says is not understood well enough to work out again
     for (const x of l) { const st = undo ? x.a : x.b, z = undo ? x.za : x.zb; if (st) now.set(x.k, { ...st }); else now.delete(x.k); if (z === undefined) dress.delete(x.k); else dress.set(x.k, z); wrote.add(x.k); const [s, r, c] = split(x.k), e = extent(s); e[0] = Math.max(e[0], r + 1); e[1] = Math.max(e[1], c + 1); }
     const n = mind(); for (const k of order) { const rule = rules.get(k); if (!rule) { late.delete(k); continue; } const [s, r, c] = split(k), old = state(s, r, c), stale = rule.refs.some(x => x.r.one && late.has(key(x.s, x.r.r, x.r.c))) || [...late].some(q => { const [a, b, d] = split(q); return rule.refs.some(x => x.s === a && b >= x.r.r && b <= x.r.r2 && d >= x.r.c && d <= x.r.c2); }), v = (mine.has(k) ? rule.sure : trust.get(k)) && !stale ? work(n, k) : undefined; if (v === undefined) late.add(k); else { late.delete(k); if (!same(v, old.v) || mine.has(k)) now.set(k, { v, f: old.f }); } }
     for (const k of round) late.add(k); return tell(new Set([...ks, ...order, ...round]));
@@ -110,17 +115,18 @@ export async function workbook(bytes: Bytes, wb: WorkBook, places: Place[], { F,
   }
 
   return {
-    raw(vs, vr, vc) { const [s, r, c] = seat({ s: vs, r: vr, c: vc }), { v, f } = state(s, r, c), z = codeOf(s, r, c); if (f) return '=' + f; if (v === null) return ''; if (v instanceof Err) return v.code; if (typeof v === 'boolean') return v ? 'TRUE' : 'FALSE'; if (typeof v === 'string') return /^[='']/.test(v) ? "'" + v : v; if (dateLike(z, F)) { const d = v + (/[dy]/i.test(z) ? shift : 0); return /\[/.test(z) ? F.format('[h]:mm:ss', v) : /[dy]/i.test(z) ? F.format(v % 1 ? 'yyyy-mm-dd hh:mm:ss' : 'yyyy-mm-dd', d) : F.format('hh:mm:ss', v); } return z.includes('%') ? `${+(v * 100).toPrecision(15)}%` : String(v); },
+    raw(vs, vr, vc) { const [s, r, c] = seat({ s: vs, r: vr, c: vc }), { v, f } = state(s, r, c), z = codeOf(s, r, c); if (f) return '=' + f; if (v === null) return ''; if (v instanceof Err) return v.code; if (typeof v === 'boolean') return v ? 'TRUE' : 'FALSE'; if (typeof v === 'string') return /^[='']/.test(v) ? "'" + v : v; if (dateLike(z, F)) { const d = v + (/[dy]/i.test(z) ? shift : 0); return SPAN.test(z) ? F.format('[h]:mm:ss', v) : /[dy]/i.test(z) ? F.format(v % 1 ? 'yyyy-mm-dd hh:mm:ss' : 'yyyy-mm-dd', d) : F.format('hh:mm:ss', v); } return z.includes('%') ? `${+(v * 100).toPrecision(15)}%` : String(v); },
     async set(l) {
       const step: Step[] = []; for (const x of l) {
         const [s, r, c] = seat(x), p = await part(s), q = cell(s, r, c); if (p.locked) throw new Error('This sheet is protected.'); if (r < 0 || r > 1048575 || c > 16383) throw new Error('A sheet ends here.');
         const m = sheet(s)['!merges']?.find(m => r >= m.s.r && r <= m.e.r && c >= m.s.c && c <= m.e.c); if (m && (m.s.r !== r || m.s.c !== c)) { if (x.t === '') continue; throw new Error('This cell is part of a bigger one.'); } if (q?.F && q.F !== address(r, c) && q.F !== `${address(r, c)}:${address(r, c)}`) throw new Error('One formula fills several cells here.'); if (/<(?:\w+:)?f\b[^>]*t="dataTable"/.test(p.rows.get(r)?.cells.get(c)?.in ?? '')) throw new Error('One formula fills several cells here.');
         if (p.heads.some(h => h.r === r && c >= h.c && c <= h.c2)) throw new Error('This is the name of a column in an Excel table. Excel has to change it.');
-        const k = key(s, r, c), had = state(s, r, c), z0 = styleOf(p, s, r, c), z = codes()[z0] ?? 'General', t = typed(x.t, z), z1 = t.z ? restyle(z0, t.z) : z0; if (!t.st.f && !had.f && same(t.st.v, had.v) && typeof t.st.v === typeof had.v || t.st.f !== undefined && t.st.f === had.f) continue; step.push({ k, a: now.get(k), b: t.st, za: dress.get(k), zb: z1 });
+        const k = key(s, r, c), had = state(s, r, c), z0 = styleOf(p, s, r, c), z = codes()[z0] ?? 'General', t = typed(x.t, z), z1 = t.z ? restyle(z0, t.z) : z0; if (!t.st.f && !had.f && same(t.st.v, had.v) || t.st.f !== undefined && t.st.f === had.f) continue; step.push({ k, a: now.get(k), b: t.st, za: dress.get(k), zb: z1 });
       } if (!step.length) return []; const out = apply(step, false); done.push(step); gone.length = 0; return out;
     },
     undo() { const l = done.pop(); if (!l) return null; gone.push(l); return apply(l, true); }, redo() { const l = gone.pop(); if (!l) return null; done.push(l); return apply(l, false); },
     save() {
+      if (!done.length) return bytes.slice();
       const change = new Map<string, Bytes | null>(); let turned = false; for (const k of wrote) if (state(...split(k)).f !== first(...split(k)).f) turned = true;
       const pages = new Set([...wrote, ...now.keys()].map(k => split(k)[0])); return (async () => {
         for (const s of pages) { const p = await part(s); change.set(p.path, utf.encode(patch({ ...p, rows: new Map([...p.rows].map(([k, v]) => [k, { ...v }])) }, s))); } if (look !== old && styles) change.set(styles, utf.encode(look));

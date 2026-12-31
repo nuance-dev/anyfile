@@ -39,7 +39,7 @@ const mount: Mount<'cards'> = async (host, v, ctx) => {
   };
   const head = (c: Card) => flatten(c.title || c.lines.find(l => l[1])?.[1] || '') || 'Untitled', lines = (c: Card) => c.lines.filter(([, x]) => String(x ?? '').trim() && (c.title || x !== c.lines.find(l => l[1])?.[1]));
   function full(c: Card) {
-    const e = el('article', 'cards-full'), pic = picture(c, true), box = el('div', 'in', e), top = el('div', 'cards-top', box); if (pic?.classList.contains('wide')) e.prepend(pic); el('h1', '', top, head(c)); if (pic && !pic.classList.contains('wide')) top.append(pic);
+    const e = el('article', 'cards-full'), pic = picture(c, true), box = el('div', 'in', e), top = el('div', 'cards-top', box); if (pic?.classList.contains('wide')) e.prepend(pic); const title = el('h1', '', top, head(c)); if (!c.title && !c.lines.some(l => l[1])) title.dataset.skipFind = ''; if (pic && !pic.classList.contains('wide')) top.append(pic);
     const l = lines(c); if (l.length) { const d = el('dl', '', box); for (const [k, x] of l) { const t = String(x), code = HEX.test(t.trim()), note = !k || t.length > 240 && !code; if (k) el('dt', note ? 'note' : '', d, k); const v = el('dd', `${note ? 'note' : ''}${code ? ' code' : ''}`, d); if (k && note) { v.style.border = '0'; v.style.paddingTop = '0'; } if (TEL.test(t) && CALL.test(k)) { const a = el('a', '', v, t); a.href = `tel:${t.replace(/[^\d+]/g, '')}`; } else v.append(...linked(t)); } }
     return e;
   }
@@ -65,17 +65,30 @@ const mount: Mount<'cards'> = async (host, v, ctx) => {
   function small(i: number) { const c = list[i], e = el('button', 'cards-one'), top = el('div', 'cards-top', e); el('b', '', top, head(c)); const p = picture(c, false); if (p) top.append(p); for (const [k, x] of short[i]) { const l = el('p', '', e); if (k) el('span', '', l, k); el('i', '', l, flatten(String(x).slice(0, 200))); } return e; }
   page.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }, { passive: true }); wall.addEventListener('click', e => { const b = (e.target as Element).closest<HTMLElement>('.cards-one'); if (b) show(+b.dataset.n!, b); });
 
-  let over: HTMLElement | null = null;
-  function show(n: number, from?: HTMLElement) {
-    over?.remove(); const o = over = el('div', 'cards-over cards', host), c = full(list[shown[n]]); o.append(c); o.tabIndex = -1; o.focus({ preventScroll: true });
+  let over: HTMLElement | null = null, opened = -1, query = '';
+  function show(n: number, from?: HTMLElement, focus = true) {
+    opened = n;
+    over?.remove(); const o = over = el('div', 'cards-over cards', host), c = full(list[shown[n]]); o.append(c); o.tabIndex = -1; if (focus) o.focus({ preventScroll: true });
     o.addEventListener('click', e => { leave(e); if (e.target === o) shut(); }); o.addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey) return; const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0; if (d) { const t = Math.max(0, Math.min(shown.length - 1, n + d)); if (t !== n) { const r = Math.floor(t / cols); if (tops[r] < page.scrollTop || tops[r + 1] > page.scrollTop + H) { page.scrollTop = tops[r] - H / 3; draw(); } show(t); } } else if (e.key === 'Escape' || e.key === ' ') shut(); else return; e.preventDefault(); e.stopPropagation(); });
     if (from && !calm.matches) { const a = from.getBoundingClientRect(), b = c.getBoundingClientRect(), k = a.width / b.width; c.style.transformOrigin = '0 0'; c.animate([{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${k})`, clipPath: `inset(0 0 ${Math.max(0, b.height - a.height / k)}px 0 round 18px)` }, { transform: 'none', clipPath: 'inset(0 0 0 0 round 18px)' }], { duration: 340, easing: 'cubic-bezier(.22,1,.36,1)' }); o.animate([{ backgroundColor: 'transparent' }, {}], { duration: 240 }); }
   }
-  function shut() { const o = over; if (!o) return; over = null; page.focus({ preventScroll: true }); if (calm.matches) return o.remove(); o.style.pointerEvents = 'none'; o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: 'forwards' }).onfinish = () => o.remove(); }
+  function shut() { const o = over; if (!o) return; over = null; opened = -1; page.focus({ preventScroll: true }); if (calm.matches) return o.remove(); o.style.pointerEvents = 'none'; o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: 'forwards' }).onfinish = () => o.remove(); }
   const ro = new ResizeObserver(() => { if (page.clientWidth !== W || page.clientHeight !== H) lay(); }); lay(); ro.observe(page);
   return {
     // Finding narrows the wall to the cards that match.
-    find(q, next) { const t = q.trim().toLowerCase().split(/\s+/).filter(Boolean), was = shown.length; shown = list.map((_, i) => i).filter(i => t.every(w => words[i].includes(w))); if (next && shown.length) show(0); else if (shown.length !== was || !t.length) { page.scrollTop = 0; lay(); } return q ? shown.length : undefined; },
+    find(q, next, back) {
+      if (query !== q) {
+        query = q; over?.remove(); over = null; opened = -1;
+        const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        shown = list.map((_, i) => i).filter(i => terms.every(w => words[i].includes(w)));
+        page.scrollTop = 0; lay();
+      }
+      if (next && q.trim() && shown.length) {
+        const i = opened < 0 ? (back ? shown.length - 1 : 0) : (opened + (back ? -1 : 1) + shown.length) % shown.length;
+        show(i, undefined, false);
+      }
+      return q ? shown.length : undefined;
+    },
     zoom(by) { big = by === 'fit' || by === 'actual' ? 1 : Math.max(.7, Math.min(3, big * by)); lay(); },
     dispose() { ro.disconnect(); cancelAnimationFrame(raf); },
   };

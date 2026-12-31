@@ -9,14 +9,14 @@ export function chunks(b: Bytes, at = 12, end = b.length): Chunk[] {
 }
 const one = (c: Chunk[], id: string) => c.find(x => x.id === id);
 
-interface Head { w: number; h: number; planes: number; mask: number; pack: number; ax: number; ay: number; camg: number; ham: boolean; ehb: boolean; pal: Pal; colors: number; row: number; all: number }
+interface Head { w: number; h: number; planes: number; mask: number; key: number; pack: number; ax: number; ay: number; camg: number; ham: boolean; ehb: boolean; pal: Pal; colors: number; row: number; all: number }
 function head(b: Bytes, c: Chunk[]): Head {
-  const m = one(c, 'BMHD'); if (!m) throw new Error('no picture inside'); need(b, m.at, 20); const w = be16(b, m.at), h = be16(b, m.at + 2), planes = b[m.at + 8], mask = b[m.at + 9]; room(w, h);
+  const m = one(c, 'BMHD'); if (!m) throw new Error('no picture inside'); if (m.end - m.at < 20) throw new RangeError('short BMHD'); const w = be16(b, m.at), h = be16(b, m.at + 2), planes = b[m.at + 8], mask = b[m.at + 9]; room(w, h);
   const cm = one(c, 'CMAP'), colors = cm ? Math.min(256, Math.floor((cm.end - cm.at) / 3)) : 0, g = one(c, 'CAMG'); let camg = g && g.end - g.at >= 4 ? be32(b, g.at) : -1; if (camg > 0xfffff) camg &= 0xffff;
   const ham = planes === 6 ? (camg >= 0 ? !!(camg & 0x800) : colors <= 16) : planes === 8 || planes === 7 || planes === 5 ? camg >= 0 && !!(camg & 0x800) : false, ehb = !ham && planes === 6 && (camg >= 0 && !!(camg & 0x80) || colors <= 32);
   const pal: Pal = new Uint8Array(768); if (cm) { pal.set(b.subarray(cm.at, cm.at + colors * 3)); if (pal.every(v => !(v & 15))) for (let i = 0; i < pal.length; i++) pal[i] |= pal[i] >> 4; } else for (let i = 0, n = 1 << Math.min(8, planes); i < n; i++) pal.fill(Math.round(i * 255 / (n - 1)), i * 3, i * 3 + 3);
   if (ehb) for (let i = 0; i < 96; i++) pal[96 + i] = pal[i] >> 1;
-  const row = (w + 15 >> 4) * 2; return { w, h, planes, mask, pack: b[m.at + 10], ax: b[m.at + 14], ay: b[m.at + 15], camg, ham, ehb, pal, colors, row, all: planes + (mask === 1 ? 1 : 0) };
+  const row = (w + 15 >> 4) * 2; return { w, h, planes, mask, key: be16(b, m.at + 12), pack: b[m.at + 10], ax: b[m.at + 14], ay: b[m.at + 15], camg, ham, ehb, pal, colors, row, all: planes + (mask === 1 ? 1 : 0) };
 }
 /** Pixels were not square: tall on a 640 x 200 screen, wide on an interlaced 320 x 400 one. */
 function shape(q: Head): { sx: number; sy: number } {
@@ -24,13 +24,30 @@ function shape(q: Head): { sx: number; sy: number } {
   if (q.ax && q.ay && !(q.ax === 10 && q.ay === 11)) { const r = q.ax / q.ay; if (r < 0.55 && r > 0.1) return { sx: 1, sy: Math.round(1 / r) }; if (r > 1.6 && r < 9) return { sx: Math.round(r), sy: 1 }; return { sx: 1, sy: 1 }; }
   if (q.camg > 0 && q.ax) { const hi = q.camg & 0x8000, lace = q.camg & 4, sup = (q.camg & 0x8020) === 0x8020; if (sup) return { sx: 1, sy: lace ? 2 : 4 }; if (hi && !lace && q.w >= 400 && q.h <= 300) return { sx: 1, sy: 2 }; if (!hi && lace && q.h > 300) return { sx: 2, sy: 1 }; } return { sx: 1, sy: 1 };
 }
+function planeBytes(q: Head) {
+  if (q.planes < 1 || (q.planes > 8 && q.planes !== 24 && q.planes !== 32)) throw new Error(`${q.planes} planes is not known`);
+  const size = q.row * q.all * q.h; if (size > 200e6) throw new Error('strange size');
+  return size;
+}
 /** Body to lines of planes: line 0 plane 0, line 0 plane 1, ... */
 function body(b: Bytes, c: Chunk, q: Head, form: string): Uint8Array {
-  const size = q.row * q.all * q.h; if (size > 200e6) throw new Error('strange size');
-  if (form === 'ACBM') { const out = new Uint8Array(q.row * q.planes * q.h); for (let p = 0; p < q.planes; p++) for (let y = 0; y < q.h; y++) out.set(b.subarray(c.at + (p * q.h + y) * q.row, Math.min(c.end, c.at + (p * q.h + y + 1) * q.row)), (y * q.planes + p) * q.row); return out; }
+  const size = planeBytes(q);
+  if (form === 'ACBM') {
+    // ABIT stores complete planes, including the optional mask, in sequence.
+    if (c.end - c.at < size) throw new RangeError('the file is cut short');
+    const out = new Uint8Array(size);
+    for (let p = 0; p < q.all; p++) for (let y = 0; y < q.h; y++) {
+      const at = c.at + (p * q.h + y) * q.row;
+      out.set(b.subarray(at, at + q.row), (y * q.all + p) * q.row);
+    }
+    return out;
+  }
+  // Zero-filling a truncated masked picture would invent pixels and transparency.
+  const masked = q.mask === 1 || q.mask === 2;
+  if (masked && (q.pack === 0 || q.pack === 1) && (c.end - c.at) * (q.pack ? 64 : 1) < size) throw new RangeError('the file is cut short');
   if (q.pack === 0) { const out = new Uint8Array(size); out.set(b.subarray(c.at, Math.min(c.end, c.at + size))); return out; }
-  if (q.pack === 1) { const r = packbits(b, c.at, size, c.end); if (r.got < size / 50 && r.got < size) throw new RangeError('the file is cut short'); return r.out; }
-  if (q.pack === 2) { const out = new Uint8Array(size); let p = 0; for (const v of chunks(b, c.at, c.end)) if (v.id === 'VDAT' && p < q.all) { vdat(b, v, out, p * q.row, q.row, q.row * q.all, q.h); p++; } if (!p) throw new Error('damaged picture'); return out; }
+  if (q.pack === 1) { const r = packbits(b, c.at, size, c.end); if (r.got < (masked ? size : size / 50)) throw new RangeError('the file is cut short'); return r.out; }
+  if (q.pack === 2) { const out = new Uint8Array(size); let p = 0; for (const v of chunks(b, c.at, c.end)) if (v.id === 'VDAT' && p < q.all) { vdat(b, v, out, p * q.row, q.row, q.row * q.all, q.h); p++; } if (!p || (masked && p < q.all)) throw new Error('damaged picture'); return out; }
   throw new Error(`packing ${q.pack} is not known`);
 }
 /** Deluxe Paint on the Atari: each plane in columns of words. */
@@ -83,25 +100,31 @@ const DCTV = [0x49, 0x87, 0x28, 0xde, 0x11, 0x0b, 0xef, 0xd2, 0x0c, 0x8e, 0x8b, 
 function draw(buf: Uint8Array, q: Head, lines?: { name: string; fn: Lines } | null, pal = q.pal): { rgba: Uint8Array; idx?: Uint8Array } {
   const { w, h, planes, row, all } = q;
   if (planes === 24 || planes === 32) { const o = new Uint8Array(w * h * 4), v = new Uint32Array(w * h); planar(buf, 0, w, h, planes, row * all, row, v); for (let i = 0, j = 0; i < v.length; i++, j += 4) { o[j] = v[i]; o[j + 1] = v[i] >> 8; o[j + 2] = v[i] >> 16; o[j + 3] = planes === 32 ? v[i] >>> 24 : 255; } if (planes === 32) opaque(o); return { rgba: o }; }
-  if (planes < 1 || planes > 8) throw new Error(`${planes} planes is not known`);
   const idx = planar(buf, 0, w, h, planes, row * all, row) as Uint8Array; let rgba: Uint8Array;
   if (q.ham) rgba = ham(idx, w, h, planes, pal, lines?.fn);
   else if (lines) { rgba = new Uint8Array(w * h * 4); const p = pal.slice(); for (let y = 0; y < h; y++) { lines.fn(y, p); if (q.ehb) for (let i = 0; i < 96; i++) p[96 + i] = p[i] >> 1; rgba.set(paint(idx.subarray(y * w, (y + 1) * w), p), y * w * 4); } }
   else rgba = paint(idx, pal);
-  if (q.mask === 1) { const m = planar(buf, planes * row, w, h, 1, row * all, 0) as Uint8Array; if (m.some(v => v) ) for (let i = 0; i < m.length; i++) if (!m[i]) rgba[i * 4 + 3] = 0; } return { rgba, idx: q.ham || lines ? undefined : idx };
+  if (q.mask === 1) {
+    const m = planar(buf, planes * row, w, h, 1, row * all, 0);
+    for (let i = 0; i < m.length; i++) rgba[i * 4 + 3] = m[i] * 255;
+  } else if (q.mask === 2) {
+    // Compare source indices, even when two palette entries have identical RGB.
+    for (let i = 0; i < idx.length; i++) if (idx[i] === q.key) rgba[i * 4 + 3] = 0;
+  }
+  return { rgba, idx: q.ham || lines ? undefined : idx };
 }
 const opaque = (o: Uint8Array) => { let any = false; for (let i = 3; i < o.length; i += 4) if (o[i]) { any = true; break; } if (!any) for (let i = 3; i < o.length; i += 4) o[i] = 255; };
 
 export function ilbm(b: Bytes, from = 12, end = b.length, form = ascii(b, 8, 4)): Pic {
   const cs = chunks(b, from, end), q = head(b, cs), c = one(cs, form === 'ACBM' ? 'ABIT' : 'BODY') ?? one(cs, 'BODY') ?? one(cs, 'ABIT'); if (!c) throw new Error('only a palette, no picture');
   if (form === 'RGBN' || form === 'RGB8') return rgbn(b, c, q, form);
-  if (form === 'PBM ') { const row = q.w + 1 & ~1, size = row * q.h, raw = q.pack === 1 ? packbits(b, c.at, size, c.end).out : new Uint8Array(size); if (!q.pack) raw.set(b.subarray(c.at, Math.min(c.end, c.at + size))); const idx = new Uint8Array(q.w * q.h); for (let y = 0; y < q.h; y++) idx.set(raw.subarray(y * row, y * row + q.w), y * q.w); return { w: q.w, h: q.h, ...shape(q), rgba: paint(idx, q.pal), facts: { Colours: 256 } }; }
-  const buf = body(b, c, q, c.id === 'ABIT' ? 'ACBM' : form); if (c.id === 'ABIT') q.all = q.planes; const lines = perLine(b, cs, q), { rgba, idx } = draw(buf, q, lines), { sx, sy } = shape(q);
+  if (form === 'PBM ') { const row = q.w + 1 & ~1, size = row * q.h, raw = q.pack === 1 ? packbits(b, c.at, size, c.end).out : new Uint8Array(size); if (!q.pack) raw.set(b.subarray(c.at, Math.min(c.end, c.at + size))); const idx = new Uint8Array(q.w * q.h); for (let y = 0; y < q.h; y++) idx.set(raw.subarray(y * row, y * row + q.w), y * q.w); return { w: q.w, h: q.h, ...shape(q), rgba: paint(idx, q.pal, q.mask === 2 ? q.key : -1), facts: { Colours: 256 } }; }
+  const buf = body(b, c, q, c.id === 'ABIT' ? 'ACBM' : form), lines = perLine(b, cs, q), { rgba, idx } = draw(buf, q, lines), { sx, sy } = shape(q);
   if (q.planes === 4 && q.w >= 400 && idx) { const e = hamE(idx, q.w, q.h); if (e) return e; }
   let tv = false; if (q.row >= 64) for (let p = 0; p < q.planes; p++) if (DCTV.every((v, i) => buf[(p + 1) * q.row - 32 + i] === v)) tv = true; if (tv) throw new Error('needs a DCTV decoder box');
   const ranges: Range[] = []; if (idx) for (const x of cs) { if (x.id === 'CRNG' && x.end - x.at >= 8) { const rate = be16(b, x.at + 2), f = be16(b, x.at + 4); if (f & 1 && rate > 36) ranges.push({ lo: b[x.at + 6], hi: b[x.at + 7], ms: 16384 / rate * 1000 / 60, back: !!(f & 2) }); } if (x.id === 'CCRT' && x.end - x.at >= 14) { const dir = be16(b, x.at) << 16 >> 16; if (dir) ranges.push({ lo: b[x.at + 2], hi: b[x.at + 3], ms: be32(b, x.at + 4) * 1000 + be32(b, x.at + 8) / 1000, back: dir > 0 }); } }
   const note = one(cs, 'ANNO') ?? one(cs, 'NAME'), by = one(cs, 'AUTH');
-  return { w: q.w, h: q.h, rgba, sx, sy, facts: { Colours: q.planes >= 24 ? '16.7 million' : q.ham ? `${q.planes > 6 ? 'HAM8, 16.7 million' : 'HAM, 4,096'}` : q.ehb ? '64, half of them half as bright' : 1 << q.planes, Palette: lines?.name, Author: by && ascii(b, by.at, Math.min(80, by.end - by.at)).replace(/\0.*/s, ''), Note: note && ascii(b, note.at, Math.min(120, note.end - note.at)).replace(/\0.*/s, '').replace(/^\$VER:\s*/, '') }, also: idx && ranges.length ? cycle(idx, q.pal, q.w, q.h, ranges, sx, sy) : [] };
+  return { w: q.w, h: q.h, rgba, sx, sy, facts: { Colours: q.planes >= 24 ? '16.7 million' : q.ham ? `${q.planes > 6 ? 'HAM8, 16.7 million' : 'HAM, 4,096'}` : q.ehb ? '64, half of them half as bright' : 1 << q.planes, Palette: lines?.name, Author: by && ascii(b, by.at, Math.min(80, by.end - by.at)).replace(/\0.*/s, ''), Note: note && ascii(b, note.at, Math.min(120, note.end - note.at)).replace(/\0.*/s, '').replace(/^\$VER:\s*/, '') }, also: idx && ranges.length ? cycle(idx, q.pal, q.w, q.h, ranges, sx, sy, q.mask ? rgba : undefined) : [] };
 }
 /** Turbo Silver and Impulse: runs of whole colours. */
 function rgbn(b: Bytes, c: Chunk, q: Head, form: string): Pic {
@@ -136,10 +159,10 @@ export function anim(b: Bytes): Pic {
     if (out.length && (out.length + 1) * q.w * q.h * 4 > 220e6) { more++; continue; }
     const op = a ? b[a.at] : 0, rel = a && a.end - a.at >= 18 ? be32(b, a.at + 14) : 0, back = a && b[a.at + 18] || (op === 6 ? 4 : 2), bits = a && a.end - a.at >= 24 ? be32(b, a.at + 20) : 0, d = one(cs, 'DLTA'), bd = one(cs, 'BODY') ?? one(cs, 'ABIT'); let cur: Uint8Array;
     if (bd && (op === 0 || !bufs.length)) { cur = body(b, bd, q, bd.id === 'ABIT' ? 'ACBM' : form); } else {
-      const old = bufs[Math.max(0, bufs.length - back)] ?? new Uint8Array(q.row * q.all * q.h); cur = old.slice();
+      const old = bufs[Math.max(0, bufs.length - back)] ?? new Uint8Array(planeBytes(q)); cur = old.slice();
       if (d) delta(b, d, cur, q, op, bits); else if (bd && op === 1) { const m = a ? { w: be16(b, a.at + 2), h: be16(b, a.at + 4), x: be16(b, a.at + 6), y: be16(b, a.at + 8), mask: b[a.at + 1] } : null, r = m && m.w && m.h ? { ...q, row: (m.w + 15 >> 4) * 2, h: m.h } : q, x = body(b, bd, { ...r, all: q.all }, form), ox = m ? m.x >> 3 : 0, oy = m ? m.y : 0; for (let y = 0; y < r.h && y + oy < q.h; y++) for (let p = 0; p < q.all; p++) for (let i = 0; i < r.row && i + ox < q.row; i++) cur[((y + oy) * q.all + p) * q.row + ox + i] ^= x[(y * q.all + p) * r.row + i]; }
       else if (!cm && op !== 0 && !d) continue; }
-    bufs.push(cur); if (bufs.length > 8) bufs.shift(); const l = perLine(b, cs, q); if (l) lines = l; out.push({ rgba: draw(cur, { ...q, mask: 0 }, lines, pal).rgba, ms: rel ? rel * 1000 / 60 : tick }); }
+    bufs.push(cur); if (bufs.length > 8) bufs.shift(); const l = perLine(b, cs, q); if (l) lines = l; out.push({ rgba: draw(cur, q, lines, pal).rgba, ms: rel ? rel * 1000 / 60 : tick }); }
   if (!q || !out.length) throw new Error('no picture inside');
   // The last two frames repeat the first two so that players could loop without a gap.
   const same = (i: number, j: number) => { const x = new Uint32Array(out[i].rgba.buffer), y = new Uint32Array(out[j].rgba.buffer); for (let k = 0; k < x.length; k++) if (x[k] !== y[k]) return false; return true; }; const n = out.length; if (n > 4 && !more && same(0, n - 2) && same(1, n - 1)) out = out.slice(0, n - 2);

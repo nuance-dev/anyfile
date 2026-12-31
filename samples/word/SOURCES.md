@@ -4,6 +4,7 @@ Names of people were removed from the files that came from elsewhere; nothing el
 
 | File | Type | From | Licence |
 | --- | --- | --- | --- |
+| seed-inventory.docx | Word document | Original hand-written OOXML, invented two-page inventory with a repeating header row | CC0 |
 | winter-sky.docx | Word document | made for the test: contents page, drop letter, lists, equation, table, chart, columns, footnote, tracked change | same as this repository |
 | winter-sky-flat.xml | Word XML document | the same document, its parts written into one XML | same as this repository |
 | chart.docx, diagram.docx, tracked-changes.docx | Word document | github.com/OfficeDev/Open-Xml-PowerTools | MIT |

@@ -11,6 +11,7 @@
 | clouds.dbk, clouds.org, clouds.texi | own text, written by pandoc; made for the test | CC0 |
 | candle.ms, candle.nxml | own text, written by pandoc; made for the test | CC0 |
 | sonnet-18.tei | Shakespeare, 1609; encoded by hand, made for the test | Public domain |
+| waymarks.md, tide-board.md | Original walking notes and hand-drawn SVGs. The embedded 48 × 48 RGBA PNGs were generated from rectangles for these tests. | CC0 |
 | everything else | written by hand from each format's description, made for the test | CC0 |
 
 The five night-radio files and three-in-the-morning.fdx are one invented scene, written out by a small script that shares no code with the readers. No real Celtx, Highland, Fade In or Final Draft program made them.

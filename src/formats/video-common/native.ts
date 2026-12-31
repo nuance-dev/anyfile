@@ -3,7 +3,7 @@ import { Reader } from '../../core/bytes.ts';
 import type { Bytes, Far } from '../../core/types.ts';
 
 /** codec: a WebCodecs name, or "" when no browser has it. */
-export interface Part { type: 'v' | 'a'; codec: string; name: string; w?: number; h?: number; rate?: number; channels?: number; fps?: number; extra?: Bytes; locked?: boolean }
+export interface Part { type: 'v' | 'a'; codec: string; name: string; w?: number; h?: number; displayW?: number; displayH?: number; rate?: number; channels?: number; fps?: number; extra?: Bytes; locked?: boolean }
 export interface Look { parts: Part[]; seconds: number; title: string; same: boolean }
 const hex = (n: number) => (n & 255).toString(16).padStart(2, '0').toUpperCase(), two = (n: number) => String(n).padStart(2, '0');
 
@@ -61,19 +61,30 @@ export function mp4(b: Bytes): Look | null {
 /** Only the head of a WebM file: its tracks come before the first cluster. */
 export function webm(b: Bytes): Look | null {
   const out: Look = { parts: [], seconds: 0, title: '', same: true }; let scale = 1e6, dur = 0, p = 0, done = false; const v = new DataView(b.buffer, b.byteOffset, b.byteLength), text = new TextDecoder();
-  const num = (keep: boolean) => { const c = b[p]; if (!c) return -1; let n = 1; while (!(c & 128 >> n - 1)) n++; let x = keep ? c : c & 255 >> n, ones = (c & 255 >> n) === 255 >> n; for (let i = 1; i < n; i++) { x = x * 256 + b[p + i]; ones &&= b[p + i] === 255; } p += n; return !keep && ones ? Infinity : x; };
+  const num = (keep: boolean, end: number) => { const c = b[p]; if (!c) return -1; let n = 1; while (!(c & 128 >> n - 1)) n++; if (p + n > end) return -1; let x = keep ? c : c & 255 >> n, ones = (c & 255 >> n) === 255 >> n; for (let i = 1; i < n; i++) { x = x * 256 + b[p + i]; ones &&= b[p + i] === 255; } p += n; return !keep && ones ? Infinity : x; };
   const uint = (n: number) => { let x = 0; for (let i = 0; i < n && i < 8; i++) x = x * 256 + b[p + i]; return x; }, real = (n: number) => n === 4 ? v.getFloat32(p) : n === 8 ? v.getFloat64(p) : 0;
   const CODEC: Record<string, [string, string]> = { V_VP8: ['vp8', 'VP8'], V_VP9: [vp9(0, 8), 'VP9'], V_AV1: [av1(0, 8), 'AV1'], A_OPUS: ['opus', 'Opus'], A_VORBIS: ['vorbis', 'Vorbis'] };
   let part: Part | null = null;
-  const walk = (end: number, depth: number) => {
+  const walk = (end: number, depth: number, video: Part | null = null) => {
+    let dw: number | undefined, dh: number | undefined, unit = 0;
     for (let k = 0; p < end && p < b.length - 2 && !done && k < 100000; k++) {
-      const id = num(true), n = num(false); if (id < 0 || n < 0) return; const stop = Math.min(p + n, end);
-      if (id === 0x18538067 || id === 0x1549a966 || id === 0x1654ae6b || id === 0xe0 || id === 0xe1) { if (depth < 6) walk(stop, depth + 1); }
-      else if (id === 0xae) { part = { type: 'v', codec: '', name: '' }; const mine: Part = part; walk(stop, depth + 1); if (mine.name) out.parts.push(mine); part = null; }
+      const id = num(true, end), n = num(false, end); if (id < 0 || n < 0) return; const stop = Math.min(p + n, end);
+      if (id === 0x18538067 || id === 0x1549a966 || id === 0x1654ae6b || id === 0xe0 || id === 0xe1) { if (depth < 6) walk(stop, depth + 1, id === 0xe0 ? part : null); }
+      else if (id === 0xae && !part && depth < 6) { part = { type: 'v', codec: '', name: '' }; const mine: Part = part; walk(stop, depth + 1); if (mine.name) out.parts.push(mine); part = null; }
       else if (id === 0x1f43b675) { done = true; return; }
+      else if (p + n > end) break;
+      else if (video && (id === 0x54b0 || id === 0x54ba || id === 0x54b2)) {
+        const value = n <= 8 ? uint(n) : -1;
+        if (id === 0x54b0) dw = value; else if (id === 0x54ba) dh = value; else unit = value;
+      }
       else if (id === 0x2ad7b1) scale = uint(n); else if (id === 0x4489) dur = real(n); else if (id === 0x7ba9) out.title = text.decode(b.subarray(p, stop));
       else if (part) { const q = part as Part; if (id === 0x86) { const s = text.decode(b.subarray(p, stop)).replace(/\0+$/, ''), c = CODEC[s]; q.type = s[0] === 'A' ? 'a' : 'v'; q.codec = c?.[0] ?? ''; q.name = c?.[1] ?? s; if (s[0] === 'S') q.name = ''; } else if (id === 0xb0) q.w = uint(n); else if (id === 0xba) q.h = uint(n); else if (id === 0x23e383) { const d = uint(n); if (d) q.fps = 1e9 / d; } else if (id === 0xb5) q.rate = real(n); else if (id === 0x9f) q.channels = uint(n); }
       if (!Number.isFinite(stop)) return; p = Math.max(p, stop);
+    }
+    // DisplayUnit defaults to pixels. Keep coded dimensions for the decoder.
+    if (video && unit === 0) {
+      if (dw !== undefined && dw > 0 && dw <= 65535) video.displayW = dw;
+      if (dh !== undefined && dh > 0 && dh <= 65535) video.displayH = dh;
     }
   };
   walk(b.length, 0); out.seconds = dur * scale / 1e9; return out.parts.length ? out : null;

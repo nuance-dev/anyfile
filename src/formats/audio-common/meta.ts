@@ -26,7 +26,17 @@ const dolbyRun = (b: Bytes, plus: boolean) => { const a = dolby(b, 0); if (!a ||
 /** The five ways a DTS frame can begin: big endian, little endian, both again in 14 bit words, and the HD part alone. */
 export const DTS = [[0x7f, 0xfe, 0x80, 0x01], [0xfe, 0x7f, 0x01, 0x80], [0x1f, 0xff, 0xe8, 0x00], [0xff, 0x1f, 0x00, 0xe8], [0x64, 0x58, 0x20, 0x25]];
 export const dtsKind = (b: Bytes, o: number) => DTS.findIndex((s, k) => b[o] === s[0] && b[o + 1] === s[1] && b[o + 2] === s[2] && b[o + 3] === s[3] && (k !== 2 || b[o + 4] === 7 && b[o + 5] >> 4 === 15) && (k !== 3 || b[o + 5] === 7 && b[o + 4] >> 4 === 15));
-const riff = (b: Bytes, chunk?: string) => at(b, 0, 'RIFF') && at(b, 8, 'WAVE') && (!chunk || find(b, chunk, 12, 4096) > 0);
+/** A Broadcast Extension is a top-level chunk. Its name can also occur in ordinary samples. */
+function broadcast(b: Bytes) {
+  if (!at(b, 0, 'RIFF') || !at(b, 8, 'WAVE')) return false;
+  const v = new DataView(b.buffer, b.byteOffset, b.length), end = 8 + v.getUint32(4, true);
+  for (let p = 12; p + 8 <= Math.min(end, b.length);) {
+    const n = v.getUint32(p + 4, true);
+    if (at(b, p, 'bext')) return n >= 602 && p + 8 + 602 <= b.length && p + 8 + n <= end;
+    p += 8 + n + (n & 1);
+  }
+  return false;
+}
 /** An MP4 with sound and no picture. */
 const mp4 = (b: Bytes, name: string, ext: RegExp, brand: RegExp) => at(b, 4, 'ftyp') && (brand.test(String.fromCharCode(...b.subarray(8, 12))) || ext.test(name));
 const lossless = (b: Bytes) => find(b, '\0\0\0\x24alac\0') > 0;
@@ -39,7 +49,7 @@ export default [
   { id: 'mp2', name: 'MPEG layer 2 audio', ext: ['mp2', 'm2a', 'mpa', 'musicam'], group: 'audio', sniff: b => mpegRun(b, 2) },
   { id: 'mp1', name: 'MPEG layer 1 audio', ext: ['mp1', 'm1a'], group: 'audio', sniff: b => mpegRun(b, 1) },
   { id: 'wav', name: 'WAV audio', ext: ['wav', 'wave'], group: 'audio', magic: [{ is: '52 49 46 46 ?? ?? ?? ?? 57 41 56 45' }] },
-  { id: 'bwf', name: 'Broadcast Wave', ext: ['bwf'], group: 'audio', sniff: b => riff(b, 'bext') },
+  { id: 'bwf', name: 'Broadcast Wave', ext: ['bwf', 'wav'], group: 'audio', sniff: broadcast },
   { id: 'rf64', name: 'RF64 audio', ext: ['rf64', 'bw64'], group: 'audio', magic: [{ is: '52 46 36 34 ?? ?? ?? ?? 57 41 56 45' }, { is: '42 57 36 34 ?? ?? ?? ?? 57 41 56 45' }] },
   { id: 'w64', name: 'Wave64 audio', ext: ['w64'], group: 'audio', magic: [{ is: '72 69 66 66 2E 91 CF 11 A5 D6 28 DB 04 C1 00 00' }] },
   { id: 'aiff', name: 'AIFF audio', ext: ['aiff', 'aif'], group: 'audio', magic: [{ is: '46 4F 52 4D ?? ?? ?? ?? 41 49 46 46' }] },

@@ -1,5 +1,6 @@
 // JPEGs that hold more than one picture: 3D pairs, gain maps, motion photos. The window's own decoder draws the main one.
 import { ascii, Reader } from '../../core/bytes.ts';
+import { orientation } from '../../core/exif.ts';
 import type { Bytes, Opened } from '../../core/types.ts';
 import { dims, exif, png, room, type Pic } from './kit.ts';
 
@@ -10,7 +11,6 @@ export function segs(b: Bytes, from = 0): Seg[] { const out: Seg[] = []; let p =
 const size = (b: Bytes, l: Seg[]): [number, number] => { const f = l.find(s => s.m >= 0xc0 && s.m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(s.m)); return f ? [b[f.at + 3] << 8 | b[f.at + 4], b[f.at + 1] << 8 | b[f.at + 2]] : [0, 0]; };
 const app = (b: Bytes, l: Seg[], m: number, tag: string) => { const s = l.find(s => s.m === m && ascii(b, s.at, tag.length) === tag); return s ? b.subarray(s.at + tag.length, s.end) : null; };
 const xmp = (b: Bytes, l: Seg[]) => { const x = app(b, l, 0xe1, 'http://ns.adobe.com/xap/1.0/\0'); return x ? new TextDecoder().decode(x) : ''; };
-const orient = (b: Bytes | null) => { if (!b || b.length < 14) return 1; try { const r = new Reader(b, b[0] === 0x49); r.seek(4); r.seek(r.u32()); let n = Math.min(r.u16(), 100); while (n--) { const t = r.u16(); r.skip(6); const v = r.u16(); r.skip(2); if (t === 0x112) return v; } } catch { /* as it lies */ } return 1; };
 
 /** Multi-Picture Format: where the other pictures are and what they are for. */
 function mpf(b: Bytes, l: Seg[]): { type: number; at: number; size: number }[] {
@@ -32,7 +32,7 @@ function film(b: Bytes, x: string): Bytes | null {
 }
 
 export async function photo(b: Bytes): Promise<Opened> {
-  const l = segs(b), [w, h] = size(b, l), raw = app(b, l, 0xe1, 'Exif\0\0'), x = xmp(b, l), turned = orient(raw) > 4, also: Also = [], facts: Opened['facts'] = { Dimensions: w ? dims(...(turned ? [h, w] : [w, h]) as [number, number]) : undefined, ...exif(raw) }; if (!w) throw new Error('not a JPEG picture'); const parts = mpf(b, l), pair = parts.filter(p => (p.type >> 16) === 2);
+  const l = segs(b), [w, h] = size(b, l), raw = app(b, l, 0xe1, 'Exif\0\0'), x = xmp(b, l), turned = orientation(raw) > 4, also: Also = [], facts: Opened['facts'] = { Dimensions: w ? dims(...(turned ? [h, w] : [w, h]) as [number, number]) : undefined, ...exif(raw) }; if (!w) throw new Error('not a JPEG picture'); const parts = mpf(b, l), pair = parts.filter(p => (p.type >> 16) === 2);
   let main: Bytes = b; if (pair.length) main = b.subarray(0, pair[0].at);
   for (const [i, p] of pair.slice(0, 8).entries()) also.push({ name: pair.length === 1 && p.type === 0x020002 ? 'Other eye' : `Picture ${i + 2}`, view: { kind: 'image', w: 0, h: 0, blob: blob(b.subarray(p.at, p.at + p.size)) } });
   if (pair.length === 1 && w * h < 7e6) try { const o = glasses(await pixels(main), await pixels(b.subarray(pair[0].at, pair[0].at + pair[0].size))); also.push({ name: 'Red and cyan', view: { kind: 'image', ...o } }); } catch { /* both eyes are there already */ }

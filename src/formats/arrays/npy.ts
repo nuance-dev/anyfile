@@ -1,6 +1,6 @@
 import { ascii, concat, Reader, Zip } from '../../core/bytes.ts';
 import type { Bytes, Json } from '../../core/types.ts';
-import { bound, count, len, NAMES, nums, type Arr, type Axis, type Data, type Nums, type Tree } from './model.ts';
+import { bound, len, NAMES, nums, type Arr, type Axis, type Data, type Nums, type Tree } from './model.ts';
 
 /** The header is a Python literal: {'descr': '<f8', 'fortran_order': False, 'shape': (3, 4), } */
 export function python(s: string): Json {
@@ -16,9 +16,35 @@ export function python(s: string): Json {
 }
 interface Field { name: string; at: number; type: Type; n: number }
 interface Type { t: string; w: number; le: boolean; fields?: Field[]; raw?: string }
+// A zero axis makes the array empty but must not hide an invalid dimension or stride.
+function elements(shape: number[]) {
+  if (!Array.isArray(shape) || shape.length > 64) throw new Error('bad shape');
+  let n = 1;
+  for (const x of shape) {
+    if (!Number.isSafeInteger(x) || x < 0) throw new Error('bad shape');
+    n *= x || 1;
+    if (!Number.isSafeInteger(n)) throw new Error('bad shape');
+  }
+  return shape.includes(0) ? 0 : n;
+}
 export function dtype(d: Json): Type {
-  if (typeof d === 'string') { const m = /^([<>|=]?)([a-zA-Z?])(\d*)/.exec(d); if (!m) throw new Error('unknown numbers'); const le = m[1] !== '>', n = +m[3] || (m[2] === '?' ? 1 : m[2] === 'O' ? 8 : 0); return { t: m[2] === '?' ? 'b' : m[2], w: m[2] === 'U' ? n * 4 : n, le, raw: d }; }
-  if (Array.isArray(d)) { let at = 0; const fields: Field[] = []; for (const f of d as Json[][]) { const type = dtype(f[1]), sh = f[2] === undefined ? [] : Array.isArray(f[2]) ? f[2] as number[] : [f[2] as number], n = count(sh), name = Array.isArray(f[0]) ? String(f[0][1]) : String(f[0]); if (name || type.t !== 'V') fields.push({ name, at, type, n }); at += type.w * n; } return { t: 'V', w: at, le: true, fields }; }
+  if (typeof d === 'string') {
+    const m = /^([<>|=]?)([a-zA-Z?])(\d*)/.exec(d); if (!m) throw new Error('unknown numbers');
+    const le = m[1] !== '>', n = +m[3] || (m[2] === '?' ? 1 : m[2] === 'O' ? 8 : 0), w = m[2] === 'U' ? n * 4 : n;
+    if (!Number.isSafeInteger(w) || !w) throw new Error('bad item width');
+    return { t: m[2] === '?' ? 'b' : m[2], w, le, raw: d };
+  }
+  if (Array.isArray(d)) {
+    let at = 0; const fields: Field[] = [];
+    for (const f of d as Json[][]) {
+      const type = dtype(f[1]), sh = f[2] === undefined ? [] : Array.isArray(f[2]) ? f[2] as number[] : [f[2] as number], n = elements(sh), name = Array.isArray(f[0]) ? String(f[0][1]) : String(f[0]);
+      if (name || type.t !== 'V') fields.push({ name, at, type, n });
+      at += type.w * n;
+      if (!Number.isSafeInteger(at)) throw new Error('bad record size');
+    }
+    if (!at) throw new Error('bad record size');
+    return { t: 'V', w: at, le: true, fields };
+  }
   throw new Error('unknown numbers');
 }
 const EPOCH: Record<string, number> = { Y: 0, M: 0, W: 6048e5, D: 864e5, h: 36e5, m: 6e4, s: 1e3, ms: 1, us: 1e-3, ns: 1e-6 };
@@ -31,19 +57,47 @@ export function decode(b: Bytes, d: Type, n: number, raw = ''): Data {
   if (d.t === 'U') { const v = new DataView(b.buffer, b.byteOffset, b.byteLength); return { k: 'text', a: Array.from({ length: n }, (_, i) => { let s = ''; for (let j = 0; j < d.w; j += 4) { const c = v.getUint32(i * d.w + j, d.le); if (!c) break; s += c < 0x110000 ? String.fromCodePoint(c) : '\ufffd'; } return s; }) }; }
   if (d.t === 'M') { const u = /\[(\d*)(\w+)\]/.exec(raw), k = (+u?.[1]! || 1), a = nums(b, 'i8', d.le) as BigInt64Array; return { k: 'text', a: Array.from(a, x => { if (x === -9223372036854775808n || !u) return ''; const v = Number(x) * k, t = u[2] === 'Y' ? Date.UTC(1970 + v, 0) : u[2] === 'M' ? Date.UTC(1970, v) : v * (EPOCH[u[2]] ?? 1); const s = new Date(t); return Number.isNaN(+s) ? String(x) : s.toISOString().slice(0, /[YMWD]/.test(u[2]) && u[2] !== 'ms' ? 10 : 19).replace('T', ' '); }) }; }
   if (d.t === 'm') return { k: 'num', a: nums(b, 'i8', d.le) };
-  if (/[iuf]/.test(d.t)) { if (d.t === 'f' && d.w > 8) return { k: 'num', a: wide(b, d.w) }; return { k: 'num', a: nums(b, d.t + d.w, d.le) }; }
+  if (/[iuf]/.test(d.t)) { if (d.t === 'f' && d.w > 8) return { k: 'num', a: wide(b, d.w, d.le) }; return { k: 'num', a: nums(b, d.t + d.w, d.le) }; }
   if (d.t === 'O') throw new Error('Holds Python objects, which only Python can read.');
   return { k: 'any', a: Array.from({ length: Math.min(n, 1e5) }, (_, i) => [...b.subarray(i * d.w, i * d.w + Math.min(d.w, 32))].map(x => x.toString(16).padStart(2, '0')).join(' ')) };
 }
-/** Ten byte floats, padded to 12 or 16. */
-export const wide = (b: Bytes, w: number) => { const v = new DataView(b.buffer, b.byteOffset, b.byteLength), o = new Float64Array(Math.floor(b.length / w)); for (let i = 0; i < o.length; i++) { const e = v.getUint16(i * w + 8, true), m = Number(v.getBigUint64(i * w, true)); o[i] = (e & 0x8000 ? -1 : 1) * m * 2 ** ((e & 0x7fff) - 16383 - 63); } return o; };
+/** x87 extended precision. NumPy reverses the padding along with the ten value bytes. */
+export function wide(b: Bytes, w: number, le = true) {
+  if (w !== 10 && w !== 12 && w !== 16) throw new Error('bad float width');
+  const v = new DataView(b.buffer, b.byteOffset, b.byteLength), o = new Float64Array(Math.floor(b.length / w));
+  for (let i = 0; i < o.length; i++) {
+    const p = i * w + (le ? 0 : w - 10), e = v.getUint16(p + (le ? 8 : 0), le), m = v.getBigUint64(p + (le ? 0 : 2), le);
+    const sign = e & 0x8000 ? -1 : 1, exp = e & 0x7fff;
+    if (exp && m < (1n << 63n)) throw new Error('Unknown extended float layout.');
+    if (exp === 0x7fff) o[i] = m === (1n << 63n) ? sign * Infinity : NaN;
+    else if (exp < 16383 - 1075) o[i] = sign * 0;
+    else if (exp < 16383 - 1022) {
+      // Round once, directly to multiples of 2^-1074. Converting m to Number first can round twice.
+      const shift = BigInt(16383 - exp + 63 - 1074), units = m >> shift;
+      const rest = m - (units << shift), half = 1n << (shift - 1n);
+      const up = rest > half || (rest === half && (units & 1n) !== 0n);
+      o[i] = sign * Number(up ? units + 1n : units) * Number.MIN_VALUE;
+    } else o[i] = sign * (Number(m) / 2 ** 63) * 2 ** (exp - 16383);
+  }
+  return o;
+}
 
 const say = (d: Type, raw: Json) => d.fields ? 'table' : d.t === 'b' ? 'true or false' : d.t === 'c' ? 'complex numbers' : 'SUa'.includes(d.t) ? 'text' : d.t === 'M' ? 'dates' : NAMES[d.t + d.w] ?? String(raw).replace(/[<>|=]/, '');
 export function npy(b: Bytes, path: string): Arr {
-  if (ascii(b, 1, 5) !== 'NUMPY') throw new Error('not a NumPy array'); const r = new Reader(b, true, 6), v = r.u8(); r.u8(); const n = v === 1 ? r.u16() : r.u32(), h = python(r.text(n)) as { descr: Json; fortran_order: boolean; shape: number[] }, d = dtype(h.descr), at = r.pos;
-  const shape = h.shape.map(Number), total = count(shape); if (!(total >= 0) || !Number.isSafeInteger(total)) throw new Error('bad shape'); const end = at + total * d.w, f = !!h.fortran_order && shape.length > 1;
-  if (d.t !== 'O' && end > b.length && at + d.w > b.length && total) throw new Error('The numbers are missing.');
-  const arr: Arr = { path, shape, f, type: say(d, h.descr), size: total * d.w, load(a, e) { const slow = f ? shape[shape.length - 1] : shape[0] ?? 1, per = slow ? total / slow : 0, k = Math.max(0, Math.min((e - a) * per, Math.floor((b.length - at) / d.w) - a * per)); return decode(b.subarray(at + a * per * d.w), d, shape.length ? k : 1, String(h.descr)); } };
+  if (b[0] !== 0x93 || ascii(b, 1, 5) !== 'NUMPY') throw new Error('not a NumPy array');
+  const r = new Reader(b, true, 6), v = r.u8(); r.u8();
+  const n = v === 1 ? r.u16() : r.u32();
+  if (n > 1024 * 1024) throw new Error('NumPy header too large.');
+  const h = python(r.text(n)) as { descr: Json; fortran_order: boolean; shape: number[] }, d = dtype(h.descr), at = r.pos;
+  const shape = h.shape, total = elements(shape), f = !!h.fortran_order && shape.length > 1;
+  if (d.t === 'O') throw new Error('Holds Python objects, which only Python can read.');
+  if (total > Math.floor(r.left / d.w)) throw new Error('The numbers are missing.');
+  const size = total * d.w, end = at + size, slow = f ? shape[shape.length - 1] : shape[0] ?? 1, per = slow ? total / slow : 0;
+  const arr: Arr = { path, shape, f, type: say(d, h.descr), size, load(a, e) {
+    if (!Number.isSafeInteger(a) || !Number.isSafeInteger(e) || a < 0 || e < a) throw new Error('bad slice');
+    const k = Math.max(0, Math.min(e, slow) - a) * per;
+    return decode(b.subarray(at + a * per * d.w, end), d, k, String(h.descr));
+  } };
   // Arrays taken out of a larger file carry their axes and units after the numbers.
   if (b.length > end + 12 && ascii(b, end, 4) === 'AXES') { const m = JSON.parse(new Reader(b, true, end + 8).text(new Reader(b, true, end + 4).u32())) as { label?: string; unit?: string; dims?: string[]; kind?: Arr['kind']; up?: boolean; axes?: ({ name: string; unit?: string; n: number } | null)[] }; let p = end + 8 + new Reader(b, true, end + 4).u32(); const ax = (m.axes ?? []).map(x => { if (!x) return null; const o: Axis = { name: x.name, unit: x.unit }; if (x.n) { o.at = nums(b.subarray(p, p += x.n * 8), 'f8') as Float64Array; } return o; }); Object.assign(arr, { label: m.label, unit: m.unit, dims: m.dims, kind: m.kind, up: m.up, axes: () => ax }); }
   return arr;
@@ -66,8 +120,8 @@ export function toNpy(d: Data, shape: number[], f: boolean, more?: { label?: str
 
 export async function npz(b: Bytes): Promise<Tree> {
   const z = new Zip(b), arrays: Arr[] = [], facts: Tree['facts'] = {}; let lost = 0;
-  for (const e of z.list()) { if (e.dir || !e.path.endsWith('.npy')) continue; try { const a = npy(await z.read(e.path), e.path.slice(0, -4)); if (a.type === 'O' || /^O/.test(a.type)) { lost++; continue; } arrays.push(a); } catch { lost++; } }
-  if (!arrays.length) throw new Error('No arrays inside.'); if (lost) facts['Not shown'] = `${lost} that only Python can read`;
+  for (const e of z.list()) { if (e.dir || !e.path.endsWith('.npy')) continue; try { arrays.push(npy(await z.read(e.path), e.path.slice(0, -4))); } catch { lost++; } }
+  if (!arrays.length) throw new Error('No arrays inside.'); if (lost) facts['Not shown'] = `${lost} unreadable array${lost === 1 ? '' : 's'}`;
   return { arrays: sparse(arrays), facts };
 }
 /** SciPy keeps a mostly empty matrix as three lists. Put it back together when it fits. */

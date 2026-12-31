@@ -34,3 +34,15 @@ No free real file was found for these. Each was written from the public descript
 pictures.tpl, cat.gvr, planet.tex0, rocket.bti, cat.pvr, menu.ctpk, gem.t3x, rocket.xtx, trio.bntx, pair.xpr, cat.tim, coffee.tm2, planet.gim, cat.gxt, hubble.gnf, ruby.ctxr, props.txd, brick.mip, brick-quake.mip, coffee.lmp, coin.spr, brick.m8, planet.m32, rocket.ozj, planet.ozt, rocket_co.paa, cat.edds
 
 The photos in them (cat, coffee, rocket, brick, deep space) are the scikit-image example pictures, CC0 or public domain (NASA for deep space). The planets, gems and coin were drawn for this.
+
+## Mipmap regression samples
+
+Original patterns and encodings made for this repository, MIT. Run
+`node --test scripts/texture-mips.mjs` to compare the decoded pixels.
+
+- `pitch-mips.dds`, `right-origin.ktx` and `lower-right.ktx2` show red, green,
+  blue over cyan, magenta, yellow. Each has a grey 1 × 1 mip. The DDS has
+  padded BGR rows. The KTX has padded RGB rows and an unrelated note containing
+  `T=u`. The KTX2 stores the smaller mip first and starts the base at bottom right.
+- `array-mips.dds` has two 8 × 4 BC1 layers, red/green and blue/yellow. Each
+  layer is followed by white 4 × 2, 2 × 1 and 1 × 1 mips.

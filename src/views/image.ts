@@ -1,5 +1,6 @@
 // One picture in the window. Small ones are drawn whole, very large ones in tiles; frames play until paused.
 import { el, type Mount } from '../core/host.ts';
+import { watchResolution } from '../core/resolution.ts';
 import { Pan } from '../core/pan.ts';
 import { frames, moves } from './image-moving.ts';
 import { probe } from './image-probe.ts';
@@ -75,16 +76,31 @@ const mount: Mount<'image'> = async (host, v, ctx) => {
   p = new Pan(host, W, H, draw, 0, 64); ctx.shape(W, H); if (host.clientWidth && host.clientHeight) { p.fit = p.best(); p.center(p.fit); draw(); }   // there in the very first frame
   // A window that changes size keeps its middle on the same spot of a zoomed picture, and never shows an empty strip beside it.
   let vw = host.clientWidth, vh = host.clientHeight; const ro = new ResizeObserver(() => { const w = host.clientWidth, h = host.clientHeight; if (w === vw && h === vh || !w || !h) return; if (p!.moved) { p!.x += (w - vw) / 2; p!.y += (h - vh) / 2; const b = host.getBoundingClientRect(); p!.at(b.left, b.top, 1); } vw = w; vh = h; }); ro.observe(host);
+  const unwatch = watchResolution(again);
 
   /* Frames */
-  let due = 0, turn = 0; const pill = () => { if (count > 1) ctx.pill({ play: { on, toggle }, scrub: { value: i, max: count - 1, step: 1, on: n => { on = false; void go(Math.round(n)); } } }); };
-  const go = async (n: number) => { const t = ++turn; clearTimeout(timer); const ms = await show!(n); if (gone || t !== turn) return; i = n; p!.redraw(); pill(); if (!on) return; const now = performance.now(), wait = ms > 10 ? ms : 100; due = Math.max(due + wait, now - wait); timer = window.setTimeout(() => void go((i + 1) % count), Math.max(0, due - now)); };
-  const toggle = () => { on = !on; clearTimeout(timer); if (on) { due = performance.now(); void go((i + 1) % count); } else { turn++; pill(); } };
+  const repetitions = film?.repetitions ?? v.repetitions ?? Infinity;
+  let remaining = repetitions, due = 0, turn = 0; const pill = () => { if (count > 1) ctx.pill({ play: { on, toggle }, scrub: { value: i, max: count - 1, step: 1, on: n => { on = false; void go(Math.round(n)); } } }); };
+  const go = async (n: number) => { const t = ++turn; clearTimeout(timer); const ms = await show!(n); if (gone || t !== turn) return; i = n; p!.redraw(); pill(); if (!on) return; const now = performance.now(), wait = ms > 10 ? ms : 100; due = Math.max(due + wait, now - wait); timer = window.setTimeout(advance, Math.max(0, due - now)); };
+  const advance = () => {
+    if (i === count - 1) {
+      if (!remaining) { on = false; pill(); return; }
+      remaining--;
+    }
+    void go((i + 1) % count);
+  };
+  const toggle = () => {
+    on = !on; clearTimeout(timer);
+    if (!on) { turn++; pill(); return; }
+    due = performance.now();
+    if (i === count - 1 && !remaining) { remaining = repetitions; void go(0); }
+    else advance();
+  };
   if (count > 1) { due = performance.now(); void go(0); }
 
   return {
     zoom: p.zoom, key: e => { if (count < 2) return; if (e.key === ' ') return toggle(), true; if (e.key === ',' || e.key === '.') { on = false; void go((i + (e.key === '.' ? 1 : count - 1)) % count); return true; } },
-    dispose() { gone = true; clearTimeout(timer); ro.disconnect(); p!.dispose(); peek.dispose(); tiles?.dispose(); film?.close(); if (src instanceof ImageBitmap) src.close(); },
+    dispose() { gone = true; clearTimeout(timer); unwatch(); ro.disconnect(); p!.dispose(); peek.dispose(); tiles?.dispose(); film?.close(); if (src instanceof ImageBitmap) src.close(); },
   };
 };
 export default mount;

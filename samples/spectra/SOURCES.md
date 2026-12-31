@@ -39,6 +39,7 @@
 | stainless-steel.msa, brass.mca | made for the test, modelled from the known lines | CC0-1.0 |
 | caesium.n42, barium.mca | made for the test, modelled from the known lines | CC0-1.0 |
 | alignment.spec | made for the test, invented scans | CC0-1.0 |
+| monitor-first.xdi, detector-gaps.spec, paired-detectors.animl | Original synthetic scans with invented detector readings and missing samples | CC0-1.0 |
 
 The larger samples in `remote.json` are only fetched for tests.
 

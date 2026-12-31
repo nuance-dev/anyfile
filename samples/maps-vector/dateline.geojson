@@ -1,0 +1,11 @@
+{
+  "type": "FeatureCollection",
+  "name": "Pacific test transect",
+  "bbox": [178, 12, -177, 15],
+  "features": [
+    {"type": "Feature", "properties": {"name": "Crossing", "stroke": "#ca482d"},
+     "geometry": {"type": "MultiLineString", "coordinates": [[[178,12],[180,13]],[[-180,13],[-177,15]]]}},
+    {"type": "Feature", "properties": {"name": "Stations"},
+     "geometry": {"type": "MultiPoint", "coordinates": [[178,12,3],[-177,15,7]]}}
+  ]
+}

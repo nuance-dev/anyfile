@@ -2,6 +2,7 @@
 
 | File | Source | Licence |
 | --- | --- | --- |
+| `dyad-rest.musicxml`, `dyad-rest.mid` | Original one-bar exercise, hand-encoded as MusicXML 4.0 and SMF type 1 (480 ticks per quarter). The credit is fictitious. | CC0 |
 | `an-die-musik.mscz`, `das-wandern.mscx`, `du-bist-wie-eine-blume.mxl` | OpenScore Lieder Corpus, github.com/OpenScore/Lieder | CC0 |
 | `im-wunderschoenen-monat-mai.musicxml` | OpenScore Lieder Corpus, unpacked from its mxl, indents removed | CC0 |
 | `heidenroeslein.mei` | OpenScore Lieder Corpus, turned from mxl into MEI with Verovio, title lines tidied | CC0 |

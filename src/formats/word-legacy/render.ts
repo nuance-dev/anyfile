@@ -90,17 +90,20 @@ export function render(d: Doc, images: Record<string, Blobby>, facts: Opened['fa
   };
 
   const table = (rows: Row[], max: number): string => {
+    const firstBody = rows.findIndex(r => !r.head);
+    const cell = (row: number, attrs: string, content: string) => firstBody < 0 || row < firstBody
+      ? `<th scope="col"${attrs}>${content}</th>` : `<td${attrs}>${content}</td>`;
     // Where any cell of any row begins or ends is a grid line.
     const X: number[] = []; for (const r of rows) { let x = r.left; X.push(x); for (const c of r.cells) X.push(x += Math.max(0, c.w)); } X.sort((a, b) => a - b); const g: number[] = []; for (const x of X) if (!g.length || x - g[g.length - 1] > 2.2) g.push(x);
     const col = (x: number) => { let a = 0; for (let i = 1; i < g.length; i++) if (Math.abs(g[i] - x) < Math.abs(g[a] - x)) a = i; return a; }, wideOf = g[g.length - 1] - g[0];
-    if (!(wideOf > 4)) { const most = Math.max(...rows.map(r => r.cells.length)); return `<table>${rows.map(r => `<tr>${r.cells.map((c, i) => `<td${i === r.cells.length - 1 && r.cells.length < most ? ` colspan="${most - i}"` : ''}>${blocks(c.blocks, max / most)}</td>`).join('')}</tr>`).join('')}</table>`; }
+    if (!(wideOf > 4)) { const most = Math.max(...rows.map(r => r.cells.length)); return `<table>${rows.map((r, ri) => `<tr>${r.cells.map((c, i) => cell(ri, i === r.cells.length - 1 && r.cells.length < most ? ` colspan="${most - i}"` : '', blocks(c.blocks, max / most))).join('')}</tr>`).join('')}</table>`; }
     const spots = rows.map(r => { let x = r.left; return r.cells.map(c => { const a = col(x); x += Math.max(0, c.w); return { a, b: col(x), c }; }).filter(s => s.b > s.a); });
     const body = spots.map((l, ri) => {
       const r = rows[ri]; let at = 0, h = ''; for (const { a, b, c } of l) {
         if (a < at) continue; if (a > at) h += `<td colspan="${a - at}" class="gap"></td>`; at = b; if (c.down === 'more' && ri && spots[ri - 1].some(s => s.a === a && s.b === b && s.c.down)) continue;
         let down = 1; if (c.down) while (ri + down < rows.length && spots[ri + down].some(s => s.a === a && s.b === b && s.c.down === 'more')) down++;
         const s: Props = {}; if (c.bg) s['background-color'] = c.bg; if (c.v && c.v !== 'top') s['vertical-align'] = c.v; const last = down > 1 ? spots[ri + down - 1].find(s => s.a === a && s.b === b)!.c : c; for (const [k, n] of [['t', 'top'], ['l', 'left'], ['b', 'bottom'], ['r', 'right']] as const) { const v = (k === 'b' ? last : c).box?.[k]; if (v) s[`border-${n}`] = line(v); } const pad = c.pad ?? r.pad ?? 5.4; s.padding = `0 ${pt(Math.min(pad, 20))}`; const k = cls('d', text(s));
-        h += `<td${b - a > 1 ? ` colspan="${b - a}"` : ''}${down > 1 ? ` rowspan="${down}"` : ''} class="${k}">${blocks(c.blocks, g[b] - g[a] - 2 * pad)}</td>`;
+        h += cell(ri, `${b - a > 1 ? ` colspan="${b - a}"` : ''}${down > 1 ? ` rowspan="${down}"` : ''} class="${k}"`, blocks(c.blocks, g[b] - g[a] - 2 * pad));
       } return `<tr${r.h && r.h > 16 ? ` style="height:${pt(Math.min(r.h, 900))}"` : ''}>${h}</tr>`;
     });
     const f = rows[0], off = Math.max(0, f.left + (f.pad ?? 5.4)), fit = wideOf > max + 14 && wideOf < max * 1.7, k = fit ? (max + 10.8) / wideOf : 1;
@@ -113,7 +116,8 @@ export function render(d: Doc, images: Record<string, Blobby>, facts: Opened['fa
     for (let i = 0; i < l.length; i++) {
       const b = l[i]; if ('rows' in b) { if (last && after) out += `<div style="height:${pt(after)}"></div>`; out += table(b.rows, max); after = 0; last = null; continue; } if ('rule' in b) { out += '<hr>'; after = 0; last = null; continue; }
       if (b.items.length && b.items.every(x => 't' in x && x.c.hide)) continue; if (inCell && i === l.length - 1 && i && !b.items.length && 'rows' in l[i - 1]) continue;
-      if (deep === 1 && tag === 'p' && out.endsWith('<hr>') && !b.items.length && i + 1 < l.length) continue; if (b.p.newPage && last && deep === 1 && tag === 'p') { if (out.trim() && !out.endsWith('<hr>')) { out += '<hr>'; after = 0; last = null; } }
+      if (deep === 1 && tag === 'p' && out.endsWith('<hr>') && !b.items.length && i + 1 < l.length) continue;
+      if (b.p.newPage && deep === 1 && tag === 'p' && out && !out.endsWith('<hr>')) { out += '<hr>'; after = 0; last = null; }
       const nx = l[i + 1], ruled = (q: Block | null | undefined) => !!q && isPara(q) && !!b.p.box && same(q.p.box, b.p.box) && q.p.left === b.p.left, snug = last && b.p.snug !== undefined && last.p.snug === b.p.snug, open = !ruled(last), close = !ruled(nx), first = !last && !out;
       const lvl = tag === 'p' && b.p.level && deep === 1 && b.items.some(x => 't' in x && x.t.trim()) ? `h${Math.min(6, b.p.level)}` : tag; out += para(b, max, snug ? 0 : (first && deep === 1 ? 0 : b.p.before) + (last || !first ? after : 0), lvl, open, close); after = snug && nx && isPara(nx) && nx.p.snug === b.p.snug ? 0 : b.p.after; last = b.p.drop || b.p.frame?.w ? last : b;
     }
@@ -130,7 +134,7 @@ export function render(d: Doc, images: Record<string, Blobby>, facts: Opened['fa
   const html = mark + head + main + section('foot', '') + section('end', '') + section('comment', 'Comments') + foot;
   const css = `.doc{max-width:${pt(W)};${sheetKeys.map(k => `${k}:${k === 'color' ? 'inherit' : root[k]}`).join(';')};line-height:1.17;hyphens:manual;text-wrap:wrap;font-variant-ligatures:none;hanging-punctuation:none}
 .doc p,.doc h1,.doc h2,.doc h3,.doc h4,.doc h5,.doc h6{margin:0;line-height:1.17;letter-spacing:0;text-wrap:wrap;white-space:pre-wrap;font-variant-numeric:normal}
-.doc span{white-space:pre-wrap}.doc table{font:inherit;line-height:inherit;font-variant-numeric:normal;margin:0}.doc .grid{table-layout:fixed;border-collapse:collapse}.doc td{border:0;overflow-wrap:break-word}.doc .doc-wide{display:block;margin:-2px -24px;padding:2px 24px}.doc .t{display:inline-block;text-indent:0;text-align:start}.doc .tab{display:inline-flex;align-items:baseline;text-indent:0;max-width:100%}.doc .tab i{flex:1;min-width:0}.doc .box{text-indent:0;text-align:start;max-width:100%}.doc .box span[class^=p]{display:block}
+.doc span{white-space:pre-wrap}.doc table{font:inherit;line-height:inherit;font-variant-numeric:normal;margin:0}.doc .grid{table-layout:fixed;border-collapse:collapse}.doc td,.doc th{border:0;overflow-wrap:break-word}.doc th{font-weight:inherit;color:inherit;text-wrap:wrap;vertical-align:top;text-align:start}.doc .doc-wide{display:block;margin:-2px -24px;padding:2px 24px}.doc .t{display:inline-block;text-indent:0;text-align:start}.doc .tab{display:inline-flex;align-items:baseline;text-indent:0;max-width:100%}.doc .tab i{flex:1;min-width:0}.doc .box{text-indent:0;text-align:start;max-width:100%}.doc .box span[class^=p]{display:block}
 .doc img{vertical-align:baseline;border-radius:0}.doc hr{margin:26pt 0;clear:both}.doc ins{text-decoration:underline;text-decoration-color:#2aa35f}.doc sup{font-size:.7em}
 .doc header{margin-bottom:22pt;padding-bottom:8pt;opacity:.72}.doc footer{margin-top:26pt;padding-top:8pt;opacity:.72;clear:both}.doc .notes{margin-top:26pt;padding-top:10pt;clear:both;font-size:inherit}.doc .notes>div{position:relative;padding-left:20pt;margin-bottom:4pt}.doc .notes>div>a{position:absolute;left:0;text-decoration:none;font-size:.8em}.doc .kind{font-weight:700;margin-bottom:6pt}
 ${rules.join('\n')}`;

@@ -40,7 +40,11 @@ async function open(name: string, bytes: Bytes, first?: string, password?: strin
   if (big && big.size <= MOST) return post({ whole: true });
   if (big && looksText(bytes)) { const l = lines(big, TEXT); return post({ ok: true, id: 'text', format: found[0]?.meta.group === 'code' ? found[0].meta.name : 'Text', group: 'code', view: { kind: 'text', text: decodeText(l.bytes) }, facts: { Shown: `the first ${human(l.bytes.length)}` }, can: {} }); }
   if (looksText(bytes)) return post({ ok: true, id: 'text', format: 'Text', group: 'code', view: { kind: 'text', text: decodeText(bytes) }, facts: {}, why, can: {} });
-  post({ ok: true, id: 'unknown', format: found[0]?.meta.name ?? 'Unknown', group: 'other', view: { kind: 'hex', note: big && found[0] ? `${found[0].meta.name}, too big to open here` : undefined }, facts: big ? { Shown: `the first ${human(bytes.length)}` } : {}, why, can: {} });
+  // Readers for specialised contents get first try. If all fail, a .zip
+  // tells us about the container, not which of those contents was inside.
+  const possible = found.find(f => f.meta.wrapper && f.meta.ext.includes(input.ext)) ?? found[0];
+  const note = big ? 'This file is too large to preview here.' : possible ? `Could not read this file as “${possible.meta.name}”.` : 'Muestro does not recognize this format.';
+  post({ ok: true, id: 'unknown', format: 'Unknown', group: 'other', view: { kind: 'hex', note }, facts: big ? { Shown: `the first ${human(bytes.length)}` } : {}, why, can: {} });
 }
 
 self.onmessage ??= async ({ data: m }) => {

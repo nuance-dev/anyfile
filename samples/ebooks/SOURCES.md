@@ -2,6 +2,7 @@
 
 | File | Type | From | Licence |
 | --- | --- | --- | --- |
+| tide-watch.epub | EPUB 3, two chapters in spine order with relative links and images | Original Tide Watch text, drawn PNGs and two-glyph Tide Marks font made for this test | MIT |
 | alice.epub, alice.mobi, alice.azw3 | EPUB 3, Mobipocket, Kindle (KF8) | gutenberg.org, book 11, as they publish them | public domain text, Project Gutenberg terms inside |
 | cecily-parsley.pdb | Plucker | Project Gutenberg book 23350, as published in 2007, archive.org/details/cecilyparsleysnu23350gut | public domain text, Project Gutenberg terms inside |
 | roadkill.lrf, roadkill.pdb | Sony Reader, PalmDoc | archive.org/details/roadkill_202411 | CC0 |

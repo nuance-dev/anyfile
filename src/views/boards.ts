@@ -1,5 +1,6 @@
 // A canvas without edges: design files, drawings, diagrams. The drawing is the window; names stand over boards and never grow.
 import { el, type Mount } from '../core/host.ts';
+import { watchResolution } from '../core/resolution.ts';
 import { Arts, type Board } from './boards-art.ts';
 import { Camera, type Box } from './boards-camera.ts';
 import { pattern, Words, type Hit } from './boards-find.ts';
@@ -49,8 +50,29 @@ const mount: Mount<'boards'> = async (host, v, ctx) => {
   let press: [number, number, number] | null = null; const pick = (e: PointerEvent) => { const t = (e.target as Element).closest?.<HTMLElement>('.boards-name'); press = t && !e.button ? [+t.dataset.i!, e.clientX, e.clientY] : null; }, let_ = (e: PointerEvent) => { if (press && Math.hypot(e.clientX - press[1], e.clientY - press[2]) < 4) face(press[0]); press = null; };
   names.addEventListener('pointerdown', pick); host.addEventListener('pointerup', let_);
 
+  // A named group preserves the list in the accessibility tree. Only the
+  // active drawing is read, even while the previous one is fading out.
+  const wordsBox = el('div', 'sr-only', host), status = el('div', 'sr-only', host);
+  if (sheets.length > 1) status.setAttribute('role', 'status');
+  function describe() {
+    wordsBox.replaceChildren();
+    const b = now.on.length === 1 ? all[now.on[0]] : undefined, alt = b?.description;
+    if (alt) {
+      const group = el('div', '', wordsBox);
+      group.setAttribute('role', 'group'); group.ariaLabel = alt.title || 'Diagram';
+      if (alt.text) el('p', '', group, alt.text);
+      if (alt.items?.length) {
+        const list = el('ul', '', group);
+        for (const item of alt.items) el('li', '', list, item);
+      }
+    }
+    const title = alt?.title || now.name?.slice(0, 200);
+    if (sheets.length > 1) status.textContent = `Page ${at + 1} of ${sheets.length}` + (title && title !== String(at + 1) ? ', ' + title : '');
+  }
+
   async function show(i: number) {
-    const old = tiles as Tiles | undefined; if (old) now.shot = { s: cam.s, x: cam.x, y: cam.y }; at = i; now = sheets[i]; cam.stop(); cam.box = now.box; cam.pads = now.on.length > 1 ? [36, 44] : [28, 28]; const room = el('div', `boards-room${old ? ' new' : ''}`); names.before(room); room.style.pointerEvents = 'none';
+    const old = tiles as Tiles | undefined; if (old) now.shot = { s: cam.s, x: cam.x, y: cam.y }; at = i; now = sheets[i]; cam.stop(); cam.box = now.box; cam.pads = now.on.length > 1 ? [36, 44] : [28, 28]; const room = el('div', `boards-room${old ? ' new' : ''}`); names.before(room); room.style.pointerEvents = 'none'; describe();
+    if (wordsBox.childElementCount) room.ariaHidden = 'true';
     const t = tiles = new Tiles(room, cam, arts, now.on, { desk, sheet: many && !asked ? '#fff' : null }); boxes = []; marks.splice(0).forEach(m => m.remove()); labels.forEach(l => l.remove()); labels.clear(); cam.set(now.shot && old ? now.shot : cam.fit()); frame(); pill();
     await Promise.race([t.ready, new Promise(r => setTimeout(r, old ? 260 : 1500))]); if (old) setTimeout(() => { old.host.remove(); old.dispose(); }, 230);
   }
@@ -71,10 +93,11 @@ const mount: Mount<'boards'> = async (host, v, ctx) => {
   }
   function find(q: string, next?: boolean, back?: boolean) { if (next && re && q === query) { if (hits.length) void jump(cur + (back ? -1 : 1)); return hits.length; } query = q; re = pattern(q); if (re) return void search(); turn++; reading = false; boxes = []; marks.splice(0).forEach(m => m.remove()); pill(); return 0; }
 
+  const unwatch = watchResolution(() => cam.ask());
   try { await show(0); } catch (e) { stop(); throw e; }
   if (arts.lost) { stop(); throw new Error('nothing could be drawn'); }
   ctx.shape(now.box.w, now.box.h);
-  function stop() { gone = true; turn++; cam.dispose(); tiles?.dispose(); arts.drop(); names.removeEventListener('pointerdown', pick); host.removeEventListener('pointerup', let_); }
+  function stop() { gone = true; turn++; unwatch(); cam.dispose(); tiles?.dispose(); arts.drop(); names.removeEventListener('pointerdown', pick); host.removeEventListener('pointerup', let_); }
   return {
     find, dispose: stop, zoom: by => by === 'fit' ? cam.fly(cam.fit()) : cam.to(by === 'actual' ? 1 : cam.s * by),
     key(e) { const d = e.key === 'PageDown' ? 1 : e.key === 'PageUp' ? -1 : 0; if (!d || !tabs) return; const i = at + d; if (i >= 0 && i < sheets.length) void show(i); return true; },

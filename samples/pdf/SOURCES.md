@@ -2,6 +2,8 @@
 
 | File | From | Licence |
 | --- | --- | --- |
+| tides.pdf | Made for the test. Four invented tide cards with an inherited crop box, quarter turns, standard PDF fonts, internal links and a diamond stamp drawn with paths. | CC0-1.0 |
+| link-flags.pdf | Made for the test. An invented guide with visible, hidden, print-only and cropped link rectangles and an inert file URI. Uses a standard PDF font. | CC0-1.0 |
 | w9-form.pdf | irs.gov/pub/irs-pdf/fw9.pdf, a blank United States tax form | Public domain (US government work) |
 | gradient-mesh.pdf | mozilla/pdf.js, test/pdfs/coons-allflags-withfunction.pdf | Apache-2.0 |
 | japanese-no-font.pdf | mozilla/pdf.js, test/pdfs/noembed-sjis.pdf | Apache-2.0 |

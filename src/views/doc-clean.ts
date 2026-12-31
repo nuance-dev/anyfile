@@ -29,11 +29,11 @@ export function clean(html: string, css: string | undefined, o: CleanOptions): C
   // Bare names of files in the images map are allowed in url() too; the rest is judged after the browser has read it, when escapes can hide nothing.
   const inline = (t: string) => t.replace(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)"']*?))\s*\)/gi, (m, a, b, c) => { const u = a ?? b ?? c ?? ''; if (/^\s*(?:data:|#)/i.test(u)) return m; const l = local(u); return l ? `url("${l}")` : 'none'; });
   const bad = (v: string) => DANGER.test(v) && DANGER.test(v.replace(OK_URL, ''));
-  const tidy = (s: CSSStyleDeclaration) => { if (bad(s.cssText)) { for (const p of [...s]) if (bad(s.getPropertyValue(p)) && !(p === 'content' && !/\(/.test(s.getPropertyValue(p)))) s.removeProperty(p); if (/url\(|image-set\(|src\(/i.test(s.cssText.replace(OK_URL, ''))) s.cssText = ''; } if (turn) darken(s); };
+  const tidy = (s: CSSStyleDeclaration, adapt = turn) => { if (bad(s.cssText)) { for (const p of [...s]) if (bad(s.getPropertyValue(p)) && !(p === 'content' && !/\(/.test(s.getPropertyValue(p)))) s.removeProperty(p); if (/url\(|image-set\(|src\(/i.test(s.cssText.replace(OK_URL, ''))) s.cssText = ''; } if (adapt) darken(s); };
 
   for (const e of body.querySelectorAll<HTMLElement>('*')) {
     const t = e.localName;
-    if (e.hasAttribute('style')) { const raw = e.getAttribute('style')!; if (/url\(/i.test(raw)) e.setAttribute('style', inline(raw)); if (e.style) tidy(e.style); }
+    if (e.hasAttribute('style')) { const raw = e.getAttribute('style')!; if (/url\(/i.test(raw)) e.setAttribute('style', inline(raw)); if (e.style) tidy(e.style, turn && !(e instanceof SVGElement)); }
     if (t === 'font') old(e, 'color', 'color'); old(e, 'bgcolor', 'background-color'); if (turn && e.hasAttribute('style') && (t === 'font' || /^t[drh]|table|tbody|body$/.test(t))) darken(e.style);
     if (t === 'source' && e.parentElement?.localName === 'picture') { e.remove(); continue; }
     if (t === 'input') { if ((e as HTMLInputElement).type !== 'checkbox') { e.replaceWith((e as HTMLInputElement).type === 'hidden' ? '' : e.getAttribute('value') ?? ''); continue; } e.setAttribute('disabled', ''); }

@@ -1,6 +1,6 @@
 # Sources
 
-Everything kept here was made for the test: NASA photographs, reduced to the colours and screen sizes of each machine and written straight from the published descriptions of each format by separate code, not by the reader. The photographs are free of copyright as NASA work.
+The NASA photographs in the table were reduced to the colours and screen sizes of each machine. A separate script wrote the files from the published descriptions of each format. The photographs are free of copyright as NASA work.
 
 | Files | Photograph |
 | --- | --- |
@@ -20,3 +20,5 @@ Everything kept here was made for the test: NASA photographs, reduced to the col
 ## Only made for the test
 
 `amos-sprites` has no file from the real program here. The real `deskpic`, `print-technik` and `spectrum512-extended` files were tried and open, but are not listed because of what they show.
+
+`colour-key.iff` and `corners.acbm` are original MIT test patterns written directly from the IFF layouts. They use a cycling palette with duplicate reds and a separate one-bit mask, respectively. Both have nonzero row padding.

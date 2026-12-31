@@ -1,0 +1,6 @@
+#heliumInput = PEDIGREE
+LineName	Parent	ParentType
+Pea 7	Greenbell	M
+Pea 7	Little Bay	F
+Pea 8	Pea 7	F
+Pea 8	Pea 7	M

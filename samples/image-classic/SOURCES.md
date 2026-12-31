@@ -28,3 +28,8 @@ The pointer, the coat, the window icon, the fax page and the small logos were dr
 Written from the published layouts by a separate script that shares no code with the readers. Most of these readers were also tried on original files, which are not included because their licences are unknown. No original was at hand for phm, pfm, lbm, otb, mbm and win1.ico.
 
 phm, pfm, dib, cur, ani, xcur, win1.ico, shg, clp, lbm, msp, cut and its pal, otb, nol, ngg, npm, nlm, nsl, qrt, sci, lss, epa, cis.rle, art, cit, jb2, sff, dcx, p7, mrf, icon, raster, mgr, ybm, face, fbm, pzl, pic, mbm, sketch, icn, gro, disk_label, cel and its kcf.
+
+`stripes.lbm` is an original MIT test pattern written directly as two ByteRun1 rows of 321 pixels plus padding. Palette entries 1 and 255 share the same red, and only 255 is transparent.
+## Animation regression
+
+- disposal.gif is an original CC0 pattern made for this project with a four-colour palette and literal LZW codes. On a 3 × 2 red field the blue overlay restores the previous frame, then the green strip clears to transparency. The last blue pixel stays below the cleared strip. The four delays are 1, 2, 7 and 13 centiseconds, with one repeat. Check the pixels and playback with `node scripts/check-animation.mjs`.

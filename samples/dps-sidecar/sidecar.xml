@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<sidecar>
+  <entry>
+    <folderName>west-pier</folderName>
+    <articleTitle>When the foghorn went quiet</articleTitle>
+    <byline>Harbour desk</byline>
+    <kicker>Soundings</kicker>
+    <description>For thirty winters, a low E marked the end of the pier. On the first silent morning the ferries sounded their own salute.</description>
+    <tags>ferries, sound</tags>
+    <hideFromTOC>false</hideFromTOC>
+    <smoothScrolling>portrait</smoothScrolling>
+    <articleAccess>free</articleAccess>
+    <section>Waterfront</section>
+  </entry>
+  <entry>
+    <folderName>insert</folderName>
+    <articleTitle>Brass Lantern Press</articleTitle>
+    <isAd>true</isAd>
+    <hideFromTOC>true</hideFromTOC>
+    <isFlattenedStack>true</isFlattenedStack>
+    <isTrustedContent>false</isTrustedContent>
+  </entry>
+  <entry>
+    <folderName>blueprints</folderName>
+    <section>Workshop</section>
+    <kicker>Printmaking</kicker>
+    <articleTitle>Salt &amp; sunlight</articleTitle>
+    <author>Studio collective</author>
+    <description><![CDATA[A tray of seawater and a sheet of blue paper turn the tide into a contact print.]]></description>
+    <articleAccess>metered</articleAccess>
+  </entry>
+  <entry>
+    <folderName>almanac</folderName>
+    <articleTitle>The moon in the lock gates</articleTitle>
+    <description>A keeper sketches the shifting waterline over a month of night watches.</description>
+    <articleAccess>protected</articleAccess>
+    <section>Waterfront</section>
+  </entry>
+</sidecar>

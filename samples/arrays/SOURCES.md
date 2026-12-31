@@ -12,6 +12,7 @@
 | idl-pointers.sav, idl-compressed.sav | SciPy test files, saved by IDL, as they are | BSD-3-Clause |
 | sine-73.mat, struct-real.mat, matrix-real-v4.mat | SciPy test files, saved by MATLAB, as they are | BSD-3-Clause |
 | seabed.bag | GDAL test file true_n_nominal.bag, as it is | MIT |
+| ids-fortran.npy, readings-x87.npy | Original integers and readings saved with NumPy 2.3.5 on Linux x86-64, big-endian Fortran-order uint64 and padded x87 long double with padding cleared | CC0-1.0 |
 | mandelbrot.npy, peaks.mat, ripple-v4.mat, ring.n5.zip, machine-test.tdms | Our own numbers, written by NumPy, SciPy, zarr and npTDMS | CC0-1.0 |
 | atoms.ibw, spectra.pxp, pendulum.itx, two-strings.lvm, sombrero.mat, coffee.fig | Our own numbers, made for the test from the published descriptions of the formats | CC0-1.0 |
 

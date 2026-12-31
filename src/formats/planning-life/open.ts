@@ -10,7 +10,9 @@ const READ: Record<string, Read> = {
   ledger: async b => (await books()).ledger(b), beancount: async b => (await books()).beancount(b), gnucash: async b => (await books()).gnucash(b), kmymoney: async b => (await books()).kmymoney(b), homebank: async b => (await books()).homebank(b), moneymanager: async b => (await books()).moneymanager(b),
   xbrl: async b => (await bills()).xbrl(b), ubl: async b => (await bills()).ubl(b), cii: async b => (await bills()).cii(b), fatturapa: async b => (await bills()).fattura(b), cfdi: async b => (await bills()).cfdi(b), nfe: async b => (await bills()).nfe(b), x12: async b => (await edi()).x12(b), edifact: async b => (await edi()).edifact(b),
   hl7: async b => (await health()).hl7(b), fhir: async b => (await health()).fhir(b), cda: async b => (await health()).ccda(b),
+  'schema-recipe': async b => (await recipes()).schemaRecipe(b),
   paprika: async b => (await recipes()).paprika(b), mela: async b => (await recipes()).mela(b), mastercook: async b => (await recipes()).mastercook(b), 'meal-master': async b => (await recipes()).mealmaster(b), recipeml: async b => (await recipes()).recipeml(b), cooklang: async (b, _, i) => (await recipes()).cooklang(b, i.name), beerxml: async b => (await recipes()).beerxml(b), beersmith: async b => (await recipes()).beersmith(b), beerjson: async b => (await recipes()).beerjson(b),
+  mochi: async b => (await import('./mochi.ts')).mochi(b),
   anki: async b => (await decks()).anki(b), mnemosyne: async b => (await decks()).mnemosyne(b), kvtml: async b => (await decks()).kvtml(b),
   scrivener: async (b, _, i) => (await writing()).scrivener(b, i.sibling), ywriter: async b => (await writing()).ywriter(b), plottr: async b => (await writing()).plottr(b), 'json-resume': async b => (await writing()).resume(b), 'kindle-clippings': async b => (await writing()).clippings(b),
 };

@@ -1,5 +1,7 @@
 import type { Cell } from '../../core/types.ts';
 export interface Grid { name: string; rows: Cell[][]; widths?: number[]; header?: boolean; total?: number }
+/** Elapsed time, unlike a calendar date, is independent of the workbook epoch. */
+export const SPAN = /\[[hms]+\]/i;
 export type Format = (code: string, v: number | string) => string;
 /** What the cell shows. It stays a number when nothing but digits is shown, so that sums work. */
 export const tidy = (s: string): Cell => { s = s.trim(); const n = Number(s); return s && String(n) === s ? n : s; };

@@ -1,0 +1,6 @@
+# heliumInput = PEDIGREE
+LineName	Parent
+B-04	Ashfield
+B-04	Moonbank
+B-09	B-04
+B-09	Ashfield

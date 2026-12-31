@@ -8,13 +8,17 @@ type Lib = Awaited<ReturnType<typeof OCL>>;
 const sig = (s: string) => { const v = parseInt(s); return Number.isFinite(v) ? v : 0; };
 
 /* MDL files */
-const V2S: Record<number, GBond['s']> = { 1: 'up', 4: 'wavy', 6: 'down' };
+// Ketcher uses the V2000 codes. A crossed double bond leaves E/Z unspecified.
+function bondStereo(order: number, code: number): GBond['s'] {
+  if (order === 2 && code === 3) return 'either';
+  if (order === 1) return code === 1 ? 'up' : code === 4 ? 'wavy' : code === 6 ? 'down' : undefined;
+}
 export function molfile(L: string[], p = 0): { g: Graph; next: number } {
   const name = (L[p] ?? '').trim(), dim = (L[p + 1] ?? '').slice(20, 22).toUpperCase(), c = L[p + 3] ?? '', g: Graph = { atoms: [], bonds: [], name, solid: dim === '3D' };
   if (/V3000/.test(c)) return ctab(L, p + 4, g);
   const n = parseInt(c.slice(0, 3)), m = parseInt(c.slice(3, 6)); if (!Number.isFinite(n) || !Number.isFinite(m) || p + 4 + n > L.length) throw new Error('This molecule is cut short.'); p += 4;
   for (let i = 0; i < n; i++, p++) { const l = L[p], x = parseFloat(l.slice(0, 10)), y = parseFloat(l.slice(10, 20)), z = parseFloat(l.slice(20, 30)), s = l.slice(31, 34).trim() || l.trim().split(/\s+/)[3] || '', q = sig(l.slice(36, 39)), md = sig(l.slice(34, 36)), v = sig(l.slice(48, 51)); if (!Number.isFinite(x + y + z)) throw new Error('This file is damaged.'); g.atoms.push(named(s, { el: '', x, y, z, q: q && q !== 4 ? 4 - q : 0, rad: q === 4 ? 1 : 0, ...(md && !/^[DT]$/.test(s) ? { iso: Math.round(massOf(s)) + md } : {}), ...(v === 15 ? { h: 0 } : {}) })); }
-  for (let i = 0; i < m && p < L.length; i++, p++) { const l = L[p], a = parseInt(l.slice(0, 3)) - 1, b = parseInt(l.slice(3, 6)) - 1, o = parseInt(l.slice(6, 9)), s = sig(l.slice(9, 12)); if (g.atoms[a] && g.atoms[b] && a !== b) g.bonds.push({ a, b, o: o >= 5 && o < 9 ? 8 : o || 1, s: o === 2 ? s === 3 ? 'either' : undefined : V2S[s] }); }
+  for (let i = 0; i < m && p < L.length; i++, p++) { const l = L[p], a = parseInt(l.slice(0, 3)) - 1, b = parseInt(l.slice(3, 6)) - 1, o = parseInt(l.slice(6, 9)), s = sig(l.slice(9, 12)); if (g.atoms[a] && g.atoms[b] && a !== b) g.bonds.push({ a, b, o: o >= 5 && o < 9 ? 8 : o || 1, s: bondStereo(o, s) }); }
   let first = true; for (; p < L.length && !/^M {2}END/.test(L[p]) && !/^\$\$\$\$/.test(L[p]); p++) { const l = L[p], k = l.slice(3, 6); if (l.startsWith('A  ')) { const a = g.atoms[parseInt(l.slice(3)) - 1], t = (L[p + 1] ?? '').trim(); if (a && t) a.label = t; p++; continue; } if (!l.startsWith('M  ')) continue; if (/CHG|RAD|ISO|RGP/.test(k)) { if ((k === 'CHG' || k === 'RAD') && first) { first = false; for (const a of g.atoms) { a.q = 0; a.rad = 0; } } const w = words(l.slice(9)).map(Number); for (let i = 0; i + 1 < w.length; i += 2) { const a = g.atoms[w[i] - 1]; if (!a) continue; if (k === 'CHG') a.q = w[i + 1]; else if (k === 'ISO') a.iso = w[i + 1]; else if (k === 'RAD') a.rad = w[i + 1] === 2 ? 1 : 2; else a.label = `R${w[i + 1]}`; } } }
   return { g, next: /^M {2}END/.test(L[p] ?? '') ? p + 1 : p };
 }
@@ -60,7 +64,38 @@ export function cjson(s: string): Graph {
 }
 /** Ketcher keeps its canvas as a list of nodes, each a molecule or a sign between them. */
 export function ket(s: string): Graph[] {
-  const j = JSON.parse(s), g: Graph = { atoms: [], bonds: [] }; for (const n of j.root?.nodes ?? []) { const m = n.$ref ? j[n.$ref] : n; if (m?.type !== 'molecule') continue; const o = g.atoms.length; for (const a of m.atoms ?? []) g.atoms.push(named(a.label ?? (a.type === 'rg-label' ? 'R' + (a.$refs?.[0]?.replace(/\D/g, '') ?? '') : 'X'), { el: '', x: +a.location[0], y: +a.location[1], z: 0, q: a.charge ?? 0, ...(a.isotope ? { iso: a.isotope } : {}), ...(a.radical ? { rad: a.radical === 2 ? 1 : 2 } : {}) })); for (const b of m.bonds ?? []) g.bonds.push({ a: o + b.atoms[0], b: o + b.atoms[1], o: b.type >= 5 ? (b.type === 9 ? 9 : 8) : b.type, s: ({ 1: 'up', 4: 'wavy', 6: 'down' } as Record<string, GBond['s']>)[b.stereo] }); }
+  if (s.length > 16 * 1024 * 1024) throw new Error('This drawing is too large.');
+  const j = JSON.parse(s), g: Graph = { atoms: [], bonds: [] };
+  for (const n of j.root?.nodes ?? []) {
+    const m = n.$ref ? j[n.$ref] : n; if (m?.type !== 'molecule') continue;
+    const offset = g.atoms.length, atoms = m.atoms ?? [], bonds = m.bonds ?? [];
+    if (!Array.isArray(atoms) || !Array.isArray(bonds)) throw new Error('This molecule is damaged.');
+    // Bound the expanded drawing, including repeated references to the same molecule.
+    if (offset + atoms.length > 5000 || g.bonds.length + bonds.length > 10000) throw new Error('This drawing is too large.');
+    for (const a of atoms) {
+      let label = a.label;
+      if (label === undefined && a.type === 'rg-label') {
+        const ref = a.$refs?.[0] ?? '';
+        if (typeof ref !== 'string' || ref.length > 256) throw new Error('Invalid atom label.');
+        label = 'R' + ref.replace(/\D/g, '');
+      }
+      if (label === undefined) label = 'X';
+      if (typeof label !== 'string' || label.length > 256 || !label.trim()) throw new Error('Invalid atom label.');
+      const q = a.charge ?? 0;
+      if (!Number.isInteger(q) || Math.abs(q) > 99) throw new Error('Invalid atom charge.');
+      const [x, y] = a.location ?? [];
+      if (!Number.isFinite(x) || !Number.isFinite(y) || Math.abs(x) + Math.abs(y) >= 1e6) throw new Error('Invalid atom position.');
+      if (a.isotope != null && (!Number.isInteger(a.isotope) || a.isotope < 0 || a.isotope > 999)) throw new Error('Invalid atom isotope.');
+      g.atoms.push(named(label, { el: '', x, y, z: 0, q, ...(a.isotope ? { iso: a.isotope } : {}), ...(a.radical ? { rad: a.radical === 2 ? 1 : 2 } : {}) }));
+    }
+    for (const b of bonds) {
+      if (!Array.isArray(b.atoms) || b.atoms.length !== 2) throw new Error('Invalid bond endpoints.');
+      const [from, to] = b.atoms, order = b.type;
+      if (!Number.isInteger(from) || !Number.isInteger(to) || from < 0 || to < 0 || from >= atoms.length || to >= atoms.length || from === to) throw new Error('Invalid bond endpoints.');
+      if (!Number.isInteger(order) || order < 1 || order > 10) throw new Error('Invalid bond type.');
+      g.bonds.push({ a: offset + from, b: offset + to, o: order === 9 ? 9 : order >= 5 ? 8 : order, s: bondStereo(order, b.stereo) });
+    }
+  }
   if (!g.atoms.length) throw new Error('There are no molecules in this file.'); return [g];
 }
 /** Tripos: sections that begin with @<TRIPOS>. */

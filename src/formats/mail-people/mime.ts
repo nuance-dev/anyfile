@@ -1,7 +1,7 @@
 // Internet mail, as it travels: headers, parts within parts, and the many ways of writing eight bits in seven.
 import { ascii, esc, size } from '../../core/bytes.ts';
 import type { Bytes, Opened } from '../../core/types.ts';
-import { b64, bytesOf, decode, raw, unb64, unqp, words } from './text.ts';
+import { b64, base64Size, bytesOf, decode, raw, unb64, unqp, words } from './text.ts';
 
 export interface File { path: string; size: number; data(): Bytes; cid?: string; type?: string }
 export interface Letter { from?: string; to?: string; cc?: string; subject?: string; date?: string; html?: string; text?: string; files: File[]; note?: string }
@@ -44,7 +44,7 @@ function signed(b: Bytes): Bytes | null {
 export function parse(b: Bytes): Letter {
   let s = ascii(b[0] === 0xff && b[1] === 0xfe || b[0] === 0xfe && b[1] === 0xff ? bytesOf(decode(b)) : b[0] === 0xef && b[1] === 0xbb ? b.subarray(3) : b).replace(/^(\s*\r?\n)+/, ''); if (/^>?From [^\n]*\n/.test(s)) s = s.slice(s.indexOf('\n') + 1);
   const top = part(s), files: File[] = []; let html = '', text = '', note = '';
-  const file = (p: Part, name?: string) => { let d: Bytes | null = null; const cid = p.head.get('content-id')?.replace(/^<|>$/g, ''), n = name || words(params(p.head.get('content-disposition'))[1].filename ?? p.param.name ?? ''), got = () => d ??= bytes(p), e = /base64/i.test(p.head.get('content-transfer-encoding') ?? ''); files.push({ path: n || `${p.type.startsWith('image/') ? 'Picture' : p.type === 'message/rfc822' ? words(heads(p.body.slice(0, 20000)).get('subject') ?? 'Message') : 'File'}.${extOf(p.type)}`, size: e ? Math.floor(p.body.replace(/[^A-Za-z0-9+/]/g, '').length * 3 / 4) : got().length, data: got, cid, type: p.type }); };
+  const file = (p: Part, name?: string) => { let d: Bytes | null = null; const cid = p.head.get('content-id')?.replace(/^<|>$/g, ''), n = name || words(params(p.head.get('content-disposition'))[1].filename ?? p.param.name ?? ''), got = () => d ??= bytes(p), e = /base64/i.test(p.head.get('content-transfer-encoding') ?? ''); files.push({ path: n || `${p.type.startsWith('image/') ? 'Picture' : p.type === 'message/rfc822' ? words(heads(p.body.slice(0, 20000)).get('subject') ?? 'Message') : 'File'}.${extOf(p.type)}`, size: e ? base64Size(p.body) : got().length, data: got, cid, type: p.type }); };
   const walk = (p: Part, d: number) => {
     const kind = p.type, disp = (p.head.get('content-disposition') ?? '').toLowerCase(), named = /filename|name\s*=/i.test(`${p.head.get('content-disposition') ?? ''} ${p.head.get('content-type') ?? ''}`);
     if (kind.startsWith('multipart/') && d < 20) {
@@ -69,7 +69,13 @@ function flowed(t: string, del: boolean) { const o: string[] = []; let open = fa
 
 export function show(l: Letter, facts: Opened['facts'] = {}): Opened {
   const names = new Map<string, File>(), by = new Map<string, File>();
-  for (const f of l.files) { let n = f.path.split(/[\\/]/).pop()!.trim() || 'File'; for (let i = 2; names.has(n); i++) n = f.path.replace(/(\.[^.]*)?$/, ` ${i}$1`); names.set(n, f); if (f.cid) by.set(f.cid.toLowerCase(), f); }
+  const next = new Map<string, number>();
+  for (const f of l.files) {
+    const leaf = f.path.split(/[\\/]/).pop()!.trim() || 'File';
+    let n = leaf, i = next.get(leaf) ?? 2;
+    while (names.has(n)) n = leaf.replace(/(\.[^.]*)?$/, ` ${i++}$1`);
+    next.set(leaf, i); names.set(n, f); if (f.cid) by.set(f.cid.toLowerCase(), f);
+  }
   if (l.html && names.size) l = { ...l, html: l.html.replace(/(<img\b[^>]{0,2000}?\ssrc\s*=\s*)(?:"([^":\/]{1,200})"|'([^':\/]{1,200})'|([^\s"':\/>]{1,200}))/gi, (m, a: string, x?: string, y?: string, z?: string) => names.has(x ?? y ?? z ?? '') ? `${a}"cid:${x ?? y ?? z}"` : m) };
   const used = (l.html ?? '').toLowerCase(), seen = (f: File, n: string) => !!f.cid && used.includes(`cid:${f.cid.toLowerCase()}`) || used.includes(`cid:${n.toLowerCase()}`), text = l.text ?? (l.html ? undefined : l.note), files = [...names].filter(([n, f]) => !seen(f, n));
   if (!l.from && !l.subject && !l.html && !l.text?.trim() && !l.files.length) throw new Error('This message is empty.');

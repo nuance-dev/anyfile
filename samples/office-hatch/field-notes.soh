@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<office:hatch-table xmlns:office="http://openoffice.org/2000/office"
+                    xmlns:draw="http://openoffice.org/2000/drawing">
+  <draw:hatch draw:name="Waterline" draw:style="single" draw:color="#15748C" draw:distance="0.05inch" draw:rotation="0"/>
+  <draw:hatch draw:name="Shale" draw:style="single" draw:color="#52567B" draw:distance="0.085inch" draw:rotation="300"/>
+  <draw:hatch draw:name="Timber" draw:style="single" draw:color="#AB5C28" draw:distance="0.1inch" draw:rotation="1150"/>
+  <draw:hatch draw:name="Orchard" draw:style="double" draw:color="#32755F" draw:distance="0.095inch" draw:rotation="450"/>
+  <draw:hatch draw:name="Brick &amp; lime" draw:style="double" draw:color="#B34649" draw:distance="0.125inch" draw:rotation="0"/>
+  <draw:hatch draw:name="Basalt" draw:style="triple" draw:color="#474962" draw:distance="0.16inch" draw:rotation="300"/>
+</office:hatch-table>

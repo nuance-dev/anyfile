@@ -1,0 +1,43 @@
+{
+  "meta-spec": {
+    "version": 2,
+    "url": "https://metacpan.org/pod/CPAN::Meta::Spec"
+  },
+  "name": "Example-TideLog",
+  "version": "0.042",
+  "release_status": "stable",
+  "abstract": "Read coastal field notes and group tide readings by station.",
+  "author": ["Example Harbour Lab <lab@example.org>"],
+  "license": ["mit"],
+  "generated_by": "Example Harbour Lab",
+  "dynamic_config": false,
+  "provides": {
+    "Example::TideLog": {
+      "file": "lib/Example/TideLog.pm",
+      "version": "0.042"
+    },
+    "Example::TideLog::Station": {
+      "file": "lib/Example/TideLog/Station.pm",
+      "version": "0.039"
+    }
+  },
+  "prereqs": {
+    "configure": { "requires": { "ExtUtils::MakeMaker": "7.10" } },
+    "runtime": {
+      "requires": {
+        "perl": "5.020",
+        "Time::Piece": ">= 1.30, != 1.31, < 2.00"
+      },
+      "recommends": { "Text::CSV_XS": "1.49" }
+    },
+    "test": { "requires": { "Test::More": "0" } }
+  },
+  "optional_features": {
+    "geojson": {
+      "description": "Export station coordinates as GeoJSON.",
+      "prereqs": {
+        "runtime": { "requires": { "JSON::PP": "4.00" } }
+      }
+    }
+  }
+}

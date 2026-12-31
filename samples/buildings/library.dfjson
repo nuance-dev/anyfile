@@ -1,0 +1,468 @@
+{
+  "type": "Model",
+  "identifier": "Library",
+  "display_name": "Library",
+  "properties": {
+    "type": "ModelProperties"
+  },
+  "buildings": [
+    {
+      "type": "Building",
+      "identifier": "Courtyard_Library",
+      "display_name": "Courtyard Library",
+      "unique_stories": [
+        {
+          "type": "Story",
+          "identifier": "Ground",
+          "display_name": "Ground",
+          "room_2ds": [
+            {
+              "type": "Room2D",
+              "identifier": "Reading_hall",
+              "display_name": "Reading hall",
+              "properties": {
+                "type": "Room2DPropertiesAbridged"
+              },
+              "floor_boundary": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  12.0,
+                  0.0
+                ],
+                [
+                  12.0,
+                  4.0
+                ],
+                [
+                  12.0,
+                  10.0
+                ],
+                [
+                  0.0,
+                  10.0
+                ]
+              ],
+              "floor_holes": [
+                [
+                  [
+                    4.0,
+                    3.0
+                  ],
+                  [
+                    4.0,
+                    7.0
+                  ],
+                  [
+                    8.0,
+                    7.0
+                  ],
+                  [
+                    8.0,
+                    3.0
+                  ]
+                ]
+              ],
+              "floor_height": 0.0,
+              "floor_to_ceiling_height": 4.0,
+              "is_ground_contact": true,
+              "is_top_exposed": false,
+              "boundary_conditions": [
+                {
+                  "type": "Outdoors"
+                },
+                {
+                  "type": "Surface",
+                  "boundary_condition_objects": [
+                    "Cafe..Face4",
+                    "Cafe"
+                  ]
+                },
+                {
+                  "type": "Surface",
+                  "boundary_condition_objects": [
+                    "Lobby..Face5",
+                    "Lobby"
+                  ]
+                },
+                {
+                  "type": "Outdoors"
+                },
+                {
+                  "type": "Outdoors"
+                },
+                {
+                  "type": "Outdoors"
+                },
+                {
+                  "type": "Outdoors"
+                },
+                {
+                  "type": "Outdoors"
+                },
+                {
+                  "type": "Outdoors"
+                }
+              ]
+            },
+            {
+              "type": "Room2D",
+              "identifier": "Cafe",
+              "display_name": "Cafe",
+              "properties": {
+                "type": "Room2DPropertiesAbridged"
+              },
+              "floor_boundary": [
+                [
+                  12.0,
+                  0.0
+                ],
+                [
+                  18.0,
+                  0.0
+                ],
+                [
+                  18.0,
+                  4.0
+                ],
+                [
+                  12.0,
+                  4.0
+                ]
+              ],
+              "floor_height": 0.0,
+              "floor_to_ceiling_height": 4.0,
+              "is_ground_contact": true,
+              "is_top_exposed": false,
+              "boundary_conditions": [
+                {
+                  "type": "Outdoors"
+                },
+                {
+                  "type": "Outdoors"
+                },
+                {
+                  "type": "Surface",
+                  "boundary_condition_objects": [
+                    "Lobby..Face1",
+                    "Lobby"
+                  ]
+                },
+                {
+                  "type": "Surface",
+                  "boundary_condition_objects": [
+                    "Reading_hall..Face2",
+                    "Reading_hall"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Room2D",
+              "identifier": "Lobby",
+              "display_name": "Lobby",
+              "properties": {
+                "type": "Room2DPropertiesAbridged"
+              },
+              "floor_boundary": [
+                [
+                  12.0,
+                  4.0
+                ],
+                [
+                  18.0,
+                  4.0
+                ],
+                [
+                  18.0,
+                  8.0
+                ],
+                [
+                  16.0,
+                  10.0
+                ],
+                [
+                  12.0,
+                  10.0
+                ]
+              ],
+              "floor_height": 0.0,
+              "floor_to_ceiling_height": 4.0,
+              "is_ground_contact": true,
+              "is_top_exposed": false,
+              "boundary_conditions": [
+                {
+                  "type": "Surface",
+                  "boundary_condition_objects": [
+                    "Cafe..Face3",
+                    "Cafe"
+                  ]
+                },
+                {
+                  "type": "Outdoors"
+                },
+                {
+                  "type": "Outdoors"
+                },
+                {
+                  "type": "Outdoors"
+                },
+                {
+                  "type": "Surface",
+                  "boundary_condition_objects": [
+                    "Reading_hall..Face3",
+                    "Reading_hall"
+                  ]
+                }
+              ]
+            }
+          ],
+          "floor_to_floor_height": 4.0,
+          "floor_height": 0.0,
+          "multiplier": 1,
+          "story_type": "Standard",
+          "properties": {
+            "type": "StoryPropertiesAbridged"
+          }
+        },
+        {
+          "type": "Story",
+          "identifier": "Upper",
+          "display_name": "Upper",
+          "room_2ds": [
+            {
+              "type": "Room2D",
+              "identifier": "Archive",
+              "display_name": "Archive",
+              "properties": {
+                "type": "Room2DPropertiesAbridged"
+              },
+              "floor_boundary": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  4.0,
+                  0.0
+                ],
+                [
+                  4.0,
+                  3.0
+                ],
+                [
+                  0.0,
+                  3.0
+                ]
+              ],
+              "floor_height": 4.0,
+              "floor_to_ceiling_height": 3.0,
+              "is_ground_contact": false,
+              "is_top_exposed": false,
+              "boundary_conditions": [
+                {
+                  "type": "Outdoors"
+                },
+                {
+                  "type": "Surface",
+                  "boundary_condition_objects": [
+                    "Gallery..Face4",
+                    "Gallery"
+                  ]
+                },
+                {
+                  "type": "Outdoors"
+                },
+                {
+                  "type": "Outdoors"
+                }
+              ]
+            },
+            {
+              "type": "Room2D",
+              "identifier": "Gallery",
+              "display_name": "Gallery",
+              "properties": {
+                "type": "Room2DPropertiesAbridged"
+              },
+              "floor_boundary": [
+                [
+                  4.0,
+                  0.0
+                ],
+                [
+                  12.0,
+                  0.0
+                ],
+                [
+                  12.0,
+                  3.0
+                ],
+                [
+                  4.0,
+                  3.0
+                ]
+              ],
+              "floor_height": 4.0,
+              "floor_to_ceiling_height": 3.0,
+              "is_ground_contact": false,
+              "is_top_exposed": false,
+              "boundary_conditions": [
+                {
+                  "type": "Outdoors"
+                },
+                {
+                  "type": "Surface",
+                  "boundary_condition_objects": [
+                    "Studio..Face5",
+                    "Studio"
+                  ]
+                },
+                {
+                  "type": "Outdoors"
+                },
+                {
+                  "type": "Surface",
+                  "boundary_condition_objects": [
+                    "Archive..Face2",
+                    "Archive"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Room2D",
+              "identifier": "Studio",
+              "display_name": "Studio",
+              "properties": {
+                "type": "Room2DPropertiesAbridged"
+              },
+              "floor_boundary": [
+                [
+                  12.0,
+                  0.0
+                ],
+                [
+                  18.0,
+                  0.0
+                ],
+                [
+                  18.0,
+                  4.0
+                ],
+                [
+                  12.0,
+                  4.0
+                ],
+                [
+                  12.0,
+                  3.0
+                ]
+              ],
+              "floor_height": 4.0,
+              "floor_to_ceiling_height": 3.0,
+              "is_ground_contact": false,
+              "is_top_exposed": false,
+              "boundary_conditions": [
+                {
+                  "type": "Outdoors"
+                },
+                {
+                  "type": "Outdoors"
+                },
+                {
+                  "type": "Surface",
+                  "boundary_condition_objects": [
+                    "Workshop..Face1",
+                    "Workshop"
+                  ]
+                },
+                {
+                  "type": "Outdoors"
+                },
+                {
+                  "type": "Surface",
+                  "boundary_condition_objects": [
+                    "Gallery..Face2",
+                    "Gallery"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Room2D",
+              "identifier": "Workshop",
+              "display_name": "Workshop",
+              "properties": {
+                "type": "Room2DPropertiesAbridged"
+              },
+              "floor_boundary": [
+                [
+                  12.0,
+                  4.0
+                ],
+                [
+                  18.0,
+                  4.0
+                ],
+                [
+                  18.0,
+                  8.0
+                ],
+                [
+                  16.0,
+                  10.0
+                ],
+                [
+                  12.0,
+                  10.0
+                ]
+              ],
+              "floor_height": 4.0,
+              "floor_to_ceiling_height": 3.0,
+              "is_ground_contact": false,
+              "is_top_exposed": false,
+              "boundary_conditions": [
+                {
+                  "type": "Surface",
+                  "boundary_condition_objects": [
+                    "Studio..Face3",
+                    "Studio"
+                  ]
+                },
+                {
+                  "type": "Outdoors"
+                },
+                {
+                  "type": "Outdoors"
+                },
+                {
+                  "type": "Outdoors"
+                },
+                {
+                  "type": "Outdoors"
+                }
+              ]
+            }
+          ],
+          "floor_to_floor_height": 3.0,
+          "floor_height": 4.0,
+          "multiplier": 2,
+          "story_type": "Standard",
+          "properties": {
+            "type": "StoryPropertiesAbridged"
+          }
+        }
+      ],
+      "properties": {
+        "type": "BuildingPropertiesAbridged"
+      }
+    }
+  ],
+  "units": "Meters",
+  "tolerance": 0.01,
+  "angle_tolerance": 1.0,
+  "version": "2.2.9"
+}

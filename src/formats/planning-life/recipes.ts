@@ -46,6 +46,72 @@ export function recipeml(b: Bytes): Opened {
   const x = Xml.parse(decodeText(b)), t = (n?: Xml) => n?.text.replace(/\s+/g, ' ').trim() ?? '', amt = (n?: Xml) => { const q = n?.one('qty'), r = q?.one('range'); return [r ? `${t(r.one('q1'))} to ${t(r.one('q2'))}` : t(q), t(n?.one('unit'))].filter(Boolean).join(' '); }; if (!x.find('recipeml')) throw new Error('not a RecipeML file');
   return pages(x.all('recipe').map(r => { const h = r.one('head'), i = r.one('ingredients'), row = (n: Xml): [string, string] => [n.of('amt').map(amt).join(' + '), [t(n.one('item')), t(n.one('prep'))].filter(Boolean).join(', ')], stuff: Dish['stuff'] = []; const plain = i?.of('ing').map(row) ?? []; if (plain.length) stuff.push({ items: plain }); for (const d of i?.of('ing-div') ?? []) stuff.push({ head: t(d.one('title')), items: d.of('ing').map(row) }); const steps = r.one('directions')?.all('step') ?? []; return { name: t(h?.one('title')), about: t(r.one('description')) || undefined, bits: [serves(t(h?.one('yield'))), ...(h?.one('categories')?.of('cat').map(t) ?? []), ...(h?.one('preptime') ? [`Takes ${amt(h.one('preptime')?.one('time')) || t(h.one('preptime'))}`] : [])], stuff, steps: steps.length ? steps.map(t) : [t(r.one('directions'))], notes: r.all('note').map(t).join('\n'), from: t(h?.one('source')) }; }));
 }
+/** Compact Schema.org Recipe JSON-LD. Read only local fields, never resolve contexts, links or images. */
+export function schemaRecipe(b: Bytes): Opened {
+  if (b.length > 2 * 1024 * 1024) throw new Error('This recipe file is too large.');
+  const root = JSON.parse(decodeText(b)), dishes: Dish[] = [];
+  const text = (v: unknown) => typeof v === 'string' ? v.trim() : '';
+  const value = (v: unknown) => typeof v === 'number' && Number.isFinite(v) ? String(v) : text(v);
+  const many = (v: unknown): unknown[] => {
+    if (!Array.isArray(v)) return [v];
+    if (v.length > 4096) throw new Error('This recipe list is too long.');
+    return v;
+  };
+  const duration = (label: string, v: unknown) => {
+    const s = text(v), m = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(s);
+    const formatted = m ? [m[1] && m[1] + ' h', m[2] && m[2] + ' min', m[3] && m[3] + ' s'].filter(Boolean).join(' ') : s;
+    return formatted && label + ' ' + formatted;
+  };
+  const quantity = (v: Any) => [value(v.value), text(v.unitText) || text(v.unitCode)].filter(Boolean).join(' ');
+  let budget = 12000, omitted = false, images = false;
+  for (const node of many(root?.['@graph'] ?? root)) {
+    if (!node || typeof node !== 'object' || Array.isArray(node)) continue;
+    const r = node as Any;
+    if (!many(r['@type']).some(t => /^(?:https?:\/\/schema\.org\/)?Recipe$/.test(text(t)))) continue;
+    if (dishes.length >= 400) throw new Error('Too many recipes.');
+    const stuff: Dish['stuff'] = [], steps: string[] = [];
+    function addIngredient(head: string, item: [string, string]) {
+      if (stuff.at(-1)?.head !== head) stuff.push({ head, items: [] });
+      stuff.at(-1)!.items.push(item);
+    }
+    // ItemList and HowToSection preserve the order and headings of each column.
+    function read(list: unknown, ingredients: boolean, depth = 0, head = '') {
+      if (depth > 8) throw new Error('Too many nested recipe sections.');
+      for (const item of many(list)) {
+        if (--budget < 0) throw new Error('Too many recipe items.');
+        if (typeof item === 'string') {
+          const rows = item.split(/\r\n?|\n/, budget + 2);
+          budget -= rows.length - 1;
+          if (budget < 0) throw new Error('Too many recipe lines.');
+          for (const row of rows) {
+            const s = row.replace(/\u0001/g, '').trim();
+            if (!s) continue;
+            if (ingredients) addIngredient(head, s.length <= 1024 ? split(s) : ['', s]);
+            else steps.push(s);
+          }
+          continue;
+        }
+        if (!item || typeof item !== 'object' || Array.isArray(item)) { omitted = true; continue; }
+        const entry = item as Any, name = text(entry.name), s = text(entry.text);
+        if (entry.itemListElement !== undefined) {
+          if (name && !ingredients) steps.push('\u0001' + name);
+          read(entry.itemListElement, ingredients, depth + 1, name || head);
+        } else if (entry.item !== undefined) read(entry.item, ingredients, depth + 1, head);
+        else if (ingredients && name) addIngredient(head, [quantity(entry), name]);
+        else if (s || name) read(s || name, ingredients, depth + 1, head);
+        else omitted = true;
+      }
+    }
+    read(r.recipeIngredient, true);
+    read(r.recipeInstructions, false);
+    if (!stuff.length || !steps.some(s => s[0] !== '\u0001')) { omitted = true; continue; }
+    const yieldText = many(r.recipeYield).map(y => y && typeof y === 'object' ? quantity(y) : value(y)).filter(Boolean).join(' · ');
+    const bits = [serves(yieldText), duration('Prep', r.prepTime), duration('Cook', r.cookTime), duration('Total', r.totalTime), ...many(r.recipeCategory).map(text), ...many(r.recipeCuisine).map(text)];
+    images ||= !!r.image;
+    dishes.push({ name: text(r.name), about: text(r.description), bits, stuff, steps });
+  }
+  return pages(dishes, { Omitted: [omitted && 'Unreadable recipe entries', images && 'Recipe images'].filter(Boolean).join(', ') || undefined });
+}
 /** Cooklang: the ingredients are marked inside the sentences. */
 export function cooklang(b: Bytes, file: string): Opened {
   let s = decodeText(b).replace(/^\ufeff/, '').replace(/\r\n?/g, '\n'); const meta: Record<string, string> = {}, front = /^---\n([^]*?)\n---(?:\n|$)/.exec(s); if (front) { s = s.slice(front[0].length); for (const l of front[1].split('\n')) { const m = /^([\w ]+):\s*(.+)$/.exec(l); if (m) meta[m[1].toLowerCase()] = m[2].replace(/^["'\[]|["'\]]$/g, ''); } } s = s.replace(/\[-[^]*?-\]/g, '').replace(/--(?!-).*$/gm, '');

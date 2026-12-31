@@ -10,8 +10,8 @@ export const picture = (data: Bytes): Bitmap | undefined => { const t = data[0] 
 const text = (b: Uint8Array, o: number, s: string) => { for (let i = 0; i < s.length; i++) b[o + i] = s.charCodeAt(i); };
 /** A plain WAV around samples that are already in WAV order. tag 1: whole numbers, 3: fractions. */
 export function wav(data: Uint8Array[], rate: number, ch: number, bits: number, tag = 1): Sound {
-  const n = data.reduce((a, d) => a + d.length, 0), out = new Uint8Array(44 + n), v = new DataView(out.buffer), step = ch * bits / 8;
-  text(out, 0, 'RIFF'); v.setUint32(4, 36 + n, true); text(out, 8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, tag, true); v.setUint16(22, ch, true); v.setUint32(24, rate, true); v.setUint32(28, rate * step, true); v.setUint16(32, step, true); v.setUint16(34, bits, true); text(out, 36, 'data'); v.setUint32(40, n, true);
+  const n = data.reduce((a, d) => a + d.length, 0), out = new Uint8Array(44 + n + (n & 1)), v = new DataView(out.buffer), step = ch * bits / 8;
+  text(out, 0, 'RIFF'); v.setUint32(4, out.length - 8, true); text(out, 8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, tag, true); v.setUint16(22, ch, true); v.setUint32(24, rate, true); v.setUint32(28, rate * step, true); v.setUint16(32, step, true); v.setUint16(34, bits, true); text(out, 36, 'data'); v.setUint32(40, n, true);
   let o = 44; for (const d of data) { out.set(d, o); o += d.length; } return { blob: { type: 'audio/wav', data: out } };
 }
 
@@ -25,7 +25,7 @@ export class Sink {
     if (!len) return !this.cut; if (!this.ch) { this.ch = b.length; this.f = b.map(() => new Float32Array(0)); }
     if (!this.long && (this.n + len) * this.ch > EXACT) { const f = this.f.map(c => c.subarray(0, this.n)); this.f = []; this.long = true; this.short(f, this.n); }
     if (this.long) this.short(b, len);
-    else { if (this.n + len > this.cap) { this.cap = Math.min(EXACT, Math.max((this.n + len) * 2, 1 << 16)); this.f = this.f.map(c => { const d = new Float32Array(this.cap); d.set(c.subarray(0, this.n)); return d; }); } for (let c = 0; c < this.ch; c++) { const x = b[c] ?? b[0]; this.f[c].set(x.length === len ? x : x.subarray(0, len), this.n); } }
+    else { if (this.n + len > this.cap) { this.cap = Math.min(Math.floor(EXACT / this.ch), Math.max((this.n + len) * 2, Math.ceil(65536 / this.ch))); this.f = this.f.map(c => { const d = new Float32Array(this.cap); d.set(c.subarray(0, this.n)); return d; }); } for (let c = 0; c < this.ch; c++) { const x = b[c] ?? b[0]; this.f[c].set(x.length === len ? x : x.subarray(0, len), this.n); } }
     this.n += len; if (this.n * 4 > MOST || Date.now() - this.start > PATIENCE) this.cut = true; return !this.cut;
   }
   private short(b: Float32Array[], len: number) {
@@ -46,7 +46,14 @@ function stereo(b: Float32Array[], len: number): [Float32Array, Float32Array] {
 /** Rates and channel counts no player takes are brought into range. */
 export function fit(f: Float32Array[], rate: number): Sound {
   if (f.length > 8) { const l = new Float32Array(f[0].length), g = 1 / Math.sqrt(f.length); for (const c of f) for (let i = 0; i < l.length; i++) l[i] += c[i] * g; f = [l]; }
-  if (rate > 192000) { const k = Math.ceil(rate / 192000); f = f.map(c => Float32Array.from({ length: Math.floor(c.length / k) }, (_, i) => { let s = 0; for (let j = 0; j < k; j++) s += c[i * k + j]; return s / k; })); rate /= k; }
+  if (rate > 192000) {
+    const k = Math.ceil(rate / 192000);
+    f = f.map(c => Float32Array.from({ length: Math.ceil(c.length / k) }, (_, i) => {
+      const start = i * k, end = Math.min(start + k, c.length);
+      let s = 0; for (let j = start; j < end; j++) s += c[j]; return s / (end - start);
+    }));
+    rate /= k;
+  }
   if (rate < 8000 && rate > 0) { const k = Math.ceil(8000 / rate); if (k > 1 && k * f.length * (f[0]?.length ?? 0) > 1e8) throw new Error('Damaged sound'); f = f.map(c => Float32Array.from({ length: c.length * k }, (_, i) => { const a = Math.floor(i / k), t = i / k - a; return c[a] * (1 - t) + (c[a + 1] ?? c[a]) * t; })); rate *= k; }
   return { rate: Math.round(rate), channels: f };
 }

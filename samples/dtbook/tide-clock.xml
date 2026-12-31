@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dtbook PUBLIC "-//NISO//DTD dtbook 2005-3//EN"
+  "http://www.daisy.org/z3986/2005/dtbook-2005-3.dtd">
+<dtbook xmlns="http://www.daisy.org/z3986/2005/dtbook/" version="2005-3" xml:lang="en">
+  <head>
+    <meta name="dtb:uid" content="urn:uuid:9de1ec09-6752-46b3-a42c-efaa3627e972"/>
+    <meta name="dc:Title" content="The tide clock"/>
+    <meta name="dc:Creator" content="South Jetty Field Club"/>
+  </head>
+  <book>
+    <frontmatter>
+      <doctitle>The tide clock</doctitle>
+      <docauthor>South Jetty Field Club</docauthor>
+    </frontmatter>
+    <bodymatter>
+      <level1 id="pier">
+        <h1>Under the pier</h1>
+        <pagenum id="p12" page="normal">12</pagenum>
+        <p><sent id="s1">The harbour keeps two clocks.</sent> <sent id="s2">One chimes above the market. The other is a row of <em>brass nails</em> in the last wooden post.</sent></p>
+        <p>As the water rises, count the nails you can still see.<noteref idref="#datum">1</noteref> On Tuesday the count went like this.</p>
+        <table>
+          <caption>Morning watch</caption>
+          <tr><th>Time</th><th>Visible nails</th></tr>
+          <tr><td>08:10</td><td>7</td></tr>
+          <tr><td>09:10</td><td>4</td></tr>
+          <tr><td>10:10</td><td>2</td></tr>
+        </table>
+        <level2>
+          <h2>The turning point</h2>
+          <pagenum id="p13" page="normal">13</pagenum>
+          <p>At noon a glint returned just below the second nail. By half past, a tiny green crab was sitting on the third.</p>
+          <list type="ul">
+            <li>Sketch the post at noon.</li>
+            <li>Mark the waterline again after lunch.</li>
+          </list>
+        </level2>
+      </level1>
+    </bodymatter>
+    <rearmatter>
+      <level1>
+        <h1>Field note</h1>
+        <note id="datum"><p>1. The nails are a handspan apart. The lowest one sits just above the sand.</p></note>
+      </level1>
+    </rearmatter>
+  </book>
+</dtbook>

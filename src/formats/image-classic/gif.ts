@@ -19,7 +19,7 @@ export function gif(b: Bytes): Pic {
   try {
     while (!r.end) {
       const t = r.u8(); if (t === 0x3b) break; if (t === 0) continue;
-      if (t === 0x21) { const k = r.u8(), d = blocks(); if (k === 0xf9 && d.length >= 4) gce = { ms: (d[1] | d[2] << 8) * 10, clear: d[0] & 1 ? d[3] : -1, dispose: d[0] >> 2 & 7 }; else if (k === 0xfe && !note) note = ascii(d).replace(/[^\x20-\x7e]+/g, ' ').trim(); else if (k === 0xff && ascii(d, 0, 11) === 'NETSCAPE2.0') loops = d[12] | d[13] << 8; if (k === 1) waits = true; continue; }
+      if (t === 0x21) { const k = r.u8(), d = blocks(); if (k === 0xf9 && d.length >= 4) gce = { ms: (d[1] | d[2] << 8) * 10, clear: d[0] & 1 ? d[3] : -1, dispose: d[0] >> 2 & 7 }; else if (k === 0xfe && !note) note = ascii(d).replace(/[^\x20-\x7e]+/g, ' ').trim(); else if (k === 0xff && d.length >= 14 && d[11] === 1 && ascii(d, 0, 11) === 'NETSCAPE2.0') loops = d[12] | d[13] << 8; if (k === 1) waits = true; continue; }
       if (t !== 0x2c) { if (frames.length) break; bad(); }
       const x0 = r.u16(), y0 = r.u16(), fw = r.u16(), fh = r.u16(), g = r.u8(), loc = g & 128 ? table((g & 7) + 1) : glob, bits = r.u8(), data = blocks();
       if (!canvas) { if (!w || !h) { w = x0 + fw; h = y0 + fh; } if (fw > w && !x0) w = fw; if (fh > h && !y0) h = fh; canvas = room(w, h); }
@@ -33,5 +33,6 @@ export function gif(b: Bytes): Pic {
     }
   } catch (e) { if (!frames.length) throw e; }
   if (!frames.length) bad('empty'); const secs = frames.reduce((a, x) => a + x.ms, 0) / 1000;
-  return { w, h, rgba: frames[0].rgba, frames: frames.length > 1 ? frames : undefined, pixelated: Math.max(w, h) <= 64, facts: { Frames: frames.length > 1 ? frames.length : undefined, Length: frames.length > 1 ? `${secs.toFixed(1)} s` : undefined, Plays: frames.length > 1 ? loops === undefined ? 'Once' : loops ? `${loops + 1} times` : 'Forever' : undefined, Comment: note.slice(0, 200) || undefined, 'Left out': more ? `The last ${more} frames` : undefined } };
+  const repetitions = loops === 0 ? Infinity : loops ?? 0;
+  return { w, h, rgba: frames[0].rgba, repetitions, frames: frames.length > 1 ? frames : undefined, pixelated: Math.max(w, h) <= 64, facts: { Frames: frames.length > 1 ? frames.length : undefined, Length: frames.length > 1 ? `${secs.toFixed(1)} s` : undefined, Plays: frames.length > 1 ? loops === undefined ? 'Once' : loops ? `${loops + 1} times` : 'Forever' : undefined, Comment: note.slice(0, 200) || undefined, 'Left out': more ? `The last ${more} frames` : undefined } };
 }

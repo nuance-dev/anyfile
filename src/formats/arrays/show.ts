@@ -1,7 +1,7 @@
 // Decides how numbers are best seen: a picture for a field, a line for a series, a film for a field over time, a table for the rest.
 import type { Cell, Entry, Json, Opened, View } from '../../core/types.ts';
 import { scaled, since } from './cf.ts';
-import { bound, by, cell, count, json, len, plain, put, short, type Arr, type Axis, type Data, type Tree } from './model.ts';
+import { bound, by, cell, count, json, len, narrow, plain, put, short, type Arr, type Axis, type Data, type Tree } from './model.ts';
 import { toNpy } from './npy.ts';
 import { diverging, grey, viridis } from './colour.ts';
 
@@ -59,7 +59,7 @@ const title = (a: Arr) => (a.label && a.label.length < 60 ? a.label : nice(a.pat
 const ROWS = 20000, CELLS = 6e5;
 export function grid(d: Data, shape: number[], f: boolean, a: Arr, axes: (Axis | null)[] = []): View {
   if (d.k === 'cols') { const cols: { name: string; get: (i: number) => Cell }[] = []; for (const c of d.cols) { const w = Math.max(1, Math.round(len(c.data) / Math.max(1, d.n))); if (w === 1 || w > 40) cols.push({ name: c.name, get: w === 1 ? i => cell(c.data, i) : i => Array.from({ length: Math.min(w, 24) }, (_, j) => cell(c.data, i * w + j)).join(', ') + (w > 24 ? ' …' : '') }); else for (let j = 0; j < w; j++) cols.push({ name: `${c.name} ${j}`, get: i => cell(c.data, i * w + j) }); } const n = Math.min(d.n, ROWS); return { kind: 'table', sheets: [{ name: nice(a.path), header: true, total: d.n, rows: [cols.map(c => c.name), ...Array.from({ length: n }, (_, i) => cols.map(c => c.get(i)))] }] }; }
-  const real = f && shape.length === 1 ? [...shape, 1] : shape, s = real.filter((x, i) => x > 1 || real.length <= 2 && i < 2), k = d.k === 'num' && !d.cx && !d.bool && !(d.a instanceof BigInt64Array || d.a instanceof BigUint64Array) ? scaled(plain(d.a), a) : null, one = (i: number): Cell => { if (k) { const v = k[i]; return v === undefined || Number.isNaN(v) ? null : +v.toPrecision(7); } return cell(d, i); };
+  const real = f && shape.length === 1 ? [...shape, 1] : shape, s = real.filter((x, i) => x > 1 || real.length <= 2 && i < 2), k = d.k === 'num' && !d.cx && !d.bool && !(d.a instanceof BigInt64Array || d.a instanceof BigUint64Array) ? scaled(plain(d.a), a) : null, one = (i: number): Cell => { if (k) { const v = k[i]; return v === undefined || Number.isNaN(v) ? null : k instanceof Float32Array ? narrow(v) : v; } return cell(d, i); };
   if (s.length < 2) { const n = Math.min(count(s), ROWS), x = axes.find(x => x?.at?.length === count(s)), name = title(a); return { kind: 'table', sheets: [{ name: nice(a.path), header: true, total: count(s), rows: [x ? [x.name, name] : [name], ...Array.from({ length: n }, (_, i) => x ? [+Number(x.at![i]).toPrecision(9), one(i)] : [one(i)])] }] }; }
   const h = s[s.length - 2], w = s[s.length - 1], many = Math.min(24, count(s.slice(0, -2))), st = new Array<number>(s.length); let q = 1; if (f) for (let i = 0; i < s.length; i++) { st[i] = q; q *= s[i]; } else for (let i = s.length - 1; i >= 0; i--) { st[i] = q; q *= s[i]; }
   const cols = Math.min(w, 2000), rows = Math.min(h, ROWS, Math.max(1, Math.floor(CELLS / cols / many))), lead = s.slice(0, -2);

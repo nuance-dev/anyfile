@@ -33,7 +33,11 @@ function shown(W: Lib, api: IfcAPI, m: number, schema: string, bytes: Bytes): Op
   // Marks for the zero point of the map stand far from the building and would leave it tiny.
   const marks = new Set<number>(); let left = 0; const some = api.GetLineIDsWithType(m, W.IFCBUILDINGELEMENTPROXY); for (let i = 0; i < some.size() && i < 2e4; i++) try { const e = some.get(i); if (/^(origin|geo-?reference|(project )?base ?point|survey ?point)$/i.test(String((api.GetLine(m, e) as { Name?: { value?: unknown } }).Name?.value ?? '').trim())) marks.add(e); } catch { /* unnamed */ }
   api.StreamAllMeshes(m, mesh => {
-    if (marks.has(mesh.expressID)) { left++; return; } const kind = kindOf(mesh.expressID); if (/^IFC(SPACE|SPATIALZONE|OPENING|VIRTUAL|ANNOTATION|GRID)/.test(kind)) return; const n = mesh.geometries.size(); if (n) elements++;
+    if (marks.has(mesh.expressID)) { left++; return; }
+    // IfcSpace is a room volume. IfcSpaceHeater is physical equipment.
+    const kind = kindOf(mesh.expressID);
+    if (kind === 'IFCSPACE' || /^IFC(SPATIALZONE|OPENING|VIRTUAL|ANNOTATION|GRID)/.test(kind)) return;
+    const n = mesh.geometries.size(); if (n) elements++;
     for (let i = 0; i < n; i++) {
       const g = mesh.geometries.get(i); if (!shapes.has(g.geometryExpressID)) { const q = api.GetGeometry(m, g.geometryExpressID); shapes.set(g.geometryExpressID, { v: api.GetVertexArray(q.GetVertexData(), q.GetVertexDataSize()).slice(), ix: api.GetIndexArray(q.GetIndexData(), q.GetIndexDataSize()).slice() }); (q as unknown as { delete(): void }).delete(); }
       const { x, y, z, w } = g.color, bare = x === y && y === z && x > .99 || x === .8 && y === .8 && z === .8, own = bare && w === 1 ? KIND.find(k => k[0].test(kind))?.[1] ?? CLAY : { color: [x, y, z] as V3, opacity: w < 1 ? Math.max(.12, w) : /WINDOW/.test(kind) && w === 1 && z > x + .08 && z > .5 ? .4 : 1 };
@@ -64,7 +68,7 @@ function structure(W: Lib, api: IfcAPI, m: number, kindOf: (e: number) => string
   const add = (a: number | undefined, b: { value: number }[] | undefined) => { if (a && Array.isArray(b)) kids.set(a, [...kids.get(a) ?? [], ...b.map(x => x.value)]); };
   each(W.IFCRELAGGREGATES, l => add(l.RelatingObject?.value, l.RelatedObjects)); each(W.IFCRELCONTAINEDINSPATIALSTRUCTURE, l => add(l.RelatingStructure?.value, l.RelatedElements));
   for (const [t, f] of [[W.IFCSPACE, () => rooms++], [W.IFCBUILDINGSTOREY, () => storeys++]] as const) each(t, f);
-  const plain = (k: string) => { const s = k.replace(/^IFC/, '').replace(/STANDARDCASE$|ELEMENTEDCASE$/, '').replace(/^BUILDINGSTOREY$/, 'STOREY').replace(/^BUILDINGELEMENTPROXY$/, 'OBJECT').replace(/^SPACE$/, 'ROOM').replace(/(CURTAIN|FLOW|FURNISHING|GEOGRAPHIC|TRANSPORT|CIVIL|DISTRIBUTION|SANITARY|REINFORCING|ROAD|RAILWAY|BRIDGE|FACILITY|BUILDING)(?=[A-Z])/, '$1 ').toLowerCase(); return s[0]?.toUpperCase() + s.slice(1); };
+  const plain = (k: string) => { const s = k.replace(/^IFC/, '').replace(/STANDARDCASE$|ELEMENTEDCASE$/, '').replace(/^BUILDINGSTOREY$/, 'STOREY').replace(/^BUILDINGELEMENTPROXY$/, 'OBJECT').replace(/^SPACE$/, 'ROOM').replace(/(SPACE|CURTAIN|FLOW|FURNISHING|GEOGRAPHIC|TRANSPORT|CIVIL|DISTRIBUTION|SANITARY|REINFORCING|ROAD|RAILWAY|BRIDGE|FACILITY|BUILDING)(?=[A-Z])/, '$1 ').toLowerCase(); return s[0]?.toUpperCase() + s.slice(1); };
   const label = (e: number) => { let l: Record<string, unknown> = {}; try { l = api.GetLine(m, e); } catch { /* unnamed */ } return [plain(kindOf(e)), text(l.LongName) || text(l.Name)] as const; };
   const node = (e: number, depth: number): Json => {
     const list = kids.get(e); if (!list || depth > 12 || seen > 2e4) return null; const out: { [k: string]: Json } = {}, groups = new Map<string, Json[]>();

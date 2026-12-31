@@ -153,8 +153,31 @@ export function rod(b: Bytes): Opened {
 
 /** AnIML: series, some of which are the axis of the others. */
 export async function animl(b: Bytes): Promise<Opened> {
-  const { base64, numbers } = await import('./mass.ts'), root = Xml.parse(decodeText(b)), out: Plot[] = []; for (const set of root.all('SeriesSet')) { const n = Math.min(+(set.attr.length ?? 0) || 1e7, 1e7), read = (s: Xml): Nums => { const t = s.attr.seriesType ?? '', e = s.one('EncodedValueSet'), v = s.one('IndividualValueSet'), a = s.one('AutoIncrementedValueSet'); if (e) return numbers(base64(e.text), /64|Long/.test(t) ? 64 : 32, true, /Int|Long/.test(t)); if (v) return Float64Array.from(v.nodes, q => +q.text); if (a && n < 1e7) { const q = +(a.one('StartValue')?.text ?? 0), d = +(a.one('Increment')?.text ?? 1); return f64(n, i => q + i * d); } return new Float64Array(); }, unit = (s: Xml) => `${s.attr.name ?? ''}${s.one('Unit')?.attr.label ? ` (${s.one('Unit')!.attr.label})` : ''}`;
-    const list = set.of('Series'), ax = list.find(s => s.attr.dependency === 'independent'), ys = list.filter(s => s !== ax && !/String|Boolean|DateTime|PNG|SVG|EmbeddedXML/.test(s.attr.seriesType ?? '')); if (!ax || !ys.length) continue; const x = read(ax), l = ys.map(s => ({ name: ys.length > 1 ? s.attr.name : undefined, x, y: read(s) })), u = `${ax.attr.name} ${ax.one('Unit')?.attr.label}`; out.push({ title: set.attr.name, lines: l, x: unit(ax), y: ys.length === 1 ? unit(ys[0]) : '', bars: /peaktable/i.test(ax.attr.plotScale ?? '') || /peak/i.test(set.attr.name ?? '') || /mass.*charge|m\/z/i.test(u), flip: /wavenumber|cm-1|1\/cm|ppm|chemical shift/i.test(u) }); }
+  const { base64, numbers } = await import('./mass.ts'), root = Xml.parse(decodeText(b)), out: Plot[] = [];
+  const unit = (s: Xml) => `${s.attr.name ?? ''}${s.one('Unit')?.attr.label ? ` (${s.one('Unit')!.attr.label})` : ''}`;
+  let generated = 0;
+  for (const set of root.all('SeriesSet')) {
+    const read = (s: Xml): Nums => {
+      const t = s.attr.seriesType ?? '', e = s.one('EncodedValueSet'), v = s.one('IndividualValueSet'), a = s.one('AutoIncrementedValueSet');
+      if (e) return numbers(base64(e.text), /64|Long/.test(t) ? 64 : 32, true, /Int|Long/.test(t));
+      if (v) return Float64Array.from(v.nodes, q => { const value = q.text.trim(); return value && Number.isFinite(+value) ? +value : NaN; });
+      if (a) {
+        const n = Number(set.attr.length);
+        need(Number.isInteger(n) && n > 0, 'This file is damaged.');
+        cap(n, 1e7); cap(generated += n, 2e7);
+        const q = +(a.one('StartValue')?.text ?? 0), d = +(a.one('Increment')?.text ?? 1);
+        return f64(n, i => q + i * d);
+      }
+      return new Float64Array();
+    };
+    const list = set.of('Series'), ax = list.find(s => s.attr.dependency === 'independent');
+    const ys = list.filter(s => s.attr.dependency !== 'independent' && !/String|Boolean|DateTime|PNG|SVG|EmbeddedXML/.test(s.attr.seriesType ?? ''));
+    if (!ax || !ys.length) continue;
+    const units = ys.map(s => s.one('Unit')?.attr.label ?? ''), shared = units.every(u => u === units[0]);
+    const x = read(ax), lines = ys.map(s => ({ name: ys.length === 1 ? undefined : shared ? s.attr.name : unit(s), x, y: read(s) }));
+    const u = unit(ax), y = ys.length === 1 ? unit(ys[0]) : shared ? units[0] : '';
+    out.push({ title: set.attr.name, lines, x: u, y, bars: /peaktable/i.test(ax.attr.plotScale ?? '') || /peak/i.test(set.attr.name ?? '') || /mass.*charge|m\/z/i.test(u), flip: /wavenumber|cm-1|1\/cm|ppm|chemical shift/i.test(u) });
+  }
   if (!out.length) { const rows: Cell[][] = [['Step', 'Name', 'Value', 'Unit']]; for (const e of root.all('ExperimentStep')) for (const p of e.all('Parameter')) { const v = p.nodes.find(q => q.tag !== 'Unit' && !q.is('Unit'))?.text.trim() ?? ''; rows.push([e.attr.name ?? '', p.attr.name ?? '', v !== '' && Number.isFinite(+v) ? +v : v, p.one('Unit')?.attr.label ?? '']); } need(rows.length > 1); return { view: { kind: 'table', sheets: [{ name: 'Results', rows, header: true }] }, facts: facts({ Sample: root.find('Sample')?.attr.name }) }; }
   return plots(out, facts({ Sample: root.find('Sample')?.attr.name, Method: root.find('Method')?.attr.name, Points: range(out.map(p => p.lines[0].x.length))[1] }));
 }

@@ -78,10 +78,20 @@ export type Shot = { w: number; h: number; rgba: Uint8ClampedArray; note?: strin
 /** One page of a TIFF as screen pixels. */
 export function render(t: Tiff, d: Dir): Shot {
   const s = decode(t, d), { w, h, n, d: D, phot, kind } = s, px = w * h, extra = nums(t, d, 338, 64), base = phot === 5 ? 4 : phot === 2 || phot === 6 || phot === 8 || phot === 9 || phot === 10 ? 3 : 1, ai = n > base && (extra[0] === 1 || extra[0] === 2) ? base : -1, pre = extra[0] === 1; let top = s.top, note = '', out: Uint8ClampedArray, stops: number | undefined; const prof = raw(t, d, 34675), P = prof ? icc(prof) : undefined;
+  // Undo associated RGB at source precision, before the colour transform or 8-bit rounding.
+  const associatedRGB = phot === 2 && pre && ai > 0 && (top > 255 || kind === 'float' || P?.n === 3 && !P.plain);
+  if (associatedRGB) for (let i = 0; i < D.length; i += n) {
+    const a = D[i + ai];
+    if (a === top) continue;
+    for (let k = 0; k < 3; k++) {
+      const v = a > 0 ? D[i + k] * top / a : 0;
+      D[i + k] = kind === 'float' ? v : Math.min(top, Math.round(v));
+    }
+  }
   if (phot === 32845) { const r = develop(w, h, paint((y, o) => { for (let x = 0; x < w; x++) { const i = (y * w + x) * 3; o[x * 4] = D[i]; o[x * 4 + 1] = D[i + 1]; o[x * 4 + 2] = D[i + 2]; o[x * 4 + 3] = 1; } }, XYZ709)); out = r.rgba; stops = r.stops; }
   else if (phot === 32844 || kind === 'float' && n >= 3 && base === 3) {
     const lin = P?.n === 3 && P.linear && !P.linear.c.every(c => Math.abs(c(.5) - .5) < .01) ? P : undefined, m = P?.n === 3 && P.linear && !P.plain ? P.linear.m : undefined, mono = phot === 32844;
-    const r = develop(w, h, paint((y, o) => { for (let x = 0; x < w; x++) { const i = (y * w + x) * n, q = x * 4; if (mono) o[q] = o[q + 1] = o[q + 2] = D[i]; else for (let k = 0; k < 3; k++) o[q + k] = lin ? lin.linear!.c[k](D[i + k]) : D[i + k]; o[q + 3] = ai > 0 ? D[i + ai] : 1; } }, m), { alpha: ai > 0, straight: !pre }); out = r.rgba; stops = r.stops;
+    const r = develop(w, h, paint((y, o) => { for (let x = 0; x < w; x++) { const i = (y * w + x) * n, q = x * 4; if (mono) o[q] = o[q + 1] = o[q + 2] = D[i]; else for (let k = 0; k < 3; k++) o[q + k] = lin ? lin.linear!.c[k](D[i + k]) : D[i + k]; o[q + 3] = ai > 0 ? D[i + ai] : 1; } }, m), { alpha: ai > 0 ? 'explicit' : false, straight: !pre || associatedRGB }); out = r.rgba; stops = r.stops;
   } else {
     out = new Uint8ClampedArray(px * 4); const map = nums(t, d, 320), c = new Float32Array(Math.max(4, n));
     if (phot === 3 && map.length >= 3) { const k = map.length / 3 | 0, sh = map.some(v => v > 255) ? 257 : 1; for (let i = 0, o = 0; i < px; i++, o += 4) { const v = Math.min(k - 1, D[i * n]); out[o] = map[v] / sh; out[o + 1] = map[k + v] / sh; out[o + 2] = map[2 * k + v] / sh; out[o + 3] = 255; } }
@@ -97,7 +107,7 @@ export function render(t: Tiff, d: Dir): Shot {
       else for (let i = 0; i < px; i++) { const e = i * n, o = i * 4; out[o] = D[e] * f; out[o + 1] = D[e + 1] * f; out[o + 2] = D[e + 2] * f; out[o + 3] = 255; }
       if (P?.n === 3 && !P.plain) { const wide = phot === 2, k = 1 / (wide ? top : 255); if (P.linear) { const { c: cs, m } = P.linear, size = wide && top > 255 ? 4096 : 256, T = cs.map(c => Float32Array.from({ length: size }, (_, i) => c(i / (size - 1)))); for (let i = 0; i < px; i++) { const e = i * n, o = i * 4, z = size - 1, r = T[0][(wide ? D[e] : out[o]) * k * z + .5 | 0], g = T[1][(wide ? D[e + 1] : out[o + 1]) * k * z + .5 | 0], b = T[2][(wide ? D[e + 2] : out[o + 2]) * k * z + .5 | 0]; out[o] = enc(m[0] * r + m[1] * g + m[2] * b); out[o + 1] = enc(m[3] * r + m[4] * g + m[5] * b); out[o + 2] = enc(m[6] * r + m[7] * g + m[8] * b); } } else { const q = quick(P.rgb, 3); for (let i = 0; i < px; i++) { const o = i * 4; for (let j = 0; j < 3; j++) c[j] = wide ? D[i * n + j] * k : out[o + j] / 255; q(c, out, o); } } }
     }
-    if (ai > 0) for (let i = 0; i < px; i++) { const a = D[i * n + ai] / s.top, o = i * 4; out[o + 3] = a * 255; if (pre && a > 0 && a < 1) { out[o] = out[o] / a; out[o + 1] = out[o + 1] / a; out[o + 2] = out[o + 2] / a; } }
+    if (ai > 0) for (let i = 0; i < px; i++) { const a = D[i * n + ai] / s.top, o = i * 4; out[o + 3] = a * 255; if (pre && !associatedRGB && a > 0 && a < 1) { out[o] = out[o] / a; out[o + 1] = out[o + 1] / a; out[o + 2] = out[o + 2] / a; } }
   }
   const xr = one(t, d, 282), yr = one(t, d, 283), turned = turn({ w, h, rgba: out }, one(t, d, 274, 1)), sq = xr > 0 && yr > 0 && Math.max(xr / yr, yr / xr) < 3 ? square(turned, one(t, d, 274, 1) > 4 ? xr / yr : yr / xr) : turned; return { ...sq, note, stops };
 }
@@ -107,9 +117,13 @@ const HOW: Record<number, string> = { 2: 'Fax', 3: 'Fax', 4: 'Fax', 5: 'LZW', 6:
 export function openTiff(b: Bytes, single = false): Opened {
   const t = readDirs(b), dim = (d: Dir) => [one(t, d, 256), one(t, d, 257)], small = (d: Dir, i: number) => { const f = one(t, d, 254), o = one(t, d, 255); if (f & 5 || o === 2) return true; if (!i) return false; const [w, h] = dim(d), [pw, ph] = dim(t.dirs[i - 1]), r = pw / w; return r > 1.9 && r < 4.2 && Math.abs(ph / h / r - 1) < .15 && d.tags.has(322); };
   let pages = t.dirs.filter((d, i) => d.tags.has(256) && !small(d, i)); if (!pages.length) pages = t.dirs.filter(d => d.tags.has(256)).slice(0, 1); if (!pages.length) throw new Error('no picture in the TIFF'); if (single) pages = pages.slice(0, 1);
-  let d = pages[0], full = ''; { const [w, h] = dim(d); if (w * h > 1.2e8) { const alt = t.dirs.filter(e => { const [a, c] = dim(e); return a * c <= 1.2e8 && a * c > 1e5 && Math.abs(a / c / (w / h) - 1) < .1; }).sort((x, y) => dim(y)[0] - dim(x)[0])[0]; if (alt) { full = `${w} × ${h}`; d = alt; pages = [d]; } } }
-  const [w, h] = dim(d), bps = one(t, d, 258, 1), xr = one(t, d, 282), unit = one(t, d, 296, 2), dpi = xr > 1 && unit > 1 ? Math.round(xr * (unit === 3 ? 2.54 : 1)) : 0, prof = raw(t, d, 34675), name = prof ? icc(prof)?.name : '', phot = one(t, d, 262, 1);
-  const facts: Opened['facts'] = { Dimensions: full || `${w} × ${h}`, Shown: full ? `${w} × ${h}` : undefined, Pages: pages.length > 1 ? pages.length : undefined, Colour: bps === 1 && phot < 2 ? 'Black and white' : COLOUR[phot], Depth: phot > 32000 || bps === 1 ? undefined : `${bps} bit${one(t, d, 339, 1) === 3 ? ' float' : ''}`, Resolution: dpi ? `${dpi} dpi` : undefined, Compression: HOW[one(t, d, 259, 1)], Profile: name || undefined, Camera: text(t, d, 272) || undefined };
+  const dimensions = (p: Dir) => {
+    const [w, h] = dim(p), turn = one(t, p, 274, 1);
+    return turn >= 5 && turn <= 8 ? `${h} × ${w}` : `${w} × ${h}`;
+  };
+  let d = pages[0], full = ''; { const [w, h] = dim(d); if (w * h > 1.2e8) { const alt = t.dirs.filter(e => { const [a, c] = dim(e); return a * c <= 1.2e8 && a * c > 1e5 && Math.abs(a / c / (w / h) - 1) < .1; }).sort((x, y) => dim(y)[0] - dim(x)[0])[0]; if (alt) { full = dimensions(d); d = alt; pages = [d]; } } }
+  const size = dimensions(d), bps = one(t, d, 258, 1), xr = one(t, d, 282), unit = one(t, d, 296, 2), dpi = xr > 1 && unit > 1 ? Math.round(xr * (unit === 3 ? 2.54 : 1)) : 0, prof = raw(t, d, 34675), name = prof ? icc(prof)?.name : '', phot = one(t, d, 262, 1);
+  const facts: Opened['facts'] = { Dimensions: full || size, Shown: full ? size : undefined, Pages: pages.length > 1 ? pages.length : undefined, Colour: bps === 1 && phot < 2 ? 'Black and white' : COLOUR[phot], Depth: phot > 32000 || bps === 1 ? undefined : `${bps} bit${one(t, d, 339, 1) === 3 ? ' float' : ''}`, Resolution: dpi ? `${dpi} dpi` : undefined, Compression: HOW[one(t, d, 259, 1)], Profile: name || undefined, Camera: text(t, d, 272) || undefined };
   if (pages.length === 1) { const s = render(t, d); if (s.note) facts.Brightness = s.note; if (s.stops) facts.Exposure = `${s.stops > 0 ? '+' : ''}${s.stops} stops to fit the screen`; return { view: { kind: 'image', w: s.w, h: s.h, rgba: s.rgba }, facts }; }
   const page = (i: number): Page => { const p = pages[i]; if (!p) throw new Error('no such page'); const s = render(t, p), x = one(t, p, 282), u = one(t, p, 296, 2), k = x > 71 && u > 1 ? 96 / (x * (u === 3 ? 2.54 : 1)) : 1; return { w: s.w * k, h: s.h * k, image: { w: s.w, h: s.h, rgba: s.rgba }, name: text(t, p, 285) || undefined }; };
   const p0 = page(0); return { view: { kind: 'pages', count: pages.length, size: [p0.w, p0.h] }, facts, page: i => i ? page(i) : p0 };

@@ -2,7 +2,7 @@
 import { el, type Mount } from '../core/host.ts';
 import type { Bytes } from '../core/types.ts';
 import { clean } from './doc-clean.ts';
-import { inkOf } from './doc-dark.ts';
+import { needsPaper } from './doc-dark.ts';
 import { SHELL, TYPE } from './doc-style.ts';
 
 const places = new WeakMap<Bytes, { top: number; z: number }>();   // coming back from a picture, or from day to night, lands where you were
@@ -18,7 +18,7 @@ const mount: Mount<'doc'> = (host, v, ctx) => {
 
   /* Tables may be wider than the text; then they take the room beside it, and only then scroll. */
   for (const t of body.querySelectorAll('table')) { if (t.parentElement!.closest('table') || t.style.float || t.style.position || t.align) continue; const w = document.createElement('div'); let p: Element | null = t.parentElement; while (p && p !== body && /^(section|article|main|figure|div)$/.test(p.localName) && !p.getAttribute('style')) p = p.parentElement; w.className = `doc-wide${p === body && !sheets.length ? ' out' : ''}`; t.replaceWith(w); w.append(t); }
-  const pics = [...body.querySelectorAll('img')]; for (const i of pics) { i.decoding = 'async'; if (pics.length > 80) i.loading = 'lazy'; if (dark && !asIs) { const f = () => { try { const k = inkOf(i); if (k) i.classList.add(k === 'turn' ? 'turn' : 'sheet'); } catch { /* shown as it is */ } }; i.addEventListener('load', f, { once: true }); } }
+  const pics = [...body.querySelectorAll('img')]; for (const i of pics) { i.decoding = 'async'; if (pics.length > 80) i.loading = 'lazy'; if (dark && !asIs) { const f = () => { try { if (needsPaper(i)) i.classList.add('doc-sheet'); } catch { /* shown as it is */ } }; i.addEventListener('load', f, { once: true }); } }
   for (const a of body.querySelectorAll('a[href]')) { const h = a.getAttribute('href')!; if (/^(https?|mailto|tel):/i.test(h) && !a.getAttribute('title')) a.setAttribute('title', h.replace(/^(https?:\/\/|mailto:|tel:)/i, '')); a.removeAttribute('target'); }
   page.append(body); root.append(scroller);
   if (!body.textContent!.trim() && !body.querySelector('img,svg,math,hr,table')) el('div', 'empty', scroller, 'Empty');

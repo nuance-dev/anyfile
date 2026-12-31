@@ -4,6 +4,7 @@ Made for the test (public domain): `boat.icn`, `cafe.escpos`, `file_id.diz`, `ga
 
 | File | From | Licence |
 | --- | --- | --- |
+| `north-point.nft` | Original lighthouse scene drawn for Muestro with [Nitrogen Fingers Text](https://tweaked.cc/library/cc.image.nft.html) colour changes, text and 2 × 3 mosaics | CC0-1.0 |
 | `ansilove.adf`, `.ans`, `.bin`, `.idf`, `.pcb`, `.tnd`, `.xb` | github.com/ansilove/ansilove | BSD-2-Clause |
 | `pablodraw.ans`, `angel.rip` | github.com/cwensley/pablodraw | MIT |
 | `moebius.ans` | github.com/blocktronics/moebius | Apache-2.0 |

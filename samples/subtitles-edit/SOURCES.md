@@ -8,6 +8,8 @@ The words are from chapter VII of Alice's Adventures in Wonderland, 1865, public
 - tea-party.ssa was written by pysubs2, tea-party.scc by pycaption, dvd/tea-party.sub by FFmpeg from tea-party.sup, with dvd/tea-party.idx written for it.
 - Written in the layout of the program, not saved by it: tea-party.osp (OpenShot), tea-party.mlt (Shotcut), tea-party.llc (LosslessCut)
 
+The lock-gates.srt, lock-gates.vtt and lock-gates.ass files are original test dialogue and timings written for Muestro (CC0). They cover two simultaneous replies during a longer caption across the one-hour mark.
+
 ## From open source projects
 
 Folder names that held a person's name were changed to "user" in captions.prproj, graphics.prproj, clips.kdenlive, example.xges (also its author field) and sample.ale. Nothing else was changed.

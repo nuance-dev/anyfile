@@ -5,13 +5,13 @@ import type { Bytes, Cell, Editor, Open, Opened } from '../../core/types.ts';
 import { charts } from './charts.ts';
 import { biff2 } from './biff2.ts';
 import { sc, visicalc } from './early.ts';
-import { corner, square, tidy, type Format, type Grid } from './grid.ts';
+import { corner, SPAN, square, tidy, type Format, type Grid } from './grid.ts';
 import { lotus } from './lotus.ts';
 import { page } from './page.ts';
 import { qpw } from './qpw.ts';
 import { xlsb } from './xlsb.ts';
 
-const DAMAGED = 'This spreadsheet is damaged.', SPAN = /\[[hms]+\]/i, HIDDEN = 'Every sheet in this workbook is hidden.', EMPTY = 'This workbook has no sheets.';
+const DAMAGED = 'This spreadsheet is damaged.', HIDDEN = 'Every sheet in this workbook is hidden.', EMPTY = 'This workbook has no sheets.';
 // An untouched workbook has three empty sheets; empty ones after the last used one say nothing.
 const trimmed = (g: Grid[]) => { while (g.length > 1 && !g[g.length - 1].rows.some(r => r?.length)) g.pop(); return g; };
 const LOCKED = 'This spreadsheet is locked with a password.', OWN = /^(lotus|symphony|works-wks|quattro-w[qb]1)/, OLD = /^(xls|excel-[34]|excel-95|works|sylk|dif)/;

@@ -1,0 +1,215 @@
+{
+  "requestParameters": {
+    "date": "05-18-2031",
+    "mode": "TRANSIT,WALK",
+    "fromPlace": "33.0,-21.008",
+    "toPlace": "33.019,-20.977",
+    "time": "8:00am"
+  },
+  "plan": {
+    "date": 1936857600000,
+    "from": {
+      "name": "Orchid Lane",
+      "lon": -21.008,
+      "lat": 33.0,
+      "vertexType": "NORMAL"
+    },
+    "to": {
+      "name": "Fennel Market",
+      "lon": -20.977,
+      "lat": 33.019,
+      "vertexType": "NORMAL"
+    },
+    "itineraries": [
+      {
+        "duration": 1560,
+        "startTime": 1936857600000,
+        "endTime": 1936859160000,
+        "walkTime": 720,
+        "transitTime": 660,
+        "waitingTime": 180,
+        "walkDistance": 758.0,
+        "transfers": 0,
+        "legs": [
+          {
+            "startTime": 1936857600000,
+            "endTime": 1936857900000,
+            "mode": "WALK",
+            "route": "",
+            "distance": 299.7,
+            "from": {
+              "name": "Orchid Lane",
+              "lon": -21.008,
+              "lat": 33.0,
+              "vertexType": "NORMAL"
+            },
+            "to": {
+              "name": "Copper Pier",
+              "lon": -21.006,
+              "lat": 33.002,
+              "vertexType": "TRANSIT"
+            },
+            "legGeometry": {
+              "points": "_ilhE~bf_CkHgEcBgE",
+              "length": 3
+            },
+            "duration": 300,
+            "transitLeg": false,
+            "agencyTimeZoneOffset": 0
+          },
+          {
+            "startTime": 1936858080000,
+            "endTime": 1936858740000,
+            "mode": "FERRY",
+            "route": "F2",
+            "distance": 3072.8,
+            "from": {
+              "name": "Copper Pier",
+              "lon": -21.006,
+              "lat": 33.002,
+              "vertexType": "TRANSIT"
+            },
+            "to": {
+              "name": "Beacon Quay",
+              "lon": -20.98,
+              "lat": 33.016,
+              "vertexType": "TRANSIT"
+            },
+            "legGeometry": {
+              "points": "oulhEnve_C_XoK_q@gpA?wj@oK_X",
+              "length": 5
+            },
+            "duration": 660,
+            "transitLeg": true,
+            "agencyTimeZoneOffset": 0,
+            "routeShortName": "F2",
+            "headsign": "Beacon Quay",
+            "agencyName": "Fennel Island Transit"
+          },
+          {
+            "startTime": 1936858740000,
+            "endTime": 1936859160000,
+            "mode": "WALK",
+            "route": "",
+            "distance": 458.3,
+            "from": {
+              "name": "Beacon Quay",
+              "lon": -20.98,
+              "lat": 33.016,
+              "vertexType": "TRANSIT"
+            },
+            "to": {
+              "name": "Fennel Market",
+              "lon": -20.977,
+              "lat": 33.019,
+              "vertexType": "NORMAL"
+            },
+            "legGeometry": {
+              "points": "_mohE~s`_CoKgEgEoK",
+              "length": 3
+            },
+            "duration": 420,
+            "transitLeg": false,
+            "agencyTimeZoneOffset": 0
+          }
+        ]
+      },
+      {
+        "duration": 1680,
+        "startTime": 1936857780000,
+        "endTime": 1936859460000,
+        "walkTime": 300,
+        "transitTime": 1020,
+        "waitingTime": 360,
+        "walkDistance": 318.6,
+        "transfers": 1,
+        "legs": [
+          {
+            "startTime": 1936857780000,
+            "endTime": 1936858080000,
+            "mode": "WALK",
+            "route": "",
+            "distance": 318.6,
+            "from": {
+              "name": "Orchid Lane",
+              "lon": -21.008,
+              "lat": 33.0,
+              "vertexType": "NORMAL"
+            },
+            "to": {
+              "name": "West Steps",
+              "lon": -21.005,
+              "lat": 33.001,
+              "vertexType": "TRANSIT"
+            },
+            "legGeometry": {
+              "points": "_ilhE~bf_C?kHgEkH",
+              "length": 3
+            },
+            "duration": 300,
+            "transitLeg": false,
+            "agencyTimeZoneOffset": 0
+          },
+          {
+            "startTime": 1936858200000,
+            "endTime": 1936859040000,
+            "mode": "BUS",
+            "route": "17",
+            "distance": 3550.1,
+            "from": {
+              "name": "West Steps",
+              "lon": -21.005,
+              "lat": 33.001,
+              "vertexType": "TRANSIT"
+            },
+            "to": {
+              "name": "Beacon Quay",
+              "lon": -20.98,
+              "lat": 33.016,
+              "vertexType": "TRANSIT"
+            },
+            "legGeometry": {
+              "points": "golhEfpe_C?giBgw@gEoK_X_XwQ",
+              "length": 5
+            },
+            "duration": 840,
+            "transitLeg": true,
+            "agencyTimeZoneOffset": 0,
+            "routeShortName": "17",
+            "headsign": "Old Fort",
+            "agencyName": "Fennel Island Transit"
+          },
+          {
+            "startTime": 1936859280000,
+            "endTime": 1936859460000,
+            "mode": "TRAM",
+            "route": "T1",
+            "distance": 523.4,
+            "from": {
+              "name": "Beacon Quay",
+              "lon": -20.98,
+              "lat": 33.016,
+              "vertexType": "TRANSIT"
+            },
+            "to": {
+              "name": "Fennel Market",
+              "lon": -20.977,
+              "lat": 33.019,
+              "vertexType": "NORMAL"
+            },
+            "legGeometry": {
+              "points": "_mohE~s`_CgEwQoK?",
+              "length": 3
+            },
+            "duration": 180,
+            "transitLeg": true,
+            "agencyTimeZoneOffset": 0,
+            "routeShortName": "T1",
+            "headsign": "Fennel Market",
+            "agencyName": "Fennel Island Transit"
+          }
+        ]
+      }
+    ]
+  }
+}

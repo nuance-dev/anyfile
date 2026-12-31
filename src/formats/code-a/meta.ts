@@ -255,7 +255,16 @@ export const rows: Row[] = [
 ];
 
 let last: Bytes | undefined, said = '';   // many rows look at the same opening text
-const head = (h: Bytes) => { if (h !== last) { said = new TextDecoder(h[0] === 0xff && h[1] === 0xfe ? 'utf-16le' : 'utf-8').decode(h.subarray(0, 32768)); last = h; } return said; };
+const head = (h: Bytes) => {
+  if (h !== last) {
+    const encoding = h[0] === 0xff && h[1] === 0xfe ? 'utf-16le' : h[0] === 0xfe && h[1] === 0xff ? 'utf-16be' : 'utf-8';
+    const prefix = h.subarray(0, 32768);
+    const text = encoding === 'utf-8' && prefix.includes(0) ? '' : new TextDecoder(encoding).decode(prefix);
+    said = text.includes('\0') ? '' : text;
+    last = h;
+  }
+  return said;
+};
 const runs = (r: Row, h: Bytes, name: string) => { if (!r.run || h[0] !== 35 || h[1] !== 33 || name.replace(/^.*[\\/]/, '').includes('.')) return false; const m = /^#!\s*(?:\S*\/)?([^/\s]+)(?:\s+(?:-\S+\s+)*(?:\w+=\S+\s+)*([^\s]+))?/.exec(head(h)); if (!m) return false; const p = m[1] === 'env' ? m[2]?.replace(/^.*\//, '') : m[1]; return !!p && r.run.test(p.replace(/[\d.]+$/, '') || p); };
 export const ends = (r: Row, name: string) => { const n = name.toLowerCase(); return r.ext.some(e => n.endsWith('.' + e)); };
 const plain = (h: Bytes) => !h.subarray(0, 4096).includes(0);

@@ -19,7 +19,17 @@ export async function ass(b: Bytes, id: string): Promise<Opened> {
     else if (k === 'comment') comments++; else if (k === 'dialogue' && part === 'events') { if (!cols.length) cols = ['layer', 'start', 'end', 'style', 'name', 'marginl', 'marginr', 'marginv', 'effect', 'text']; const p = v.split(','), n = cols.length - 1, g = (c: string) => p[cols.indexOf(c)]?.trim() ?? '', s = time(g('start')), e = time(g('end')); if (!Number.isFinite(s)) continue; events.push({ s, e, layer: parseInt(g('layer')) || 0, style: styles.get(g('style').replace(/^\*/, '')) ?? styles.get('Default') ?? BASE, who: g('name') || g('actor'), text: p.slice(n).join(','), l: +g('marginl') || 0, r: +g('marginr') || 0, v: +g('marginv') || 0 }); }
   }
   if (!events.length) throw new Error('There are no subtitles in this file.'); events.sort((a, b) => a.s - b.s); const cues: Cue[] = [];
-  for (const e of events) { const html = read(e); if (!html.replace(/<[^>]*>/g, '').trim()) continue; const same = cues.findLast((c, i) => i > cues.length - 12 && c.html === html && (c.e ?? c.s) >= e.s - .06); if (same) { same.e = Math.max(same.e ?? 0, e.e); continue; } cues.push({ s: e.s, e: e.e, html, who: e.who }); }
+  for (const e of events) {
+    const html = read(e); if (!html.replace(/<[^>]*>/g, '').trim()) continue;
+    // Collapse repeated effects for the same speaker without losing simultaneous replies.
+    let same: Cue | undefined;
+    for (let i = cues.length - 1; i >= 0 && i > cues.length - 12; i--) {
+      const c = cues[i];
+      if (c.who === e.who && c.html === html && (c.e ?? c.s) >= e.s - .06) { same = c; break; }
+    }
+    if (same) same.e = Math.max(same.e ?? 0, e.e);
+    else cues.push({ s: e.s, e: e.e, html, who: e.who });
+  }
   const W = +info.playresx || (+info.playresy ? Math.round(+info.playresy * 4 / 3) : 384), H = +info.playresy || (+info.playresx ? Math.round(+info.playresx * 3 / 4) : 288), moments: number[] = []; let last = '';
   if (W >= 64 && H >= 64 && W < 1e4 && H < 1e4) for (const s of new Set(events.map(e => e.s))) { if (moments.length >= 120) break; const at = s + Math.min(.4, Math.max(.02, (events.find(e => e.s === s)!.e - s) / 2)), key = events.filter(e => e.s <= at && e.e > at).map(e => e.text.replace(/\{[^}]*\}/g, '')).join('|'); if (!key || key === last) continue; last = key; moments.push(at); }
   const pages: Page[] = moments.map(at => screen(events.filter(e => e.s <= at && e.e > at).slice(0, 200), W, H, styles)), good = (v?: string) => v && !/^(\?|<untitled>|Default Aegisub file|New subtitles)$/i.test(v) ? v : undefined;

@@ -1,7 +1,7 @@
 // Where on Earth a pair of numbers is. Definitions come from the file itself (WKT or proj text); the codes people meet most are known by heart.
 type Fn = (x: number, y: number) => [number, number];
-export interface Crs { name?: string; to: Fn | null }   // null: the numbers stay as they are, on plain paper
-export const DEGREES: Crs = { to: (x, y) => [x, y] };
+export interface Crs { name?: string; geographic?: boolean; to: Fn | null }   // null: the numbers stay as they are, on plain paper
+export const DEGREES: Crs = { geographic: true, to: (x, y) => [x, y] };
 const utm = (z: number, d: string, south = false) => `+proj=utm +zone=${z}${south ? ' +south' : ''} ${d} +units=m +no_defs`, E = '+ellps=GRS80 +towgs84=0,0,0', W = '+datum=WGS84', tm = (lon: number, k: number, x: number, y: number, d: string, lat = 0) => `+proj=tmerc +lat_0=${lat} +lon_0=${lon} +k=${k} +x_0=${x} +y_0=${y} ${d} +units=m +no_defs`;
 const lcc = (a: number, b: number, lat: number, lon: number, x: number, y: number, d: string) => `+proj=lcc +lat_1=${a} +lat_2=${b} +lat_0=${lat} +lon_0=${lon} +x_0=${x} +y_0=${y} ${d} +units=m +no_defs`, aea = (a: number, b: number, lat: number, lon: number, x: number, y: number, d: string) => lcc(a, b, lat, lon, x, y, d).replace('=lcc', '=aea');
 const DHDN = '+ellps=bessel +towgs84=598.1,73.7,418.2,0.202,0.045,-2.455,6.7', MGI = '+ellps=bessel +towgs84=577.326,90.129,463.919,5.137,1.474,5.297,2.4232', CH = '+ellps=bessel +towgs84=674.374,15.056,405.346', MERC = '+proj=merc +a=6378137 +b=6378137 +lat_ts=0 +lon_0=0 +x_0=0 +y_0=0 +k=1 +units=m +nadgrids=@null +no_defs';
@@ -36,11 +36,14 @@ export const title = (wkt: string) => /^\s*[A-Z_]+\s*\[\s*"([^"]*)"/i.exec(wkt)?
 export const code = (s: string) => { if (/CRS:?84/i.test(s)) return 4326; const m = /(?:^|[:/#])(\d{4,6})(?:\D*)$/.exec(s.trim()) ?? /EPSG\D+(?:[\d.]+:)?(\d{4,6})/i.exec(s); return m ? +m[1] : 0; };
 async function make(def: string): Promise<Crs> {
   let proj = def, name: string | undefined;
+  const geographic = /^(GEOGCS|GEOGCRS|GEODCRS|GEOGRAPHICCRS|GEODETICCRS)\s*\[/i.test(def) || /\+proj=(longlat|latlong|lonlat)\b/.test(def);
   if (/^[A-Z_]+\s*\[/i.test(def)) {
-    name = title(def); if (/^(GEOGCS|GEOGCRS|GEODCRS|GEOGRAPHICCRS|GEODETICCRS)/i.test(def)) return { name, to: DEGREES.to }; if (/^(LOCAL_CS|ENGCRS|ENGINEERINGCRS)/i.test(def)) return { name, to: null };
+    name = title(def); if (/^(LOCAL_CS|ENGCRS|ENGINEERINGCRS)/i.test(def)) return { name, to: null };
     const id = /(?:AUTHORITY\s*\[\s*"EPSG"\s*,\s*"?|ID\s*\[\s*"EPSG"\s*,\s*)(\d+)"?\s*\]\s*\]\s*$/i.exec(def), known = id && epsg(+id[1]); if (known && known !== 'deg') proj = known; else if (/web_mercator|pseudo.?mercator/i.test(name ?? '')) proj = MERC;
   } else if (!def.startsWith('+') && !def.startsWith('{')) { const n = code(def); const p = n ? epsg(n) : null; name = NAMES[n] ?? (n > 32600 && n <= 32660 ? `WGS 84 / UTM zone ${n - 32600}N` : n > 32700 && n <= 32760 ? `WGS 84 / UTM zone ${n - 32700}S` : n >= 25828 && n <= 25838 ? `ETRS89 / UTM zone ${n - 25800}N` : n ? `EPSG:${n}` : undefined); if (!p) return { name, to: null }; proj = p; }
-  if (proj === 'deg' || /\+proj=(longlat|latlong|lonlat)/.test(proj)) return { name, to: DEGREES.to };
+  // Angular units do not imply the Greenwich meridian or a WGS 84 datum.
+  const meridian = /PRIMEM\s*\[\s*"[^"]*"\s*,\s*([-+.\deE]+)/i.exec(def);
+  if (proj === 'deg' || geographic && !/TOWGS84\s*\[|\+(?:towgs84|pm)=/i.test(def) && !Number(meridian?.[1])) return { name, ...DEGREES };
   const proj4 = (await import('proj4')).default, f = proj4(proj.startsWith('{') ? JSON.parse(proj) : proj, 'WGS84'), to: Fn = (x, y) => { if (!Number.isFinite(x) || !Number.isFinite(y)) return [NaN, NaN]; const r = f.forward([x, y]); return [r[0], r[1]]; };
-  return { name, to };
+  return { name, geographic, to };
 }

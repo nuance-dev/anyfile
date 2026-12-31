@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset>
+    <created>2026-01-01T00:00:00Z</created>
+    <modified>2026-01-01T00:00:00Z</modified>
+    <up_axis>Y_UP</up_axis>
+  </asset>
+  <library_cameras>
+    <camera id="lens"><optics><technique_common><perspective>
+      <yfov>45</yfov><aspect_ratio>1.5</aspect_ratio><znear>0.1</znear><zfar>100</zfar>
+    </perspective></technique_common></optics></camera>
+    <camera id="plan"><optics><technique_common><orthographic>
+      <xmag>8</xmag><ymag>6</ymag><znear>1</znear><zfar>50</zfar>
+    </orthographic></technique_common></optics></camera>
+  </library_cameras>
+  <library_effects>
+    <effect id="red"><profile_COMMON><technique sid="common"><lambert>
+      <diffuse><color>1 0 0 1</color></diffuse>
+    </lambert></technique></profile_COMMON></effect>
+    <effect id="blue"><profile_COMMON><technique sid="common"><lambert>
+      <diffuse><color>0 0 1 1</color></diffuse>
+    </lambert></technique></profile_COMMON></effect>
+  </library_effects>
+  <library_materials>
+    <material id="cool"><instance_effect url="#blue"/></material>
+    <material id="warm"><instance_effect url="#red"/></material>
+  </library_materials>
+  <library_geometries>
+    <geometry id="flag"><mesh>
+      <source id="positions">
+        <float_array id="coords" count="9">0 0 0  1 0 0  0 1 0</float_array>
+        <technique_common><accessor source="#coords" count="3" stride="3">
+          <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+        </accessor></technique_common>
+      </source>
+      <vertices id="corners"><input semantic="POSITION" source="#positions"/></vertices>
+      <triangles count="1" material="cloth"><input semantic="VERTEX" source="#corners" offset="0"/><p>0 1 2</p></triangles>
+    </mesh></geometry>
+  </library_geometries>
+  <library_nodes>
+    <node id="marker" name="Right">
+      <matrix>1 0 0 1  0 1 0 0  0 0 1 -2  0 0 0 1</matrix>
+      <instance_geometry url="#flag"><bind_material><technique_common>
+        <instance_material symbol="cloth" target="#cool"/>
+      </technique_common></bind_material></instance_geometry>
+    </node>
+  </library_nodes>
+  <library_visual_scenes>
+    <visual_scene id="overview">
+      <node name="Overhead"><lookat>0 10 0  0 0 0  0 0 -1</lookat><instance_camera url="#plan"/></node>
+    </visual_scene>
+    <visual_scene id="rig">
+      <node><translate>10 0 1</translate><rotate>0 0 1 90</rotate>
+        <node name="Eyepiece">
+          <lookat>2 3 4  1 3 4  1 2 0</lookat>
+          <instance_camera url="#lens"/>
+          <instance_node url="#marker"/>
+          <node name="Left">
+            <translate>-1 0 -2</translate><scale>2 1 1</scale>
+            <instance_geometry url="#flag"><bind_material><technique_common>
+              <instance_material symbol="cloth" target="#warm"/>
+            </technique_common></bind_material></instance_geometry>
+          </node>
+        </node>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene><instance_visual_scene url="#rig"/></scene>
+</COLLADA>

@@ -1,0 +1,26 @@
+<Graphic xmlns="http://ns.adobe.com/fxg/2008" version="2.0" viewWidth="240" viewHeight="144">
+  <Rect width="240" height="144"><fill><SolidColor color="#132138"/></fill></Rect>
+  <Group x="16" y="16" scaleX="2" scaleY="2">
+    <mask>
+      <Group><Rect y="4" width="104" height="24"><fill><SolidColor/></fill></Rect></Group>
+    </mask>
+    <Group maskType="clip">
+      <mask>
+        <Group x="2" y="2">
+          <Path data="M0 0 H28 V28 H0 Z M6 6 H22 V22 H6 Z"><fill><SolidColor/></fill></Path>
+          <Path x="36" winding="nonZero" data="M0 0 H28 V28 H0 Z M6 6 H22 V22 H6 Z"><fill><SolidColor/></fill></Path>
+          <Rect x="72" width="20" height="20"><fill><SolidColor/></fill></Rect>
+          <Rect x="100" y="8" scaleX="-1" width="20" height="20"><fill><SolidColor/></fill></Rect>
+          <Rect x="29" width="6" height="28"><stroke><SolidColorStroke weight="1"/></stroke></Rect>
+        </Group>
+      </mask>
+      <Rect width="104" height="32"><fill><SolidColor color="#FFC760"/></fill></Rect>
+      <Rect y="16" width="104" height="16"><fill><SolidColor color="#F16A54"/></fill></Rect>
+    </Group>
+  </Group>
+  <Group x="220" y="96" rotation="90">
+    <Path winding="evenOdd" data="M0 0 H24 V56 H0 Z M6 6 H18 V50 H6 Z"><fill><SolidColor color="#58DDD1"/></fill></Path>
+    <Path y="72" winding="nonZero" data="M0 0 H24 V56 H0 Z M6 6 H18 V50 H6 Z"><fill><SolidColor color="#58DDD1"/></fill></Path>
+    <Rect y="144" width="24" height="56"><fill><SolidColor color="#58DDD1"/></fill></Rect>
+  </Group>
+</Graphic>

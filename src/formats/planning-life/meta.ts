@@ -74,12 +74,23 @@ export default [
   { id: 'mastercook', name: 'MasterCook recipes', ext: ['mxp', 'mx2'], group: 'document', sniff: b => has(/^\s*\*\s+Exported\s+(?:from|for)\s+MasterCook/im, 1000)(b) || xml(/<mx2[\s>]/, 1000)(b) },
   { id: 'meal-master', name: 'Meal-Master recipes', ext: ['mmf'], group: 'document', sniff: has(/^(?:-----|MMMMM)[^\r\n]{0,60}Meal-?Master/im, 3000) },
   { id: 'recipeml', name: 'RecipeML recipe', ext: ['recipeml'], group: 'document', sniff: xml(/<recipeml[\s>]/) },
+  { id: 'schema-recipe', name: 'Schema.org recipe', ext: ['jsonld', 'json'], group: 'document', sniff: json(/"@type"\s*:\s*(?:\[[^\]]{0,512})?"(?:https?:\\?\/\\?\/schema\.org\\?\/)?Recipe"/, /"recipeIngredient"\s*:/, /"recipeInstructions"\s*:/) },
   { id: 'cooklang', name: 'Cooklang recipe', ext: ['cook'], group: 'document' },
   { id: 'beerxml', name: 'Beer recipe (BeerXML)', ext: ['beerxml'], group: 'document', sniff: xml(/<RECIPES?>\s*(?:<!--[^>]{0,200}-->\s*)?<(?:RECIPE|NAME|VERSION)>/i, 2000) },
   { id: 'beersmith', name: 'BeerSmith recipe', ext: ['bsmx'], group: 'document', sniff: xml(/<F_R_NAME>/, 6000) },
   { id: 'beerjson', name: 'Beer recipe (BeerJSON)', ext: ['beerjson'], group: 'document', sniff: has(/^\s*\{\s*"beerjson"\s*:\s*\{/, 200) },
   /* Flash cards */
   { id: 'anki', name: 'Anki deck', ext: ['apkg', 'colpkg'], group: 'document', sniff: zipHas('collection.anki2') },
+  { id: 'mochi', name: 'Mochi flashcards', ext: ['mochi'], group: 'document', sniff: (b, name) => {
+    if (!zip(b) || b[2] !== 3 || b[3] !== 4) return false;
+    const s = text(b);
+    if (/\.mochi$/i.test(name)) return /data\.(?:json|edn)/.test(s);
+    // data.json alone is common. Only identify a renamed JSON bundle by its Transit map.
+    const member = s.slice(30, 30 + b[26] + 256 * b[27]);
+    if (member === 'data.edn') return true;
+    const at = 30 + member.length + b[28] + 256 * b[29];
+    return member === 'data.json' && !b[8] && !b[9] && /^\s*\[\s*"\^ "\s*,\s*"~:(?:version|decks|cards|templates)"/.test(s.slice(at, at + 200));
+  } },
   { id: 'mnemosyne', name: 'Mnemosyne cards', ext: ['cards'], group: 'document', sniff: b => zip(b) && /^[^]{26}[^]{0,4}cards\.xml/.test(text(b).slice(0, 50)) },
   { id: 'kvtml', name: 'KDE vocabulary', ext: ['kvtml'], group: 'document', sniff: xml(/<kvtml[\s>]/, 1500) },
   /* Writers and readers */

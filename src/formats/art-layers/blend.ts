@@ -1,4 +1,4 @@
-// Puts a stack of layers together the way the programs do, 64 rows at a time so big pictures stay small in memory.
+// Puts a stack of layers together the way the programs do, up to 64 rows at a time so big pictures stay small in memory.
 
 export type Band = { rows: number; band(i: number): Uint8Array };          // rows of pixels, read when they are needed
 export interface Mask extends Band { x: number; y: number; w: number; h: number; outside?: number }
@@ -49,14 +49,15 @@ const TRI: Record<string, Tri> = {
 };
 /** Modes that only change what is solid: they have no colour formula. */
 const ALPHA = new Set(['normal', 'dissolve', 'behind', 'erase', 'merge', 'split', 'copy', 'atop', 'in']);
-export const knows = (mode: string) => ALPHA.has(mode) || mode in SEP || mode in TRI;
+export const knows = (mode: string) => ALPHA.has(mode) || Object.hasOwn(SEP, mode) || Object.hasOwn(TRI, mode);
 
 /** One colour laid over another by formula alone, for paint strokes. */
 export const mixer = (mode: string): ((d: [number, number, number], s: [number, number, number], o: [number, number, number]) => void) | null => { const f = SEP[mode]; return f ? (d, s, o) => { for (let c = 0; c < 3; c++) o[c] = f(d[c], s[c]); } : TRI[mode] ?? null; };
 
-const ROWS = 64;
 export function compose(W: number, H: number, layers: Layer[]): Uint8Array {
   if (!(W > 0 && H > 0) || W * H > 2.2e8) throw new Error(`too big: ${W} × ${H}`);
+  // Every active isolated group holds its own band. Keep each near 4 MiB or less.
+  const ROWS = Math.min(H, 64, Math.max(1, Math.floor(262144 / W)));
   const out = new Uint8Array(W * H * 4), buf = new Float32Array(W * ROWS * 4), last = new WeakMap<Band, { i: number; b: Uint8Array }>();
   const bandOf = (l: Band, i: number) => { let c = last.get(l); if (!c || c.i !== i) last.set(l, c = { i, b: l.band(i) }); return c.b; };
   for (let y0 = 0; y0 < H; y0 += ROWS) {

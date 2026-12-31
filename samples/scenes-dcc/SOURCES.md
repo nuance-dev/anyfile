@@ -5,6 +5,7 @@
 | 01_dispersion.blend | Khronos glTF-Blender-IO, `tests/scenes` | Apache 2.0 |
 | MirroredCube_252.blend | Open Asset Import Library, `test/models/BLEND` | BSD 3-clause |
 | Cinema4D.dae, teapot_instancenodes.DAE | Open Asset Import Library, `test/models/Collada` | BSD 3-clause |
+| camera-rig.dae | original hand-written COLLADA 1.4.1 test scene with two flags and two camera setups | CC0 |
 | fels.3ds, cubes_with_alpha.3DS | Open Asset Import Library, `test/models/3DS` | BSD 3-clause |
 | ThreeCubesGreen.ASE | Open Asset Import Library, `test/models/ASE` | BSD 3-clause |
 | test_cube_compressed.x, kwxport_test_cubewithvcolors.x | Open Asset Import Library, `test/models/X` | BSD 3-clause |

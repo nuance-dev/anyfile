@@ -11,8 +11,9 @@ export function lch(r: number, g: number, b: number, a = 1): Lch {
 export function parse(v: string): Lch | null {
   v = v.trim().toLowerCase(); if (!v || /^(inherit|initial|unset|revert|revert-layer|currentcolor|transparent|auto|none)$|var\(/.test(v)) return null; const k = seen.get(v); if (k !== undefined) return k;
   if (!probe) { const c = document.createElement('canvas'); c.width = c.height = 1; probe = c.getContext('2d', { willReadFrequently: true })!; }
-  probe.fillStyle = '#010203'; probe.fillStyle = v; let out: Lch | null = null;
-  if (probe.fillStyle !== '#010203') { probe.clearRect(0, 0, 1, 1); probe.fillRect(0, 0, 1, 1); const [r, g, b, a] = probe.getImageData(0, 0, 1, 1).data; out = a ? lch(r, g, b, a / 255) : null; }
+  // Invalid CSS leaves fillStyle unchanged. Start transparent so no real ink colour is reserved.
+  probe.fillStyle = 'transparent'; probe.fillStyle = v; probe.clearRect(0, 0, 1, 1); probe.fillRect(0, 0, 1, 1);
+  const [r, g, b, a] = probe.getImageData(0, 0, 1, 1).data, out = a ? lch(r, g, b, a / 255) : null;
   if (seen.size > 5000) seen.clear(); seen.set(v, out); return out;
 }
 const say = (l: number, c: number, h: number, a: number) => `oklch(${l.toFixed(3)} ${c.toFixed(3)} ${h.toFixed(1)}${a < .995 ? ` / ${a.toFixed(2)}` : ''})`;
@@ -26,10 +27,15 @@ export function darken(s: CSSStyleDeclaration) {
   const g = s.getPropertyValue('background-image'); if (g.includes('gradient(')) s.setProperty('background-image', g.replace(/(?:rgba?|hsla?|oklch|oklab|lab|lch|color)\([^()]*\)|#[0-9a-f]{3,8}\b|\b(?:white|black)\b/gi, m => { const c = parse(m); return c ? wash(c) : m; }), s.getPropertyPriority('background-image'));
 }
 
-/** Drawings with a clear background: black lines are turned light, coloured ones get a sheet of paper. Photographs are left alone. */
-export function inkOf(i: HTMLImageElement): 'turn' | 'paper' | '' {
-  const w = Math.min(48, i.naturalWidth), h = Math.min(48, i.naturalHeight); if (!w || !h) return ''; const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: true })!; g.drawImage(i, 0, 0, w, h);
-  const d = g.getImageData(0, 0, w, h).data; let clear = 0, solid = 0, light = 0, hue = 0; for (let k = 0; k < d.length; k += 4) { const a = d[k + 3] / 255; if (a < .1) clear++; if (a < .05) continue; const [l, q] = lch(d[k], d[k + 1], d[k + 2]); solid += a; light += l * a; hue += q * a; }
-  return clear < w * h * .12 || !solid || light / solid > .62 ? '' : hue / solid < .035 ? 'turn' : 'paper';
+/** Give dark drawings on transparent backgrounds a light backing without changing any of their ink. */
+export function needsPaper(i: HTMLImageElement): boolean {
+  const w = Math.min(48, i.naturalWidth), h = Math.min(48, i.naturalHeight); if (!w || !h) return false;
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: true })!; g.drawImage(i, 0, 0, w, h);
+  const d = g.getImageData(0, 0, w, h).data; let clear = 0, solid = 0, light = 0;
+  for (let k = 0; k < d.length; k += 4) {
+    const a = d[k + 3] / 255; if (a < .1) clear++; if (a < .05) continue;
+    solid += a; light += lch(d[k], d[k + 1], d[k + 2])[0] * a;
+  }
+  return clear >= w * h * .12 && solid > 0 && light / solid <= .62;
 }
 export default () => ({});

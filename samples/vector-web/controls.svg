@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="144" viewBox="0 0 240 144">
+  <defs>
+    <clipPath id="windows">
+      <path clip-rule="evenodd" d="M20 24H76V72H20Z M32 32H64V64H32Z"/>
+      <path clip-rule="nonzero" d="M92 24H148V72H92Z M104 32H136V64H104Z"/>
+      <path d="M164 24H204V36H220V72H180V60H164Z"/>
+    </clipPath>
+  </defs>
+  <rect width="240" height="144" fill="#132138"/>
+  <g clip-path="url(#windows)">
+    <rect width="240" height="48" fill="#ffc760"/>
+    <rect y="48" width="240" height="48" fill="#f16a54"/>
+  </g>
+  <g transform="translate(20 96) scale(2)" fill="#58ddd1">
+    <rect width="28" height="12"/>
+    <path fill-rule="nonzero" d="M36 0H64V12H36Z M39 3H61V9H39Z"/>
+    <path fill-rule="evenodd" d="M72 0H100V12H72Z M75 3H97V9H75Z"/>
+  </g>
+</svg>

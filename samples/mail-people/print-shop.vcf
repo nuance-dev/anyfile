@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:4.0
+FN:Quill\, Zoë
+N:Quill;Zoë;;;
+ORG:Press\; Proofs;Ink\, Foil
+ADR;TYPE=work;LABEL="Bay ^^north: ^'A^'^nHall 2, Wing B":
+ ;;Hall 2\, Wing B;Inkwell;;;
+ADR;TYPE=home:;;Lot 5\; Gate 3;Paper\, Mill;;;
+CATEGORIES:Ink\, foil,Press
+NOTE:Keep tray\\new.\NUse the
+  blue proofs.
+END:VCARD
