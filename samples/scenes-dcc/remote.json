@@ -193,5 +193,20 @@
   "file": "glass.blend",
   "url": "https://telparia.com/fileFormatSamples/poly/blend/glass.blend",
   "license": "not stated"
+ },
+ {
+  "file": "cabinet.max",
+  "url": "https://media.githubusercontent.com/media/RosaryMala/armok-vision/HEAD/Content/Meshes/BuildingMeshes/Cabinet.max",
+  "license": "MIT"
+ },
+ {
+  "file": "human.max",
+  "url": "https://media.githubusercontent.com/media/RosaryMala/armok-vision/HEAD/Content/Meshes/BodyMeshes/Human.max",
+  "license": "MIT"
+ },
+ {
+  "file": "well.max",
+  "url": "https://media.githubusercontent.com/media/RosaryMala/armok-vision/HEAD/Content/Meshes/BuildingMeshes/Well.max",
+  "license": "MIT"
  }
 ]

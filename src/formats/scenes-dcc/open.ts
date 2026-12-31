@@ -4,6 +4,7 @@ const READ: Record<string, (i: Input) => Promise<Opened>> = {
   fbx: async i => (await import('./fbx.ts')).fbx(i),
   dae: async i => (await import('./dae.ts')).dae(i),
   '3ds': async i => (await import('./max.ts')).threeds(i),
+  'max-scene': async i => (await import('./max-scene.ts')).max(i),
   'ase-3d': async i => (await import('./max.ts')).ase(i),
   c4d: async i => (await import('./c4d.ts')).c4d(i),
   'maya-ascii': async i => (await import('./maya.ts')).maya(i),

@@ -9,6 +9,7 @@ export default [
   { id: 'fbx', name: 'FBX scene', ext: ['fbx'], group: g, magic: [{ is: "'Kaydara FBX Binary" }], sniff: h => { const s = text(h, 3000); return /^\s*;\s*FBX \d/.test(s) || /^\s*FBXHeaderExtension:/m.test(s); } },
   { id: 'dae', name: 'Collada scene', ext: ['dae', 'zae'], group: g, sniff: h => /<(\w+:)?COLLADA[\s>]/.test(text(h, 4096)) || h[0] === 0x50 && h[1] === 0x4b && /PK\x03\x04.{26}(manifest\.xml|[^\0]{0,80}\.dae)/s.test(latin(h, 400)) },
   { id: '3ds', name: '3D Studio model', ext: ['3ds', 'prj', 'mli'], group: g, sniff: h => h[0] === 0x4d && h[1] === 0x4d && h[7] !== 42 && [0x02, 0x3d].includes(h[6]) && [0, 0x3d].includes(h[7]) || h[0] === 0x3d && h[1] === 0x3d && [0x3e, 0xff, 0x00].includes(h[6]) && [0x3d, 0xaf, 0x01].includes(h[7]) },
+  { id: 'max-scene', name: '3ds Max scene', ext: ['max'], group: g, sniff: (h, n) => h[0] === 0xd0 && h[1] === 0xcf && h[2] === 0x11 && h[3] === 0xe0 && /\.max$/i.test(n) },
   { id: 'ase-3d', name: '3ds Max text export', ext: ['ase', 'ask'], group: g, sniff: h => /^\s*\*3DSMAX_ASCIIEXPORT/i.test(text(h, 200)) },
   { id: 'c4d', name: 'Cinema 4D scene', ext: ['c4d'], group: g, magic: [{ at: 1, is: "'C4DC4D6" }] },
   { id: 'maya-ascii', name: 'Maya scene, as text', ext: ['ma'], group: g, sniff: h => /^\s*\/\/ ?Maya ASCII/.test(text(h, 200)) },

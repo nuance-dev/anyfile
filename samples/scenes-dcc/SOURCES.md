@@ -21,6 +21,8 @@
 | pawn.mqo | made for the test: a turned pawn, half of it drawn and mirrored | CC0 |
 | walk.bvh | made for the test: a figure that walks in a circle | CC0 |
 | ripple.geo | made for the test: the newer Houdini text form | CC0 |
+| car.max | OpenGameArt, "Car VW Corradon" by rohezal, `vw6.max` | CC0 |
+| dog.max | Armok Vision, `Content/Meshes/BodyMeshes/Dog.max` | MIT |
 
 Bigger files, and files whose licence is not stated, are only listed in `remote.json`.
 
