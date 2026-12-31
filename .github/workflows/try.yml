@@ -1,15 +1,15 @@
-# Starts the published Windows app on a real Windows desktop, opens a few files and keeps the pictures.
+# Starts the Windows app of the version in package.json, published or still a draft, on a real Windows desktop, opens a few files and two of several gigabytes, and keeps the pictures.
 name: Try
 on:
   workflow_dispatch:
   release: { types: [published] }
   push: { paths: [.github/workflows/try.yml] }
-permissions: { contents: read }
+permissions: { contents: write }   # drafts are only shown to those who may write
 jobs:
   windows:
     strategy: { fail-fast: false, matrix: { include: [ { os: windows-latest, arch: windows }, { os: windows-11-arm, arch: windows-arm64 } ] } }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - shell: pwsh
@@ -21,8 +21,13 @@ jobs:
             $r = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = New-Object System.Drawing.Bitmap $r.Width, $r.Height
             [System.Drawing.Graphics]::FromImage($b).CopyFromScreen($r.Location, [System.Drawing.Point]::Empty, $r.Size); $b.Save("$PWD/shots/$name.png")
           }
-          gh release download --pattern "Muestro-$env:ARCH*.exe" --dir app
+          $tag = 'v' + (Get-Content package.json -Raw | ConvertFrom-Json).version; "testing $tag"
+          gh release download $tag --pattern "Muestro-$env:ARCH*.exe" --dir app
           $files = 'samples/scenes-modern/fox.glb','samples/photoshop/three-inks.psd','samples/cad-apps/enclosure.sldasm','samples/powerpoint/solar-system.pptx','samples/video-common/sunset.ts','samples/video-retro/ringed-planet.vid'
+          # a film with 3 GB of nothing after it, and a 3 GB archive: both are read in pieces
+          Copy-Item samples/video-common/rodent.mp4 film-3gb.mp4; $s = [IO.File]::Open("$PWD/film-3gb.mp4", 'Append'); $s.Write([byte[]](0,0,0,0,0x66,0x72,0x65,0x65), 0, 8); $s.Close(); $s = [IO.File]::OpenWrite("$PWD/film-3gb.mp4"); $s.SetLength(3GB); $s.Close()
+          python -c "import zipfile`nz=zipfile.ZipFile('archive-3gb.zip','w',zipfile.ZIP_STORED)`nz.write('README.md','first/README.md')`nw=z.open(zipfile.ZipInfo('films/long.bin'),'w',force_zip64=True)`nfor i in range(3072): w.write(bytes(1<<20))`nw.close()`nz.write('LICENSE','last/LICENSE')`nz.close()"
+          Get-ChildItem *-3gb.* | ForEach-Object { "$($_.Name) $($_.Length)" }; $files += 'film-3gb.mp4','archive-3gb.zip','samples/scenes-dcc/dog.max','samples/cad-apps/fan.iam','samples/reports/spend.pbix'
           foreach ($f in $files) {
             $p = Start-Process "app/Muestro-$env:ARCH-portable.exe" -ArgumentList (Resolve-Path $f).Path -PassThru; Start-Sleep 14
             Shot ((Split-Path $f -Leaf) + '-portable'); "$f running: $(-not $p.HasExited)"
