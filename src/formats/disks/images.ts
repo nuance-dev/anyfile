@@ -22,7 +22,7 @@ function qcow(d: Mem): Peeled {
   }) };
 }
 function vhd(d: Mem): Peeled {
-  const at = [d.size - 512, d.size - 511, 0].find(p => p >= 0 && p + 8 <= d.size && ascii(d.b, p, 8) === 'conectix') ?? no('The end of this disk is missing.'), r = d.r(at, 85, false); r.seek(16); const data = r.u64(); r.seek(28); const maker = r.str(4).trim(); r.seek(48); const size = r.u64(); r.seek(60); const type = r.u32(), By = ({ vpc: 'Virtual PC', win: 'Windows', vbox: 'VirtualBox', qemu: 'QEMU', qem2: 'QEMU', 'vs': 'Virtual Server' } as Record<string, string>)[maker];
+  const at = [d.size - 512, d.size - 511, 0].find(p => p >= 0 && p + 8 <= d.size && ascii(d.some(p, 8)) === 'conectix') ?? no('The end of this disk is missing.'), r = d.r(at, 85, false); r.seek(16); const data = r.u64(); r.seek(28); const maker = r.str(4).trim(); r.seek(48); const size = r.u64(); r.seek(60); const type = r.u32(), By = ({ vpc: 'Virtual PC', win: 'Windows', vbox: 'VirtualBox', qemu: 'QEMU', qem2: 'QEMU', 'vs': 'Virtual Server' } as Record<string, string>)[maker];
   if (type === 2) return { name: 'VHD', dev: d.part(0, Math.min(size, at)), more: { 'Made by': By } }; if (type === 4) no(PARENT); if (type !== 3) no('This VHD is of an unknown kind.');
   const h = d.r(data, 1024, false); if (h.str(8) !== 'cxsparse') no(GONE); h.skip(8); const bat = h.u64(); h.skip(4); const n = small(h.u32(), 2 ** 24), bs = small(h.u32(), 2 ** 28), B = d.r(bat, n * 4, false), bm = Math.ceil(bs / 512 / 8 / 512) * 512;
   return { name: 'VHD', more: { 'Made by': By }, dev: new Pieces(size, bs, i => { if (i >= n) return null; const s = B.seek(i * 4).u32(); if (s === 0xffffffff) return null; const map = d.get(s * 512, bm), body = d.some(s * 512 + bm, bs); if (map.every(x => x === 255)) return body; const o = new Uint8Array(bs); for (let k = 0; k * 512 < body.length; k++) if (map[k >> 3] >> (7 - (k & 7)) & 1) o.set(body.subarray(k * 512, k * 512 + 512), k * 512); return o; }) };
@@ -43,10 +43,10 @@ function replay(d: Mem, at: number, n: number, id: string, patch: Map<number, By
   for (const e of all.slice(Math.max(0, from))) { const h = new Reader(ring(e.p, 64)); h.seek(24); const c = small(h.u32(), 2 ** 16); let data = Math.ceil((64 + c * 32) / 4096) * 4096; for (let i = 0; i < c; i++) { const s = 64 + i * 32, r = new Reader(ring(e.p + s, 32)), sig = r.str(4); if (sig === 'desc') { const tr = r.bytes(4), le = r.bytes(8), to = r.u64(), q = ring(e.p + data, 4096).slice(); data += 4096; q.set(le, 0); q.set(tr, 4092); patch.set(to / 4096, q); } else if (sig === 'zero') { r.skip(4); const z = r.u64(), to = r.u64(); for (let k = 0; k < z && k < 2 ** 26; k += 4096) patch.set((to + k) / 4096, new Uint8Array(4096)); } } }
 }
 async function vmdk(d: Mem, input: Input): Promise<Peeled> {
-  const four = ascii(d.b, 0, 4);
+  const four = ascii(d.some(0, 4));
   if (four === 'KDMV') return { name: 'VMDK', dev: grains(d) };
   if (four === 'COWD') { const r = d.r(4, 28); r.skip(8); const cap = r.u32(), gr = small(r.u32(), 2 ** 16), gd = r.u32(), n = small(r.u32(), 2 ** 20), G = d.r(gd * 512, n * 4); return { name: 'VMDK', dev: new Pieces(cap * 512, gr * 512, i => { const t = G.seek(Math.floor(i / 4096) * 4).u32(); if (!t) return null; const s = d.r(t * 512 + i % 4096 * 4, 4).u32(); return s > 1 ? d.some(s * 512, gr * 512) : null; }) }; }
-  const t = ascii(d.b, 0, Math.min(d.size, 65536)); if (!/^\s*#\s*Disk DescriptorFile/i.test(t)) no('This is not a VMDK disk.'); if (/parentCID=(?!ffffffff)/i.test(t)) no(PARENT); const runs: { at: number; n: number; d?: Dev }[] = [];
+  const t = ascii(d.some(0, 65536)); if (!/^\s*#\s*Disk DescriptorFile/i.test(t)) no('This is not a VMDK disk.'); if (/parentCID=(?!ffffffff)/i.test(t)) no(PARENT); const runs: { at: number; n: number; d?: Dev }[] = [];
   for (const m of t.matchAll(/^(?:RW|RDONLY)\s+(\d+)\s+(\w+)(?:\s+"([^"]*)"(?:\s+(\d+))?)?/gm)) { const n = +m[1] * 512; if (m[2] === 'ZERO') { runs.push({ at: -1, n }); continue; } const b = await input.sibling(m[3]); if (!b) no(`The file ${m[3]} that belongs to this disk is not beside it.`); const e = new Mem(b!); runs.push(m[2] === 'SPARSE' ? { at: 0, n, d: grains(e) } : { at: +(m[4] ?? 0) * 512, n, d: e }); }
   if (!runs.length) no(GONE); return { name: 'VMDK', dev: new Runs(d, runs) };
 }
@@ -94,12 +94,12 @@ function android(d: Mem): Peeled {
   return { name: 'Android sparse image', dev: new Runs(d, runs, total * bs) };
 }
 
-const vhdEnd = (d: Mem) => d.size > 1024 && [512, 511].some(k => ascii(d.b, d.size - k, 8) === 'conectix');
+const vhdEnd = (d: Mem) => d.size > 1024 && [512, 511].some(k => ascii(d.some(d.size - k, 8)) === 'conectix');
 /** Takes the packing off, if there is any. */
 export async function peel(d: Mem, input: Input): Promise<Peeled | null> {
-  const h = ascii(d.b, 0, Math.min(64, d.size)), n = input.name.toLowerCase();
+  const h = ascii(d.some(0, 64)), n = input.name.toLowerCase();
   if (h.startsWith('QFI\xfb')) return qcow(d); if (h.startsWith('vhdxfile')) return vhdx(d); if (h.startsWith('conectix') || vhdEnd(d)) return vhd(d);
-  if (h.startsWith('KDMV') || h.startsWith('COWD') || /^\s*#\s*Disk Desc/i.test(h)) return vmdk(d, input); if (d.size > 512 && new Reader(d.b, true, 64).u32() === 0xbeda107f) return vdi(d); if (h.startsWith('WithoutFreeSpace') || h.startsWith('WithouFreSpacExt')) return parallels(d);
+  if (h.startsWith('KDMV') || h.startsWith('COWD') || /^\s*#\s*Disk Desc/i.test(h)) return vmdk(d, input); if (d.size > 512 && d.r(64, 4).u32() === 0xbeda107f) return vdi(d); if (h.startsWith('WithoutFreeSpace') || h.startsWith('WithouFreSpacExt')) return parallels(d);
   if (h.startsWith('sprs')) return sparse(d); if (h.startsWith('EVF\x09\x0d\x0a\xff\0')) return ewf(d, input); if (h.startsWith('AFF10\r\n\0')) return aff(d); if (h.startsWith('\x3a\xff\x26\xed')) return android(d);
   if (/\.(001|000)$/.test(n)) { const m = /\.00([01])$/.exec(n)!, parts = [d]; for (let i = +m[1] + 1; i < 1000; i++) { const b = await input.sibling(input.name.slice(0, -3) + String(i).padStart(3, '0')); if (!b) break; parts.push(new Mem(b)); } if (parts.length > 1) return { name: 'Split image', dev: new Runs(d, parts.map(x => ({ at: 0, n: x.size, d: x }))) }; }
   return null;

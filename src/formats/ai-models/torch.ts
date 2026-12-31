@@ -1,11 +1,12 @@
 import { Reader, Zip } from '../../core/bytes.ts';
-import type { Bytes, Input, Json, Opened } from '../../core/types.ts';
+import { near, source } from '../../core/far.ts';
+import type { Far, Input, Json, Opened } from '../../core/types.ts';
 import { Arr, Py, tidy, unpickle } from './pickle.ts';
 import { show } from './show.ts';
 import { bytesOf, numbers, total, type Tensor } from './tensors.ts';
 
 const KIND: Record<string, string> = { FloatStorage: 'float32', DoubleStorage: 'float64', HalfStorage: 'float16', BFloat16Storage: 'bfloat16', LongStorage: 'int64', IntStorage: 'int32', ShortStorage: 'int16', CharStorage: 'int8', ByteStorage: 'uint8', BoolStorage: 'bool', QInt8Storage: 'int8', QUInt8Storage: 'uint8', QInt32Storage: 'int32', ComplexFloatStorage: 'complex64', ComplexDoubleStorage: 'complex128' };
-class Store { type: string; key: string; n: number; bytes?: Bytes; constructor(type: string, key: string, n: number) { this.type = type; this.key = key; this.n = n; } }
+class Store { type: string; key: string; n: number; all?: Far; constructor(type: string, key: string, n: number) { this.type = type; this.key = key; this.n = n; } }
 interface Rebuilt { store: Store; at: number; shape: number[]; stride: number[] }
 
 /** A tensor is a call that names its numbers, where they start and how far apart they are. */
@@ -15,7 +16,7 @@ function rebuilt(v: any): Rebuilt | null {
 }
 function tensor(name: string, t: Rebuilt): Tensor {
   const { store: s, at, shape, stride } = t, n = total(shape), size = bytesOf(s.type, shape); let run = 1, dense = true; for (let i = shape.length - 1; i >= 0; i--) { if (shape[i] !== 1 && stride[i] !== run) dense = false; run *= shape[i]; }
-  return { name, type: s.type, shape, size, data: s.bytes ? most => { if (n > most || !size || !s.bytes) return null; const w = size / n; if (dense) return numbers(s.type, s.bytes.subarray(at * w, at * w + size), n); let far = at; shape.forEach((d, i) => { far += (d - 1) * stride[i]; }); if (far + 1 > most || far < 0) return null; const all = numbers(s.type, s.bytes, far + 1); if (!all) return null; const out = new Float32Array(n), ix = shape.map(() => 0); let p = at; for (let i = 0; i < n; i++) { out[i] = all[p]; for (let k = shape.length - 1; k >= 0; k--) { p += stride[k]; if (++ix[k] < shape[k]) break; p -= stride[k] * shape[k]; ix[k] = 0; } } return out; } : undefined };
+  return { name, type: s.type, shape, size, data: s.all ? most => { if (n > most || !size || !s.all) return null; const w = size / n; if (dense) return numbers(s.type, s.all.get(at * w, size), n); let far = at; shape.forEach((d, i) => { far += (d - 1) * stride[i]; }); if (far + 1 > most || far < 0) return null; const all = numbers(s.type, s.all.get(0, (far + 1) * w), far + 1); if (!all) return null; const out = new Float32Array(n), ix = shape.map(() => 0); let p = at; for (let i = 0; i < n; i++) { out[i] = all[p]; for (let k = shape.length - 1; k >= 0; k--) { p += stride[k]; if (++ix[k] < shape[k]) break; p -= stride[k] * shape[k]; ix[k] = 0; } } return out; } : undefined };
 }
 
 const SKIP = /^_(?!orig_mod)|^(training|call_super_init|dump_patches)$/;
@@ -43,9 +44,9 @@ async function present(root: any, facts: Record<string, string | number | undefi
   return show({ weights, also, details: rest && typeof rest === 'object' ? rest : undefined, facts: { Model: kinds.get('') ?? kinds.get('model'), ...facts, Epoch: pick('epoch'), Step: pick('global_step') ?? pick('step'), Loss: pick('loss'), 'Also inside': extra ? `${extra} numbers for training further` : undefined } });
 }
 
-export async function torch({ bytes }: Input): Promise<Opened> {
-  const z = new Zip(bytes), pkl = z.list().find(e => /(^|\/)data\.pkl$/.test(e.path)); if (!pkl) throw new Error('This is not a PyTorch file'); const dir = pkl.path.slice(0, -8), stores = new Map<string, Store>(), text = async (p: string) => z.has(dir + p) ? (await z.text(dir + p)).trim() : undefined, big = await text('byteorder') === 'big';
-  const read = (p: string) => (id: any): Store | null => { if (!Array.isArray(id)) return null; const [, k, key, , n] = id, name = `${p}${key}`; let s = stores.get(name); if (!s) { s = new Store(KIND[k?.short] ?? 'uint8', name, Number(n)); const e = z.entries.get(dir + name); if (e && e.method === 0 && !big) { const r = new Reader(bytes, true, e.at + 26), a = r.u16(), b = r.u16(), at = e.at + 30 + a + b; if (at + e.size <= bytes.length) s.bytes = bytes.subarray(at, at + e.size); } stores.set(name, s); } return s; };
+export async function torch(input: Input): Promise<Opened> {
+  const file = source(input), z = new Zip(input.far ?? input.bytes), pkl = z.list().find(e => /(^|\/)data\.pkl$/.test(e.path)); if (!pkl) throw new Error('This is not a PyTorch file'); const dir = pkl.path.slice(0, -8), stores = new Map<string, Store>(), text = async (p: string) => z.has(dir + p) ? (await z.text(dir + p)).trim() : undefined, big = await text('byteorder') === 'big';
+  const read = (p: string) => (id: any): Store | null => { if (!Array.isArray(id)) return null; const [, k, key, , n] = id, name = `${p}${key}`; let s = stores.get(name); if (!s) { s = new Store(KIND[k?.short] ?? 'uint8', name, Number(n)); const e = z.entries.get(dir + name); if (e && e.method === 0 && !big) { const from = z.start(dir + name); if (from + e.size <= file.size) s.all = { size: e.size, get: (at, n) => file.get(from + at, n) }; } stores.set(name, s); } return s; };
   const root = unpickle(await z.read(pkl.path), { persistent: read('data/') }), code = z.list().filter(e => e.path.startsWith(`${dir}code/`) && e.path.endsWith('.py') && e.size < 2e6), also: Opened['also'] = [];
   if (code.length) { let s = ''; for (const e of code.sort((a, b) => a.path.length - b.path.length).slice(0, 200)) s += `${s ? '\n\n' : ''}# ${e.path.slice(dir.length + 5)}\n${(await z.text(e.path)).trimEnd()}`; also.push({ name: 'Code', view: { kind: 'text', text: s, lang: 'python' } }); }
   return present(root, { Kind: code.length ? 'TorchScript, with its code' : undefined }, also);
@@ -55,7 +56,7 @@ export async function torch({ bytes }: Input): Promise<Opened> {
 export async function legacy({ bytes }: Input): Promise<Opened> {
   const r = new Reader(bytes), stores = new Map<string, Store>(); const first = unpickle(bytes, {}, r); if (typeof first !== 'string' && typeof first !== 'number') { const o = await present(first, {}); return o; } unpickle(bytes, {}, r); unpickle(bytes, {}, r);
   const root = unpickle(bytes, { persistent: id => { if (!Array.isArray(id)) return null; const [, k, key, , n] = id; let s = stores.get(String(key)); if (!s) stores.set(String(key), s = new Store(KIND[k?.short] ?? 'uint8', String(key), Number(n))); return s; } }, r), keys: any[] = unpickle(bytes, {}, r);
-  for (const k of keys) { const s = stores.get(String(k)); if (r.left < 8) break; const n = r.u64(), w = s ? (bytesOf(s.type, [1]) ?? 1) : 0; if (!s || n * w > r.left) break; s.bytes = r.bytes(n * w); } return present(root, { Saved: 'in the format used before 2020' });
+  for (const k of keys) { const s = stores.get(String(k)); if (r.left < 8) break; const n = r.u64(), w = s ? (bytesOf(s.type, [1]) ?? 1) : 0; if (!s || n * w > r.left) break; s.all = near(r.bytes(n * w)); } return present(root, { Saved: 'in the format used before 2020' });
 }
 /** Paddle's weights: one pickled dictionary of arrays. */
 export const pickled = ({ bytes }: Input): Promise<Opened> => { const root = unpickle(bytes); if (root instanceof Map) root.delete('StructuredToParameterName@@'); return present(root, { Kind: 'PaddlePaddle weights' }); };

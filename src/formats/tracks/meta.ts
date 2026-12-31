@@ -36,7 +36,7 @@ export default [
   { id: 'google-timeline', name: 'Google Maps timeline', ext: ['json'], group: 'map', sniff: json(/^\s*\{\s*"(semanticSegments|rawSignals|userLocationProfile)"\s*:|"(placeLocation|start|point)"\s*:\s*"geo:/) },
   { id: 'owntracks', name: 'OwnTracks record', ext: ['rec'], group: 'map', sniff: text(/^\d{4}-\d\d-\d\dT[\d:]+Z\t[^\n]*\{"_type"/) },
   { id: 'ubx', name: 'u-blox GPS recording', ext: ['ubx'], group: 'map', sniff: h => { if (h[0] !== 0xb5 || h[1] !== 0x62) return false; const n = h[4] | h[5] << 8; if (n + 8 > h.length) return false; let a = 0, b = 0; for (let i = 2; i < n + 6; i++) { a = a + h[i] & 255; b = b + a & 255; } return a === h[n + 6] && b === h[n + 7]; } },
-  { id: 'nmea', name: 'GPS receiver log', ext: ['nmea', 'nma', 'log', 'txt'], group: 'map', sniff: h => { const { t } = top(h); return /(^|\n)[^\n$]{0,40}\$(G[PNLAB]|BD|II|QZ)(GGA|RMC|GLL),/.test(t) && !/![A-Z]{2}VD[MO],/.test(t); } },
+  { id: 'nmea', far: 'lines', name: 'GPS receiver log', ext: ['nmea', 'nma', 'log', 'txt'], group: 'map', sniff: h => { const { t } = top(h); return /(^|\n)[^\n$]{0,40}\$(G[PNLAB]|BD|II|QZ)(GGA|RMC|GLL),/.test(t) && !/![A-Z]{2}VD[MO],/.test(t); } },
   { id: 'ozi-plt', name: 'OziExplorer track', ext: ['plt'], group: 'map', sniff: text(/^OziExplorer Track Point File/) },
   { id: 'ozi-wpt', name: 'OziExplorer waypoints', ext: ['wpt'], group: 'map', sniff: text(/^OziExplorer Waypoint File/) },
   { id: 'ozi-rte', name: 'OziExplorer route', ext: ['rte', 'rt2'], group: 'map', sniff: text(/^OziExplorer Route File/) },
@@ -85,7 +85,7 @@ export default [
   { id: 'litchi', name: 'Litchi drone mission', ext: ['csv'], group: 'map', magic: [{ is: "'latitude,longitude,altitude(" }] },
   { id: 'gpmf', name: 'GoPro telemetry', ext: ['gpmf', 'raw', 'bin'], group: 'map', magic: [{ is: "'DEVC" }] },
   /* At sea and below it */
-  { id: 'ais', name: 'Ship radio log', ext: ['ais', 'nmea', 'txt', 'log'], group: 'map', sniff: text(/![A-Z]{2}VD[MO],\d,\d,/) },
+  { id: 'ais', far: 'lines', name: 'Ship radio log', ext: ['ais', 'nmea', 'txt', 'log'], group: 'map', sniff: text(/![A-Z]{2}VD[MO],\d,\d,/) },
   { id: 'rtz', name: 'Ship route', ext: ['rtz'], group: 'map', sniff: xml(/^<route[\s>]/, /cirm\.org\/RTZ/) },
   { id: 'uddf', name: 'Dive log', ext: ['uddf'], group: 'data', sniff: xml(/^<uddf[\s>]/i) },
   { id: 'subsurface', name: 'Subsurface dive log', ext: ['ssrf', 'xml'], group: 'data', sniff: xml(/^<(divelog|dives)[\s>]/, /<divelog[^>]*program=['"]subsurface|<program name=['"]subsurface/) },

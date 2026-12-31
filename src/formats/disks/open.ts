@@ -1,5 +1,6 @@
 import type { Bytes, Cell, Entry, Open, Opened } from '../../core/types.ts';
 import { ascii, Reader, size as human } from '../../core/bytes.ts';
+import { source } from '../../core/far.ts';
 import { cap, Dev, follow, Mem, Runs, type Item, type Vol } from './dev.ts';
 import { plain, tracks, wav } from './cd.ts';
 import { iso } from './fs-disc.ts';
@@ -33,8 +34,8 @@ function show(s: Seen, extra: Facts, also?: Opened['also']): Opened {
 }
 
 const open: Open = async (_id, input) => {
-  const m = new Mem(input.bytes), h = ascii(input.bytes, 0, Math.min(8, m.size)); if (m.size < 64) throw new Error('This disk is empty.');
-  if (h === 'MSWIM\0\0\0') { const more: Mem[] = []; if (new Reader(input.bytes, true, 42).u16() > 1) for (let i = 2; i < 100; i++) { const b = await input.sibling(input.name.replace(/(\.\w+)$/, `${i}$1`)); if (!b) break; more.push(new Mem(b)); } const v = wim(m, more); return show({ items: v.items, facts: { Name: v.label, ...v.more } }, {}); }
+  const m = new Mem(source(input)), h = ascii(m.some(0, 8)); if (m.size < 64) throw new Error('This disk is empty.');
+  if (h === 'MSWIM\0\0\0') { const more: Mem[] = []; if (m.r(42, 2).u16() > 1) for (let i = 2; i < 100; i++) { const b = await input.sibling(input.name.replace(/(\.\w+)$/, `${i}$1`)); if (!b) break; more.push(new Mem(b)); } const v = wim(m, more); return show({ items: v.items, facts: { Name: v.label, ...v.more } }, {}); }
   const cd = await tracks(m, input);
   if (cd) {
     if (!cd.tracks.length) throw new Error('There are no tracks on this disc.'); const items: Item[] = [], data: { name: string; v: { items: Item[] } }[] = []; let facts: Facts = {}, why = '';

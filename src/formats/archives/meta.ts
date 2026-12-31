@@ -7,12 +7,12 @@ const zipped = (ext: string[], want?: (name: string, i: number) => boolean) => (
 const tarred = (h: Bytes) => { if (h.length < 512 || !h[0]) return false; let n = 0; for (let i = 0; i < 512; i++) n += i >= 148 && i < 156 ? 32 : h[i]; const s = parseInt(text(h, 148, 8).replace(/\0/g, ' ').trim(), 8); return s > 256 && s === n; };
 const ODD = new Set([1, 2, 3, 4, 5, 6, 9, 12, 14, 20, 93, 95, 98]);
 export default [
-  { id: 'zip', name: 'ZIP archive', wrapper: true, ext: ['zip', 'zip.001'], group: g, magic: [{ is: '50 4B 03 04' }, { is: '50 4B 05 06 00 00' }, { is: '50 4B 30 30 50 4B 03 04' }] },
-  { id: 'zipx', name: 'ZIP archive, newer or older packing', ext: ['zipx'], group: g, sniff: (h, n) => pk(h) && (end(n, 'zipx') || (end(n, 'zip') || !/\.\w+$/.test(n)) && ODD.has(h[8] | h[9] << 8)) },
+  { id: 'zip', name: 'ZIP archive', wrapper: true, far: true, ext: ['zip', 'zip.001'], group: g, magic: [{ is: '50 4B 03 04' }, { is: '50 4B 05 06 00 00' }, { is: '50 4B 30 30 50 4B 03 04' }] },
+  { id: 'zipx', name: 'ZIP archive, newer or older packing', far: true, ext: ['zipx'], group: g, sniff: (h, n) => pk(h) && (end(n, 'zipx') || (end(n, 'zip') || !/\.\w+$/.test(n)) && ODD.has(h[8] | h[9] << 8)) },
   { id: '7z', name: '7z archive', wrapper: true, ext: ['7z', 's7z', '7z.001'], group: g, magic: [{ is: '37 7A BC AF 27 1C' }] },
   { id: 'rar', name: 'RAR archive', ext: ['rar', 'r00', 'rev'], group: g, magic: [{ is: '52 61 72 21 1A 07 00' }] },
   { id: 'rar5', name: 'RAR 5 archive', ext: ['rar'], group: g, magic: [{ is: '52 61 72 21 1A 07 01 00' }] },
-  { id: 'tar', name: 'Tape archive', wrapper: true, ext: ['tar', 'gtar', 'ustar'], group: g, sniff: tarred },
+  { id: 'tar', name: 'Tape archive', wrapper: true, far: true, ext: ['tar', 'gtar', 'ustar'], group: g, sniff: tarred },
   { id: 'tgz', name: 'Tape archive, gzip', ext: ['tar.gz', 'tgz', 'taz'], group: g, sniff: (h, n) => gz(h) && end(n, 'tgz', 'tar.gz', 'taz') },
   { id: 'tbz2', name: 'Tape archive, bzip2', ext: ['tar.bz2', 'tbz2', 'tbz', 'tb2'], group: g, sniff: (h, n) => text(h, 0, 3) === 'BZh' && end(n, 'tbz2', 'tbz', 'tb2', 'tar.bz2') },
   { id: 'txz', name: 'Tape archive, xz', ext: ['tar.xz', 'txz'], group: g, sniff: (h, n) => h[0] === 0xfd && text(h, 1, 4) === '7zXZ' && end(n, 'txz', 'tar.xz') },

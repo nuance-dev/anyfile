@@ -1,6 +1,7 @@
 // Outlook's whole mailbox in one file: a small database. Pages of two trees find nodes and blocks; each node holds a heap with properties or a table.
 import { inflate, Reader } from '../../core/bytes.ts';
-import type { Bytes, Entry, Opened } from '../../core/types.ts';
+import { near } from '../../core/far.ts';
+import type { Bytes, Entry, Far, Opened } from '../../core/types.ts';
 import { endOf, file, kindOf, saved, sender, subject, type Item, type Props, type Value } from './mapi.ts';
 import { named, value } from './msg.ts';
 import { inbox, ROWS, type Row } from './inbox.ts';
@@ -11,14 +12,22 @@ interface Sub { data: number; sub: number } interface Node extends Sub { nid: nu
 interface Block { at: number; size: number; full: number }
 const LONG = new Set([0x1e, 0x1f, 0x102, 0xd]), EIGHT = new Set([5, 6, 7, 0x14, 0x40]);
 
+/** Numbers from anywhere in the file, through a window that moves along. */
+class Look {
+  readonly f: Far; private at = 0; private v: DataView = new DataView(new ArrayBuffer(0)); constructor(f: Far) { this.f = f; }
+  private go(p: number, n: number) { if (!(p >= this.at && p + n <= this.at + this.v.byteLength)) { const from = Math.floor(p / 8192) * 8192, b = this.f.get(from, 16384); this.at = from; this.v = new DataView(b.buffer, b.byteOffset, b.byteLength); } return p - this.at; }
+  getUint8(p: number) { const o = this.go(p, 1); return this.v.getUint8(o); }
+  getUint16(p: number, le?: boolean) { const o = this.go(p, 2); return this.v.getUint16(o, le); }
+  getUint32(p: number, le?: boolean) { const o = this.go(p, 4); return this.v.getUint32(o, le); }
+}
 export class Pst {
-  readonly b: Bytes; readonly v: DataView; readonly wide: boolean; readonly big: boolean; readonly crypt: number; nodes = new Map<number, Node>(); names = new Map<number, number>(); cp = 'windows-1252'; private blocks: [number, number]; private pages = new Map<number, [number, number][] | Map<number, Block>>();
-  constructor(b: Bytes) {
-    this.b = b; const v = this.v = new DataView(b.buffer, b.byteOffset, b.byteLength); if (b.length < 1024 || v.getUint32(0) !== 0x2142444e) throw new Error('not an Outlook data file'); const ver = v.getUint16(10, true); this.wide = ver >= 20; this.big = ver >= 36; this.crypt = b[this.wide ? 513 : 461]; if (this.crypt === 16) throw new Error('This mailbox is locked by the company that manages it.');
+  readonly f: Far; readonly v: Look; readonly wide: boolean; readonly big: boolean; readonly crypt: number; nodes = new Map<number, Node>(); names = new Map<number, number>(); cp = 'windows-1252'; private blocks: [number, number]; private pages = new Map<number, [number, number][] | Map<number, Block>>();
+  constructor(b: Bytes | Far) {
+    this.f = 'get' in b ? b : near(b); const v = this.v = new Look(this.f); if (this.f.size < 1024 || v.getUint32(0) !== 0x2142444e) throw new Error('not an Outlook data file'); const ver = v.getUint16(10, true); this.wide = ver >= 20; this.big = ver >= 36; this.crypt = v.getUint8(this.wide ? 513 : 461); if (this.crypt === 16) throw new Error('This mailbox is locked by the company that manages it.');
     this.blocks = [this.ptr(this.wide ? 240 : 196), 0]; this.walk(this.ptr(this.wide ? 224 : 188), 0, new Set());
   }
   private ptr(p: number) { return this.wide ? this.v.getUint32(p, true) + this.v.getUint32(p + 4, true) * 4294967296 : this.v.getUint32(p, true); }
-  private sheet(at: number) { const [n, l, s, max] = this.big ? [4056, 4061, 4060, 4056] : this.wide ? [488, 491, 490, 488] : [496, 499, 498, 496], c = this.big ? this.v.getUint16(at + n, true) : this.b[at + n], size = this.b[at + s]; if (at <= 0 || at + 512 > this.b.length || !size || c * size > max) throw new Error('This mailbox is damaged.'); return { count: c, level: this.b[at + l], size }; }
+  private sheet(at: number) { const [n, l, s, max] = this.big ? [4056, 4061, 4060, 4056] : this.wide ? [488, 491, 490, 488] : [496, 499, 498, 496], c = this.big ? this.v.getUint16(at + n, true) : this.v.getUint8(at + n), size = this.v.getUint8(at + s); if (at <= 0 || at + 512 > this.f.size || !size || c * size > max) throw new Error('This mailbox is damaged.'); return { count: c, level: this.v.getUint8(at + l), size }; }
   private walk(at: number, d: number, seen: Set<number>) {
     if (d > 12 || seen.has(at)) return; seen.add(at); const { count, level, size } = this.sheet(at), w = this.wide ? 8 : 4;
     for (let i = 0; i < count; i++) { const p = at + i * size; if (level) { try { this.walk(this.ptr(p + 2 * w), d + 1, seen); } catch (e) { if (!d && count === 1) throw e; } } else { const nid = this.v.getUint32(p, true); this.nodes.set(nid, { nid, data: this.ptr(p + w), sub: this.ptr(p + 2 * w), up: this.v.getUint32(p + 3 * w, true) }); } }
@@ -32,7 +41,7 @@ export class Pst {
     } throw new Error('A part of this mailbox is missing.');
   }
   private async raw(bid: number): Promise<Bytes> {
-    const k = this.block(bid); if (k.at + k.size > this.b.length) throw new Error('This mailbox was cut short.'); let d: Bytes = this.b.subarray(k.at, k.at + k.size); if (k.full && k.full !== k.size && this.big) d = await inflate(d, 'deflate', 1 << 20); if (bid % 4 >= 2) return d;
+    const k = this.block(bid); if (k.at + k.size > this.f.size) throw new Error('This mailbox was cut short.'); let d: Bytes = this.f.get(k.at, k.size); if (k.full && k.full !== k.size && this.big) d = await inflate(d, 'deflate', 1 << 20); if (bid % 4 >= 2) return d;
     if (this.crypt === 1) { const o = new Uint8Array(d.length); for (let i = 0; i < d.length; i++) o[i] = I[d[i]]; return o; }
     if (this.crypt === 2) { const o = new Uint8Array(d.length), key = bid % 4294967296; let w = (key >>> 16 ^ key) & 0xffff; for (let i = 0; i < d.length; i++) { const lo = w & 255, hi = w >> 8; let x = d[i] + lo & 255; x = R[x]; x = x + hi & 255; x = S[x]; x = x - hi & 255; x = I[x]; o[i] = x - lo & 255; w = w + 1 & 0xffff; } return o; }
     return d;
@@ -72,7 +81,7 @@ class Heap {
   }
 }
 
-export async function pst(b: Bytes, title = 'Mailbox'): Promise<Opened> {
+export async function pst(b: Bytes | Far, title = 'Mailbox'): Promise<Opened> {
   const f = new Pst(b); try { const n = f.nodes.get(0x61); if (n) { const p = await f.props(n), g = p.get(2), e = p.get(3); if (g instanceof Uint8Array && e instanceof Uint8Array) f.names = named(e, g); } } catch { /* only the plain fields then */ }
   let top = 0x122; try { const store = f.nodes.get(0x21), e = store && (await f.props(store)).get(0x35e0); if (e instanceof Uint8Array && e.length >= 24) { const n = new Reader(e, true, 20).u32(); if (f.nodes.has(n)) top = n; } } catch { /* start at the root */ }
   const kids = new Map<number, Node[]>(); for (const n of f.nodes.values()) if ((n.nid & 31) === 2 && n.nid !== n.up) (kids.get(n.up) ?? kids.set(n.up, []).get(n.up)!).push(n);

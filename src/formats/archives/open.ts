@@ -51,6 +51,7 @@ const join = (l: Bytes[]) => { if (l.length === 1) return l[0]; let n = 0; for (
 
 const open: Open = async (id, input) => {
   if (TARS[id] || HOW[id]) return packed(id, input);
+  if (input.far) { try { return show(id === 'tar' ? tar(input.far) : (await import('./zip.ts')).zip(input.far)); } catch (e) { if (e instanceof Locked) return locked(input.name); throw e; } }
   try {
     const parts = await pieces(input), more = parts.length > 1 ? { Parts: parts.length } : {};
     switch (id) {

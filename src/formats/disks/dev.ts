@@ -1,5 +1,6 @@
 import { Reader } from '../../core/bytes.ts';
-import type { Bytes } from '../../core/types.ts';
+import { near } from '../../core/far.ts';
+import type { Bytes, Far } from '../../core/types.ts';
 
 export const GONE = 'Part of this disk is missing.', MOST = 200_000, BIG = 2 ** 30;
 /** Something that can be read at any place: a file, a partition, or a disk that is packed inside a file. */
@@ -14,8 +15,8 @@ export abstract class Dev {
   part(at: number, size = this.size - at): Dev { return new Part(this, at, size); }
 }
 export class Mem extends Dev {
-  readonly b: Bytes; constructor(b: Bytes) { super(); this.b = b; } get size() { return this.b.length; }
-  get(at: number, n: number) { if (!(at >= 0 && n >= 0 && at + n <= this.b.length)) throw new Error(GONE); return this.b.subarray(at, at + n); }
+  readonly f: Far; readonly size: number; constructor(b: Bytes | Far) { super(); this.f = 'get' in b ? b : near(b); this.size = this.f.size; }
+  get(at: number, n: number) { if (!(at >= 0 && n >= 0 && at + n <= this.size)) throw new Error(GONE); return this.f.get(at, n); }
 }
 class Part extends Dev {
   readonly d: Dev; readonly o: number; readonly size: number;

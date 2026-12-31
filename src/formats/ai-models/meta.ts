@@ -5,12 +5,12 @@ const inside = (b: Bytes, re: RegExp) => zip(b) && [...head(b, 65536).matchAll(/
 const json = (b: Bytes, re: RegExp, n = 65536) => { let i = b[0] === 0xef ? 3 : 0; while (b[i] < 33) i++; return b[i] === 0x7b && re.test(head(b, n)); }, hdf = (b: Bytes) => b[0] === 0x89 && b[1] === 0x48 && b[2] === 0x44 && b[3] === 0x46;
 const pickle = (b: Bytes) => b[0] === 0x80 && b[1] < 6 || b[0] === 0x63 && b[1] > 32;
 export default [
-  { id: 'safetensors', name: 'Safetensors weights', ext: ['safetensors', 'sft'], group: 'data', sniff: b => b[8] === 0x7b && !b[7] && !b[6] && !b[5] && /^\{\s*"[^"]*"\s*:\s*\{/.test(head(b.subarray(8), 400)) && /"(dtype|data_offsets|format)"|__metadata__/.test(head(b.subarray(8), 60000)) },
-  { id: 'gguf', name: 'GGUF language model', ext: ['gguf'], group: 'data', magic: [{ is: "'GGUF" }] },
-  { id: 'ggml', name: 'GGML model', ext: ['ggml'], group: 'data', magic: [{ is: "'lmgg" }, { is: "'tjgg" }, { is: "'fmgg" }] },
+  { id: 'safetensors', far: true, name: 'Safetensors weights', ext: ['safetensors', 'sft'], group: 'data', sniff: b => b[8] === 0x7b && !b[7] && !b[6] && !b[5] && /^\{\s*"[^"]*"\s*:\s*\{/.test(head(b.subarray(8), 400)) && /"(dtype|data_offsets|format)"|__metadata__/.test(head(b.subarray(8), 60000)) },
+  { id: 'gguf', far: true, name: 'GGUF language model', ext: ['gguf'], group: 'data', magic: [{ is: "'GGUF" }] },
+  { id: 'ggml', far: true, name: 'GGML model', ext: ['ggml'], group: 'data', magic: [{ is: "'lmgg" }, { is: "'tjgg" }, { is: "'fmgg" }] },
   { id: 'onnx', name: 'ONNX model', ext: ['onnx'], group: 'data', sniff: b => b[0] === 8 && b[1] > 0 && b[1] < 20 && (b[2] === 0x12 || b[2] === 0x3a || b[2] === 0x42) && /onnx|pytorch|keras|ai\.|CNTK|Conv|Gemm|MatMul/i.test(head(b)) },
   { id: 'ort', name: 'ONNX Runtime model', ext: ['ort'], group: 'data', magic: [{ at: 4, is: "'ORTM" }] },
-  { id: 'pytorch', name: 'PyTorch model', ext: ['pt', 'pth', 'ckpt', 'ptl', 'torchscript'], group: 'data', sniff: b => inside(b, /(^|\/)data\.pkl$/) },
+  { id: 'pytorch', far: true, name: 'PyTorch model', ext: ['pt', 'pth', 'ckpt', 'ptl', 'torchscript'], group: 'data', sniff: b => inside(b, /(^|\/)data\.pkl$/) },
   { id: 'pytorch-old', name: 'PyTorch model', ext: ['pth', 'pt'], group: 'data', magic: [{ is: '80 02 8A 0A 6C FC 9C 46 F9 20 6A A8 50 19' }] },
   { id: 'tflite', name: 'TensorFlow Lite model', ext: ['tflite', 'lite'], group: 'data', magic: [{ at: 4, is: "'TFL3" }] },
   { id: 'savedmodel', name: 'TensorFlow saved model', ext: [], names: ['saved_model.pb'], group: 'data', sniff: b => b[0] === 8 && b[1] === 1 && b[2] === 0x12 && /\n[\s\S]{0,6}(serve|train|\n)|OpDef|Placeholder|VarHandleOp/.test(head(b)) && /[\x01-\x20][A-Z][A-Za-z0-9]{2,}/.test(head(b)) },

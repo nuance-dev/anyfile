@@ -1,5 +1,6 @@
 import { concat, Reader } from '../../core/bytes.ts';
-import type { Bytes, Cell, Input, Opened } from '../../core/types.ts';
+import { near } from '../../core/far.ts';
+import type { Bytes, Cell, Far, Input, Opened } from '../../core/types.ts';
 import { big, blob, CAP, tables, when, type Sheet } from './kit.ts';
 
 type Val = null | number | bigint | string | Uint8Array;
@@ -39,11 +40,11 @@ function columns(sql: string): { cols: Col[]; id: number; keyed: number[] | null
 
 export class Sqlite {
   readonly page: number; readonly use: number; readonly pages: number; tables: Table[] = []; schema: string[] = []; views = 0; hurt = false; wal = 0;
-  private b: Bytes; private log = new Map<number, Bytes>(); private text: TextDecoder; private seen = new Set<number>();
-  constructor(b: Bytes, wal?: Bytes | null) {
-    this.b = b; const r = new Reader(b, false); if (b.length < 100 || r.str(15) !== 'SQLite format 3') throw new Error('This is not an SQLite database.'); const p = r.seek(16).u16(); this.page = p === 1 ? 65536 : p;
+  private f: Far; private budget = Infinity; private log = new Map<number, Bytes>(); private text: TextDecoder; private seen = new Set<number>();
+  constructor(b: Bytes | Far, wal?: Bytes | null) {
+    const f = this.f = 'get' in b ? b : near(b), r = new Reader(f.get(0, 100), false); if ('get' in b) this.budget = 50_000; if (f.size < 100 || r.str(15) !== 'SQLite format 3') throw new Error('This is not an SQLite database.'); const p = r.seek(16).u16(); this.page = p === 1 ? 65536 : p;
     if (this.page < 512 || this.page & this.page - 1) throw new Error('This database is damaged at the start.');
-    if (wal && wal.length > 32) this.replay(wal); const h = this.get(1); this.use = this.page - h[20]; this.pages = Math.ceil(b.length / this.page); if (this.use < 480) throw new Error('This database is damaged at the start.');
+    if (wal && wal.length > 32) this.replay(wal); const h = this.get(1); this.use = this.page - h[20]; this.pages = Math.ceil(f.size / this.page); if (this.use < 480) throw new Error('This database is damaged at the start.');
     this.text = new TextDecoder(['utf-8', 'utf-8', 'utf-16le', 'utf-16be'][h[59]] ?? 'utf-8');
     const virtual = new Set<string>(), all: { type: string; name: string; root: number; sql: string }[] = [];
     for (const [type, name, , root, sql] of this.walk(1)) { if (typeof type !== 'string' || typeof name !== 'string') continue; all.push({ type, name, root: Number(root ?? 0), sql: typeof sql === 'string' ? sql : '' }); if (type === 'table' && !root) virtual.add(name); }
@@ -58,12 +59,13 @@ export class Sqlite {
     const r = new Reader(w, false); if (r.u32() >>> 1 !== 0x377f0682 >>> 1) return; r.skip(4); if (r.u32() !== this.page) return; r.skip(4); const s1 = r.u32(), s2 = r.u32(), wait = new Map<number, Bytes>();
     for (let p = 32; p + 24 + this.page <= w.length; p += 24 + this.page) { r.seek(p); const n = r.u32(), commit = r.u32(); if (r.u32() !== s1 || r.u32() !== s2) break; wait.set(n, w.subarray(p + 24, p + 24 + this.page)); if (commit) { for (const [k, v] of wait) this.log.set(k, v); this.wal += wait.size; wait.clear(); } }
   }
-  private get(n: number): Bytes { const l = this.log.get(n); if (l) return l; const at = (n - 1) * this.page, p = this.b.subarray(at, at + this.page); if (n < 1 || p.length < Math.min(this.page, 512)) throw new Error('cut short'); return p; }
+  private get(n: number): Bytes { const l = this.log.get(n); if (l) return l; const at = (n - 1) * this.page, p = this.f.get(at, this.page); if (n < 1 || p.length < Math.min(this.page, 512)) throw new Error('cut short'); return p; }
   /** Records under a root page in order; for tables the row number comes last. With "count" only says how many are left. */
-  private *walk(root: number, tally?: { n: number; from: number }): Generator<Val[]> {
+  private *walk(root: number, tally?: { n: number; from: number; cut?: boolean }): Generator<Val[]> {
     const stack = [{ n: root, i: 0 }]; this.seen.clear(); this.seen.add(root);
     while (stack.length) {
-      const top = stack[stack.length - 1]; let p: Bytes; try { p = this.get(top.n); } catch { this.hurt = true; stack.pop(); continue; }
+      const top = stack[stack.length - 1]; let p: Bytes; if (tally && tally.n >= tally.from && --this.budget < 0) { tally.cut = true; return; }   // in a huge file the rest is not counted
+      try { p = this.get(top.n); } catch { this.hurt = true; stack.pop(); continue; }
       const h = top.n === 1 ? 100 : 0, r = new Reader(p, false, h), type = r.u8(); r.skip(2); const count = r.u16(), inner = type === 5 || type === 2; if (!inner && type !== 13 && type !== 10 || h + 8 + count * 2 > p.length) { this.hurt = true; stack.pop(); continue; }
       const down = (n: number) => { if (this.seen.has(n)) this.hurt = true; else { this.seen.add(n); stack.push({ n, i: 0 }); } };
       if (inner) {
@@ -78,7 +80,7 @@ export class Sqlite {
     }
   }
   private record(p: Bytes, r: Reader, table: boolean): Val[] {
-    const size = varint(r), id = table ? varint(r) : 0n, n = Number(size), U = this.use; if (n > this.b.length + this.log.size * this.page) throw new Error('damaged');
+    const size = varint(r), id = table ? varint(r) : 0n, n = Number(size), U = this.use; if (n > this.f.size + this.log.size * this.page) throw new Error('damaged');
     const max = table ? U - 35 : Math.floor((U - 12) * 64 / 255) - 23, min = Math.floor((U - 12) * 32 / 255) - 23, k = min + (n - min) % (U - 4), here = n <= max ? n : k <= max ? k : min; let d = r.bytes(here);
     if (here < n) { const parts = [d]; let left = n - here, next = r.u32(); while (left > 0 && next) { const q = this.get(next), m = Math.min(U - 4, left); parts.push(q.subarray(4, 4 + m)); left -= m; next = new Reader(q, false).u32(); } d = concat(parts); }
     const c = new Reader(d, false), end = Number(varint(c)), types: number[] = []; while (c.pos < end) types.push(Number(varint(c))); c.seek(end);
@@ -90,13 +92,13 @@ export class Sqlite {
     if (table) out.push(big(id) as number | string); return out;
   }
   /** One table as rows of plain values. */
-  read(t: Table, cap = CAP): { rows: Cell[][]; total: number } {
-    const rows: Cell[][] = [], tally = { n: 0, from: cap }, order: number[] = [], real = t.cols.map((_, i) => i).filter(i => !t.cols[i].virtual); if (t.keyed) order.push(...t.keyed, ...real.filter(i => !t.keyed!.includes(i))); else order.push(...real);
+  read(t: Table, cap = CAP): { rows: Cell[][]; total: number; cut: boolean } {
+    const rows: Cell[][] = [], tally: { n: number; from: number; cut?: boolean } = { n: 0, from: cap }, order: number[] = [], real = t.cols.map((_, i) => i).filter(i => !t.cols[i].virtual); if (t.keyed) order.push(...t.keyed, ...real.filter(i => !t.keyed!.includes(i))); else order.push(...real);
     for (const v of this.walk(t.root, tally)) {
       const have = t.keyed ? v.length : v.length - 1, row: Cell[] = t.cols.map(c => c.def); order.forEach((c, i) => { if (i < have) { const x = v[i]; row[c] = x instanceof Uint8Array ? blob(x) : x as Cell; } });
       if (t.id >= 0) row[t.id] ??= v[v.length - 1] as Cell; rows.push(real.length < t.cols.length ? real.map(i => row[i]) : row);
     }
-    return { rows, total: tally.n };
+    return { rows, total: tally.n, cut: !!tally.cut };
   }
   shown(t: Table) { return t.cols.filter(c => !c.virtual); }
 }
@@ -117,10 +119,10 @@ function core(db: Sqlite): Opened {
   }
   return tables(sheets, { 'Made with': 'Core Data', Damage: db.hurt ? 'Some rows could not be read' : undefined }, [{ name: 'Schema', view: { kind: 'text', text: db.schema.join('\n\n'), lang: 'sql' } }]);
 }
-export async function sqlite({ name, bytes, sibling }: Input): Promise<Opened> {
-  const db = new Sqlite(bytes, await sibling(name + '-wal').catch(() => null)); if (!db.tables.length && !db.schema.length) throw new Error(db.hurt ? 'This database is damaged.' : 'This database is empty.');
+export async function sqlite({ name, bytes, far, sibling }: Input): Promise<Opened> {
+  const db = new Sqlite(far ?? bytes, await sibling(name + '-wal').catch(() => null)); if (!db.tables.length && !db.schema.length) throw new Error(db.hurt ? 'This database is damaged.' : 'This database is empty.');
   if (db.tables.some(t => t.name === 'Z_PRIMARYKEY') && db.tables.some(t => t.name === 'Z_METADATA')) { try { return core(db); } catch { /* shown as it is stored */ } }
-  let cells = 6e6; const sheets = db.tables.map((t): Sheet => { const cols = db.shown(t), { rows, total } = db.read(t, Math.max(50, Math.min(CAP, Math.floor(cells / Math.max(1, cols.length))))); cells -= rows.length * cols.length; return { name: t.name, header: true, rows: [cols.map(c => c.name), ...rows], total: total + 1 }; });
-  const schema = { kind: 'text' as const, text: db.schema.join('\n\n') + '\n', lang: 'sql' }, facts = { Views: db.views || undefined, 'Not yet merged': db.wal ? 'Includes changes from the -wal file' : undefined, Damage: db.hurt ? 'Some rows could not be read' : undefined };
+  let cells = 6e6, more = false; const sheets = db.tables.map((t): Sheet => { const cols = db.shown(t), { rows, total, cut } = db.read(t, Math.max(50, Math.min(CAP, Math.floor(cells / Math.max(1, cols.length))))); cells -= rows.length * cols.length; more ||= cut; return { name: t.name, header: true, rows: [cols.map(c => c.name), ...rows], total: total + 1 }; });
+  const schema = { kind: 'text' as const, text: db.schema.join('\n\n') + '\n', lang: 'sql' }, facts = { Shown: more ? 'the first rows of the long tables, whose length is not counted' : undefined, Views: db.views || undefined, 'Not yet merged': db.wal ? 'Includes changes from the -wal file' : undefined, Damage: db.hurt ? 'Some rows could not be read' : undefined };
   return sheets.length ? tables(sheets, facts, [{ name: 'Schema', view: schema }]) : { view: schema, facts };
 }

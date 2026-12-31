@@ -1,5 +1,6 @@
 import { Reader } from '../../core/bytes.ts';
-import type { Bytes, Cell, Input, Json, Opened, View } from '../../core/types.ts';
+import { source } from '../../core/far.ts';
+import type { Bytes, Cell, Far, Input, Json, Opened, View } from '../../core/types.ts';
 import { show } from './show.ts';
 import { numbers, total, type Tensor } from './tensors.ts';
 
@@ -11,18 +12,21 @@ function values(type: number, b: Bytes, n: number): ArrayLike<number> | null {
   const k = KIND.get(type); if (!k) return null; if (k.per === 1) return numbers(k.name, b, n); if ((type !== 2 && type !== 8) || n % 32) return null; const out = new Float32Array(n), r = new Reader(b);
   for (let i = 0; i < n; i += 32) { const d = r.f16(); if (type === 8) for (let j = 0; j < 32; j++) out[i + j] = r.i8() * d; else for (let j = 0; j < 16; j++) { const q = r.u8(); out[i + j] = ((q & 15) - 8) * d; out[i + j + 16] = ((q >> 4) - 8) * d; } } return out;
 }
-function tensor(name: string, ne: number[], type: number, at: number, file: Bytes): Tensor { const k = KIND.get(type), shape = ne.slice().reverse(), n = total(ne), size = k ? n / k.per * k.bytes : undefined; return { name, shape, type: k?.name ?? `type ${type}`, size, data: size !== undefined && at + size <= file.length ? most => n > most ? null : values(type, file.subarray(at, at + size), n) : undefined }; }
+function tensor(name: string, ne: number[], type: number, at: number, file: Far): Tensor { const k = KIND.get(type), shape = ne.slice().reverse(), n = total(ne), size = k ? n / k.per * k.bytes : undefined; return { name, shape, type: k?.name ?? `type ${type}`, size, data: size !== undefined && at + size <= file.size ? most => n > most ? null : values(type, file.get(at, size), n) : undefined }; }
 
 const TOKEN = ['', 'word', 'unknown', 'control', 'special', 'unused', 'byte'];
 export const wordsView = (rows: Cell[][], header: string[], total = rows.length): View => ({ kind: 'table', sheets: [{ name: 'Words', header: true, rows: [header, ...rows], total: total + 1 }] });
 /** Byte-level vocabularies write every byte as a letter; this turns them back. */
 export const unbyte = (() => { const back = new Map<string, number>(); let n = 0; for (let b = 0; b < 256; b++) back.set(String.fromCharCode(b >= 33 && b <= 126 || b >= 161 && b <= 172 || b >= 174 ? b : 256 + n++), b); const d = new TextDecoder(); return (s: string) => { const out: number[] = []; for (const c of s) { const b = back.get(c); if (b === undefined) return s; out.push(b); } return d.decode(Uint8Array.from(out)); }; })();
 
-export async function gguf({ bytes }: Input): Promise<Opened> {
+export async function gguf(input: Input): Promise<Opened> {
+  const all = source(input); for (let n = 2 ** 24; n < all.size; n *= 8) try { return await read(all.get(0, n), all); } catch { /* the list of weights is longer than this */ } return read(all.get(0, all.size), all);
+}
+async function read(bytes: Bytes, all: Far): Promise<Opened> {
   const r = new Reader(bytes); r.skip(4); const v = r.u32(), big = v > 0xffff; if (big) { r.le = false; r.seek(4).u32(); } const ver = big ? 0 : v, len = () => ver === 1 ? r.u32() : r.u64(), str = () => new TextDecoder().decode(r.bytes(len())), nt = len(), nk = len(); if (nt > 1e6 || nk > 1e6) throw new Error('This file is damaged');
   const val = (t: number, d = 0): any => { switch (t) { case 0: return r.u8(); case 1: return r.i8(); case 2: return r.u16(); case 3: return r.i16(); case 4: return r.u32(); case 5: return r.i32(); case 6: return +r.f32().toPrecision(7); case 7: return r.u8() !== 0; case 8: return str(); case 10: return r.u64(); case 11: return r.i64(); case 12: return r.f64(); case 9: { const k = r.u32(), n = len(); if (n > r.left || d > 3) throw new Error('This file is cut short or damaged'); const a: any[] = []; for (let i = 0; i < n; i++) a.push(val(k, d + 1)); return a; } default: throw new Error('This file is damaged'); } };
   const kv: Record<string, any> = {}; for (let i = 0; i < nk; i++) { const k = str(); kv[k] = val(r.u32()); } const info: [string, number[], number, number][] = []; for (let i = 0; i < nt; i++) { const n = str(), d = r.u32(); if (d > 8) throw new Error('This file is damaged'); const ne = Array.from({ length: d }, () => len()); info.push([n, ne, r.u32(), r.u64()]); }
-  const al = kv['general.alignment'] || 32, base = Math.ceil(r.pos / al) * al, weights = info.map(([n, ne, t, at]) => tensor(n, ne, t, base + at, bytes)), a = kv['general.architecture'], g = (k: string) => kv[`${a}.${k}`], num = (x: any) => typeof x === 'number' ? x.toLocaleString('en-US') : undefined;
+  const al = kv['general.alignment'] || 32, base = Math.ceil(r.pos / al) * al, weights = info.map(([n, ne, t, at]) => tensor(n, ne, t, base + at, all)), a = kv['general.architecture'], g = (k: string) => kv[`${a}.${k}`], num = (x: any) => typeof x === 'number' ? x.toLocaleString('en-US') : undefined;
   const words: string[] = kv['tokenizer.ggml.tokens'] ?? [], score: number[] = kv['tokenizer.ggml.scores'] ?? [], type: number[] = kv['tokenizer.ggml.token_type'] ?? [], gpt = kv['tokenizer.ggml.model'] === 'gpt2', details: Record<string, Json> = {}; for (const [k, x] of Object.entries(kv)) details[k] = Array.isArray(x) && x.length > 60 ? `${x.length.toLocaleString('en-US')} values` : x;
   const some = score.some(x => x), kinds = type.some(t => t !== 1), also = words.length ? [{ name: 'Words', view: wordsView(words.map((w, i): Cell[] => [i, gpt ? unbyte(w) : w.replace(/▁/g, ' '), ...some ? [score[i] ?? null] : [], ...kinds ? [TOKEN[type[i]] ?? ''] : []]), ['Number', 'Text', ...some ? ['Score'] : [], ...kinds ? ['Kind'] : []]) }] : [];
 
@@ -30,10 +34,10 @@ export async function gguf({ bytes }: Input): Promise<Opened> {
 }
 
 /** The formats before GGUF: whisper.cpp files, and the first llama.cpp ones. */
-export async function ggml({ bytes }: Input): Promise<Opened> {
-  const r = new Reader(bytes), magic = r.u32(), llama = magic === 0x67676a74 || magic === 0x67676d66, d = new TextDecoder(), broken = () => new Error('This file is cut short or damaged'), words: Cell[][] = [], weights: Tensor[] = [];
+export async function ggml(input: Input): Promise<Opened> {
+  const all = source(input), r = new Reader(all.get(0, 2 ** 25)), magic = r.u32(), llama = magic === 0x67676a74 || magic === 0x67676d66, d = new TextDecoder(), broken = () => new Error('This file is cut short or damaged'), words: Cell[][] = [], weights: Tensor[] = [];
   const list = (scored: boolean, n: number) => { if (n > 1e6) throw broken(); for (let i = 0; i < n; i++) { const l = r.u32(); if (l > 4096) throw broken(); const s = d.decode(r.bytes(l)); words.push(scored ? [i, s, r.f32()] : [i, s]); } };
-  const tensors = (pad: number) => { while (r.left > 12) { const nd = r.u32(), nl = r.u32(), t = r.u32() % 1000; if (nd > 4 || nl > 1024 || !KIND.has(t)) throw broken(); const ne = Array.from({ length: nd }, () => r.u32()), name = d.decode(r.bytes(nl)), at = pad ? Math.ceil(r.pos / pad) * pad : r.pos, w = tensor(name, ne, t, at, bytes); weights.push(w); r.seek(at + w.size!); if (weights.length > 1e5) throw broken(); } };
+  const tensors = (pad: number) => { for (let p = r.pos; all.size - p > 12;) { const r = new Reader(all.get(p, 2048)), nd = r.u32(), nl = r.u32(), t = r.u32() % 1000; if (nd > 4 || nl > 1024 || !KIND.has(t)) throw broken(); const ne = Array.from({ length: nd }, () => r.u32()), name = d.decode(r.bytes(nl)), q = p + r.pos, at = pad ? Math.ceil(q / pad) * pad : q, w = tensor(name, ne, t, at, all); weights.push(w); p = at + w.size!; if (weights.length > 1e5) throw broken(); } };
   if (llama) {
     const v = r.u32(), [nv, embd, , heads, layers, , f] = Array.from({ length: 7 }, () => r.u32()); if (nv > 1e6 || layers > 2000) throw broken(); list(v >= 1, nv); tensors(magic === 0x67676a74 ? 32 : 0);
     return show({ weights, also: [{ name: 'Words', view: wordsView(words, ['Number', 'Text', 'Score']) }], facts: { Family: 'llama', Quantization: FTYPE[f % 1000], Blocks: layers, 'Attention heads': heads, 'Embedding size': embd, Vocabulary: nv.toLocaleString('en-US') } });

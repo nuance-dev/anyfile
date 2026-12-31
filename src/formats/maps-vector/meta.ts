@@ -10,7 +10,7 @@ const mvt = (h: Uint8Array) => { if (h[0] !== 0x1a) return false; let p = 1; whi
 const osm = (h: Uint8Array) => h[0] === 0 && h[1] === 0 && T(h, 40).includes('OSMHeader'), iso = (h: Uint8Array) => /^\d{5}[ 1-3]?L[E ]?1? ?/.test(T(h, 10)) && /DSID/.test(T(h, 3000)) && /DSSI|DSPM|FRID/.test(T(h, 6000));
 export default [
   { id: 'geojson', name: 'GeoJSON map', ext: ['geojson', 'gjson'], group: 'map', sniff: h => json(GEOJSON, /"(coordinates|features|geometry|geometries)"\s*:/)(h) && !/"type"\s*:\s*"Topology"/.test(T(h, 2000)) },
-  { id: 'geojsonseq', name: 'GeoJSON lines', ext: ['geojsonl', 'geojsons', 'geojsonseq', 'ndgeojson', 'geojsonl.json'], group: 'map', sniff: h => (h[0] === 0x1e || /^\s*\{[^\n]*\}\s*\n\s*\{/.test(T(h))) && json(/^\s*\x1e?\s*\{\s*"type"\s*:\s*"Feature"/, /"geometry"\s*:/)(h) },
+  { id: 'geojsonseq', far: 'lines', name: 'GeoJSON lines', ext: ['geojsonl', 'geojsons', 'geojsonseq', 'ndgeojson', 'geojsonl.json'], group: 'map', sniff: h => (h[0] === 0x1e || /^\s*\{[^\n]*\}\s*\n\s*\{/.test(T(h))) && json(/^\s*\x1e?\s*\{\s*"type"\s*:\s*"Feature"/, /"geometry"\s*:/)(h) },
   { id: 'topojson', name: 'TopoJSON map', ext: ['topojson', 'topo.json'], group: 'map', sniff: h => json(/"type"\s*:\s*"Topology"/)(h) && !/"type"\s*:\s*"FeatureCollection"/.test(T(h, 300)) },
   { id: 'esrijson', name: 'ArcGIS features', ext: ['esrijson'], group: 'map', sniff: json(/"geometryType"\s*:\s*"esriGeometry\w+"|"features"\s*:\s*\[\s*\{\s*"(attributes|geometry)"\s*:/, /"(attributes|spatialReference)"\s*:/) },
   { id: 'overpass', name: 'Overpass answer', ext: ['overpassjson'], group: 'map', sniff: json(/"osm3s"\s*:|"generator"\s*:\s*"(Overpass|CGImap|openstreetmap)/i, /"elements"\s*:/) },

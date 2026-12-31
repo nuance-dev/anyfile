@@ -1,4 +1,4 @@
-import type { Bytes } from './types.ts';
+import type { Bytes, Far } from './types.ts';
 
 const latin = new TextDecoder('latin1'), utf8 = new TextDecoder('utf-8');
 
@@ -52,12 +52,12 @@ export async function inflate(b: Bytes, kind: 'gzip' | 'deflate' | 'deflate-raw'
 /** A small ZIP reader for the many formats that are ZIP inside. Lists from the central directory, reads on demand. */
 export class Zip {
   entries = new Map<string, { path: string; size: number; packed: number; method: number; at: number; date: number; dir: boolean; encrypted: boolean }>();
-  readonly b: Bytes;
-  constructor(b: Bytes) {
-    this.b = b; const r = new Reader(b); let e = b.length - 22; while (e >= 0 && r.v.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw new Error('not a zip');
-    let n = r.seek(e + 10).u16(), at = r.seek(e + 16).u32();
-    if ((at === 0xffffffff || n === 0xffff) && e >= 20 && r.v.getUint32(e - 20, true) === 0x07064b50) { const z = r.seek(e - 12).u64(); n = r.seek(z + 32).u64(); at = r.seek(z + 48).u64(); }
-    r.seek(at);
+  private readonly f: Far;
+  constructor(b: Bytes | Far) {
+    const f = this.f = 'get' in b ? b : { size: b.length, get: (at, n) => b.subarray(at, at + n) }, low = 'get' in b ? Math.max(0, f.size - 66000) : 0; let r = new Reader(f.get(low, f.size - low)), e = r.b.length - 22; while (e >= 0 && r.v.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw new Error('not a zip');
+    let n = r.seek(e + 10).u16(), at = r.seek(e + 16).u32(), end = low + e;
+    if ((at === 0xffffffff || n === 0xffff) && e >= 20 && r.v.getUint32(e - 20, true) === 0x07064b50) { const z = r.seek(e - 12).u64(), q = new Reader(f.get(z, 56)); n = q.seek(32).u64(); at = q.seek(48).u64(); end = z; }
+    r = new Reader(f.get(at, 'get' in b ? end - at : f.size - at));
     for (let i = 0; i < n && r.left >= 46; i++) {
       if (r.u32() !== 0x02014b50) break; r.skip(4); const flag = r.u16(), method = r.u16(), t = r.u16(), d = r.u16(); r.skip(4); let packed = r.u32(), size = r.u32(); const nl = r.u16(), xl = r.u16(), cl = r.u16(); r.skip(8); let off = r.u32();
       const nb = r.bytes(nl), path = (flag & 0x800 ? utf8.decode(nb) : decodeText(nb)).replace(/\\/g, '/'), xe = r.pos + xl;
@@ -67,9 +67,13 @@ export class Zip {
   }
   has(p: string) { return this.entries.has(p); }
   list() { return [...this.entries.values()]; }
+  /** Where the packed bytes of a file begin. */
+  start(p: string) { const f = this.entries.get(p); if (!f) throw new Error(`no ${p}`); const r = new Reader(this.f.get(f.at + 26, 4)); return f.at + 30 + r.u16() + r.u16(); }
+  /** The bytes of a file as they lie in the archive. */
+  packed(p: string) { return this.f.get(this.start(p), this.entries.get(p)!.packed); }
   async read(p: string, max?: number): Promise<Uint8Array> {
-    const f = this.entries.get(p); if (!f) throw new Error(`no ${p}`); const r = new Reader(this.b, true, f.at + 26), nl = r.u16(), xl = r.u16(), raw = this.b.subarray(f.at + 30 + nl + xl, f.at + 30 + nl + xl + f.packed);
-    if (f.encrypted) throw new Error('locked'); if (f.method === 0) return raw.slice(); if (f.method === 8) return f.size ? inflate(raw, 'deflate-raw', max) : new Uint8Array(); throw new Error(`zip method ${f.method}`);
+    const f = this.entries.get(p); if (!f) throw new Error(`no ${p}`); if (f.encrypted) throw new Error('locked'); const raw = this.packed(p);
+    if (f.method === 0) return raw.slice(); if (f.method === 8) return f.size ? inflate(raw, 'deflate-raw', max) : new Uint8Array(); throw new Error(`zip method ${f.method}`);
   }
   async text(p: string) { return decodeText(await this.read(p, 1 << 28)); }
 }

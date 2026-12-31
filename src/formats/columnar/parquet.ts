@@ -1,5 +1,6 @@
 import type { AsyncBuffer, FileMetaData, SchemaElement } from 'hyparquet';
-import type { Bytes } from '../../core/types.ts';
+import { near } from '../../core/far.ts';
+import type { Bytes, Far } from '../../core/types.ts';
 import { bigBE, date, decimal, f32, rowsFor, span, stamp, time, type Grid, type Unit, type Val } from './grid.ts';
 
 const U: Record<string, Unit> = { MILLIS: 'ms', MICROS: 'us', NANOS: 'ns' };
@@ -16,13 +17,13 @@ function meaning(e: SchemaElement): ((v: Val) => Val) | null {
 }
 export interface Parquet { grid: Grid; meta: Record<string, string>; by: string; packed: string; left: string[]; geo?: string; crs84: boolean; ids: (number | undefined)[] }
 
-export async function readParquet(b: Bytes, name: string, max?: number): Promise<Parquet> {
+export async function readParquet(all: Bytes | Far, name: string, max?: number): Promise<Parquet> {
   const [{ parquetMetadata, parquetRead, parquetSchema }, { compressors }] = await Promise.all([import('hyparquet'), import('hyparquet-compressors')]);
-  const tail = String.fromCharCode(...b.subarray(b.length - 4)); if (tail === 'PARE') throw new Error('This table is encrypted.'); if (tail !== 'PAR1') throw new Error('This file ends too early, and a Parquet table keeps its index at the end.');
-  const n = new DataView(b.buffer, b.byteOffset, b.byteLength).getUint32(b.length - 8, true); if (n + 12 > b.length) throw new Error('The index of this table is damaged.');
-  const md: FileMetaData = parquetMetadata(b.slice(b.length - 8 - n).buffer as ArrayBuffer, { geoparquet: false }), tree = parquetSchema(md), names = tree.children.map(c => c.element.name), meta = Object.fromEntries((md.key_value_metadata ?? []).map(k => [k.key, k.value ?? '']));
+  const f = 'get' in all ? all : near(all), end = new Uint8Array(f.get(f.size - 8, 8)), tail = String.fromCharCode(...end.subarray(4)); if (tail === 'PARE') throw new Error('This table is encrypted.'); if (tail !== 'PAR1') throw new Error('This file ends too early, and a Parquet table keeps its index at the end.');
+  const n = new DataView(end.buffer).getUint32(0, true); if (n + 12 > f.size) throw new Error('The index of this table is damaged.');
+  const md: FileMetaData = parquetMetadata(f.get(f.size - 8 - n, n + 8).slice().buffer as ArrayBuffer, { geoparquet: false }), tree = parquetSchema(md), names = tree.children.map(c => c.element.name), meta = Object.fromEntries((md.key_value_metadata ?? []).map(k => [k.key, k.value ?? '']));
   const fix = tree.children.map(c => { const e = c.element; if (c.children.length || e.repetition_type === 'REPEATED') return null; const f = meaning(e), geo = /^GEO/.test(e.logical_type?.type ?? ''); if (f || geo) { delete e.logical_type; delete e.converted_type; if (e.type === 'INT96') e.converted_type = 'INT_64'; } return f; });
-  const file: AsyncBuffer = { byteLength: b.length, slice: (s, e) => b.slice(s, e).buffer as ArrayBuffer }, total = Number(md.num_rows), cap = Math.min(total, max ?? rowsFor(names.length)), parsers = { timestampFromMilliseconds: (v: bigint) => stamp(v, 'ms'), timestampFromMicroseconds: (v: bigint) => stamp(v, 'us'), timestampFromNanoseconds: (v: bigint) => stamp(v, 'ns'), dateFromDays: (v: number) => date(v), geometryFromBytes: (x: Uint8Array) => x, geographyFromBytes: (x: Uint8Array) => x };
+  const file: AsyncBuffer = { byteLength: f.size, slice: (s, e = f.size) => f.get(s, e - s).slice().buffer as ArrayBuffer }, total = Number(md.num_rows), cap = Math.min(total, max ?? rowsFor(names.length)), parsers = { timestampFromMilliseconds: (v: bigint) => stamp(v, 'ms'), timestampFromMicroseconds: (v: bigint) => stamp(v, 'us'), timestampFromNanoseconds: (v: bigint) => stamp(v, 'ns'), dateFromDays: (v: number) => date(v), geometryFromBytes: (x: Uint8Array) => x, geographyFromBytes: (x: Uint8Array) => x };
   if (!Number.isSafeInteger(total) || total < 0 || total > 1 && !md.row_groups.length) throw new Error('The index of this table is damaged.');
   const read = async (columns?: string[]) => { let rows: Val[][] = []; await parquetRead({ file, metadata: md, compressors, utf8: false, geoparquet: false, parsers, rowStart: 0, rowEnd: cap, columns, onComplete: r => { rows = r; } }); return rows; };
   let at: (r: number, c: number) => Val; const left: string[] = [];

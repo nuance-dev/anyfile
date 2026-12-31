@@ -114,7 +114,7 @@ export async function bspSource(input: Input): Promise<Opened> {
   return built.done({ ...facts(ents), Colours: bare ? 'Plain where the game keeps the picture' : undefined }, undefined);
 }
 /** Entries may be packed the way the level itself is. */
-async function unzip(z: Zip, p: string): Promise<Uint8Array> { const f = z.entries.get(p); if (f?.method !== 14) return z.read(p); const r = new Reader(z.b, true, f.at + 26), o = f.at + 30 + r.u16() + r.u16(); return lzma(z.b.subarray(o + 9, o + f.packed), z.b.subarray(o + 4, o + 9), f.size); }
+async function unzip(z: Zip, p: string): Promise<Uint8Array> { const f = z.entries.get(p); if (f?.method !== 14) return z.read(p); const b = z.packed(p); return lzma(b.subarray(9), b.subarray(4, 9), f.size); }
 /** Ground: a four-sided face bent into a grid. */
 function hill(built: Built, key: string, q: V3[], r: Reader, at: number, DV: { at: number; n: number }, uv: (p: V3) => [number, number], lit: Lit | null, o: V3) {
   r.seek(at); const s: V3 = [r.f32(), r.f32(), r.f32()], first = r.i32(); r.skip(4); const pw = r.i32(); if (pw < 2 || pw > 4) return; const n = (1 << pw) + 1; if (first < 0 || (first + n * n) * 20 > DV.n) return; let c = 0, best = Infinity; q.forEach((p, i) => { const d = Math.hypot(p[0] - s[0], p[1] - s[1], p[2] - s[2]); if (d < best) { best = d; c = i; } }); const k = [0, 1, 2, 3].map(i => q[(c + i) % 4]), P: V3[] = [], U: [number, number][] = [], C: V3[] = [];

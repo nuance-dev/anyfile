@@ -2,9 +2,9 @@ import type { Open } from '../../core/types.ts';
 import { decodeText } from '../../core/bytes.ts';
 import { present } from './grid.ts';
 
-const read: Open = async (id, { bytes: b, name }) => {
+const read: Open = async (id, { bytes: b, name, far }) => {
   switch (id) {
-    case 'parquet': case 'geoparquet': { const { readParquet } = await import('./parquet.ts'), r = await readParquet(b, name); return present(r.grid, { Packed: r.packed || undefined, 'Left out': r.left.join(', ') || undefined }, r.geo); }
+    case 'parquet': case 'geoparquet': { const { readParquet } = await import('./parquet.ts'), r = await readParquet(far ?? b, name); return present(r.grid, { Packed: r.packed || undefined, 'Left out': r.left.join(', ') || undefined }, r.geo); }
     case 'arrow': case 'arrow-stream': { const { readArrow } = await import('./arrow.ts'), r = await readArrow(b, name); return present(r.grid, { Packed: r.packed || undefined }); }
     case 'feather': { const { readFeather } = await import('./arrow.ts'), r = readFeather(b, name); return present(r.grid, { About: r.about || undefined }); }
     case 'orc': { const { readOrc } = await import('./orc.ts'), r = await readOrc(b, name); return present(r.grid, { Packed: r.packed || undefined }); }

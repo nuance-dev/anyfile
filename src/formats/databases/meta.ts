@@ -6,8 +6,8 @@ const SQLITE = "'SQLite format 3\0", fox = [0x30, 0x31, 0x32, 0xf5, 0xfb];
 const table = (b: Bytes) => { const v = b[0], seven = v === 4 || v === 0x8c, two = v === 2; if (two) return b[3] < 13 && b[4] < 32 && u16(b, 6) > 1 && letter(b[8]) && 'CNLDF'.includes(String.fromCharCode(b[19])); const at = seven ? 68 : 32, head = u16(b, 8); return b[2] < 13 && b[3] < 32 && head > 32 && u16(b, 10) > 1 && letter(b[at]) && 'CNLDMFBGPYTIVWQO@+0'.includes(String.fromCharCode(b[at + (seven ? 32 : 11)])); };
 const SQL = /^[ \t]*(CREATE\s+(TEMP\w*\s+|UNLOGGED\s+|EXTERNAL\s+)?TABLE\b|INSERT\s+(INTO|IGNORE|\[|N?")|COPY\s+\S+.*\bFROM\s+stdin)|^-- (MySQL|MariaDB|PostgreSQL|phpMyAdmin|Adminer)\b.*\b(dump|database)/im;
 export default [
-  { id: 'sqlite', name: 'SQLite database', ext: ['sqlite', 'sqlite3', 'db', 'db3', 's3db', 'sl3', 'sdb'], group: 'data', magic: [{ is: SQLITE }] },
-  { id: 'coredata', name: 'Core Data store', ext: ['storedata', 'sqlite'], group: 'data', magic: [{ is: SQLITE }], sniff: b => b[0] === 0x53 && b[1] === 0x51 && /Z_METADATA/.test(latin(b)) && /Z_PRIMARYKEY/.test(latin(b)) },
+  { id: 'sqlite', far: true, name: 'SQLite database', ext: ['sqlite', 'sqlite3', 'db', 'db3', 's3db', 'sl3', 'sdb'], group: 'data', magic: [{ is: SQLITE }] },
+  { id: 'coredata', far: true, name: 'Core Data store', ext: ['storedata', 'sqlite'], group: 'data', magic: [{ is: SQLITE }], sniff: b => b[0] === 0x53 && b[1] === 0x51 && /Z_METADATA/.test(latin(b)) && /Z_PRIMARYKEY/.test(latin(b)) },
   { id: 'mdb', name: 'Access database', ext: ['mdb', 'mde', 'mda', 'mdt'], group: 'data', magic: [{ at: 4, is: "'Standard Jet DB" }] },
   { id: 'accdb', name: 'Access database', ext: ['accdb', 'accde', 'accdt', 'accda'], group: 'data', magic: [{ at: 4, is: "'Standard ACE DB" }] },
   { id: 'dbf', name: 'dBASE table', ext: ['dbf'], group: 'table', sniff: b => [2, 3, 4, 0x43, 0x63, 0x7b, 0x83, 0x8b, 0x8c, 0xcb].includes(b[0]) && table(b) },
@@ -16,7 +16,7 @@ export default [
   { id: 'fpt', name: 'FoxPro memos', ext: ['fpt'], group: 'data' },
   { id: 'paradox', name: 'Paradox table', ext: ['db'], group: 'table', sniff: b => { const n = b[0x21], v = b[0x39], at = v > 4 ? 0x78 : 0x58; if (b[4] > 8 || !b[5] || b[5] > 32 || !n || v < 3 || v > 13 || u16(b, 0) < 1 || u16(b, 2) < 0x58 || u16(b, 2) % 256) return false; for (let i = 0; i < n && at + i * 2 < b.length; i++) if (!b[at + i * 2] || b[at + i * 2] > 0x18) return false; return true; } },
   { id: 'paradox-mb', name: 'Paradox pictures and long texts', ext: ['mb'], group: 'data', sniff: b => !b[0] && b[1] === 1 && !b[2] && !(b[3] === 0 && b[4] === 0 && b[12] > 32 && b[13] > 32 && b[14] > 32) && b[4] !== 83 && b.length > 4096 && [2, 3, 4].includes(b[4096]) },
-  { id: 'sql-dump', name: 'SQL dump', ext: ['sql', 'mysql', 'pgsql'], group: 'data', sniff: (b, n) => (!/[^\\/]\.\w+$/.test(n) || /\.(sql|mysql|pgsql|psql|ddl|dump|dmp|txt|bak|tab)$/i.test(n)) && !b.subarray(0, 512).includes(0) && SQL.test(latin(b)) },
+  { id: 'sql-dump', far: 'lines', name: 'SQL dump', ext: ['sql', 'mysql', 'pgsql'], group: 'data', sniff: (b, n) => (!/[^\\/]\.\w+$/.test(n) || /\.(sql|mysql|pgsql|psql|ddl|dump|dmp|txt|bak|tab)$/i.test(n)) && !b.subarray(0, 512).includes(0) && SQL.test(latin(b)) },
   { id: 'pg-dump', name: 'PostgreSQL backup', ext: ['dump', 'pgdump', 'backup'], group: 'data', magic: [{ is: "'PGDMP" }] },
   { id: 'redis-rdb', name: 'Redis snapshot', ext: ['rdb'], group: 'data', magic: [{ is: "'REDIS00" }] },
   { id: 'redis-aof', name: 'Redis command log', ext: ['aof'], group: 'data', sniff: b => /^(#TS:\d+\r\n)?\*\d+\r\n\$\d+\r\n[A-Za-z]/.test(latin(b, 80)) },

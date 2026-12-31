@@ -8,14 +8,14 @@ const wraps = (n: string) => /\.(vhd|vpc|hdd)$/i.test(n), extk = (b: Bytes) => b
 /** The same bytes are asked for by many types here: read them once. */
 const memo = <A extends number[]>(f: (h: Bytes, ...a: A) => string) => { let last: Bytes | null = null, said: Record<string, string> = {}; return (h: Bytes, ...a: A) => { if (h !== last) { last = h; said = {}; } return said[a.join()] ??= f(h, ...a); }; };
 const text = memo((b: Bytes) => String.fromCharCode(...b.subarray(0, 4096))), kind = (b: Bytes) => extk(b) ? u32(b, 1120) & 0x2c0 ? 4 : u32(b, 1116) & 4 ? 3 : 2 : 0;
-const d = (id: string, name: string, ext: string[], x: Partial<Meta>): Meta => ({ id, name, ext, group: 'disk', ...x });
+const d = (id: string, name: string, ext: string[], x: Partial<Meta>): Meta => ({ id, name, ext, group: 'disk', far: true, ...x });
 export default [
   d('iso', 'CD or DVD image', ['iso', 'cdr', 'toast', 'isoimg'], { sniff: cd }),
   d('udf', 'UDF disc image', ['udf', 'iso'], { sniff: b => !cd(b) && (is(b, 32769, 'BEA01') || is(b, 32769, 'NSR0')) }),
-  d('cd-cue', 'CD image sheet', ['cue'], { sniff: b => { const t = text(b); return /^\s*FILE\s.*\sBINARY\s*$/im.test(t) && /^\s*TRACK\s+\d+\s+\w/im.test(t); } }),
+  d('cd-cue', 'CD image sheet', ['cue'], { far: false, sniff: b => { const t = text(b); return /^\s*FILE\s.*\sBINARY\s*$/im.test(t) && /^\s*TRACK\s+\d+\s+\w/im.test(t); } }),
   d('cd-bin', 'Raw CD image', ['bin', 'img', 'mdf'], { magic: [{ is: '00 FF FF FF FF FF FF FF FF FF FF 00' }] }),
-  d('mds', 'Alcohol 120% disc', ['mds'], { magic: [{ is: "'MEDIA DESCRIPTOR" }] }),
-  d('ccd', 'CloneCD disc', ['ccd'], { sniff: b => /^\s*\[CloneCD\]/i.test(text(b)) }),
+  d('mds', 'Alcohol 120% disc', ['mds'], { far: false, magic: [{ is: "'MEDIA DESCRIPTOR" }] }),
+  d('ccd', 'CloneCD disc', ['ccd'], { far: false, sniff: b => /^\s*\[CloneCD\]/i.test(text(b)) }),
   d('nrg', 'Nero disc image', ['nrg'], { sniff: (_, n) => /\.nrg$/i.test(n) }),
   d('cdi', 'DiscJuggler disc image', ['cdi'], { sniff: (_, n) => /\.cdi$/i.test(n) }),
   d('fat12', 'Floppy disk image', ['ima', 'vfd', 'flp', 'fat'], { sniff: (b, n) => !wraps(n) && fat(b) === 12 }),
@@ -33,7 +33,7 @@ export default [
   d('squashfs', 'SquashFS image', ['squashfs', 'sqsh', 'sqfs', 'sfs', 'sqs'], { magic: [{ is: "'hsqs" }, { is: "'sqsh" }] }),
   d('cramfs', 'cramfs image', ['cramfs', 'cramfs.img'], { magic: [{ is: '45 3D CD 28' }, { is: '28 CD 3D 45' }] }),
   d('romfs', 'romfs image', ['romfs', 'rom'], { magic: [{ is: "'-rom1fs-" }] }),
-  d('jffs2', 'JFFS2 flash image', ['jffs2'], { sniff: b => { let p = 0; while (p < 4096 && b[p] === 255) p += 4; const a = b[p] === 0x85 && b[p + 1] === 0x19, l = a ? u32(b, p + 4) : (b[p + 4] << 24 | b[p + 5] << 16 | b[p + 6] << 8 | b[p + 7]) >>> 0, t = a ? u16(b, p + 2) : b[p + 2] << 8 | b[p + 3]; return (a || b[p] === 0x19 && b[p + 1] === 0x85) && l >= 12 && l < 2 ** 24 && [0xe001, 0xe002, 0x2003, 0x2004, 0x2006, 0xe008, 0xe009].includes(t); } }),
+  d('jffs2', 'JFFS2 flash image', ['jffs2'], { far: false, sniff: b => { let p = 0; while (p < 4096 && b[p] === 255) p += 4; const a = b[p] === 0x85 && b[p + 1] === 0x19, l = a ? u32(b, p + 4) : (b[p + 4] << 24 | b[p + 5] << 16 | b[p + 6] << 8 | b[p + 7]) >>> 0, t = a ? u16(b, p + 2) : b[p + 2] << 8 | b[p + 3]; return (a || b[p] === 0x19 && b[p + 1] === 0x85) && l >= 12 && l < 2 ** 24 && [0xe001, 0xe002, 0x2003, 0x2004, 0x2006, 0xe008, 0xe009].includes(t); } }),
   d('ubi', 'UBI flash image', ['ubi'], { magic: [{ is: '55 42 49 23 01' }] }),
   d('ubifs', 'UBIFS flash image', ['ubifs'], { magic: [{ is: '31 18 10 06' }] }),
   d('erofs', 'EROFS image', ['erofs'], { magic: [{ at: 1024, is: 'E2 E1 F5 E0' }] }),

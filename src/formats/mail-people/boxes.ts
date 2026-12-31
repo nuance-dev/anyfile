@@ -1,12 +1,13 @@
 // Mailboxes: many letters in one file, each program with its own idea of where one ends.
 import { ascii, decodeText, Reader } from '../../core/bytes.ts';
-import type { Bytes, Entry, Opened } from '../../core/types.ts';
+import { near } from '../../core/far.ts';
+import type { Bytes, Entry, Far, Opened } from '../../core/types.ts';
 import { bplist } from '../sketch-xd/plist.ts';
 import { heads, parse, show } from './mime.ts';
 import { inbox, peek, PEEK, ROWS, type Row } from './inbox.ts';
 import { filetime, Names, safe, wall, words } from './text.ts';
 
-interface Mail { size: number; get(): Bytes; head?: string }
+interface Mail { size: number; get(): Bytes; readonly head?: string }
 const name = (s = '') => { s = words(s); const m = /^\s*"?([^"<]*?)"?\s*<([^>]*)>/.exec(s) ?? /^\s*\S+@\S+\s+\((.+)\)/.exec(s); return safe(m ? m[1] || m[2] : s); };
 export function box(list: Mail[], title = 'Mail', facts: Opened['facts'] = {}): Opened {
   if (!list.length) throw new Error('This mailbox is empty.'); if (list.length === 1) return show(parse(list[0].get()), facts);
@@ -21,10 +22,13 @@ export function box(list: Mail[], title = 'Mail', facts: Opened['facts'] = {}): 
 const start = (b: Bytes, i: number, s: string) => { for (let k = 0; k < s.length; k++) if (b[i + k] !== s.charCodeAt(k)) return false; return true; }, skip = (b: Bytes) => { let i = b[0] === 0xef ? 3 : 0; while (b[i] === 10 || b[i] === 13 || b[i] === 32) i++; return i; };
 const FROM = /^From (\S+ .*\d{4}|\?\?\?@\?\?\?|\S+\s+\w{3} \w{3}|-|\S*\s*$)/;
 /** Lines that begin with "From " part the letters. The same words inside a letter carry a ">", which is taken away again. */
-export function mbox(b: Bytes, title?: string): Opened {
-  const cuts: number[] = []; let blank = true; for (let i = skip(b); i >= 0 && i < b.length;) { const n = b.indexOf(10, i), e = n < 0 ? b.length : n; if (blank && b[i] === 70 && start(b, i, 'From ')) { const l = ascii(b, i, Math.min(e - i, 200)).trim(); if (FROM.test(l) && /^[\w-]+:|^>?From |^\s*$/.test(ascii(b, e + 1, 80))) cuts.push(i); } blank = e - i <= 1 && (e === i || b[i] === 13); if (n < 0) break; i = n + 1; }
+export function mbox(all: Bytes | Far, title?: string): Opened {
+  const f = 'get' in all ? all : near(all), cuts: number[] = [], STEP = 2 ** 24, dec = new TextDecoder('latin1');
+  const mark = (at: number) => { const s = ascii(f.get(at, 300)), e = s.indexOf('\n'), l = s.slice(0, Math.min(e < 0 ? 300 : e, 200)).trim(); if (FROM.test(l) && /^[\w-]+:|^>?From |^\s*$/.test(e < 0 ? '' : s.slice(e + 1, e + 81))) cuts.push(at); };
+  const top = skip(f.get(0, 4096)); if (start(f.get(top, 5), 0, 'From ')) mark(top);
+  for (let p = 0; p < f.size; p += STEP) { const from = Math.max(0, p - 7), s = dec.decode(f.get(from, p + STEP - from)); for (let i = s.indexOf('\nFrom '); i >= 0; i = s.indexOf('\nFrom ', i + 1)) { const at = from + i + 1; if (at > top && (s[i - 1] === '\n' || s[i - 1] === '\r' && s[i - 2] === '\n') && at > (cuts.at(-1) ?? -1)) mark(at); } }   // a line before it is empty
   if (!cuts.length) throw new Error('not a mailbox');
-  return box(cuts.map((c, k) => { const z = cuts[k + 1] ?? b.length, a = b.indexOf(10, c) + 1; return { size: z - a, get: () => unquote(b.subarray(a, z)) }; }), title);
+  return box(cuts.map((c, k) => { const z = cuts[k + 1] ?? f.size, l = f.get(c, 4096).indexOf(10), a = l < 0 ? z : c + l + 1; return { size: z - a, get: () => unquote(f.get(a, z - a)), get head() { return ascii(f.get(a, Math.min(16384, z - a))).split(/\r?\n\r?\n/)[0]; } }; }), title);
 }
 function unquote(b: Bytes): Bytes { if (!/^>+From /m.test(ascii(b))) return b; const o = new Uint8Array(b.length); let n = 0, line = true; for (let i = 0; i < b.length; i++) { if (line && b[i] === 62) { let j = i; while (b[j] === 62) j++; if (start(b, j, 'From ')) { line = false; continue; } } o[n++] = b[i]; line = b[i] === 10; } return o.subarray(0, n); }
 export function mmdf(b: Bytes, title?: string): Opened { const s = ascii(b), list: Mail[] = []; let at = 0; for (const x of s.split(/^\x01\x01\x01\x01\r?\n/m)) { const a = at; at += x.length; while (s.startsWith('\x01', at)) { at = s.indexOf('\n', at) + 1; if (!at) at = s.length; break; } if (x.trim()) { const from = a; list.push({ size: x.length, get: () => b.subarray(from, from + x.length) }); } } return box(list, title); }

@@ -17,7 +17,7 @@ export interface Meta {
   /** Exact file names, e.g. ["Dockerfile"]. */
   names?: string[];
   /** Can read a file in pieces: open() then gets `far`, and `bytes` is only the first megabyte. */
-  far?: boolean;
+  far?: boolean | 'lines';
 }
 
 /** A file read where it lies. get gives as much as there is of n bytes. */
