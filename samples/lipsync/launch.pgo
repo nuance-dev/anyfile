@@ -1,0 +1,41 @@
+lipsync version 1
+launch.wav
+24
+72
+2
+	Pilot
+	Move up!|Go!
+	2
+		Move up!
+		3
+		21
+		2
+			Move 3 13 3
+				3 MBP
+				6 U
+				11 FV
+			up! 16 21 2
+				16 AI
+				20 MBP
+		Go!
+		48
+		60
+		1
+			Go! 48 60 2
+				48 etc
+				51 O
+	Tower
+	All clear.
+	1
+		All clear.
+		24
+		44
+		2
+			All 24 29 2
+				24 O
+				28 L
+			clear. 32 44 4
+				32 etc
+				34 L
+				36 E
+				42 etc
