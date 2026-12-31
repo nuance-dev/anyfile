@@ -1,0 +1,1 @@
+`headland.ipe` is an original, hand-authored lighthouse illustration for Muestro, released under the repository's MIT license. It uses the [Ipe 7 XML file format](https://ipe.otfried.org/ipe-manual.pdf) with a custom paper origin, symbolic styles, clipping, transformed groups, curves, an elliptical arc and a hidden construction layer.

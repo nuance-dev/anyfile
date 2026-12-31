@@ -1,0 +1,22 @@
+=LDR  00000nam a2200000 i 4500
+=001  TEST-001
+=008  250101s2025\\\\xx\a\\\\\\\\\\000\0\eng\d
+=110  2\$aPaper Lab.
+=245  10$aFold by fold :$ba handbook of paper structures /$cPaper Lab.
+=264  \1$bCrease Press,$c2025.
+=300  \\$a64 pages :$billustrations ;$c21 cm
+=505  0\$aPleats -- Hinges -- Honeycombs.
+=520  \\$aBuild a bridge from a single sheet and measure how much it holds.
+=650  \0$aPaper folding.
+=650  \0$aStructural engineering$vHandbooks, manuals, etc.
+
+=LDR  00000nam a2200000 i 4500
+=001  TEST-002
+=008  250101s2024\\\\xx\a\\\\\\\\\\000\0\eng\d
+=245  00$aCafé colours :$bprinting with kitchen scraps.
+=264  \1$bCrease Press,$c2024.
+=300  \\$a32 pages :$bcolour illustrations ;$c18 cm
+=490  0\$aSmall experiments ;$v2
+=500  \\$aCover price: {dollar}5.
+=520  \\$aTurn leftover coffee and tea into inks for block printing.
+=650  \0$aPrinting ink$xComposition.

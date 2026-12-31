@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<m:mets xmlns:m="http://www.loc.gov/METS/" xmlns:xlink="http://www.w3.org/1999/xlink"
+        OBJID="urn:example:plates" LABEL="A study of simple shapes" TYPE="Album">
+  <m:fileSec>
+    <m:fileGrp USE="Preservation">
+      <m:file ID="PLATE1" MIMETYPE="image/tiff" SIZE="20480">
+        <m:FLocat LOCTYPE="URL" xlink:href="masters/plate-01.tif"/>
+      </m:file>
+      <m:file ID="PLATE2" MIMETYPE="image/tiff" SIZE="29184">
+        <m:FLocat LOCTYPE="URL" xlink:href="masters/plate-02.tif"/>
+      </m:file>
+    </m:fileGrp>
+    <m:fileGrp USE="Access">
+      <m:file ID="BOOK" MIMETYPE="application/pdf" SIZE="8192">
+        <m:FLocat LOCTYPE="URL" xlink:href="access/album.pdf"/>
+      </m:file>
+    </m:fileGrp>
+  </m:fileSec>
+  <m:structMap TYPE="PHYSICAL" LABEL="Bound volume">
+    <m:div TYPE="Album" LABEL="Plates">
+      <m:fptr FILEID="BOOK"/>
+      <m:div TYPE="Leaf" ORDER="1" ORDERLABEL="I" LABEL="Circles">
+        <m:fptr FILEID="PLATE1"/>
+      </m:div>
+      <m:div TYPE="Leaf" ORDER="2" ORDERLABEL="II" LABEL="Polygons">
+        <m:fptr FILEID="PLATE2"/>
+      </m:div>
+    </m:div>
+  </m:structMap>
+  <m:structMap TYPE="LOGICAL" LABEL="Subject index">
+    <m:div TYPE="Index" LABEL="Symmetry">
+      <m:div TYPE="Detail" LABEL="Rotational symmetry">
+        <m:fptr>
+          <m:seq>
+            <m:area FILEID="PLATE1" SHAPE="CIRCLE" COORDS="80,80,40"/>
+            <m:area FILEID="PLATE2" SHAPE="RECT" COORDS="12,24,96,108"/>
+          </m:seq>
+        </m:fptr>
+      </m:div>
+    </m:div>
+  </m:structMap>
+</m:mets>

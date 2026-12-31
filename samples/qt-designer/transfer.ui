@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Transfer</class>
+ <widget class="QWidget" name="Transfer">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>400</width><height>144</height></rect></property>
+  <property name="windowTitle"><string>File transfer</string></property>
+  <widget class="QLabel" name="description">
+   <property name="geometry"><rect><x>18</x><y>12</y><width>364</width><height>24</height></rect></property>
+   <property name="text"><string>Copying 3 of 4 files to Archive…</string></property>
+  </widget>
+  <widget class="QProgressBar" name="progress">
+   <property name="geometry"><rect><x>18</x><y>46</y><width>364</width><height>24</height></rect></property>
+   <property name="maximum"><number>800</number></property>
+   <property name="value"><number>520</number></property>
+   <property name="format"><string>%p% (%v / %m)</string></property>
+  </widget>
+  <widget class="QCheckBox" name="closeOnFinish">
+   <property name="geometry"><rect><x>18</x><y>92</y><width>208</width><height>30</height></rect></property>
+   <property name="text"><string>Close when finished</string></property>
+  </widget>
+  <widget class="QPushButton" name="pause">
+   <property name="geometry"><rect><x>236</x><y>92</y><width>70</width><height>30</height></rect></property>
+   <property name="enabled"><bool>false</bool></property>
+   <property name="text"><string>Pause</string></property>
+  </widget>
+  <widget class="QPushButton" name="stop">
+   <property name="geometry"><rect><x>312</x><y>92</y><width>70</width><height>30</height></rect></property>
+   <property name="text"><string>Stop</string></property>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

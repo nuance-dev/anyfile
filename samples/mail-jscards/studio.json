@@ -1,0 +1,29 @@
+{
+  "@type": "Card",
+  "version": "1.0",
+  "uid": "urn:uuid:57ea3991-fe4c-493e-8cdd-6667c16d6344",
+  "kind": "org",
+  "name": { "full": "Kite & Quill" },
+  "emails": {
+    "desk": { "address": "studio@example.org", "contexts": { "work": true } },
+    "print": { "address": "print@example.org", "label": "Orders" }
+  },
+  "phones": {
+    "p1": { "number": "+1 202 555 0147", "features": { "voice": true } }
+  },
+  "addresses": {
+    "a1": {
+      "contexts": { "delivery": true },
+      "isOrdered": true,
+      "components": [
+        { "kind": "apartment", "value": "Unit 6" },
+        { "kind": "separator", "value": ", " },
+        { "kind": "number", "value": "10" },
+        { "kind": "name", "value": "Paper Lane" },
+        { "kind": "separator", "value": "\n" },
+        { "kind": "locality", "value": "Example City" }
+      ]
+    }
+  },
+  "notes": { "n1": { "note": "Ring the bell at the blue gate for workshop deliveries." } }
+}

@@ -1,0 +1,2 @@
+- `MarkerFile.mrk` and `ClassFile.cls` are original synthetic CTF MEG fixtures, released under MIT. Six invented trials illustrate coincident events, negative times, overlapping classes and an empty class. The dataset path is fictitious.
+- Layout follows [CTF MEG File Formats, revision 1.3](https://megcore.nih.gov/images/a/a8/FileFormats.pdf), pp. 57–63. The blank lines between sections and at the end of each file are required by CTF.

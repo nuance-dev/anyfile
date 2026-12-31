@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lift version="0.13" producer="muestro">
+  <entry id="ebb">
+    <lexical-unit><form lang="en"><text>ebb</text></form></lexical-unit>
+    <sense>
+      <grammatical-info value="noun"/>
+      <gloss lang="es"><text>reflujo</text></gloss>
+      <gloss lang="fr"><text>jusant</text></gloss>
+      <definition><form lang="en"><text>The flow of water away from the shore as the tide falls.</text></form></definition>
+      <example>
+        <form lang="en"><text>The ebb carried the buoy out of the inlet.</text></form>
+        <translation type="free"><form lang="es"><text>El reflujo arrastró la boya fuera de la ensenada.</text></form></translation>
+      </example>
+    </sense>
+    <sense>
+      <grammatical-info value="verb"/>
+      <gloss lang="es"><text>bajar</text></gloss>
+      <definition><form lang="en"><text>To recede, as the tide does.</text></form></definition>
+      <subsense>
+        <gloss lang="es"><text>menguar</text></gloss>
+        <definition><form lang="en"><text>To fade gradually in <span>strength</span> or intensity.</text></form></definition>
+        <example><form lang="en"><text>As the wind eased, the noise began to ebb.</text></form></example>
+      </subsense>
+    </sense>
+  </entry>
+  <entry id="shoal">
+    <lexical-unit><form lang="en"><text>shoal</text></form></lexical-unit>
+    <sense>
+      <grammatical-info value="noun"/>
+      <gloss lang="es"><text>bajío</text></gloss>
+      <definition>
+        <form lang="en"><text>A shallow patch where sand or gravel rises close to the water’s surface.</text></form>
+        <form lang="es"><text>Zona de poca profundidad donde la arena o la grava casi alcanza la superficie del agua.</text></form>
+      </definition>
+    </sense>
+  </entry>
+  <entry id="wrack">
+    <lexical-unit><form lang="en"><text>wrack</text></form></lexical-unit>
+    <sense>
+      <grammatical-info value="noun"/>
+      <gloss lang="es"><text>algas de arribazón</text></gloss>
+      <definition><form lang="en"><text>Loose seaweed left in a line by the retreating sea.</text></form></definition>
+    </sense>
+  </entry>
+</lift>

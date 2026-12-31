@@ -1,0 +1,74 @@
+{
+  "testEngine": { "name": "axe-core", "version": "4.10.3" },
+  "testRunner": { "name": "axe" },
+  "testEnvironment": { "userAgent": "Example browser", "windowWidth": 1024, "windowHeight": 768 },
+  "url": "https://example.invalid/catalog",
+  "timestamp": "2025-01-01T12:00:00.000Z",
+  "toolOptions": { "reporter": "v1" },
+  "violations": [
+    {
+      "id": "button-name",
+      "impact": "critical",
+      "tags": ["cat.name-role-value", "wcag2a", "wcag412"],
+      "help": "Give each button an accessible name",
+      "description": "The cart control has no text alternative.",
+      "helpUrl": "https://example.invalid/rules/button-name",
+      "nodes": [
+        {
+          "impact": "critical",
+          "target": ["#cart"],
+          "html": "<button id=\"cart\"><svg aria-hidden=\"true\"></svg></button>",
+          "failureSummary": "Add a visible label or a descriptive aria-label.",
+          "any": [
+            { "id": "button-has-visible-text", "impact": "critical", "message": "No readable button text.", "data": null, "relatedNodes": [] }
+          ],
+          "all": [],
+          "none": []
+        }
+      ]
+    }
+  ],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "tags": ["cat.color", "wcag2aa", "wcag143"],
+      "help": "Check the price against its background",
+      "description": "Measure contrast over the lightest part of the gradient.",
+      "helpUrl": "https://example.invalid/rules/color-contrast",
+      "nodes": [
+        {
+          "impact": "serious",
+          "target": ["#preview", ["product-card", ".price"]],
+          "html": "<span class=\"price\">12 credits</span>",
+          "any": [
+            { "id": "color-contrast", "impact": "serious", "message": "The background varies across the text.", "data": null, "relatedNodes": [] }
+          ],
+          "all": [],
+          "none": []
+        }
+      ]
+    }
+  ],
+  "passes": [
+    {
+      "id": "html-has-lang",
+      "impact": null,
+      "tags": ["wcag2a", "wcag311"],
+      "help": "Set the document language",
+      "description": "The root element declares a language.",
+      "helpUrl": "https://example.invalid/rules/html-has-lang",
+      "nodes": [
+        {
+          "impact": null,
+          "target": ["html"],
+          "html": "<html lang=\"en\">",
+          "any": [],
+          "all": [{ "id": "has-lang", "impact": "serious", "message": "Language declared.", "data": null, "relatedNodes": [] }],
+          "none": []
+        }
+      ]
+    }
+  ],
+  "inapplicable": []
+}

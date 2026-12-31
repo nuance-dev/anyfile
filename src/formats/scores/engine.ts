@@ -3,7 +3,7 @@ import type { Bytes, Opened, Page, View } from '../../core/types.ts';
 import { esc } from '../../core/bytes.ts';
 import { readMidi } from './midi.ts';
 
-interface Kit { setOptions(o: object): void; loadData(s: string): boolean; getPageCount(): number; renderToSVG(n: number): string; renderToMIDI(): string; getLog(): string; getMEI(o: object): string; destroy(): void }
+interface Kit { validatePAE(s: string): object; setOptions(o: object): void; loadData(s: string): boolean; getPageCount(): number; renderToSVG(n: number): string; renderToMIDI(): string; getLog(): string; getMEI(o: object): string; destroy(): void }
 let ready: Promise<() => Kit> | null = null;
 const kit = () => ready ??= (async () => { const k = await import(/* @vite-ignore */ new URL('../../../node_modules/verovio/dist/verovio.mjs', import.meta.url).href), m = await import(/* @vite-ignore */ new URL('../../../node_modules/verovio/dist/verovio-module.mjs', import.meta.url).href) as { default(): Promise<never> }, mod = await m.default(); return () => new (k.VerovioToolkit as unknown as new (m: never) => Kit)(mod); })();
 const unbase = (s: string): Bytes => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -44,9 +44,10 @@ export async function engrave(j: Job): Promise<Opened> {
   try {
     if (j.from === 'abc' && k.loadData(j.data)) { j = { ...j, from: 'mei', data: k.getMEI({}) }; k.setOptions({ inputFrom: 'mei' }); }
     if (j.from === 'mei') { const h = headed(j.data); j = { ...j, data: h.mei, head: h.head, facts: { Title: h.head?.title, Composer: h.head?.composer, ...j.facts } }; }
-    ok = k.loadData(j.data);
+    // Loading alone silently repairs invalid incipits, sometimes changing pitches.
+    ok = (j.from !== 'pae' || !Object.keys(k.validatePAE(j.data)).length) && k.loadData(j.data);
   } catch { ok = false; }
-  const n = ok ? k.getPageCount() : 0; if (!n) throw new Error('The music in this file could not be read.');
+  const n = ok ? k.getPageCount() : 0; if (!n) { k.destroy(); throw new Error('The music in this file could not be read.'); }
   const page = (i: number): Page => ({ w: W, h: H, svg: !i && j.head ? heading(k.renderToSVG(1), j.head) : k.renderToSVG(i + 1) });
   const also = [...j.also ?? []]; try { const m = readMidi(unbase(k.renderToMIDI())); if (m.notes.tracks.length) also.unshift({ name: 'Play', view: m.notes }); } catch { /* silent music */ }
   return { view: n > 1 ? { kind: 'pages', count: n, size: [W, H] } : { kind: 'pages', pages: [page(0)] }, page, also, facts: { Pages: n > 1 ? n : undefined, ...j.facts } };

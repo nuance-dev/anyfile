@@ -1,0 +1,139 @@
+SVN-fs-dump-format-version: 2
+
+UUID: 12345678-1234-4123-8123-123456789abc
+
+Revision-number: 0
+Prop-content-length: 56
+Content-length: 56
+
+K 8
+svn:date
+V 27
+2000-01-01T10:15:00.000000Z
+PROPS-END
+
+Revision-number: 1
+Prop-content-length: 126
+Content-length: 126
+
+K 10
+svn:author
+V 9
+build-bot
+K 8
+svn:date
+V 27
+2000-01-02T10:15:00.000000Z
+K 7
+svn:log
+V 22
+Start the dessert menu
+PROPS-END
+
+Node-path: draft
+Node-kind: dir
+Node-action: add
+Prop-content-length: 10
+Content-length: 10
+
+PROPS-END
+
+
+Node-path: trunk
+Node-kind: dir
+Node-action: add
+Prop-content-length: 10
+Content-length: 10
+
+PROPS-END
+
+
+Node-path: trunk/menu.txt
+Node-kind: file
+Node-action: add
+Text-content-md5: c937213e76266bb62227f4f24eb1e82d
+Text-content-sha1: 54141c108e249f66e88ba1f4a077e5f318613eb3
+Prop-content-length: 31
+Text-content-length: 43
+Content-length: 74
+
+K 6
+status
+V 5
+draft
+PROPS-END
+Cloudberry   2 scoops
+Lemon        1 scoop
+
+
+Revision-number: 2
+Prop-content-length: 142
+Content-length: 142
+
+K 10
+svn:author
+V 9
+build-bot
+K 8
+svn:date
+V 27
+2000-01-03T10:15:00.000000Z
+K 7
+svn:log
+V 38
+Add crème brûlée & retire the draft
+PROPS-END
+
+Node-path: trunk/menu.txt
+Node-kind: file
+Node-action: change
+Text-content-md5: 5ebd4495e382dc57e8d5b06b90e96e94
+Text-content-sha1: c3fb10e8ec4f6c6917ea188008f35585e61aa440
+Prop-content-length: 10
+Text-content-length: 69
+Content-length: 79
+
+PROPS-END
+Cloudberry   2 scoops
+Lemon        1 scoop
+Crème brûlée  2 scoops
+
+
+Node-path: draft
+Node-action: delete
+
+
+Revision-number: 3
+Prop-content-length: 123
+Content-length: 123
+
+K 10
+svn:author
+V 9
+build-bot
+K 8
+svn:date
+V 27
+2000-01-04T10:15:00.000000Z
+K 7
+svn:log
+V 19
+Tag the summer menu
+PROPS-END
+
+Node-path: tags
+Node-kind: dir
+Node-action: add
+Prop-content-length: 10
+Content-length: 10
+
+PROPS-END
+
+
+Node-path: tags/summer
+Node-kind: dir
+Node-action: add
+Node-copyfrom-rev: 2
+Node-copyfrom-path: trunk
+
+

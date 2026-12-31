@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fcd-export>
+  <timestep time="0.00">
+    <vehicle id="01" x="-40" y="-4" speed="10" angle="90" lane="in_0"/>
+    <vehicle id="02" x="40" y="4" speed="10" angle="270" lane="back_0"/>
+    <person id="01" x="-16" y="12" speed="1.5" angle="0" edge="path"/>
+  </timestep>
+  <timestep time="2.00">
+    <vehicle id="01" x="-20" y="-4" speed="10" angle="90" lane="in_0"/>
+    <vehicle id="02" x="20" y="4" speed="10" angle="270" lane="back_0"/>
+    <person id="01" x="-16" y="15" speed="1.5" angle="0" edge="path"/>
+  </timestep>
+  <timestep time="4.00">
+    <vehicle id="01" x="-4" y="-4" speed="6" angle="90" lane="turn_0"/>
+    <vehicle id="02" x="0" y="4" speed="10" angle="270" lane="back_0"/>
+    <person id="01" x="-16" y="18" speed="1.5" angle="0" edge="path"/>
+  </timestep>
+  <timestep time="6.00">
+    <vehicle id="01" x="4" y="-12" speed="6" angle="180" lane="out_0"/>
+    <vehicle id="02" x="-20" y="4" speed="10" angle="270" lane="back_0"/>
+    <person id="01" x="-16" y="21" speed="1.5" angle="0" edge="path"/>
+  </timestep>
+  <timestep time="8.00">
+    <vehicle id="01" x="4" y="-28" speed="10" angle="180" lane="out_0"/>
+    <vehicle id="02" x="-40" y="4" speed="10" angle="270" lane="back_0"/>
+    <person id="01" x="-16" y="24" speed="1.5" angle="0" edge="path"/>
+  </timestep>
+</fcd-export>

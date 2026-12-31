@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category><text>$course$/Light and colour</text></category>
+  </question>
+  <question type="description">
+    <name><text>Mixing light</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Imagine three spotlights aimed at a white screen. Each light can be switched on separately.</p>]]></text></questiontext>
+  </question>
+  <question type="multichoice">
+    <name><text>The yellow spot</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Which <strong>two</strong> lights should overlap to make yellow?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>Coloured lights mix by addition.</p>]]></text></generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <single>false</single>
+    <shuffleanswers>0</shuffleanswers>
+    <answernumbering>ABCD</answernumbering>
+    <answer fraction="50" format="html"><text>Red</text><feedback format="html"><text>Red supplies one half of the mixture.</text></feedback></answer>
+    <answer fraction="-50" format="html"><text>Blue</text><feedback format="html"><text>Adding blue to yellow would move the mix toward white.</text></feedback></answer>
+    <answer fraction="50" format="html"><text>Green</text></answer>
+  </question>
+  <question type="truefalse">
+    <name><text>In the dark</text></name>
+    <questiontext format="plain_text"><text>The screen emits white light when all three lights are off.</text></questiontext>
+    <answer fraction="0"><text>true</text></answer>
+    <answer fraction="100"><text>false</text><feedback format="html"><text>The screen only reflects incident light.</text></feedback></answer>
+  </question>
+  <question type="shortanswer">
+    <name><text>Complementary colours</text></name>
+    <questiontext format="html"><text>What colour do green and blue lights produce together in equal amounts?</text></questiontext>
+    <usecase>0</usecase>
+    <answer fraction="100"><text>cyan</text></answer>
+    <answer fraction="50"><text>blue-green</text></answer>
+  </question>
+  <question type="matching">
+    <name><text>Pairs of lights</text></name>
+    <questiontext format="html"><text>Match each pair with the resulting colour.</text></questiontext>
+    <shuffleanswers>1</shuffleanswers>
+    <subquestion format="html"><text>Red + blue</text><answer><text>Magenta</text></answer></subquestion>
+    <subquestion format="html"><text>Red + green</text><answer><text>Yellow</text></answer></subquestion>
+    <subquestion format="html"><text>Blue + green</text><answer><text>Cyan</text></answer></subquestion>
+  </question>
+  <question type="numerical">
+    <name><text>Beam diameter</text></name>
+    <questiontext format="html"><text>A circular spot has a radius of 8 cm. What is its diameter in centimetres?</text></questiontext>
+    <answer fraction="100"><text>16</text><tolerance>0.1</tolerance></answer>
+  </question>
+  <question type="essay">
+    <name><text>Lights and pigments</text></name>
+    <questiontext format="html"><text>Explain why combining coloured lights differs from mixing paints.</text></questiontext>
+    <responseformat>editor</responseformat>
+    <responsefieldlines>10</responsefieldlines>
+  </question>
+</quiz>

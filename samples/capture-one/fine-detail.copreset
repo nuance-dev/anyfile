@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<SL Engine="1200">
+  <E K="Name" V="Fine detail" />
+  <E K="UUID" V="8436D7FF-3EF1-4B89-84DB-95A257CC2290" />
+  <E K="UsmAmount" V="125" />
+  <E K="UsmRadius" V="0.65" />
+  <E K="UsmThreshold" V="2" />
+</SL>

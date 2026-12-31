@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cockatrice_deck version="1">
+  <deckname>Lanterns at Dusk</deckname>
+  <comments>Keep a lantern lit until the last moth returns.</comments>
+  <zone name="main">
+    <card number="3" name="Orchard Lantern" setShortName="DUSK" collectorNumber="01"/>
+    <card number="2" name="Silkwing Courier" setShortName="DUSK" collectorNumber="02"/>
+    <card number="2" name="Wick &amp; Flint" setShortName="DUSK" collectorNumber="03"/>
+    <card number="1" name="Last Light" setShortName="DUSK" collectorNumber="04"/>
+  </zone>
+  <zone name="side">
+    <card number="1" name="Spare Match" setShortName="DUSK" collectorNumber="05"/>
+    <card number="1" name="Midnight Bloom" setShortName="DUSK" collectorNumber="06"/>
+  </zone>
+</cockatrice_deck>

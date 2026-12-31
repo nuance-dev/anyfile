@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tripinfos>
+  <tripinfo id="01" depart="0.00" departLane="in_0" departPos="5" departSpeed="0" departDelay="0"
+    arrival="45.00" arrivalLane="out_0" arrivalPos="80" arrivalSpeed="9" duration="45" routeLength="300"
+    waitingTime="4" waitingCount="1" stopTime="0" timeLoss="15" rerouteNo="0"
+    devices="tripinfo_01 emissions_01" vType="car" speedFactor="1.00" vaporized="">
+    <emissions CO_abs="95" CO2_abs="52100" HC_abs="2" PMx_abs="0.3" NOx_abs="14" fuel_abs="16600" electricity_abs="0"/>
+  </tripinfo>
+  <tripinfo id="02" depart="5.50" departLane="in_1" departPos="5" departSpeed="2" departDelay="0.5"
+    arrival="65.50" arrivalLane="out_1" arrivalPos="80" arrivalSpeed="8" duration="60" routeLength="320"
+    waitingTime="0" waitingCount="0" stopTime="12" timeLoss="8" rerouteNo="1"
+    devices="tripinfo_02" vType="shuttle" speedFactor="1.00" vaporized=""/>
+  <personinfo id="03" type="pedestrian" depart="0" duration="70">
+    <walk depart="0" departPos="0" arrival="70" arrivalPos="98" duration="70" routeLength="98"
+      timeLoss="0" maxSpeed="1.4" waitingTime="0"/>
+  </personinfo>
+</tripinfos>
