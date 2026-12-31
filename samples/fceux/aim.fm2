@@ -1,0 +1,24 @@
+version 3
+emuVersion 20606
+rerecordCount 0
+palFlag 0
+romFilename Blank
+romChecksum base64:kf8NrF34bnmL/vXlc1NrCA==
+guid fa3559b6-e163-42f2-9b43-4446236da096
+fourscore 0
+port0 0
+port1 2
+port2 0
+binary 0
+|0||040 080 0 0 0||
+|0||055 082 0 0 0||
+|0||061 088 0 0 0||
+|0||073 094 0 0 0||
+|0||080 095 1 0 0||
+|0||080 095 1 0 0||
+|0||080 095 0 0 0||
+|0||090 070 0 0 0||
+|0||102 063 0 0 0||
+|0||128 062 1 0 0||
+|0||128 062 0 0 0||
+|0||155 070 0 0 0||
