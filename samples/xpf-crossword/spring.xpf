@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Puzzles Version="1.0">
+  <Puzzle>
+    <Title>Spring in Five</Title>
+    <Size><Rows>5</Rows><Cols>5</Cols></Size>
+    <Grid>
+      <Row>STONE</Row>
+      <Row>H.P.A</Row>
+      <Row>ASTER</Row>
+      <Row>R.I.N</Row>
+      <Row>PACES</Row>
+    </Grid>
+    <Clues>
+      <Clue Row="1" Col="1" Num="1" Dir="Across" Ans="STONE">Fruit pit or garden path material</Clue>
+      <Clue Row="3" Col="1" Num="4" Dir="Across" Ans="ASTER">Flower named for a star</Clue>
+      <Clue Row="5" Col="1" Num="5" Dir="Across" Ans="PACES">Measures a plot on foot</Clue>
+      <Clue Row="1" Col="1" Num="1" Dir="Down" Ans="SHARP">Like freshly honed shears</Clue>
+      <Clue Row="1" Col="3" Num="2" Dir="Down" Ans="OPTIC">Relating to sight</Clue>
+      <Clue Row="1" Col="5" Num="3" Dir="Down" Ans="EARNS">Gets in return for work</Clue>
+    </Clues>
+  </Puzzle>
+</Puzzles>
