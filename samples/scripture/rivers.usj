@@ -1,0 +1,34 @@
+{
+  "type": "USJ",
+  "version": "3.1",
+  "content": [
+    { "type": "book", "marker": "id", "code": "ECC", "content": ["Original retelling for Muestro"] },
+    { "type": "para", "marker": "mt1", "content": ["Ecclesiastes"] },
+    { "type": "chapter", "marker": "c", "number": "1", "sid": "ECC 1" },
+    { "type": "para", "marker": "s1", "content": ["The turning world"] },
+    { "type": "para", "marker": "q1", "content": [
+      { "type": "verse", "marker": "v", "number": "4", "sid": "ECC 1:4" },
+      "One generation leaves, another arrives,"
+    ] },
+    { "type": "para", "marker": "q2", "content": ["and still the earth remains."] },
+    { "type": "para", "marker": "q1", "content": [
+      { "type": "verse", "marker": "v", "number": "5", "sid": "ECC 1:5" },
+      "The sun climbs, the sun slips down,"
+    ] },
+    { "type": "para", "marker": "q2", "content": ["then hurries back to the place where it rose."] },
+    { "type": "para", "marker": "q1", "content": [
+      { "type": "verse", "marker": "v", "number": "6", "sid": "ECC 1:6" },
+      "South goes the wind and north it turns,"
+    ] },
+    { "type": "para", "marker": "q2", "content": ["circling back along its own path."] },
+    { "type": "para", "marker": "q1", "content": [
+      { "type": "verse", "marker": "v", "number": "7", "sid": "ECC 1:7" },
+      "All the rivers run to the sea,"
+    ] },
+    { "type": "para", "marker": "q2", "content": [
+      "yet the sea is ", { "type": "char", "marker": "em", "content": ["never"] }, " full."
+    ] },
+    { "type": "para", "marker": "q1", "content": ["Back to the place where the rivers began,"] },
+    { "type": "para", "marker": "q2", "content": ["back they go to flow again."] }
+  ]
+}
