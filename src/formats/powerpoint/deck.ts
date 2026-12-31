@@ -129,7 +129,14 @@ class Draw {
   private kin(n: Xml, l: Leaf): { list: Xml[]; type: string } | null {
     const ph = (s: Xml) => s.nodes.find(q => /:nv\w*Pr$/.test(q.tag))?.one('nvPr')?.one('ph'), me = ph(n); if (!me) return null; let type = me.attr.type ?? 'obj'; const idx = me.attr.idx, list: Xml[] = []; let up = l.up;
     const all = (k: Leaf) => k.x.one('cSld')?.one('spTree')?.all('sp').concat(k.x.one('cSld')?.one('spTree')?.all('pic') ?? []).filter(ph) ?? [], t = (s: Xml) => ph(s)!.attr.type ?? 'obj';
-    if (l.kind === 'slide' && up) { const a = all(up), hit = (idx !== undefined ? a.find(s => ph(s)!.attr.idx === idx && (KIN[t(s)] ?? t(s)) === (KIN[type] ?? type)) ?? a.find(s => ph(s)!.attr.idx === idx) : undefined) ?? a.find(s => t(s) === type) ?? a.find(s => (KIN[t(s)] ?? t(s)) === (KIN[type] ?? type) && KIN[type] !== 'body'); if (hit) { list.push(hit); if (!me.attr.type) type = t(hit); } up = up.up; }
+    if (l.kind === 'slide' && up) {
+      // A missing p:ph/@idx denotes zero. Match it before falling back to the first shape of this type.
+      const a = all(up), same = (s: Xml) => (ph(s)!.attr.idx ?? '0') === (idx ?? '0');
+      const hit = a.find(s => same(s) && (KIN[t(s)] ?? t(s)) === (KIN[type] ?? type))
+        ?? (idx !== undefined ? a.find(same) : undefined) ?? a.find(s => t(s) === type)
+        ?? a.find(s => (KIN[t(s)] ?? t(s)) === (KIN[type] ?? type) && KIN[type] !== 'body');
+      if (hit) { list.push(hit); if (!me.attr.type) type = t(hit); } up = up.up;
+    }
     if (up) { const want = KIN[type] ?? type, hit = all(up).find(s => (KIN[t(s)] ?? t(s)) === want); if (hit) list.push(hit); } return { list, type };
   }
   private textStyle(l: Leaf, kin: { list: Xml[]; type: string } | null): TextStyle {

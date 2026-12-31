@@ -1,5 +1,6 @@
 // Is everything here ours to pass on, and does nothing in it point at a person? `node scripts/audit.mjs [family ...]`, `--write` renews the package table of NOTICE.md and public/licences.txt.
 // Words that must never appear (your own name, your employer) go in MUESTRO_PRIVATE, with commas between them, or one a line in ~/.muestro-private. They are never written here.
+import { APART, checkApart } from './apart.mjs';
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'; import { basename, dirname, join } from 'node:path'; import { homedir, hostname, userInfo } from 'node:os'; import { inflateSync, gunzipSync } from 'node:zlib'; import { unzipSync } from 'fflate';
 process.chdir(join(import.meta.dirname, '..')); const args = process.argv.slice(2), write = args.includes('--write'), only = args.filter(a => !a.startsWith('-')), bad = [], say = (what, line) => bad.push([what, line]);
 const read = p => readFileSync(p, 'utf8'), names = d => existsSync(d) ? readdirSync(d) : [], walk = d => !existsSync(d) ? [] : statSync(d).isFile() ? [d] : readdirSync(d).flatMap(n => ['node_modules', 'target', 'gen'].includes(n) ? [] : walk(join(d, n)));
@@ -7,7 +8,6 @@ const legal = /^(licen[cs]e|copying|notice|third.party|ofl|unlicense|patents)|[.
 
 // 1. Packages. What the build can hold is what package.json asks for and all that brings with it.
 const FREE = /^(MIT(-0|-CMU)?|ISC|0BSD|BSD-[23]-Clause|Apache-2\.0|Apache License 2\.0|Zlib|CC0-1\.0|Unlicense|MPL-2\.0|PSF-2\.0|BlueOak-1\.0\.0)$/;
-const APART = { 'libheif-js': 'libheif', 'occt-import-js': 'occt-import-js', verovio: 'verovio' };   // LGPL: only as a file of its own, which anyone can replace
 const EXTRA = {   // licence texts a package leaves out, kept in scripts/licences
   '@asciidoctor/core': ['asciidoctor'], '@cornerstonejs/codec-openjpeg': ['codec-openjpeg', 'openjpeg'], '@cornerstonejs/codec-charls': ['charls'], '@cornerstonejs/codec-openjph': ['openjph'], '@myriaddreamin/typst-ts-web-compiler': ['apache-2.0'], '@h00w/basis-universal-transcoder': ['mit', 'apache-2.0'],
   '@rive-app/canvas-advanced': ['rive'], '@lottiefiles/dotlottie-web': ['thorvg'], '@xterm/headless': ['xterm'], '@jitl/quickjs-wasmfile-release-sync': ['quickjs'], brotli: ['mit', 'brotli'], draco3d: ['draco-authors', 'apache-2.0'], 'generic-filehandle2': ['mit'], 'laz-perf': ['apache-2.0'], lerc: ['apache-2.0'],
@@ -18,7 +18,7 @@ const lock = JSON.parse(read('package-lock.json')).packages, packs = [];
 for (const [at, l] of Object.entries(lock)) {
   const name = at.replace(/^.*node_modules\//, ''); if (!at || l.dev || l.optional || name.startsWith('@types/')) continue;
   const j = existsSync(`${at}/package.json`) ? JSON.parse(read(`${at}/package.json`)) : say('package', `${name} is not installed`) ?? {}, lic = String(j.license?.type ?? j.license ?? l.license ?? ''), parts = lic.replace(/[()]/g, '').split(/ OR | AND |, /);
-  const lgpl = /^LGPL-(2\.1|3\.0)(-only|-or-later)?$/.test(lic); if (lgpl ? !APART[name] : !(/ OR /.test(lic) ? parts.some(p => FREE.test(p)) : parts.every(p => FREE.test(p)))) say('package', `${name} may not be shipped: ${lic || 'no licence'}`);
+  const lgpl = /^LGPL-(2\.1|3\.0)(-only|-or-later)?$/.test(lic); if (lgpl ? !Object.hasOwn(APART, name) : !(/ OR /.test(lic) ? parts.some(p => FREE.test(p)) : parts.every(p => FREE.test(p)))) say('package', `${name} may not be shipped: ${lic || 'no licence'}`);
   const texts = walk(at).filter(p => legal.test(basename(p)) && !/\.(m?js|json|ts|map)$/.test(p) && statSync(p).size < 4e5).map(p => [p.slice(at.length + 1), read(p)]), who = typeof j.author === 'string' ? j.author.replace(/\s*[<(].*/, '') : j.author?.name;
   for (const x of EXTRA[name] ?? []) texts.push([x, x === 'mit' ? mit(`${who} and contributors`) : read(`scripts/licences/${x}.txt`)]); if (!texts.length) say('package', `${name} comes without its licence text: add it to scripts/licences`);
   const from = String(j.repository?.url ?? j.repository ?? j.homepage ?? '').replace(/^git\+|\.git$/g, '').replace(/^(ssh:\/\/)?git(@|:\/\/)github\.com[:/]/, 'https://github.com/').replace(/^github:/, '').replace(/^(?!http)([\w.-]+\/[\w.-]+)$/, 'https://github.com/$1'); packs.push({ name, version: l.version, lic, from, texts });
@@ -32,7 +32,10 @@ const START = '<!-- packages -->', END = '<!-- /packages -->', note = existsSync
 if (write) { writeFileSync('NOTICE.md', fresh); writeFileSync('public/licences.txt', book); } else { if (cut[0] < 0) say('notice', 'NOTICE.md has no package table'); else if (fresh !== note) say('notice', 'the package table of NOTICE.md is old: run with --write'); if (!existsSync('public/licences.txt') || read('public/licences.txt') !== book) say('notice', 'public/licences.txt is old: run with --write'); }
 for (const p of [...walk('src'), ...walk('public')]) if (/\.(wasm|otf|ttf|woff2?|pf[ab]|bin)$/.test(p) && !note.includes(basename(p)) && !note.includes(`${dirname(p)}/`)) say('notice', `${p} is not in NOTICE.md`);
 for (const p of own) if (!note.includes(p) && !note.includes(`${dirname(p)}/`)) say('notice', `${p} is not in NOTICE.md`);
-if (existsSync('dist/assets')) { const d = names('dist/assets'); for (const [pkg, file] of Object.entries(APART)) if (d.some(f => f.startsWith(`${file}-`)) && !d.some(f => f.startsWith(file) && /\.(wasm|m?js)$/.test(f))) say('build', `${pkg} is not a file of its own`); }
+if (existsSync('dist/index.html') || existsSync('dist/assets')) {
+  const assets = names('dist/assets').map(fileName => ({ fileName, get source() { return readFileSync(join('dist/assets', fileName)); } }));
+  checkApart(assets, reason => say('build', reason));
+}
 
 // 2. Samples. Every folder says where its files come from, and what we may not pass on is only linked.
 const NO = /(?<![.\w])(A?GPL|LGPL)\b|\bBY-(NC|ND|SA)\b|[Ss]hare-?[Aa]like|[Nn]on-?[Cc]ommercial|[Nn]o.?[Dd]eriv|[Ll]icen[cs]e (is )?(not stated|unknown)/, fams = names('samples').filter(f => !only.length || only.includes(f));

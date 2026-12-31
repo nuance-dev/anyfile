@@ -29,3 +29,10 @@ Shapes come from three places:
 | web-map.aprx | Esri, developer-support, Apache 2.0. Changed: a user name in a path was replaced | |
 
 Larger ones are listed in remote.json.
+
+Original synthetic regression fixtures, MIT under the repository licence.
+- `dateline.geojson` contains two stations and a split transect spanning five degrees across the antimeridian.
+- `world-band.wkt` covers all longitudes with a square hole at the origin.
+- `datum-shift.mif` uses a custom datum on the WGS 84 ellipsoid, translated 100 metres along the geocentric Y axis.
+
+The malformed cases and additional control geometries in `scripts/check-map-coordinates.mjs` were also written for these tests.

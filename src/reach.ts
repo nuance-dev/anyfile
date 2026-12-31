@@ -2,25 +2,23 @@
 import { back, step } from './app.ts';
 import { el } from './core/host.ts';
 
-type Seen = { kind: string; name: string; format: string; depth: number; broke?: boolean };
+type Seen = { kind: string; name: string; format: string; depth: number; notice?: string };
 const stage = document.getElementById('stage')!, pill = document.getElementById('pill')!, facts = document.getElementById('facts')!;
 const key = (k: string) => dispatchEvent(new KeyboardEvent('keydown', { key: k, cancelable: true }));
 let kind = '';
 
 /* Words */
 const say = el('div', '', document.body); say.setAttribute('role', 'status'); say.style.cssText = 'position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
-pill.setAttribute('role', 'toolbar'); pill.ariaLabel = 'Controls'; const top = document.getElementById('top'); top?.setAttribute('role', 'toolbar'); if (top) top.ariaLabel = 'File'; document.getElementById('wait')?.setAttribute('role', 'status'); facts.setAttribute('role', 'dialog'); facts.ariaModal = 'true'; facts.ariaLabel = 'About this file'; facts.tabIndex = -1;
+pill.setAttribute('role', 'toolbar'); pill.ariaLabel = 'Controls'; const top = document.getElementById('top'); top?.setAttribute('role', 'toolbar'); if (top) top.ariaLabel = 'File'; document.getElementById('wait')?.setAttribute('role', 'status'); facts.setAttribute('role', 'dialog'); facts.ariaModal = 'true'; facts.ariaLabel = 'About this file';
 /** A drawing says what it is; anything with words of its own is read as it stands. */
 const front = () => [...stage.querySelectorAll<HTMLElement>('.view.in')].at(-1) ?? null;
 const name = (s: Seen) => {
-  const box = front(), what = `${s.name.split('/').pop()}, ${s.format}`; say.textContent = what; if (!box) return;
+  const box = front(), what = `${s.name.split('/').pop()}, ${s.notice ?? s.format}`; say.textContent = what; if (!box) return;
   const words = box.innerText?.trim(), drawn = box.querySelector('canvas,svg,img'), live = box.querySelector('button,input,video,a,[tabindex],[contenteditable],[role]');
   if (drawn && !words && !live) { box.setAttribute('role', 'img'); box.ariaLabel = what; } else { box.setAttribute('role', 'group'); box.ariaLabel = what; }
   for (const e of box.querySelectorAll('[tabindex]:not([role]):not([aria-label])')) if (e instanceof HTMLDivElement) { e.setAttribute('role', 'group'); e.ariaLabel = what; }
 };
-let from: Element | null = null; const shown = () => { const on = facts.classList.contains('on'); if (facts.inert === !on) return; facts.inert = !on; if (on) { from = document.activeElement; facts.focus({ preventScroll: true }); } else if (from instanceof HTMLElement && from.isConnected) from.focus({ preventScroll: true }); };
-facts.inert = !facts.classList.contains('on'); new MutationObserver(shown).observe(facts, { attributes: true, attributeFilter: ['class'] });
-addEventListener('muestro', e => { const s = (e as CustomEvent<Seen>).detail; kind = s.kind; name(s); if (s.broke) lacking(s); });
+addEventListener('muestro', e => { const s = (e as CustomEvent<Seen>).detail; kind = s.kind; name(s); });
 
 /* One plain sentence, for what this machine or browser cannot do */
 let line: HTMLElement | null = null, gone = 0;
@@ -28,10 +26,6 @@ export function tell(words: string, press?: () => void, stay = press ? 0 : 7000)
   line?.remove(); clearTimeout(gone); const n = line = el('button', '', document.body, words); n.id = 'tell'; n.setAttribute('role', 'alert'); const off = () => { n.classList.remove('on'); setTimeout(() => n.remove(), 300); }; n.onclick = () => { off(); press?.(); };
   void n.offsetWidth; n.classList.add('on'); if (stay) gone = window.setTimeout(off, stay); return n;
 }
-const lacking = (s: Seen) => {
-  const gl = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } };
-  if (/^(mesh|molecule|volume)$/.test(s.kind)) { if (!gl()) tell('This browser cannot draw in 3D.'); } else if (s.kind === 'image') tell('This picture is damaged, or of a kind this browser cannot show.');
-};
 
 /* Fingers. A swipe belongs to the folder only where nothing under it can move sideways. */
 const EDGE = 24, FAR = 56;

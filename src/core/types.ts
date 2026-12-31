@@ -38,7 +38,7 @@ export interface Input {
 export interface Blobby { type: string; data: Bytes }
 export interface Bitmap { w: number; h: number; rgba?: Uint8Array | Uint8ClampedArray; blob?: Blobby }
 export type Cell = string | number | boolean | null;
-export interface Page { w: number; h: number; svg?: string; image?: Bitmap; html?: string; name?: string }
+export interface Page { w: number; h: number; svg?: string; image?: Bitmap; html?: string; name?: string; description?: { title?: string; text?: string; items?: string[] } }
 /** Colours are sRGB 0..1. Texture row 0 is v = 0, as in glTF (flip v for OBJ). matrix is column-major. lines: pairs of points. y-up models face +z, z-up models face -y. Subtract the origin of map-scale coordinates before Float32Array. size: CSS pixels, or model units when under 1. */
 export interface Mesh {
   positions: Float32Array;    // xyz triplets
@@ -52,7 +52,8 @@ export interface Entry { path: string; size?: number; dir?: boolean; date?: numb
 export type Json = null | boolean | number | string | Json[] | { [k: string]: Json };
 
 export type View =
-  | { kind: 'image'; w: number; h: number; rgba?: Uint8Array | Uint8ClampedArray; blob?: Blobby; frames?: { rgba: Uint8Array | Uint8ClampedArray; ms: number }[]; pixelated?: boolean; aspect?: number }   // aspect: pixel width / height
+  // repetitions counts plays after the first, like ImageTrack. Omitted or Infinity means loop forever.
+  | { kind: 'image'; w: number; h: number; rgba?: Uint8Array | Uint8ClampedArray; blob?: Blobby; frames?: { rgba: Uint8Array | Uint8ClampedArray; ms: number }[]; repetitions?: number; pixelated?: boolean; aspect?: number }   // aspect: pixel width / height
   | { kind: 'pages'; pages: Page[] }                                            // paper: scrolls down
   | { kind: 'pages'; count: number; size: [number, number] }                    // same, but each page is asked for with Opened.page(i)
   | { kind: 'boards'; boards: (Page & { x: number; y: number; page?: string })[]; background?: string }   // infinite canvas: Figma, CAD, maps of screens
@@ -65,9 +66,9 @@ export type View =
   | { kind: 'volume'; w: number; h: number; d: number; data: Int16Array | Uint16Array | Uint8Array | Float32Array; spacing?: [number, number, number]; window?: [number, number]; invert?: boolean }   // window: [centre, width]; row 0 is the front of the body, slice 0 the lowest
   | { kind: 'audio'; blob?: Blobby; rate?: number; channels?: Float32Array[]; art?: Bitmap; title?: string; artist?: string }
   | { kind: 'notes'; tracks: { name?: string; notes: { t: number; d: number; n: number; v: number }[]; drum?: boolean; program?: number }[]; length: number }   // seconds, MIDI note numbers, 0..1
-  | { kind: 'video'; blob: Blobby }
-  | { kind: 'video'; self: string }                                             // the file as it lies on the disk; self is its media type
-  | { kind: 'video'; stream: string; seconds: number }                          // written while it is watched: Opened.film gives the next piece
+  | { kind: 'video'; fps?: number; blob: Blobby }
+  | { kind: 'video'; fps?: number; self: string }                               // the file as it lies on the disk; self is its media type
+  | { kind: 'video'; fps?: number; stream: string; seconds: number }            // written while it is watched: Opened.film gives the next piece
   | { kind: 'signal'; channels: { name: string; unit?: string; rate: number; data: Float32Array }[]; start?: number }
   | { kind: 'chart'; series: { name?: string; x: Float64Array | Float32Array; y: Float64Array | Float32Array }[]; x?: string; y?: string; flip?: boolean; bars?: boolean }
   | { kind: 'map'; features: { type: 'point' | 'line' | 'polygon'; coords: number[][][]; name?: string; props?: Record<string, Cell>; color?: string }[]; projected?: boolean }   // rings or parts of [x, y]; lon/lat unless projected

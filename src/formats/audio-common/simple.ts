@@ -6,7 +6,9 @@ const s8 = (v: number) => v << 24 >> 24, s16 = (v: number) => v << 16 >> 16, cli
 
 /** Samples as they lie in the file: size in bytes, byte order, sign, fractions. Whole numbers stay whole. */
 export function pcm(d: Bytes, rate: number, ch: number, size: number, o: { be?: boolean; float?: boolean; unsigned?: boolean } = {}): Sound {
-  if (!ch || !rate || !size) throw new Error('The sound is not described'); d = d.subarray(0, Math.floor(d.length / (size * ch)) * size * ch); if (!d.length) throw new Error('No sound in this file');
+  const validSize = o.float ? size === 4 || size === 8 : [1, 2, 3, 4, 8].includes(size);
+  if (!Number.isInteger(ch) || ch < 1 || ch > 256 || !(rate > 0 && rate <= 6144000) || !validSize) throw new Error('The sound is not described');
+  d = d.subarray(0, Math.floor(d.length / (size * ch)) * size * ch); if (!d.length) throw new Error('No sound in this file');
   const plain = ch <= 8 && rate >= 8000 && rate <= 192000 && size <= 4;
   if (plain) {
     let x = d; if (o.be && size > 1) { x = new Uint8Array(d.length); for (let i = 0; i < d.length; i += size) for (let j = 0; j < size; j++) x[i + j] = d[i + size - 1 - j]; } if (size === 1 && !o.unsigned) { x = new Uint8Array(d.length); for (let i = 0; i < d.length; i++) x[i] = d[i] ^ 128; }

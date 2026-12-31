@@ -41,7 +41,7 @@ const when = (s: string) => { const t = /\d{4}/.test(s) && /\d:\d\d/.test(s) ? D
 
 const mount: Mount<'mail'> = async (host, v, ctx) => {
   el('style', '', host, CSS); const page = el('div', 'scroll mail text-ok', host), sheet = el('article', 'mail-sheet', page), top = el('header', '', sheet); page.addEventListener('click', leave);
-  el('h1', '', top, v.subject?.trim() || 'No subject'); const from = people(v.from)[0], who = el('div', 'mail-who', top), left = el('div', '', who); if (from) { el('b', '', left, from.name || from.at); if (from.name && from.at) el('span', '', left, `  ${from.at}`).style.whiteSpace = 'pre-wrap'; }
+  const subject = el('h1', '', top, v.subject?.trim() || 'No subject'); if (!v.subject?.trim()) subject.dataset.skipFind = ''; const from = people(v.from)[0], who = el('div', 'mail-who', top), left = el('div', '', who); if (from) { el('b', '', left, from.name || from.at); if (from.name && from.at) el('span', '', left, `  ${from.at}`).style.whiteSpace = 'pre-wrap'; }
   if (v.date) { const t = el('time', '', who, when(v.date)); t.title = v.date; }
   const to = people(v.to); if (to.length) { const p = el('div', 'mail-to', top), say = (l: typeof to) => l.map(x => x.name || x.at).join(', '); p.title = to.slice(0, 40).map(x => x.name ? `${x.name} <${x.at}>` : x.at).join('\n'); if (to.length <= 4) p.textContent = `to ${say(to)}`; else { p.textContent = `to ${say(to.slice(0, 3))} `; const b = el('button', '', p, `and ${to.length - 3} more`); b.onclick = () => { p.textContent = `to ${say(to)}`; }; } }
   const files = (v.attachments ?? []).filter(a => !a.dir); if (files.length) {
@@ -59,7 +59,16 @@ const mount: Mount<'mail'> = async (host, v, ctx) => {
     const f = clean.sanitize(b.innerHTML, { RETURN_DOM_FRAGMENT: true, USE_PROFILES: { html: true }, FORBID_TAGS: ['style', 'form', 'input', 'button', 'textarea', 'select', 'audio', 'video', 'picture', 'source', 'link', 'meta', 'base', 'dialog'], FORBID_ATTR: ['srcset', 'id', 'autofocus', 'contenteditable', 'popover'] }) as unknown as DocumentFragment;
     for (const i of f.querySelectorAll('img')) {
       const s = i.getAttribute('src') ?? ''; if (/^\s*data:/i.test(s)) continue;
-      if (/^\s*cid:/i.test(s)) { const key = decodeURIComponent(s.trim().slice(4).replace(/%(?![\da-f]{2})/gi, '%25')), a = files.find(a => a.path === key || a.path.endsWith(`/${key}`) || key.startsWith(`${a.path.split('/').pop()}@`)); i.removeAttribute('src'); const d = await ctx.read(a?.path ?? key).catch(() => null); if (d) { i.src = ctx.url({ type: '', data: d }); continue; } }
+      if (/^\s*cid:/i.test(s)) {
+        i.removeAttribute('src');
+        let key = '';
+        try { key = decodeURIComponent(s.trim().slice(4).replace(/%(?![\da-f]{2})/gi, '%25')); } catch { /* show the alt text for a damaged ID */ }
+        if (key) {
+          const a = files.find(a => a.path === key || a.path.endsWith(`/${key}`) || key.startsWith(`${a.path.split('/').pop()}@`));
+          const d = await ctx.read(a?.path ?? key).catch(() => null);
+          if (d) { i.src = ctx.url({ type: '', data: d }); continue; }
+        }
+      }
       // Pictures from the web tell the sender when and where the letter was read. Their place is kept.
       const w = parseInt(i.getAttribute('width') || i.style.width), h = parseInt(i.getAttribute('height') || i.style.height), alt = (i.getAttribute('alt') ?? '').trim(); if (w <= 3 || h <= 3) { i.remove(); continue; } const pct = /%/.test(i.getAttribute('width') || i.style.width || ''); if (!alt && !(w >= 24 && h >= 24)) { i.remove(); continue; } const g = document.createElement('span'); g.className = 'any-gone'; g.textContent = alt; if (w >= 24 && !pct) g.style.width = `${w}px`; if (h >= 24) { g.style.height = `${h}px`; if (h < 34) g.style.padding = '2px 6px'; } i.replaceWith(g);
     }
@@ -75,7 +84,7 @@ const mount: Mount<'mail'> = async (host, v, ctx) => {
     let mode = '', run: string[] = [], sign = false, tail: HTMLElement | null = null; const flush = () => { if (!run.length) return; const e = el('div', mode); e.append(...linked(run.join('\n') + (run.at(-1) ? '' : '\n'))); body.append(e); run = []; };
     L.forEach((l, i) => { if (i === cut) { flush(); tail = el('div', 'quote'); } const bare = drawn ? l : l.replace(/^\s*> ?/, ''); if (tail) { run.push(bare); return; } if (/^-- ?$/.test(l)) sign = true; const m = sign ? 'sign' : /^\s*>/.test(l) ? 'quote' : ''; if (m !== mode) { flush(); mode = m; } run.push(m === 'quote' ? bare : l); });
     if (tail) { (tail as HTMLElement).append(...linked(run.join('\n'))); body.append(tail); fold(tail); } else flush();
-  } else { body.textContent = 'This message has no text.'; body.style.color = 'var(--soft)'; }
+  } else { body.dataset.skipFind = ''; body.textContent = 'This message has no text.'; body.style.color = 'var(--soft)'; }
   if (gone && v.html) el('div', 'mail-note', sheet, gone === 1 ? 'One picture from the web was not loaded.' : `${gone} pictures from the web were not loaded.`);
   let big = 1; const ro = new ResizeObserver(() => fit()); fit(); ro.observe(sheet); const find = new Find(top, body);
   return { find: (q, n, b) => find.go(q, n, b), zoom(by) { big = by === 'fit' || by === 'actual' ? 1 : Math.max(.6, Math.min(3, big * by)); sheet.style.setProperty('zoom', String(big)); }, key(e) { if (e.key === ' ') { page.scrollBy({ top: (e.shiftKey ? -1 : 1) * page.clientHeight * .85, behavior: 'smooth' }); return true; } }, dispose() { ro.disconnect(); find.dispose(); } };

@@ -8,6 +8,10 @@ Text and drawing written for this project, free to use (CC0). Saved with LibreOf
 
 - ridge-walk.doc, ridge-walk-template.dot (Word 97 to 2003), ridge-walk.rtf
 
+## Written by hand (CC0)
+
+- seed-inventory.rtf: original two-page seed inventory with a repeating header row and an explicit break after the table.
+
 ## Made for the test, byte by byte, from the public descriptions of the formats
 
 Free to use (CC0). No program of the time was at hand to open them; all five open in LibreOffice 24.2, with the differences noted.

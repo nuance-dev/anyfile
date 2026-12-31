@@ -9,19 +9,23 @@ export class Data {
   /** Feature f owns the parts first[f] .. first[f + 1], and its points sit in pts with their owner. ll keeps what the file said. */
   first!: Uint32Array; pts!: Float64Array; owner!: Uint32Array; ll!: Float64Array; pll!: Float64Array; count = { point: 0, line: 0, polygon: 0 }; private sums = new Map<number, Float64Array>(); private mids = new Map<number, [number, number, number] | null>();
   constructor(features: Feature[], projected: boolean) {
-    this.features = features; const parts: number[][][] = [], pts: number[][] = [], owner: number[] = [], first = new Uint32Array(features.length + 1); const wild = (q: number[]) => Math.abs(q[1]) > 90.001 || Math.abs(q[0]) > 540; let odd = 0, all = 0;
+    this.features = features; const parts: number[][][] = [], bands = new Set<number>(), pts: number[][] = [], owner: number[] = [], first = new Uint32Array(features.length + 1); const wild = (q: number[]) => Math.abs(q[1]) > 90.001 || Math.abs(q[0]) > 540; let odd = 0, all = 0;
     for (const f of features) for (const c of f.coords ?? []) for (const q of c) { all++; if (q && wild(q)) odd++; } const plain = this.plain = projected || odd > all * .1; all = 0;   // a stray bad point is dropped; many mean the numbers are not degrees
     features.forEach((f, i) => {
       for (const c of f.coords ?? []) {
         let p = c.filter(q => Number.isFinite(q?.[0]) && Number.isFinite(q[1]) && (plain || !wild(q))); if (p.length !== c.length && !p.length) continue; all += p.length;
         if (f.type === 'point' || p.length === 1) { for (const q of p) { pts.push(q); owner.push(i); } continue; }
-        if (p.length) { if (f.type === 'polygon' && (p[0][0] !== p[p.length - 1][0] || p[0][1] !== p[p.length - 1][1])) p = [...p, p[0]]; parts.push(p); }
+        if (p.length) {
+          // A ring made entirely of the two signed edges of the world would unwrap to a line.
+          if (f.type === 'polygon' && p.every(q => Math.abs(q[0]) === 180)) bands.add(parts.length);
+          if (f.type === 'polygon' && (p[0][0] !== p[p.length - 1][0] || p[0][1] !== p[p.length - 1][1])) p = [...p, p[0]]; parts.push(p);
+        }
       }
       first[i + 1] = parts.length; if (f.type in this.count) this.count[f.type]++;
     });
     let n = 0; const part = new Uint32Array(parts.length + 1); parts.forEach((p, i) => { n += p.length; part[i + 1] = n; });
     const ll = this.ll = new Float64Array(n * 2), pll = this.pll = new Float64Array(pts.length * 2); n = 0; for (const p of parts) for (const q of p) { ll[n++] = q[0]; ll[n++] = q[1]; } pts.forEach((q, i) => { pll[2 * i] = q[0]; pll[2 * i + 1] = q[1]; });
-    if (!plain) unwrap(ll, part, pll); let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (const a of [ll, pll]) for (let i = 0; i < a.length; i += 2) { x0 = Math.min(x0, a[i]); x1 = Math.max(x1, a[i]); y0 = Math.min(y0, a[i + 1]); y1 = Math.max(y1, a[i + 1]); } if (!all) { x0 = -180; x1 = 180; y0 = -60; y1 = 75; }
+    if (!plain) unwrap(ll, part, pll, bands); let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (const a of [ll, pll]) for (let i = 0; i < a.length; i += 2) { x0 = Math.min(x0, a[i]); x1 = Math.max(x1, a[i]); y0 = Math.min(y0, a[i + 1]); y1 = Math.max(y1, a[i + 1]); } if (!all) { x0 = -180; x1 = 180; y0 = -60; y1 = 75; }
     const span = Math.max(x1 - x0, y1 - y0) || 1, side = y0 > 0 ? 1 : -1, top = side > 0 ? y0 : -y1, cap = !plain && all > 0 && (top > 78 || top > 55 && (x1 - x0 > 120 || Math.max(y1, -y0) > 84)); this.round = !plain && !cap;
     this.to = plain ? (x, y) => [(x - x0) / span, (y1 - y) / span] : cap ? polar(side) : mercator;
     const put = (a: Float64Array) => { const o = new Float64Array(a.length); for (let i = 0; i < a.length; i += 2) { const w = this.to(a[i], a[i + 1]); o[i] = w[0]; o[i + 1] = w[1]; } return o; };
@@ -50,8 +54,8 @@ export class Data {
 }
 
 /** Lines that step over the date line go on past 180 instead of racing back, and everything moves to the side of the widest empty stretch. */
-function unwrap(ll: Float64Array, part: Uint32Array, pll: Float64Array) {
-  const spans: [number, number][] = []; for (let p = 0; p < part.length - 1; p++) { let off = 0, lo = Infinity, hi = -Infinity; for (let i = part[p]; i < part[p + 1]; i++) { const raw = ll[2 * i]; if (i > part[p]) { const d = raw + off - ll[2 * i - 2]; if (d > 180.5) off -= 360; else if (d < -180.5) off += 360; } const x = ll[2 * i] = raw + off; if (x < lo) lo = x; if (x > hi) hi = x; } if (hi > 360 || lo < -360) { const k = Math.round((lo + hi) / 720) * 360; for (let i = part[p]; i < part[p + 1]; i++) ll[2 * i] -= k; lo -= k; hi -= k; } spans.push([lo, hi]); }
+function unwrap(ll: Float64Array, part: Uint32Array, pll: Float64Array, bands: Set<number>) {
+  const spans: [number, number][] = []; for (let p = 0; p < part.length - 1; p++) { const band = bands.has(p); let off = 0, lo = Infinity, hi = -Infinity; for (let i = part[p]; i < part[p + 1]; i++) { const raw = ll[2 * i]; if (i > part[p] && !band) { const d = raw + off - ll[2 * i - 2]; if (d > 180.5) off -= 360; else if (d < -180.5) off += 360; } const x = ll[2 * i] = raw + off; if (x < lo) lo = x; if (x > hi) hi = x; } if (hi > 360 || lo < -360) { const k = Math.round((lo + hi) / 720) * 360; for (let i = part[p]; i < part[p + 1]; i++) ll[2 * i] -= k; lo -= k; hi -= k; } spans.push([lo, hi]); }
   for (let i = 0; i < pll.length; i += 2) spans.push([pll[i], pll[i]]); if (!spans.length) return; let lo = Infinity, hi = -Infinity; for (const s of spans) { lo = Math.min(lo, s[0]); hi = Math.max(hi, s[1]); } if (hi - lo <= 180) return;
   const sorted = spans.sort((a, b) => a[0] - b[0]); let end = sorted[0][1], gap = 0, at = 0; for (const s of sorted) { if (s[0] - end > gap) { gap = s[0] - end; at = s[0]; } end = Math.max(end, s[1]); } if (gap <= lo + 360 - hi || gap < 40) return;
   for (let p = 0; p < part.length - 1; p++) { let m = Infinity; for (let i = part[p]; i < part[p + 1]; i++) m = Math.min(m, ll[2 * i]); if (m < at) for (let i = part[p]; i < part[p + 1]; i++) ll[2 * i] += 360; } for (let i = 0; i < pll.length; i += 2) if (pll[i] < at) pll[i] += 360;

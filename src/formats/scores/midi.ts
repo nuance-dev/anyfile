@@ -27,18 +27,21 @@ async function xmf(b: Bytes): Promise<Bytes> {
 const long = (r: Reader) => { let v = 0; for (let i = 0; i < 4; i++) { const c = r.u8(); v = v << 7 | c & 127; if (c < 128) break; } return v; };
 
 export function readMidi(b: Bytes): Midi {
-  const r = new Reader(b, false); if (r.str(4) !== 'MThd') throw new Error('This is not a MIDI file.'); const hl = r.u32(); const format = r.u16(); r.u16(); const div = r.u16(); r.seek(8 + hl);
+  const file = new Reader(b, false); if (file.str(4) !== 'MThd') throw new Error('This is not a MIDI file.'); const hl = file.u32(); const format = file.u16(); file.u16(); const div = file.u16(); file.seek(8 + hl);
   interface Raw { on: number; off: number; n: number; v: number; ch: number; tr: number; pr: number }
   const raw: Raw[] = [], tempi: { tick: number; us: number }[] = [], words: { tick: number; s: string; lyric: boolean; tr: number }[] = [], texts: Midi['texts'] = [], names: string[] = []; let time = '', key = '', copyright = '', last = 0, tr = 0, base = 0;
   const smpte = div & 0x8000 ? (256 - (div >> 8)) * (div & 255) : 0, prog = new Uint8Array(16), used = new Set<number>();
-  while (r.left >= 8 && tr < 4096) {
-    const id = r.str(4), len = r.u32(), end = Math.min(b.length, r.pos + len); if (id !== 'MTrk') { r.seek(end); if (!/^[\x20-\x7e]{4}$/.test(id)) break; continue; }
+  while (file.left >= 8 && tr < 4096) {
+    const id = file.str(4), len = Math.min(file.u32(), file.left);
+    if (id !== 'MTrk') { file.skip(len); if (!/^[\x20-\x7e]{4}$/.test(id)) break; continue; }
+    // A truncated event must never consume bytes from the next chunk.
+    const r = new Reader(file.bytes(len), false);
     let tick = format === 2 ? base : 0, run = 0; const held = new Map<number, Raw[]>();
     try {
-      while (r.pos < end) {
+      while (!r.end) {
         tick += long(r); let s = r.u8(); if (s < 0x80) { if (!run) break; r.pos--; s = run; } else if (s < 0xf0) run = s;
         if (s === 0xff) {
-          const t = r.u8(), n = long(r), d = r.bytes(Math.min(n, end - r.pos)); if (t === 0x2f) break;
+          const t = r.u8(), n = long(r), d = r.bytes(Math.min(n, r.left)); if (t === 0x2f) break;
           if (t === 0x51 && d.length >= 3) tempi.push({ tick, us: d[0] << 16 | d[1] << 8 | d[2] }); else if (t === 3) names[tr] ??= plain(d).trim(); else if (t === 2) copyright ||= plain(d).trim();
           else if (t === 5) words.push({ tick, s: plain(d), lyric: true, tr }); else if (t === 1) { const x = plain(d); words.push({ tick, s: x, lyric: false, tr }); if (d[0] === 68 && d[1] === 77) texts.push({ track: tr, s: d }); }
           else if (t === 0x58 && d.length >= 2) time ||= `${d[0]}/${2 ** Math.min(d[1], 7)}`; else if (t === 0x59 && d.length >= 2) { const k = d[0] << 24 >> 24; if (k >= -7 && k <= 7) key ||= (d[1] ? ['A♭', 'E♭', 'B♭', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'A♯'][k + 7] + ' minor' : ['C♭', 'G♭', 'D♭', 'A♭', 'E♭', 'B♭', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'C♯'][k + 7] + ' major'); }
@@ -50,7 +53,7 @@ export function readMidi(b: Bytes): Midi {
         else if (k === 8 || k === 9) { const n = held.get(ch << 8 | a)?.shift(); if (n) n.off = tick; }
       }
     } catch (e) { if (!(e instanceof RangeError)) throw e; }
-    for (const h of held.values()) for (const n of h) n.off = tick; last = Math.max(last, tick); if (format === 2) base = tick; tr++; r.seek(end);
+    for (const h of held.values()) for (const n of h) n.off = tick; last = Math.max(last, tick); if (format === 2) base = tick; tr++;
   }
   if (!raw.length && !words.length) throw new Error('There are no notes in this file.');
   tempi.sort((x, y) => x.tick - y.tick); const marks: { tick: number; t: number; k: number }[] = [{ tick: 0, t: 0, k: smpte ? 1 / smpte : .5 / (div || 480) }];
@@ -59,7 +62,9 @@ export function readMidi(b: Bytes): Midi {
   const tracks = new Map<string, Notes['tracks'][number]>(), many = new Set(raw.map(n => n.tr)).size, chans = new Map<number, Set<number>>(); for (const n of raw) { let s = chans.get(n.tr); if (!s) chans.set(n.tr, s = new Set()); s.add(n.ch); }
   for (const n of raw) { const drum = n.ch === 9, split = chans.get(n.tr)!.size > 1, id = `${n.tr}:${n.ch}:${many < 2 || split || drum ? 0 : n.pr}`; let t = tracks.get(id); if (!t) { const own = names[n.tr]; tracks.set(id, t = { name: split && !own ? (drum ? 'Drums' : GM[n.pr >> 3]) : own && !(split && many < 2) ? own : drum ? 'Drums' : GM[n.pr >> 3], notes: [], drum: drum || undefined, program: n.pr }); } const s = sec(n.on); t.notes.push({ t: s, d: Math.max(.01, sec(n.off) - s), n: n.n, v: n.v }); }
   const sung = words.some(w => w.lyric) ? words.filter(w => w.lyric) : words.filter(w => w.s[0] !== '@' && w.tick > 0); sung.sort((x, y) => x.tick - y.tick); const titles = words.filter(w => /^@T/.test(w.s)).map(w => w.s.slice(2).trim());
-  return { notes: { kind: 'notes', tracks: [...tracks.values()], length: sec(last) }, bpm: tempi.length ? Math.round(6e7 / Math.max(1, tempi[0].us)) : 120, time, key, names: names.filter(Boolean), words: sung.map(w => ({ t: sec(w.tick), s: w.s })), title: titles[0] || (many !== 1 && !raw.some(n => n.tr === 0) ? names[0] ?? '' : ''), copyright, programs: [...used], texts, seconds: sec };
+  // In format 1 the first track can name the sequence even with a single instrument.
+  const sequence = (format === 1 || many !== 1) && !chans.has(0) ? names[0] : undefined;
+  return { notes: { kind: 'notes', tracks: [...tracks.values()], length: sec(last) }, bpm: tempi.length ? Math.round(6e7 / Math.max(1, tempi[0].us)) : 120, time, key, names: names.filter(Boolean), words: sung.map(w => ({ t: sec(w.tick), s: w.s })), title: titles[0] || sequence || '', copyright, programs: [...used], texts, seconds: sec };
 }
 const GM = ['Piano', 'Bells', 'Organ', 'Guitar', 'Bass', 'Strings', 'Ensemble', 'Brass', 'Reed', 'Pipe', 'Lead', 'Pad', 'Effects', 'World', 'Percussion', 'Sounds'];
 

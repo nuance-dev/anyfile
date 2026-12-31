@@ -48,16 +48,16 @@ function layers(r: Reader, end: number, psb: boolean): { list: Layer[]; alpha: b
 }
 
 /** The flat list, bottom first, with folders closed by a hidden divider: folded into a tree. */
-function tree(flat: Layer[]): Layer[] {
-  const root: Layer[] = [], stack = [root];
+function tree(flat: Layer[]) {
+  const root: Layer[] = [], stack = [root]; let count = 0;
   for (const l of flat) {
     const s = l.blocks.get('lsct') ?? l.blocks.get('lsdk'), type = s && s.length >= 4 ? s[3] : 0;
     if (type === 3) stack.push([]);
     else if (type === 1 || type === 2) { l.kids = stack.length > 1 ? stack.pop()! : []; if (s!.length >= 12) l.blend = ascii(s!, 8, 4); stack[stack.length - 1].push(l); }
-    else stack[stack.length - 1].push(l);
+    else { stack[stack.length - 1].push(l); count++; }
   }
   while (stack.length > 1) { const k = stack.pop()!; stack[stack.length - 1].push(...k); }
-  return root;
+  return { layers: root, count };
 }
 
 export function parse(bytes: Bytes): Doc {
@@ -75,7 +75,7 @@ export function parse(bytes: Bytes): Doc {
     const deep = doc.blocks.get('Lr16') ?? doc.blocks.get('Lr32') ?? doc.blocks.get('Layr'); if (!flat.length && deep?.length) { const q = new Reader(deep, false), x = layers(q, deep.length, psb); flat = x.list; doc.mergedAlpha = x.alpha; }
     if (doc.blocks.has('Mtrn') || doc.blocks.has('Mt16') || doc.blocks.has('Mt32')) doc.mergedAlpha = true;
   } catch { /* damaged layers: the finished picture after them may still be whole */ }
-  doc.layers = tree(flat); doc.count = flat.filter(l => !l.kids && l.blocks.get('lsct')?.[3] !== 3).length;
+  ({ layers: doc.layers, count: doc.count } = tree(flat));
   const an = res.get(1045); if (an) { const q = new Reader(an, false); while (q.left >= 4) { const k = q.u32(); if (k * 2 > q.left) break; doc.names.push(new TextDecoder('utf-16be').decode(q.bytes(k * 2)).replace(/\0+$/, '')); } }
   else if (res.get(1006)) { const q = new Reader(res.get(1006)!, false); while (q.left > 1) { const k = q.u8(); if (k > q.left) break; doc.names.push(q.str(k)); } }
   return doc;

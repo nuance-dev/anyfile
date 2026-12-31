@@ -1,0 +1,35 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "name": "Orange & fennel salad",
+  "description": "The juice left on the cutting board is the base of the dressing.",
+  "recipeYield": "2 servings",
+  "prepTime": "PT12M",
+  "recipeCategory": "Salad",
+  "recipeIngredient": [
+    "1 small fennel bulb",
+    "2 oranges",
+    "1 tbsp olive oil",
+    "1 tsp cider vinegar",
+    "1 pinch salt",
+    "2 tbsp toasted pumpkin seeds"
+  ],
+  "recipeInstructions": [
+    {
+      "@type": "HowToSection",
+      "name": "Slice the produce",
+      "itemListElement": [
+        { "@type": "HowToStep", "text": "Save the fennel fronds. Cut the bulb in half and slice it into thin crescents." },
+        { "@type": "HowToStep", "text": "Peel the oranges and slice them into rounds. Tip the collected juice into a bowl." }
+      ]
+    },
+    {
+      "@type": "HowToSection",
+      "name": "Dress and finish",
+      "itemListElement": [
+        { "@type": "HowToStep", "text": "Whisk the oil, vinegar and salt into the juice. Toss the fennel in the dressing." },
+        { "@type": "HowToStep", "text": "Layer the fennel and orange slices on a plate. Scatter the seeds and fronds on top." }
+      ]
+    }
+  ]
+}

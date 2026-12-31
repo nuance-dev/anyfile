@@ -1,7 +1,16 @@
 import type { Bytes, Meta } from '../../core/types.ts';
 let last: Bytes | undefined, said = '';   // the sniffs all read the same opening lines
 /** The start of the file as text, or nothing. */
-const T = (h: Bytes) => { if (h !== last) { last = h; const n = Math.min(h.length, 12000), u = h[0] === 0xff && h[1] === 0xfe; said = h.subarray(u ? n : 0, n).includes(0) ? '' : new TextDecoder(u ? 'utf-16le' : 'utf-8').decode(h.subarray(0, n)); } return said; };
+const T = (h: Bytes) => {
+  if (h !== last) {
+    const encoding = h[0] === 0xff && h[1] === 0xfe ? 'utf-16le' : h[0] === 0xfe && h[1] === 0xff ? 'utf-16be' : 'utf-8';
+    const prefix = h.subarray(0, 12000);
+    const text = encoding === 'utf-8' && prefix.includes(0) ? '' : new TextDecoder(encoding).decode(prefix);
+    said = text.includes('\0') ? '' : text;
+    last = h;
+  }
+  return said;
+};
 const ext = (n: string) => /[^./\\]\.([^./\\]+)$/.exec(n)?.[1].toLowerCase() ?? '';
 /** Several languages share these extensions. The words inside decide, and only for names that end this way. */
 type Sniff = { (h: Bytes, n: string): boolean; of?: Set<string> };

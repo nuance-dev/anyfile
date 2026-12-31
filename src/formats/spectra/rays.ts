@@ -78,11 +78,43 @@ export function vamas(b: Bytes): Opened {
   const by = new Map<string, Plot>(); for (const q of out) { const o = by.get(q.key); if (o) o.lines.push(...q.lines); else by.set(q.key, q); } return plots([...by.values()], facts({ Method: tech, Instrument: [inst, model].find(t => t && !/not specified|unknown/i.test(t)), Experiment: /not specified/i.test(exp) ? '' : exp, Source: hv > 1 && hv < 1e6 ? `${hv} eV` : '' }));
 }
 
+/** Unlike a free list of numbers, a missing beamline reading still occupies its column. */
+function scanRow(t: string): number[] {
+  const row = t.trim(), fields = row.split(/[,;]/.test(row) ? /[,;]/ : /\s+/, 65537);
+  cap(fields.length, 65536);
+  return fields.map(q => q.trim() && Number.isFinite(+q) ? +q : NaN);
+}
+
 /** X-ray absorption: columns named in the header. */
 export function xdi(b: Bytes): Opened {
-  const l = lines(b), h = new Map<string, string>(), v: number[][] = []; let labels: string[] = []; for (const t of l) { if (t[0] === '#' || t[0] === ';') { const m = /^[#;]\s*([\w.]+)\s*:\s*(.*)$/.exec(t); if (m) h.set(m[1].toLowerCase(), m[2].trim()); else labels = t.slice(1).trim().split(/\s+/); } else { const q = nums(t); if (q.length > 1) v.push(q); } } need(v.length > 1); const w = v[0].length, name = Array.from({ length: w }, (_, i) => (h.get(`column.${i + 1}`) ?? labels[i] ?? `Column ${i + 1}`)), col = (i: number) => f64(v.length, k => v[k][i] ?? NaN), find = (r: RegExp) => name.findIndex(t => r.test(t));
-  const e = Math.max(0, find(/^energy/i)), mu = find(/^(norm|mu|xmu)/i), i0 = find(/^i0/i), it = find(/^(itrans|i1)/i), fl = find(/^(ifluor|if\b)/i), x = col(e), unit = name[e].split(/\s+/)[1] ?? 'eV', energy = /^energy/i.test(name[e]); let y: Float64Array, label = 'Absorption'; if (mu > 0) y = col(mu); else if (i0 > 0 && it > 0) { const a = col(i0), c = col(it); y = f64(v.length, k => Math.log(a[k] / c[k])); } else if (i0 > 0 && fl > 0) { const a = col(i0), c = col(fl); y = f64(v.length, k => c[k] / a[k]); label = 'Fluorescence'; } else { y = col(w > 1 ? 1 : 0); label = name[1]; }
-  const rows: Cell[][] = [name.map(t => t), ...v]; return { view: chart({ lines: [{ x, y }], x: energy ? `Energy (${unit})` : name[e], y: label }), facts: facts({ Sample: h.get('sample.name'), Element: [h.get('element.symbol'), h.get('element.edge')].filter(Boolean).join(' '), Facility: h.get('facility.name') ?? h.get('beamline.name'), Date: h.get('scan.start_time')?.slice(0, 10) }), also: [{ name: 'Numbers', view: { kind: 'table', sheets: [{ name: 'Data', rows, header: true }] } }] };
+  const h = new Map<string, string>(), v: (number | null)[][] = []; let labels: string[] = [], w = 0, cells = 0;
+  for (const line of lines(b)) {
+    const t = line.trim();
+    if (t[0] === '#' || t[0] === ';') {
+      const m = /^[#;]\s*([\w.]+)\s*:\s*(.*)$/.exec(t);
+      if (m) h.set(m[1].toLowerCase(), m[2].trim()); else labels = t.slice(1).trim().split(/\s+/);
+    } else if (t) {
+      const q = scanRow(t); if (!q.some(Number.isFinite)) continue;
+      cap(cells += q.length, 1e7); cap(v.length + 1, 1e6); w = Math.max(w, q.length);
+      v.push(q.map(value => Number.isFinite(value) ? value : null));
+    }
+  }
+  need(v.length > 1 && w > 1);
+  const name = Array.from({ length: w }, (_, i) => h.get(`column.${i + 1}`) ?? labels[i] ?? `Column ${i + 1}`);
+  const col = (i: number) => f64(v.length, k => v[k][i] ?? NaN), e = Math.max(0, name.findIndex(t => /^energy/i.test(t)));
+  const find = (r: RegExp) => name.findIndex((t, i) => i !== e && r.test(t));
+  const mu = find(/^(norm|mu|xmu)/i), i0 = find(/^i0/i), it = find(/^(itrans|i1)/i), fl = find(/^(ifluor|if\b)/i), x = col(e);
+  const unit = name[e].split(/\s+/)[1] ?? 'eV', energy = /^energy/i.test(name[e]);
+  let y: Float64Array, label = 'Absorption';
+  if (mu >= 0) y = col(mu);
+  else if (i0 >= 0 && it >= 0) y = f64(v.length, k => {
+    const ratio = (v[k][i0] ?? NaN) / (v[k][it] ?? NaN); return ratio > 0 && Number.isFinite(ratio) ? Math.log(ratio) : NaN;
+  });
+  else if (i0 >= 0 && fl >= 0) {
+    y = f64(v.length, k => { const ratio = (v[k][fl] ?? NaN) / (v[k][i0] ?? NaN); return Number.isFinite(ratio) ? ratio : NaN; }); label = 'Fluorescence';
+  } else { const i = e === 0 ? 1 : 0; y = col(i); label = name[i]; }
+  const rows: Cell[][] = [name, ...v];
+  return { view: chart({ lines: [{ x, y }], x: energy ? `Energy (${unit})` : name[e], y: label }), facts: facts({ Sample: h.get('sample.name'), Element: [h.get('element.symbol'), h.get('element.edge')].filter(Boolean).join(' '), Facility: h.get('facility.name') ?? h.get('beamline.name'), Date: h.get('scan.start_time')?.slice(0, 10) }), also: [{ name: 'Numbers', view: { kind: 'table', sheets: [{ name: 'Data', rows, header: true }] } }] };
 }
 /** EMSA/MAS, one spectrum from an electron microscope. */
 export function emsa(b: Bytes): Opened {
@@ -91,8 +123,21 @@ export function emsa(b: Bytes): Opened {
 }
 /** Beamline scans: many in one file, each with named columns. */
 export function spec(b: Bytes): Opened {
-  const all: { cmd: string; n: string; l: string[]; v: number[][]; mca: number }[] = []; let date = ''; for (const t of lines(b)) { const s = all[all.length - 1]; if (t.startsWith('#S ')) { const m = /^#S\s+(\d+)\s*(.*)$/.exec(t); all.push({ n: m?.[1] ?? '', cmd: m?.[2] ?? '', l: [], v: [], mca: 0 }); } else if (t.startsWith('#L ') && s) s.l = t.slice(3).trim().split(/\s{2,}|\t/); else if (t.startsWith('#D ')) date ||= t.slice(3).trim(); else if (s && /^[-+\d.]/.test(t)) s.v.push(nums(t)); }
-  const p: Plot[] = all.filter(s => s.v.length > 1).map(s => { const w = s.v[0].length, l = s.l.length === w ? s.l : Array.from({ length: w }, (_, i) => s.l[i] ?? `Column ${i + 1}`); return { title: `${s.n}  ${s.cmd}`, x: l[0], y: l[w - 1], lines: [{ x: f64(s.v.length, i => s.v[i][0]), y: f64(s.v.length, i => s.v[i][w - 1]) }] }; }); return plots(p, facts({ Date: date }));
+  const all: { cmd: string; n: string; l: string[]; v: number[][]; width?: number }[] = []; let date = '', cells = 0;
+  for (const t of lines(b)) {
+    const s = all[all.length - 1];
+    if (t.startsWith('#S ')) { cap(all.length + 1, 1e5); const m = /^#S\s+(\d+)\s*(.*)$/.exec(t); all.push({ n: m?.[1] ?? '', cmd: m?.[2] ?? '', l: [], v: [] }); }
+    else if (t.startsWith('#L ') && s) s.l = t.slice(3).trim().split(/\s{2,}|\t/);
+    else if (t.startsWith('#N ') && s) { const n = parseInt(t.slice(3), 10); if (n > 0) s.width = cap(n, 65536); }
+    else if (t.startsWith('#D ')) date ||= t.slice(3).trim();
+    else if (s && /^\s*(?:[-+\d.]|nan\b)/i.test(t)) { const row = scanRow(t); cap(cells += row.length, 1e7); cap(s.v.length + 1, 1e6); s.v.push(row); }
+  }
+  const p: Plot[] = all.filter(s => s.v.length > 1).map(s => {
+    const last = (s.width ?? s.v[0].length) - 1;
+    return { title: `${s.n}  ${s.cmd}`, x: s.l[0] ?? 'Column 1', y: s.l[last] ?? `Column ${last + 1}`,
+      lines: [{ x: f64(s.v.length, i => s.v[i][0]), y: f64(s.v.length, i => s.v[i][last] ?? NaN) }] };
+  });
+  return plots(p, facts({ Date: date }));
 }
 
 /* Radiation. */

@@ -34,10 +34,11 @@ const open = (w: number, h: number) => `<svg xmlns="http://www.w3.org/2000/svg" 
 
 /** One plot on paper. Peaks get their numbers when the plot is made of sticks. */
 export function figure(p: Plot, w = W, h = H): Page {
-  const L = 74, R = w - 28, T = 52, B = h - 54; let [xa, xb] = range(p.lines.flatMap(l => range(l.x))), [ya, yb] = range(p.lines.flatMap(l => range(l.y)));
+  const L = p.y ? 94 : 74, R = w - 28, T = 52, B = h - 54; let [xa, xb] = range(p.lines.flatMap(l => range(l.x))), [ya, yb] = range(p.lines.flatMap(l => range(l.y)));
   if (p.bars || (ya > 0 && ya < yb * .35)) ya = Math.min(0, ya); if (xa === xb) { xa -= 1; xb += 1; } else if (p.bars) { const d = (xb - xa) * .03; xa -= d; xb += d; } if (ya === yb) yb = ya + 1; const pad = (yb - ya) * .09; yb += pad; if (ya < 0) ya -= pad * .5;
   const X = (v: number) => p.flip ? R - (v - xa) / (xb - xa) * (R - L) : L + (v - xa) / (xb - xa) * (R - L), Y = (v: number) => B - (v - ya) / (yb - ya) * (B - T), s = [open(w, h)];
   const yt = ticks(ya, yb, 5), xt = ticks(xa, xb, 8); for (const t of yt.at) s.push(`<path d="M${L} ${Y(t).toFixed(1)}H${R}" stroke="${RULE}"/>`, text(L - 10, Y(t) + 4, label(t, yt.s), 'end')); for (const t of xt.at) s.push(text(X(t), B + 20, label(t, xt.s)));
+  if (p.y) s.push(text(0, 0, p.y, 'middle', SOFT, 12, ` transform="translate(20 ${(T + B) / 2}) rotate(-90)"`));
   if (p.x) s.push(text((L + R) / 2, h - 13, p.x)); if (p.title) s.push(text(L, 28, p.title.length > 100 ? `${p.title.slice(0, 99)}…` : p.title, 'start', INK, 15, ' font-weight="600"'));
   p.lines.forEach((l, k) => {
     const n = Math.min(l.x.length, l.y.length), c = HUES[k % 8];

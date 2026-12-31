@@ -41,9 +41,28 @@ export function cut(b: Bytes, P?: Bytes | null): Pic {
 }
 /** Deluxe Paint for the PC: an IFF file whose pixels are whole bytes. */
 export function lbm(b: Bytes): Pic {
-  const r = new Reader(b, false); if (r.str(4) !== 'FORM') bad(); r.skip(4); if (r.str(4) !== 'PBM ') bad(); let w = 0, h = 0, mask = 0, comp = 0, key = 0, pages = 0, P = ramp(256), d: Bytes | null = null, cycles = 0, title = '', by = '';
-  while (r.left >= 8) { const id = r.str(4), n = r.u32(), p = r.pos, e = Math.min(b.length, p + n); if (id === 'BMHD') { w = r.u16(); h = r.u16(); r.skip(5); mask = r.u8(); comp = r.u8(); r.skip(1); key = r.u16(); r.skip(2); pages = r.u16(); } else if (id === 'CMAP') { P = new Uint8Array(768); P.set(b.subarray(p, Math.min(e, p + 768))); } else if (id === 'CRNG') { r.skip(2); const rate = r.u16(), on = r.u16(), a = r.u8(), z = r.u8(); if (on & 1 && rate && z > a) cycles++; } else if (id === 'BODY') d = b.subarray(p, e); else if (id === 'NAME') title = ascii(b, p, n).replace(/\0/g, ''); else if (id === 'AUTH') by = ascii(b, p, n).replace(/\0/g, ''); r.seek(e + (n & 1)); }
-  if (!d || !w) bad('empty'); void pages; const st = w + 1 & ~1; room(w, h, b, 512); let D: Bytes = d!; if (comp === 1) { const o = new Uint8Array(st * h); let p = 0, q = 0; while (p < D.length && q < o.length) { const c = D[p++]; if (c < 128) { o.set(D.subarray(p, Math.min(p + c + 1, p + o.length - q)), q); p += c + 1; q += c + 1; } else if (c > 128) { o.fill(D[p++], q, Math.min(o.length, q + 257 - c)); q += 257 - c; } } D = o; } return { w, h, rgba: packed(w, h, D, { bits: 8, stride: st, pal: P, clear: mask === 2 && w < 320 ? key : undefined }), pixelated: w <= 640, facts: { Title: title || undefined, Artist: by || undefined, 'Colour cycling': cycles ? 'Held still' : undefined } };
+  const r = new Reader(b, false); if (r.str(4) !== 'FORM') bad(); r.skip(4); if (r.str(4) !== 'PBM ') bad(); let w = 0, h = 0, mask = 0, comp = 0, key = 0, P = ramp(256), d: Bytes | null = null, cycles = 0, title = '', by = '';
+  while (r.left >= 8) { const id = r.str(4), n = r.u32(), p = r.pos, e = Math.min(b.length, p + n); if (id === 'BMHD') { if (e - p < 20) bad('short BMHD'); w = r.u16(); h = r.u16(); r.skip(5); mask = r.u8(); comp = r.u8(); r.skip(1); key = r.u16(); } else if (id === 'CMAP') { P = new Uint8Array(768); P.set(b.subarray(p, Math.min(e, p + 768))); } else if (id === 'CRNG') { r.skip(2); const rate = r.u16(), on = r.u16(), a = r.u8(), z = r.u8(); if (on & 1 && rate && z > a) cycles++; } else if (id === 'BODY') d = b.subarray(p, e); else if (id === 'NAME') title = ascii(b, p, n).replace(/\0/g, ''); else if (id === 'AUTH') by = ascii(b, p, n).replace(/\0/g, ''); r.seek(e + (n & 1)); }
+  if (!d || !w || !h) return bad('empty');
+  const st = w + 1 & ~1, size = st * h;
+  if (comp > 1) bad('unknown compression');
+  if (size > d.length * (comp ? 64 : 1)) bad('cut short');
+  let D: Bytes = d;
+  if (comp === 1) {
+    room(w, h, b, 512);
+    const o = new Uint8Array(size);
+    for (let p = 0, q = 0; q < size;) {
+      if (p >= d.length) bad('cut short');
+      const c = d[p++]; if (c === 128) continue;
+      const n = c < 128 ? c + 1 : 257 - c;
+      if (q + n > size || p + (c < 128 ? n : 1) > d.length) bad('damaged run');
+      if (c < 128) { o.set(d.subarray(p, p + n), q); p += n; }
+      else o.fill(d[p++], q, q + n);
+      q += n;
+    }
+    D = o;
+  }
+  return { w, h, rgba: packed(w, h, D, { bits: 8, stride: st, pal: P, clear: mask === 2 ? key : undefined }), pixelated: w <= 640, facts: { Title: title || undefined, Artist: by || undefined, 'Colour cycling': cycles ? 'Held still' : undefined } };
 }
 /** Microsoft Paint before Windows 3. */
 export function msp(b: Bytes): Pic { const r = new Reader(b), id = r.str(4), w = r.u16(), h = r.u16(), st = w + 7 >> 3; if (id === 'DanM') return { w, h, rgba: packed(w, h, b, { at: 32, pal: BW }) }; if (id !== 'LinS') bad(); room(w, h, b, 4096); const d = new Uint8Array(st * h).fill(255); r.seek(32); const len = Array.from({ length: h }, () => r.u16()); let p = r.pos; for (let y = 0; y < h; y++) { const e = Math.min(b.length, p + len[y]); let q = y * st; const end = q + st; while (p < e && q < end) { const c = b[p++]; if (!c) { const n = b[p++], v = b[p++]; d.fill(v, q, Math.min(end, q + n)); q += n; } else { d.set(b.subarray(p, Math.min(p + c, p + end - q)), q); p += c; q += c; } } p = e; } return { w, h, rgba: packed(w, h, d, { pal: BW }) }; }

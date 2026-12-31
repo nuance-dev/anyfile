@@ -2,7 +2,7 @@ import type { Blobby, Bytes, Page } from '../../core/types.ts';
 
 /** What every reader in this folder returns. */
 export interface Pic {
-  w: number; h: number; rgba?: Uint8Array; blob?: Blobby; frames?: { rgba: Uint8Array; ms: number }[];
+  w: number; h: number; rgba?: Uint8Array; blob?: Blobby; frames?: { rgba: Uint8Array; ms: number }[]; repetitions?: number;
   pixelated?: boolean; facts?: Record<string, string | number | undefined>;
   /** Paper: more than one, or a scan. */
   pages?: { count: number; size: [number, number]; get(i: number): Page };

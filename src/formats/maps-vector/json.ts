@@ -1,7 +1,7 @@
 import { decodeText, Reader } from '../../core/bytes.ts';
 import type { Bytes, Opened } from '../../core/types.ts';
-import { crs } from './crs.ts';
-import { atlas, bent, cell, type Feat, type Geom, type Layer, type Props, type Pt } from './kit.ts';
+import { crs, DEGREES, type Crs } from './crs.ts';
+import { atlas, bent, cell, MANY, MOST, type Feat, type Geom, type Layer, type Props, type Pt } from './kit.ts';
 import { merge } from './wkb.ts';
 import { proto, type Msg, nums, num, str, subs, strs } from './proto.ts';
 
@@ -9,24 +9,73 @@ type J = Record<string, any>;
 /** Whole numbers too long for a double stay as they were written. */
 export function parse(t: string): any { t = t.replace(/^\ufeff/, ''); return /[^\d.]\d{17}/.test(t) ? JSON.parse(t, function (this: unknown, _k: string, v: unknown, c?: { source?: string }) { return typeof v === 'number' && c?.source && !Number.isSafeInteger(v) && /^-?\d+$/.test(c.source) ? c.source : v; } as (k: string, v: any) => any) : JSON.parse(t); }
 const nice = (t: string, v: unknown) => t.length < 1e6 && (t.match(/\n/g)?.length ?? 0) < t.length / 400 ? JSON.stringify(v, null, 2) : t;
-const ok = (p: unknown): p is Pt => Array.isArray(p) && typeof p[0] === 'number' && typeof p[1] === 'number', row = (c: unknown): Pt[] => Array.isArray(c) ? c.filter(ok) : [], rows = (c: unknown): Pt[][] => Array.isArray(c) ? c.map(row).filter(p => p.length) : [];
-export function geometry(g: J | null | undefined, depth = 0): Geom[] {
-  if (!g || depth > 8) return []; const c = g.coordinates, has = (type: Geom['type'], coords: Pt[][]): Geom[] => coords.length ? [{ type, coords }] : [];
-  switch (g.type) { case 'Point': return ok(c) ? [{ type: 'point', coords: [[c]] }] : []; case 'MultiPoint': return row(c).length ? [{ type: 'point', coords: [row(c)] }] : []; case 'LineString': return has('line', rows([c])); case 'MultiLineString': return has('line', rows(c)); case 'Polygon': return has('polygon', rows(c)); case 'MultiPolygon': return has('polygon', Array.isArray(c) ? c.flatMap(rows) : []); case 'GeometryCollection': return merge((Array.isArray(g.geometries) ? g.geometries : []).flatMap((x: J) => geometry(x, depth + 1))); } return [];
+const ok = (p: unknown): p is Pt => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]), row = (c: unknown): Pt[] => Array.isArray(c) ? c.filter(ok) : [];
+
+class MapLimit extends Error {}
+const lonLat = (p: Pt) => Math.abs(p[0]) <= 180 && Math.abs(p[1]) <= 90;
+/** Validate parts before flattening: a lost vertex must not create a shortcut or turn a hole into land. */
+function checks(system: Crs | null = null) {
+  const geographic = !system || system.geographic, convert = system?.to;
+  let damaged = false, points = 0, objects = 0;
+  const bad = () => { damaged = true; return false; };
+  const position = (p: unknown): p is Pt => {
+    if (++points > MOST) throw new MapLimit('This map has too many points.');
+    if (!ok(p) || !p.every(Number.isFinite) || geographic && !lonLat(p)) return bad();
+    // Leave room for subtracting opposite bounds on an unknown local grid.
+    if (!convert) return Math.max(Math.abs(p[0]), Math.abs(p[1])) <= Number.MAX_VALUE / 2 || bad();
+    if (convert !== DEGREES.to) {
+      // The source text has already been saved. Convert the private parse tree once, before flattening.
+      try {
+        const q = convert(p[0], p[1]); if (!lonLat(q)) return bad();
+        p[0] = q[0]; p[1] = q[1];
+      } catch { return bad(); }
+    }
+    return true;
+  };
+  const line = (p: unknown): p is Pt[] => Array.isArray(p) && p.length >= 2 && p.every(position) || bad();
+  const ring = (p: unknown): p is Pt[] => line(p) && p.length >= 4 && p[0].length === p.at(-1)!.length && p[0].every((v, i) => v === p.at(-1)![i]) || bad();
+  const polygon = (p: unknown): p is Pt[][] => Array.isArray(p) && p.length > 0 && p.every(ring) || bad();
+  const list = (p: unknown): any[] => { if (Array.isArray(p)) return p; bad(); return []; };
+  const visit = () => { if (++objects > MANY) throw new MapLimit('This map has too many geometries.'); };
+  return { position, line, polygon, list, visit, bad, damage: () => damaged ? 'Invalid coordinates or geometry omitted' : undefined };
+}
+export function geometry(g: J | null | undefined, depth = 0, check = checks()): Geom[] {
+  if (!g) return []; check.visit(); if (depth > 8) { check.bad(); return []; }
+  const c = g.coordinates, has = (type: Geom['type'], coords: Pt[][]): Geom[] => coords.length ? [{ type, coords }] : [];
+  switch (g.type) {
+    case 'Point': return check.position(c) ? has('point', [[c]]) : [];
+    case 'MultiPoint': { const p = check.list(c).filter(check.position); return p.length ? has('point', [p]) : []; }
+    case 'LineString': return check.line(c) ? has('line', [c]) : [];
+    case 'MultiLineString': return has('line', check.list(c).filter(check.line));
+    case 'Polygon': return check.polygon(c) ? has('polygon', c) : [];
+    case 'MultiPolygon': return has('polygon', check.list(c).flatMap(p => check.polygon(p) ? p : []));
+    case 'GeometryCollection': return merge(check.list(g.geometries).flatMap(x => geometry(x, depth + 1, check)));
+  }
+  check.bad(); return [];
 }
 const props = (p: J | null | undefined): Props => { const o: Props = {}; if (p && typeof p === 'object') for (const k of Object.keys(p)) o[k] = cell(p[k]); return o; };
 /** Colours written into the file by the simplestyle convention that GitHub and geojson.io draw. */
 function painted(p: J | null | undefined, type: string): string | undefined { if (!p) return; const s = (k: string) => typeof p[k] === 'string' && /^(#[\da-f]{3,8}|rgba?\([\d\s.,%/]+\)|[a-z]+)$/i.test(p[k]) ? p[k] as string : undefined, c = type === 'point' ? s('marker-color') ?? s('fill') : type === 'line' ? s('stroke') : s('fill') ?? s('stroke'); if (!c) return; const a = p['fill-opacity']; if (type === 'polygon' && typeof a === 'number' && a < .97) { const m = /^#([\da-f]{6})$/i.exec(c); if (m) return `#${m[1]}${Math.round(Math.max(.02, a) * 255).toString(16).padStart(2, '0')}`; } return c; }
-const feature = (f: J, out: Feat[]) => { const p = props(f.properties); if (f.id !== undefined && f.id !== null && !('id' in p)) p.id = cell(f.id); for (const g of geometry(f.type === 'Feature' ? f.geometry : f)) out.push({ ...g, props: p, color: painted(f.properties, g.type) }); };
+const feature = (f: J, out: Feat[], check: ReturnType<typeof checks>) => { const p = props(f.properties); if (f.id !== undefined && f.id !== null && !('id' in p)) p.id = cell(f.id); for (const g of geometry(f.type === 'Feature' ? f.geometry : f, 0, check)) out.push({ ...g, props: p, color: painted(f.properties, g.type) }); };
 
 export async function geojson(b: Bytes, name: string): Promise<Opened> {
-  const text = decodeText(b); let j: J; try { j = parse(text); } catch (e) { const r = await lines(text, name).catch(() => null); if (r) return r; throw e; } const feats: Feat[] = [], list: J[] = Array.isArray(j) ? j : j?.type === 'FeatureCollection' && Array.isArray(j.features) ? j.features : [j]; for (const f of list) if (f && typeof f === 'object') feature(f, feats);
-  if (!feats.length && !(j?.type === 'FeatureCollection' || j?.type === 'Feature')) throw new Error('This is not a map.'); const said = j.crs?.properties?.name ?? j.crs?.properties?.href;
-  return atlas([{ name: j.name ?? name, feats, total: Array.isArray(list) ? list.length : undefined, crs: typeof said === 'string' ? await crs(said) : null }], { source: nice(text, j), lang: 'json', facts: { Empty: feats.length ? undefined : 'No places inside' }, keep: !feats.length });
+  const text = decodeText(b); let j: J; try { j = parse(text); } catch (e) { const r = await lines(text, name).catch(() => null); if (r) return r; throw e; } const feats: Feat[] = [], list: J[] = Array.isArray(j) ? j : j?.type === 'FeatureCollection' && Array.isArray(j.features) ? j.features : [j];
+  const said = j?.crs?.properties?.name ?? j?.crs?.properties?.href, system = typeof said === 'string' ? await crs(said) : null;
+  const source = nice(text, j), check = checks(system);
+  for (const f of list) if (f && typeof f === 'object') feature(f, feats, check);
+  if (!feats.length && !(j?.type === 'FeatureCollection' || j?.type === 'Feature')) throw new Error('This is not a map.');
+  return atlas([{ name: j.name ?? name, feats, total: list.length, crs: system?.to ? null : system }], { source, lang: 'json', facts: { Projection: system?.name, Empty: feats.length ? undefined : 'No places inside', Damage: check.damage() }, keep: !feats.length });
 }
 export async function lines(text: string, name: string): Promise<Opened> {
-  const feats: Feat[] = []; let n = 0, bad = 0; for (const l of text.replace(/^\ufeff/, '').split(/[\x1e\n]+/)) { const s = l.trim(); if (!s) continue; try { const f = JSON.parse(s); if (f?.type === 'FeatureCollection') { for (const x of f.features ?? []) { feature(x, feats); n++; } } else { feature(f, feats); n++; } } catch { if (++bad > 20 && bad > n) throw new Error('This is not a map.'); } }
-  if (!feats.length) throw new Error('This is not a map.'); return atlas([{ name, feats, total: n }], { source: text, lang: 'json', facts: { Damage: bad ? `${bad} lines could not be read` : undefined } });
+  const feats: Feat[] = [], check = checks(); let n = 0, bad = 0;
+  for (const [l] of text.matchAll(/[^\x1e\n]+/g)) {
+    const s = l.trim(); if (!s) continue;
+    try {
+      const f = JSON.parse(s);
+      for (const x of f?.type === 'FeatureCollection' ? check.list(f.features) : [f]) { feature(x, feats, check); n++; }
+    } catch (e) { if (e instanceof MapLimit) throw e; if (++bad > 20 && bad > n) throw new Error('This is not a map.'); }
+  }
+  if (!feats.length) throw new Error('This is not a map.'); return atlas([{ name, feats, total: n }], { source: text, lang: 'json', facts: { Damage: [bad ? `${bad} lines could not be read` : '', check.damage()].filter(Boolean).join('. ') || undefined } });
 }
 
 export async function topojson(b: Bytes, name: string): Promise<Opened> {

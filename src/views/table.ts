@@ -1,4 +1,5 @@
 import { el, type Mount } from '../core/host.ts';
+import { describe, grid } from './table-grid.ts';
 import type { Cell, Change } from '../core/types.ts';
 import { blank, columns, decimals, line, looksHeaded, show, tsv, Type, type Col } from './table-cells.ts';
 
@@ -6,12 +7,14 @@ const ROW = 28, HEAD = 34, SIDE = 8, IN = 12, FOOT = 64;
 const TALL = 12e6, EDGE = 1e5; // browsers stop laying out boxes a little above this many pixels
 const nf = new Intl.NumberFormat(), sf = new Intl.NumberFormat(undefined, { maximumSignificantDigits: 12 }), many = (n: number, w: string) => `${nf.format(n)} ${w}${n === 1 ? '' : 's'}`;
 interface Sel { r: number; c: number; r2: number; c2: number }
-interface Sheet { rows: Cell[][]; from: number; n: number; cols: number; head: Cell[] | null; col: Col[]; x: Float64Array; top: number; left: number; sel: Sel | null; more: number; given?: number[] }
+export interface Sheet { rows: Cell[][]; from: number; n: number; cols: number; head: Cell[] | null; col: Col[]; x: Float64Array; top: number; left: number; sel: Sel | null; more: number; given?: number[] }
 interface Hunt { q: string; re: RegExp; one: RegExp; hits: number[]; first: number; total: number; done: boolean; i: number }
 
 const mount: Mount<'table'> = (host, view, ctx) => {
-  const canvas = el('canvas', '', host), sc = el('div', 'scroll', host), space = el('div', '', sc), said = el('div', '', host), g = canvas.getContext('2d', { alpha: false })!;
-  canvas.style.cssText = 'position:absolute;inset:0'; space.style.cssText = 'pointer-events:none'; said.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)'; said.ariaLive = 'polite'; sc.setAttribute('role', 'grid'); sc.style.outline = 'none'; sc.tabIndex = -1;
+  const canvas = el('canvas', '', host), sc = el('div', 'scroll', host), space = el('div', '', sc), said = el('div', 'sr-only', host), g = canvas.getContext('2d', { alpha: false })!;
+  canvas.style.cssText = 'position:absolute;inset:0'; space.style.cssText = 'pointer-events:none'; canvas.ariaHidden = 'true';
+  said.setAttribute('role', 'status'); said.ariaAtomic = 'true';
+  const updateGrid = grid(sc, !!ctx.edit);
   const css = getComputedStyle(host), v = (n: string) => css.getPropertyValue(n).trim(), ink = v('--ink'), soft = v('--soft'), faint = v('--faint'), hair = v('--line'), wash = v('--wash'), bg = v('--bg'), accent = v('--accent'), inset = parseFloat(v('--top')) || 0;
   const body = new Type(g, `13px ${css.fontFamily}`), title = new Type(g, `500 12px ${css.fontFamily}`);
   const sheets: (Sheet | undefined)[] = [], names = view.sheets.map((s, i) => s.name || `Sheet ${i + 1}`);
@@ -29,7 +32,7 @@ const mount: Mount<'table'> = (host, view, ctx) => {
     const cut = s.col.map((c, i) => c.set ? 0 : Math.max(0, c.need - c.w) && i + 1), base = s.col.reduce((a, c) => a + c.w, 0); let room = vw - SIDE * 2 - base; const extra = new Map<number, number>();
     for (let left = cut.filter(Boolean).map(i => i - 1).sort((a, b) => (s.col[a].need - s.col[a].w) - (s.col[b].need - s.col[b].w)); left.length && room > 1;) { const i = left.shift()!, e = Math.min(s.col[i].need - s.col[i].w, room / (left.length + 1)); extra.set(i, e); room -= e; }
     let x = SIDE; s.x[0] = x; for (let c = 0; c < s.cols; c++) s.x[c + 1] = x = Math.round(x + s.col[c].w + (extra.get(c) ?? 0));
-    space.style.width = `${Math.min(TALL, wide() <= vw ? 0 : wide() * z)}px`; space.style.height = `${Math.min(TALL, high() * z)}px`; sc.ariaRowCount = String(s.n); sc.ariaColCount = String(s.cols);
+    space.style.width = `${Math.min(TALL, wide() <= vw ? 0 : wide() * z)}px`; space.style.height = `${Math.min(TALL, high() * z)}px`;
   }
 
   /* Scrolling. Past the browser's limit the bar covers the whole table while the wheel still moves by true pixels. */
@@ -55,7 +58,9 @@ const mount: Mount<'table'> = (host, view, ctx) => {
   const colAt = (x: number) => { let a = 0, b = s.cols - 1; while (a < b) { const m = (a + b) >> 1; if (s.x[m + 1] > x) b = m; else a = m + 1; } return a; };
   const rowAt = (y: number) => { const r = Math.floor((y / z + s.top - headH()) / ROW); return y / z < headH() || r >= s.n ? -1 : r; };
   const box = (q: Sel) => ({ a: Math.min(q.r, q.r2), b: Math.max(q.r, q.r2), l: Math.min(q.c, q.c2), m: Math.max(q.c, q.c2) });
+  const read = (changed = false) => updateGrid(s, at, names[at], Math.floor(s.top / ROW), colAt(s.left + SIDE), changed);
   function draw() {
+    read();
     raf = 0; const dpr = devicePixelRatio || 1, k = dpr * z, W = Math.round(host.clientWidth * dpr), H = Math.round(host.clientHeight * dpr), snap = (n: number) => Math.round(n * k) / k, px = 1 / k; let again = false, grown = false;
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; canvas.style.width = `${W / dpr}px`; canvas.style.height = `${H / dpr}px`; }
     g.setTransform(k, 0, 0, k, 0, 0); g.fillStyle = bg; const fw = W / k, fh = H / k; g.fillRect(0, 0, fw, fh); g.textBaseline = 'alphabetic'; g.textAlign = 'left';
@@ -89,10 +94,19 @@ const mount: Mount<'table'> = (host, view, ctx) => {
     if (!text && s.more) text = `First ${nf.format(s.n)} of ${nf.format(s.more)} rows`;
     if (loud) ctx.pill(null); const tabs = names.length > 1 ? { names, active: at, on: show2 } : undefined; ctx.pill(tabs || text ? { tabs, text: text || undefined } : null);
   }
-  let quiet = 0; const say = (t: string, ms = 0) => { clearTimeout(quiet); note = t; tell(!!t); if (ms) quiet = window.setTimeout(() => { note = ''; tell(); }, ms); };
-  let slow = 0; const select = (n: Sel | null, look = true) => { s.sel = n; note = ''; shut(); clearTimeout(slow); slow = window.setTimeout(tell, 60); if (n) { if (look) reveal(n.r2, n.c2); const v = cell(n.r2, n.c2); said.textContent = `${s.head ? show(s.head[n.c2]) + ', ' : ''}${blank(v) ? 'empty' : line(show(v)).slice(0, 200)}`; } paint(); };
+  let quiet = 0; const say = (t: string, ms = 0, hit?: number) => {
+    clearTimeout(quiet); note = t; tell(!!t);
+    said.textContent = hit === undefined ? t : t + ', ' + describe(s, Math.floor(hit / s.cols) - 1, hit % s.cols);
+    if (ms) quiet = window.setTimeout(() => { note = ''; tell(); }, ms);
+  };
+  let slow = 0; const select = (n: Sel | null, look = true) => {
+    s.sel = n; note = ''; shut(); clearTimeout(slow); slow = window.setTimeout(tell, 60);
+    if (n && look) reveal(n.r2, n.c2);
+    // When focused, the grid announces its active descendant itself.
+    read(); said.textContent = n && document.activeElement !== sc ? describe(s, n.r2, n.c2) : ''; paint();
+  };
   function show2(i: number) {
-    if (i === at && s || i < 0 || i >= names.length) return; const was = !!s; at = i; s = sheet(i); hover = -1; note = ''; shut(); layout(); go(s.top, s.left); if (hunt) seek(hunt.q); tell();
+    if (i === at && s || i < 0 || i >= names.length) return; const was = !!s; at = i; s = sheet(i); hover = -1; note = ''; shut(); layout(); go(s.top, s.left); read(); said.textContent = sc.ariaLabel; if (hunt) seek(hunt.q); tell();
     if (was && !matchMedia('(prefers-reduced-motion: reduce)').matches) canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' });
   }
 
@@ -145,7 +159,7 @@ const mount: Mount<'table'> = (host, view, ctx) => {
   const queue = <T>(f: () => Promise<T>) => { const p = chain.then(f); chain = p.catch(() => {}); return p; };
   function land_(l: Change[] | null, look = true) {
     if (!l || dead) return; let wide = false; for (const { s: i, r, c, v } of l) { const t = sheets[i] ?? view.sheets[i], rows = t.rows; while (rows.length <= r) rows.push([]); const row = rows[r].length ? rows[r] : rows[r] = []; while (row.length < c) row.push(null); row[c] = v; const q = sheets[i]; if (!q) continue; q.n = Math.max(q.n, rows.length - q.from); if (c >= q.cols) { widen(q, c + 1); wide = true; } if (!q.col[c].set && !blank(v)) { const w = body.width(line(show(v))) + IN * 2; if (w > q.col[c].need) q.col[c].need = w; if (typeof v === 'number' && w > q.col[c].w) { q.col[c].w = w; wide = true; } } }
-    if (wide || look) layout(); const late = l.filter(x => x.late).length; if (late) say(`${many(late, 'formula')} will be worked out when Excel opens this file`, 4000); else tell(); paint();
+    if (wide || look) layout(); read(true); const late = l.filter(x => x.late).length; if (late) say(`${many(late, 'formula')} will be worked out when Excel opens this file`, 4000); else tell(); paint();
   }
   const widen = (q: Sheet, n: number) => { while (q.cols < n) { q.col.push({ num: false, need: 96, w: 96, dec: 0 }); q.cols++; } const x = new Float64Array(q.cols + 1); x.set(q.x.subarray(0, Math.min(q.x.length, x.length))); q.x = x; };
   const change = (l: { r: number; c: number; t: string }[]) => { if (!l.length) return; const i = at, from = s.from; void queue(async () => { try { const got = await ed!.set(l.map(x => ({ s: i, r: x.r + from, c: x.c, t: x.t }))); if (got.length) { land_(got); if (savedAt > steps) savedAt = -1; steps++; } } catch (e) { ctx.tell((e as Error).message); paint(); } typing(); step(steps); }); };
@@ -153,7 +167,7 @@ const mount: Mount<'table'> = (host, view, ctx) => {
   function shutBox(keep: boolean) { const b = box_; if (!b) return; box_ = null; const { r, c, was } = b.dataset as Record<string, string>; const t = b.value; b.remove(); if (open) { open = false; if (keep && t !== was) change([{ r: +r, c: +c, t }]); else typing(); } paint(); }
   /** The cell under the hand, as a field of the same type in the same place. */
   async function begin(first?: string) {
-    const q = s.sel; if (!ed || !q) return; shutBox(true); shut(); const r = q.r, c = q.c; reveal(r, c); select({ r, c, r2: r, c2: c }, false); const b = box_ = el('textarea', 'text-ok', host), i = at; b.rows = 1; b.spellcheck = false; b.autocomplete = 'off'; b.ariaLabel = s.head ? show(s.head[c]) || 'Cell' : 'Cell'; Object.assign(b.dataset, { r: String(r), c: String(c), was: '' });
+    const q = s.sel; if (!ed || !q) return; shutBox(true); shut(); const r = q.r, c = q.c; reveal(r, c); select({ r, c, r2: r, c2: c }, false); const b = box_ = el('textarea', 'text-ok', host), i = at; b.rows = 1; b.spellcheck = false; b.autocomplete = 'off'; b.ariaLabel = line(show(s.head?.[c])) || `Row ${r + s.from + 1}, column ${c + 1}`; Object.assign(b.dataset, { r: String(r), c: String(c), was: '' });
     const fit = () => { const x = (s.x[c] - s.left) * z, y = r < 0 ? (inset + 3) * z : (headH() + r * ROW - s.top) * z, w0 = (s.x[c + 1] - s.x[c]) * z, h0 = (ROW - 1) * z, most = Math.max(w0, Math.min(520 * z, host.clientWidth - x - 12)), need = Math.max(0, ...b.value.split('\n', 50).map(l => body.width(l.slice(0, 400)))) * z + (IN * 2 + 10) * z; b.style.left = `${x}px`; b.style.width = `${Math.min(most, Math.max(w0, need))}px`; b.style.height = `${h0}px`; const h = Math.min(Math.max(h0, b.scrollHeight), host.clientHeight * .6); b.style.height = `${h}px`; b.style.top = `${Math.max(0, Math.min(y, host.clientHeight - h - 8))}px`; b.style.overflowY = b.scrollHeight > h + 2 ? 'auto' : 'hidden'; };
     b.style.cssText = `position:absolute;z-index:3;box-sizing:border-box;margin:0;border:0;outline:0;resize:none;border-radius:${5 * z}px;padding:${4 * z}px ${IN * z}px;font:13px/${19 * z}px ${css.fontFamily};font-size:${13 * z}px;color:var(--ink);caret-color:var(--accent);background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--accent),0 6px 24px #0002;white-space:pre-wrap;overflow-wrap:anywhere`;
     b.oninput = () => { fit(); typing(); }; b.onblur = () => shutBox(true); b.onkeydown = e => {
@@ -161,7 +175,9 @@ const mount: Mount<'table'> = (host, view, ctx) => {
       if (k === 'Enter' && (e.altKey || e.ctrlKey || e.metaKey)) { e.preventDefault(); b.setRangeText('\n', b.selectionStart, b.selectionEnd, 'end'); fit(); typing(); } else if (k === 'Enter') go(e.shiftKey ? -1 : 1, 0); else if (k === 'Tab') go(0, e.shiftKey ? -1 : 1); else if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); shutBox(false); sc.focus({ preventScroll: true }); } else if (first !== undefined && /^Arrow(Up|Down)$/.test(k)) go(k === 'ArrowUp' ? -1 : 1, 0); else if (!(e.metaKey || e.ctrlKey)) e.stopPropagation();
     };
     open = true; if (first !== undefined) { b.value = first; b.dataset.was = '\0'; fit(); typing(); b.focus({ preventScroll: true }); b.setSelectionRange(first.length, first.length); return; }
-    b.style.visibility = 'hidden'; fit(); let t = show(cell(r, c)); try { t = await ed.raw(i, r + s.from, c); } catch { /* what is shown will do */ } if (box_ !== b) return; b.value = b.dataset.was = t; b.style.visibility = ''; fit(); b.focus({ preventScroll: true }); b.setSelectionRange(t.length, t.length);
+    b.style.visibility = 'hidden'; fit(); let t = show(cell(r, c)); try { t = await ed.raw(i, r + s.from, c); } catch { /* what is shown will do */ } if (box_ !== b) return;
+    // A textarea presents CRLF and CR as LF. Compare against what it actually shows.
+    b.value = t; b.dataset.was = b.value; b.style.visibility = ''; fit(); b.focus({ preventScroll: true }); b.setSelectionRange(t.length, t.length);
   }
   const wipe = () => { const q = s.sel && box(s.sel); if (!q) return; const l: { r: number; c: number; t: string }[] = []; for (let r = q.a; r <= q.b; r++) for (let c = q.l; c <= q.m; c++) if (!blank(cell(r, c))) l.push({ r, c, t: '' }); if (l.length > 2e5) return ctx.tell('Too many cells to clear at once.'); change(l); };
   /** Cells out of another spreadsheet come as lines with tabs. */
@@ -185,7 +201,7 @@ const mount: Mount<'table'> = (host, view, ctx) => {
   const key = (e: KeyboardEvent) => {
     if (ed && s.sel && !e.altKey && s.n && (e.key === 'Enter' || e.key === 'F2')) { void begin(); return true; } if (ed && s.sel && e.key === 'Tab') { move(0, e.shiftKey ? -1 : 1, false); return true; }
     if (e.altKey || !s.n || !s.cols) return false; const k = e.key, g = e.shiftKey;
-    if (k === 'ArrowDown') move(1, 0, g); else if (k === 'ArrowUp') move(-1, 0, g); else if (k === 'ArrowLeft' || k === 'ArrowRight') { if (!s.sel) return false; move(0, k === 'ArrowLeft' ? -1 : 1, g); }
+    if (k === 'ArrowDown') move(1, 0, g); else if (k === 'ArrowUp') move(-1, 0, g); else if (k === 'ArrowLeft' || k === 'ArrowRight') { if (!s.sel && document.activeElement !== sc) return false; move(0, k === 'ArrowLeft' ? -1 : 1, g); }
     else if (k === 'PageDown' || k === ' ' && !g) s.sel ? move(page(), 0, g) : go(s.top + page() * ROW); else if (k === 'PageUp' || k === ' ') s.sel ? move(-page(), 0, g && k !== ' ') : go(s.top - page() * ROW);
     else if (k === 'Home') s.sel ? move(0, -s.cols, g) : go(0); else if (k === 'End') s.sel ? move(0, s.cols, g) : go(maxTop()); else if (k === 'Enter') expand(); else return false; return true;
   };
@@ -212,12 +228,12 @@ const mount: Mount<'table'> = (host, view, ctx) => {
     };
     step(14); return h.done ? h.total : undefined;
   }
-  const count = () => { const h = hunt!; if (!h.total) return say(h.done ? 'Not found' : ''); const after = h.total - h.first, rank = h.i < h.first ? after + h.i + 1 : h.i - h.first + 1; say(h.done ? h.total > KEEP ? nf.format(h.total) + ' found' : `${nf.format(rank)} of ${nf.format(h.total)}` : 'Searching'); };
+  const count = () => { const h = hunt!; if (!h.total) return say(h.done ? 'Not found' : ''); const after = h.total - h.first, rank = h.i < h.first ? after + h.i + 1 : h.i - h.first + 1; say(h.done ? h.total > KEEP ? nf.format(h.total) + ' found' : `${nf.format(rank)} of ${nf.format(h.total)}` : 'Searching', 0, h.hits[h.i]); };
   const land = () => { const n = hunt!.hits[hunt!.i]; reveal(Math.floor(n / s.cols) - 1, n % s.cols, true); };
-  function find(q: string, next?: boolean) {
+  function find(q: string, next?: boolean, back?: boolean) {
     if (!q || !next || !hunt || hunt.q !== q) return seek(q); const h = hunt;
-    if (h.hits.length) { if (h.i + 1 < h.hits.length) h.i++; else if (h.done) h.i = 0; land(); count(); return h.done ? h.total : undefined; }
-    if (h.done) for (let k = 1; k < names.length; k++) { const i = (at + k) % names.length; if (view.sheets[i].rows.some(r => r.some(v => !blank(v) && h.re.test(show(v))))) { show2(i); break; } }
+    if (h.hits.length) { const i = h.i + (back ? -1 : 1), n = h.hits.length; if (h.done) h.i = (i + n) % n; else if (i >= 0 && i < n) h.i = i; land(); count(); return h.done ? h.total : undefined; }
+    if (h.done) for (let k = 1; k < names.length; k++) { const i = (at + (back ? names.length - k : k)) % names.length; if (view.sheets[i].rows.some(r => r.some(v => !blank(v) && h.re.test(show(v))))) { show2(i); break; } }
     return h.done ? h.total : undefined;
   }
 

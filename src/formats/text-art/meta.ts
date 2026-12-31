@@ -21,6 +21,13 @@ export default [
   { id: 'atascii', name: 'Atari text art', ext: ['ata', 'atascii'], group: g },
   { id: 'rexpaint', name: 'REXPaint drawing', ext: ['xp'], group: g },
   { id: 'durdraw', name: 'Durdraw animation', ext: ['dur'], group: g },
+  { id: 'nft', name: 'ComputerCraft text art', ext: ['nft'], group: g, sniff: (h, n) => {
+    // No header. Require repeated colour changes of both kinds for an unnamed file.
+    if (h[0] !== 30 && h[0] !== 31 || /\.(asv|ascii)$/i.test(n)) return false;
+    const t = chars(h, 0, 4096);
+    return !/[\x00-\x09\x0b\x0c\x0e-\x1d]|[\x1e\x1f][^0-9a-f]/i.test(t)
+      && /[\n\x80-\x9f]/.test(t) && t.includes('\x1e') && t.includes('\x1f') && (t.match(/[\x1e\x1f][0-9a-f]/gi)?.length ?? 0) >= 4;
+  } },
   { id: 'tti', name: 'Teletext pages', ext: ['tti', 'ttix'], group: g, sniff: h => { const t = chars(h, 0, 6000); return /(^|\n)PN,[0-9A-F]{3,5}/i.test(t) && /(^|\n)(OL|SC|PS|DE),/.test(t); } },
   { id: 't42', name: 'Teletext broadcast', ext: ['t42'], group: g },
   { id: 'ep1', name: 'Teletext page (EP1)', ext: ['ep1', 'epx'], group: g, magic: [{ is: 'FE 01 09' }, { is: 'FE 01 0D' }] },

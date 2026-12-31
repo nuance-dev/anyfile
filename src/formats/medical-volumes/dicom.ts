@@ -33,7 +33,8 @@ interface Place { pos?: V3; row?: V3; col?: V3; px?: number[]; thick?: number }
 /** Where a frame lies in the body. Newer files say it per frame, older ones once. */
 function place(s: Fields, i: number): Place & { look: Fields } {
   const one = s.items(0x52009230)[i], all = s.in(0x52009229), g = (t: number, inner: number, sq: number) => { for (const x of [one, all]) { const v = x?.in(sq)?.nums(t); if (v?.length) return v; } return s.nums(inner); }; const o = g(0x00200037, 0x00200037, 0x00209116), px = g(0x00280030, 0x00280030, 0x00289110), pos = g(0x00200032, 0x00200032, 0x00209113), th = g(0x00180050, 0x00180050, 0x00289110);
-  return { pos: pos.length === 3 ? pos as V3 : undefined, row: o.length === 6 ? o.slice(0, 3) as V3 : undefined, col: o.length === 6 ? o.slice(3) as V3 : undefined, px: px.length === 2 ? px : s.nums(0x00181164).length === 2 ? s.nums(0x00181164) : undefined, thick: th[0], look: s };
+  const spacing = px.length ? px : s.nums(0x00181164);
+  return { pos: pos.length === 3 ? pos as V3 : undefined, row: o.length === 6 ? o.slice(0, 3) as V3 : undefined, col: o.length === 6 ? o.slice(3) as V3 : undefined, px: spacing.length === 2 && spacing.every(x => x > 0 && Number.isFinite(x)) ? spacing : undefined, thick: th[0] > 0 ? th[0] : undefined, look: s };
 }
 const cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
@@ -44,6 +45,19 @@ function real(s: Fields, i: number, a: Nums): Nums {
   const o = new Float32Array(a.length); for (let j = 0; j < a.length; j++) o[j] = a[j] * k + c; return o;
 }
 function window(s: Fields, i: number): [number, number] | undefined { const v = s.items(0x52009230)[i]?.in(0x00289132) ?? s.in(0x52009229)?.in(0x00289132) ?? s, c = v.num(0x00281050), w = v.num(0x00281051); return c !== undefined && w !== undefined && w >= 1 ? [c, w] : undefined; }
+// DICOM PS3.3 C.11.2. A clip is already rendered to bytes, so apply VOI after rescale here.
+function clipWindow(v: Fields): ((x: number) => number) | undefined {
+  if ((v.raw(0x00281056)?.length ?? 0) > 16) return;
+  const c = v.num(0x00281050), w = v.num(0x00281051), fn = v.str(0x00281056) ?? 'LINEAR';
+  if (c === undefined || w === undefined || !Number.isFinite(c) || !Number.isFinite(w) || w <= 0) return;
+  if (fn === 'SIGMOID') return x => Math.round(255 / (1 + Math.exp(-4 * (x - c) / w)));
+  const exact = fn === 'LINEAR_EXACT';
+  if (!exact && (fn !== 'LINEAR' || w < 1)) return;
+  if (!exact && w === 1) return x => x <= c - .5 ? 0 : 255;
+  const centre = exact ? c : c - .5, span = exact ? w : w - 1;
+  return x => Math.round(255 * Math.max(0, Math.min(1, (x - centre) / span + .5)));
+}
+
 const vox = (n: number, all: Nums[]): Vox => { const f = all[0], same = all.every(a => a.constructor === f.constructor); if (same && f instanceof Uint8Array) return new Uint8Array(n); if (same && f instanceof Uint16Array) return new Uint16Array(n); if (same && (f instanceof Int16Array || f instanceof Int8Array)) return new Int16Array(n); if (all.every(a => a instanceof Uint8Array || a instanceof Int16Array || a instanceof Int8Array)) return new Int16Array(n); return new Float32Array(n); };
 
 /** Text and marks that the scanner laid over the picture. */
@@ -63,11 +77,39 @@ export default async function dicom(input: Input): Promise<Opened> {
   if (p.spp >= 3 || paint) return { ...await film(s, p, async i => colour(await p.frame(i), p, paint, under), W && H ? [W, H] : null), facts: { ...facts, Size: W && H ? `${W} × ${H}` : `${p.w} × ${p.h}`, Pictures: p.n > 1 && !W ? p.n : undefined, ...bad }, also: also(s) };
   if (p.spp !== 1) throw new Error('its colours are stored in a way that cannot be read');
 
-  const beat = s.num(0x00181063) || 1000 / (s.num(0x00180040) || s.num(0x00082144) || Infinity), invert = p.photo === 'MONOCHROME1', v0 = lut(s.in(0x00283010)); let win = window(s, 0);
+  const beat = s.num(0x00181063) || 1000 / (s.num(0x00180040) || s.num(0x00082144) || Infinity), invert = p.photo === 'MONOCHROME1';
+  let win = window(s, 0);
+  const displayLut = win ? null : lut(s.in(0x00283010));
   const size = p.w * p.h, most = Math.max(1, Math.min(p.n, Math.floor(1.4e9 / (size * (p.allocated > 16 || p.float ? 4 : 2))))), got: { a: Nums; at: Place; i: number }[] = []; let laid = false, fail = '';
-  for (let i = 0; i < most; i++) { let a: Nums; try { a = real(s, i, (await p.frame(i)).a); } catch (e) { if (!got.length) throw e; fail = (e as Error).message; break; } if (v0 && !win) { a = through(a, v0); } if ([...Array(16).keys()].some(g => s.has((0x6000 + g * 2) * 65536 + 0x3000))) { a = a.slice() as Nums; const top = Math.max(max(a), win ? win[0] + win[1] / 2 : -Infinity); laid = marks(s, p, a, i, a instanceof Float32Array ? top : Math.min(top, a instanceof Uint8Array ? 255 : a instanceof Int16Array ? 32767 : 65535)) || laid; } got.push({ a, at: place(s, i), i }); }
-  if (v0 && !win) win = [v0.top / 2, v0.top];
-  if (p.n > 1 && Number.isFinite(beat) && beat > 0 && /^(US|IVUS|XA|RF|ES|XC|NM|CR|DX)$/.test(m ?? '')) { const r = win ?? await reach(got.map(g => g.a)), lo = r[0] - r[1] / 2, k = 256 / r[1]; return { view: { kind: 'image', w: p.w, h: p.h, frames: got.slice(0, Math.floor(7e8 / (size * 4)) || 1).map(({ a }) => { const o = new Uint8Array(size * 4); for (let i = 0; i < size; i++) { const v = Math.max(0, Math.min(255, (a[i] - lo) * k)), g = invert ? 255 - v : v; o[i * 4] = o[i * 4 + 1] = o[i * 4 + 2] = g; o[i * 4 + 3] = 255; } return { rgba: o, ms: beat }; }) }, facts: { ...facts, Size: `${p.w} × ${p.h}`, Pictures: p.n, ...bad }, also: also(s) }; }
+  for (let i = 0; i < most; i++) { let a: Nums; try { a = real(s, i, (await p.frame(i)).a); } catch (e) { if (!got.length) throw e; fail = (e as Error).message; break; } if (displayLut) { a = through(a, displayLut); } if ([...Array(16).keys()].some(g => s.has((0x6000 + g * 2) * 65536 + 0x3000))) { a = a.slice() as Nums; const top = Math.max(max(a), win ? win[0] + win[1] / 2 : -Infinity); laid = marks(s, p, a, i, a instanceof Float32Array ? top : Math.min(top, a instanceof Uint8Array ? 255 : a instanceof Int16Array ? 32767 : 65535)) || laid; } got.push({ a, at: place(s, i), i }); }
+  if (displayLut) win = [displayLut.top / 2, displayLut.top];
+  if (p.n > 1 && Number.isFinite(beat) && beat > 0 && /^(US|IVUS|XA|RF|ES|XC|NM|CR|DX)$/.test(m ?? '')) {
+    const shared = clipWindow(s.in(0x52009229)?.in(0x00289132) ?? s);
+    // Only compute a common range if a frame lacks both local and shared windows.
+    let auto: ((x: number) => number) | undefined;
+    const fallback = () => {
+      let lo = Infinity, hi = -Infinity;
+      if (displayLut) { lo = 0; hi = displayLut.top; }
+      else for (const { a } of got) for (let j = 0; j < a.length; j++) {
+        if (a[j] < lo) lo = a[j];
+        if (a[j] > hi) hi = a[j];
+      }
+      if (hi === lo) { lo -= .5; hi += .5; }
+      const k = 256 / (hi - lo);
+      return (x: number) => Math.max(0, Math.min(255, (x - lo) * k));
+    };
+    const frames = got.slice(0, Math.floor(7e8 / (size * 4)) || 1).map(({ a, i }) => {
+      const local = s.items(0x52009230)[i]?.in(0x00289132), map = (local && clipWindow(local)) ?? shared ?? (auto ??= fallback());
+      const rgba = new Uint8Array(size * 4);
+      for (let j = 0; j < size; j++) {
+        const v = map(a[j]), g = invert ? 255 - v : v;
+        rgba[j * 4] = rgba[j * 4 + 1] = rgba[j * 4 + 2] = g;
+        rgba[j * 4 + 3] = 255;
+      }
+      return { rgba, ms: beat };
+    });
+    return { view: { kind: 'image', w: p.w, h: p.h, frames }, facts: { ...facts, Size: `${p.w} × ${p.h}`, Pictures: p.n, ...bad }, also: also(s) };
+  }
 
   // One slice of many: look for its neighbours, which scanners number one after the other
   let files = 1; if (p.n === 1 && m !== 'SEG' && got[0].at.pos && got[0].at.row) for (const x of await series(input, s, p)) { got.push(x); files++; }
@@ -75,12 +117,32 @@ export default async function dicom(input: Input): Promise<Opened> {
   if (n3 && got.length > 1 && got.every(g => g.at.pos)) { const stops = [...new Set(got.map(g => Math.round(along(g) * 100)))].sort((a, b) => a - b); if (stops.length > 1) { gap = (stops[stops.length - 1] - stops[0]) / 100 / (stops.length - 1); const rank = new Map(stops.map((v, i) => [v, i])), sets: typeof got[] = [], used = new Uint32Array(stops.length); for (const g of got) { const z = rank.get(Math.round(along(g) * 100))!; (sets[used[z]++] ??= [])[z] = g; } if (m === 'SEG' && p.stored === 1) { order = stops.map((_, z) => { const o = new Uint8Array(size); for (const q of sets) if (q[z]) { const id = s.items(0x52009230)[q[z].i]?.in(0x0062000a)?.num(0x0062000b) ?? 1; for (let i = 0; i < size; i++) if (q[z].a[i]) o[i] = Math.min(255, id); } return { ...sets[0][z], a: o }; }); } else { const whole = sets.filter(q => Object.keys(q).length === stops.length); if (whole.length) { order = whole[0]; extra = whole.slice(1); } } } }
   const off = s.nums(0x3004000c); if (m === 'RTDOSE' && off.length > 1) { gap = Math.abs(off[1] - off[0]); if (off[1] < off[0]) order = [...order].reverse(); }
   const d = order.length; room([p.w, p.h, d], 1.2e9); const pack = (l: typeof got) => { const o = vox(size * l.length, l.map(g => g.a)); l.forEach((g, i) => o.set(g.a, i * size)); return o; }, data = pack(order), sp: V3 = [px?.[1] || 1, px?.[0] || 1, gap || px?.[0] || 1]; if (d > 1 && !px) sp[2] = 1; if (s.nums(0x00280034).length === 2 && !px) { const [v, h] = s.nums(0x00280034); if (v > 0 && h > 0) sp[1] = v / h; }
-  if (m === 'SEG' && p.stored === 1) { const t = max(data); win = [t / 2, t || 1]; } const base = { ...facts, Size: `${p.w} × ${p.h}${d > 1 ? ` × ${d}` : ''}`, 'Voxel size': px ? spacingFact(d > 1 || gap ? sp : sp.slice(0, 2)) : undefined, Slices: files > 1 ? `${files} files, from the same folder` : undefined, Volumes: extra.length ? extra.length + 1 : undefined, 'Highest dose': m === 'RTDOSE' ? `${+max(data).toPrecision(4)} ${(s.str(0x30040002) ?? 'GY') === 'GY' ? 'Gy' : ''}`.trim() : undefined, Marks: laid ? 'drawn over the picture' : undefined, ...(fail ? { Missing: 'some slices are damaged' } : bad) };
-  const near = d >= 12 && gap > 0 && px && gap < 2.9 * px[0] && row && col && n3; const more: NonNullable<Opened['also']> = extra.slice(0, 1).map(q => ({ name: 'Second volume', view: { kind: 'volume', w: p.w, h: p.h, d, data: pack(q), spacing: sp, window: win, invert } as View }));
-  if (near) { const o = solid({ a: data, dims: [p.w, p.h, d], m: [row.map(x => x * sp[0]) as V3, col.map(x => x * sp[1]) as V3, n3.map(x => x * sp[2]) as V3], window: win, invert }); return { view: o.view, facts: base, also: [...more, ...also(s)] }; }
-  return { view: { kind: 'volume', w: p.w, h: p.h, d, data, spacing: sp, window: win, invert }, facts: base, also: [...more, ...also(s)] };
+  if (m === 'SEG' && p.stored === 1) { const t = max(data); win = [t / 2, t || 1]; }
+  // Keep subsequent passes and their labels in the same axes as the displayed stack.
+  const axes = d >= 12 && gap > 0 && px && gap < 2.9 * px[0] && row && col && n3
+    ? [row, col, n3].map((axis, i) => axis.map(x => x * sp[i]) as V3) : undefined;
+  const volume = (a: Vox): Extract<View, { kind: 'volume' }> => {
+    if (axes) {
+      const { view } = solid({ a, dims: [p.w, p.h, d], m: axes, window: win, invert });
+      if (view.kind === 'volume') return view;
+    }
+    return { kind: 'volume', w: p.w, h: p.h, d, data: a, spacing: sp, window: win, invert };
+  };
+  const view = volume(data), shown = view.spacing ?? sp;
+  const more = extra.slice(0, 1).map(q => ({ name: 'Second volume', view: volume(pack(q)) }));
+  // A raw count or a display LUT value is not a physical dose. Never infer Gy.
+  const units = m === 'RTDOSE' && (s.num(0x3004000e) ?? 0) > 0 && !s.has(0x00283000) && !displayLut && !laid && !f.cut && !fail && d === p.n
+    ? s.str(0x30040002) : undefined;
+  const peak = units === 'GY' || units === 'RELATIVE' ? max(data) : NaN;
+  const base = {
+    ...facts, Size: `${view.w} × ${view.h}${view.d > 1 ? ` × ${view.d}` : ''}`,
+    'Voxel size': px ? spacingFact(gap > 0 ? shown : shown.slice(0, 2)) : undefined,
+    Slices: files > 1 ? `${files} files, from the same folder` : undefined, Volumes: extra.length ? extra.length + 1 : undefined,
+    'Highest dose': Number.isFinite(peak) ? `${+peak.toPrecision(4)} ${units === 'GY' ? 'Gy' : 'relative'}` : undefined,
+    Marks: laid ? 'drawn over the picture' : undefined, ...(fail ? { Missing: 'some slices are damaged' } : bad),
+  };
+  return { view, facts: base, also: [...more, ...also(s)] };
 }
-async function reach(all: Nums[]): Promise<[number, number]> { let lo = Infinity, hi = -Infinity; for (const a of all) for (let i = 0; i < a.length; i += 3) { if (a[i] < lo) lo = a[i]; if (a[i] > hi) hi = a[i]; } return hi > lo ? [(hi + lo) / 2, hi - lo] : [lo, 1]; }
 
 /** Colour pictures: one, a clip, or the tiles of a slide put together. */
 async function film(s: Fields, p: Pixels, get: (i: number) => Promise<Uint8Array>, slide: [number, number] | null): Promise<{ view: View }> {

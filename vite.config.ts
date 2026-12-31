@@ -1,6 +1,7 @@
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path/posix';
 import { defineConfig, type Plugin } from 'vite';
+import { checkApart } from './scripts/apart.mjs';
 
 /** While developing: a new view or family is seen without a restart, and samples are served as plain bytes whatever they are called. */
 const dev: Plugin = {
@@ -23,6 +24,7 @@ const together: Plugin = {
   transformIndexHtml: { order: 'post', handler: html => { const all = html.match(/^.*<script type="module"[^>]* src="[^"]*"><\/script>\n/gm) ?? []; for (const x of all.slice(0, -1)) html = html.replace(x, x.replace('script type="module"', 'link rel="modulepreload"').replace('src=', 'href=').replace('</script>', '')); return html; } },
   // A worker has no document, so nothing it can reach may be part of the page itself.
   generateBundle(_, out) {
+    checkApart(Object.values(out).filter(c => c.type === 'asset'), (reason: string) => this.error(reason));
     const chunks = Object.values(out).filter(c => c.type === 'chunk'), seen = new Set(chunks.filter(c => /\/src\/[^?]*worker\.ts$/.test(c.facadeModuleId ?? '')).map(c => c.fileName)); if (seen.size < 2) this.error('A worker is missing from the build');
     for (const f of seen) { const c = out[f]; if (c?.type !== 'chunk') continue; for (const i of [...c.imports, ...c.dynamicImports]) seen.add(i); const page = c.moduleIds.find(m => /\/src\/(app|shell)\.ts$/.test(m)); if (page) this.error(`A worker reaches ${page} through ${f}`); }
   },

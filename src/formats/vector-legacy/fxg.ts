@@ -31,14 +31,40 @@ export async function fxg(b: Bytes, sibling: Input['sibling']): Promise<Page> {
     const walk = (n: Xml, a: Record<string, string>) => { for (const k of n.kids) { if (typeof k === 'string') { const s = k.replace(/\s+/g, ' '); if (s && (s !== ' ' || paras.length)) { if (!paras.length) open(a); paras[paras.length - 1].runs.push({ ...style(a), t: s }); } continue; } const c = { ...a, ...k.attr }, t = name(k); if (t === 'p') { open(c); walk(k, c); } else if (t === 'br') paras[paras.length - 1]?.runs.push({ ...style(c), t: '\n' }); else if (t === 'tab') paras[paras.length - 1]?.runs.push({ ...style(c), t: '    ' }); else walk(k, c); } };
     const body = of(x, 'content') ?? x; walk(body, x.attr); const w = num(x, 'width'); write(pen, m, flow(paras.filter(p => p.runs.length), w > 0 ? w : Infinity).lines);
   };
-  const cut = (x: Xml, m: M): Path => { const p = new Path(m); const go = (n: Xml, u: M) => { for (const k of n.nodes) { const v = mul(u, place(k)), o = outline(k, v); if (o) { p.d += o.d; if (o.d) p.empty = false; } else if (name(k) === 'Group' || name(k) === 'Graphic') go(k, v); } }; go(x, m); return p; };
+  const winding = (x: Xml) => x.attr.winding === 'nonZero' ? 'nonzero' : 'evenodd';
+  // A clip is the union of filled shapes. Keep subpaths together within one shape,
+  // but never let reflected siblings cancel each other or change its winding.
+  const cut = (mask: Xml, m: M, clipOnly: boolean) => {
+    const paths: string[] = [], parent = pen.clip;
+    let unsupported = false;
+    const visit = (n: Xml, up: M, depth: number) => {
+      if (depth > 60) throw new Error('mask too deep');
+      for (const k of n.nodes) {
+        if (--left < 0) throw new Error('drawing too large');
+        if (k.attr.visible === 'false' || k.is('transform') || k.is('filters')) continue;
+        const v = mul(up, place(k));
+        if (k.is('Group') || k.is('Graphic')) visit(k, v, depth + 1);
+        else {
+          const p = outline(k, v);
+          if (!p) { unsupported = true; continue; }
+          if (p.d && (!clipOnly || of(k, 'fill'))) paths.push(`<path d="${p.d}" clip-rule="${winding(k)}"/>`);
+        }
+      }
+    };
+    visit(mask, m, 0);
+    // Preserve the old fallback for masks made entirely of unsupported objects.
+    if (!paths.length && unsupported) return;
+    const body = paths.join('');
+    pen.clip = pen.def(id => `<clipPath id="${id}"${parent ? ` clip-path="url(#${parent})"` : ''}>${body}</clipPath>`);
+  };
   const go = (x: Xml, up: M, deep: number) => {
     if (deep > 60 || --left < 0 || x.attr.visible === 'false') return; const t = name(x); if (/^(mask|Library|Private|filters|transform|fill|stroke)$/.test(t)) return; const m = mul(up, place(x)), a = num(x, 'alpha', 1), bm = x.attr.blendMode ?? '', mask = of(x, 'mask'), blend = BLEND.test(bm) ? DASHED[bm.toLowerCase()] ?? bm.toLowerCase() : '', def = lib.get(t), was = pen.clip, wrap = a < 1 || blend;
-    if (mask) { const c = cut(mask, m); if (!c.empty) pen.cut(c, 'nonzero', was); } if (wrap) pen.push(`${a < 1 ? ` opacity="${Math.max(0, a)}"` : ''}${blend ? ` style="mix-blend-mode:${blend}"` : ''}`);
+    if (mask) cut(mask, m, (x.attr.maskType ?? 'clip') === 'clip');
+    if (wrap) pen.push(`${a < 1 ? ` opacity="${Math.max(0, a)}"` : ''}${blend ? ` style="mix-blend-mode:${blend}"` : ''}`);
     if (def) for (const k of def.nodes) go(k, m, deep + 1); else if (t === 'Group') for (const k of x.nodes) go(k, m, deep + 1);
     else if (t === 'RichText' || t === 'TextGraphic') words(x, m);
     else if (/^Bitmap(Image|Graphic)$/.test(t)) { const p = pic(x); if (p) pen.image(p, mul(m, [num(x, 'width', p.w), 0, 0, num(x, 'height', p.h), 0, 0])); }
-    else { const p = outline(x, m); if (p && !p.empty) { const f = paint(of(x, 'fill'), p, m), sx = of(x, 'stroke'), s = paint(sx, p, m), k = sx?.nodes[0], st: Style = { fill: t === 'Line' ? null : f.c, fo: f.o, stroke: s.c, so: s.o, rule: x.attr.winding === 'nonZero' ? 'nonzero' : 'evenodd' }; if (k) { st.w = num(k, 'weight', 1) * Math.sqrt(Math.abs(m[0] * m[3] - m[1] * m[2])); st.cap = ({ none: 'butt', square: 'square' } as const)[k.attr.caps as 'none'] ?? 'round'; st.join = ({ miter: 'miter', bevel: 'bevel' } as const)[k.attr.joints as 'miter'] ?? 'round'; st.miter = num(k, 'miterLimit', 3); } pen.draw(p, st); } }
+    else { const p = outline(x, m); if (p && !p.empty) { const f = paint(of(x, 'fill'), p, m), sx = of(x, 'stroke'), s = paint(sx, p, m), k = sx?.nodes[0], st: Style = { fill: t === 'Line' ? null : f.c, fo: f.o, stroke: s.c, so: s.o, rule: winding(x) }; if (k) { st.w = num(k, 'weight', 1) * Math.sqrt(Math.abs(m[0] * m[3] - m[1] * m[2])); st.cap = ({ none: 'butt', square: 'square' } as const)[k.attr.caps as 'none'] ?? 'round'; st.join = ({ miter: 'miter', bevel: 'bevel' } as const)[k.attr.joints as 'miter'] ?? 'round'; st.miter = num(k, 'miterLimit', 3); } pen.draw(p, st); } }
     if (wrap) pen.pop(); pen.clip = was;
   };
   for (const k of root.nodes) go(k, ID, 0); const w = num(root, 'viewWidth'), h = num(root, 'viewHeight'); return pen.page(w > 0 && h > 0 ? [0, 0, w, h] : null);

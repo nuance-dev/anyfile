@@ -2,7 +2,8 @@ import type { Bytes } from '../../core/types.ts';
 import { texture } from './wasm.ts';
 
 export interface Px { w: number; h: number; rgba: Uint8ClampedArray; name?: string }
-export const px = (w: number, h: number): Px => { if (!(w > 0 && h > 0 && w <= 32768 && h <= 32768 && w * h <= 1.5e8)) throw new Error(`impossible size ${w} x ${h}`); return { w, h, rgba: new Uint8ClampedArray(w * h * 4) }; };
+export const checkSize = (w: number, h: number) => { if (!(w > 0 && h > 0 && w <= 32768 && h <= 32768 && w * h <= 1.5e8)) throw new Error(`impossible size ${w} x ${h}`); };
+export const px = (w: number, h: number): Px => { checkSize(w, h); return { w, h, rgba: new Uint8ClampedArray(w * h * 4) }; };
 /** A cut file still shows what it has, but a header alone is not a picture. Checked before anything is allocated. */
 export const enough = (d: Bytes, need: number): Bytes => { if (d.length >= need) return d.subarray(0, need); if (d.length < need * .1 || !d.length) throw new Error('cut short'); const o = new Uint8Array(need); o.set(d); return o; };
 

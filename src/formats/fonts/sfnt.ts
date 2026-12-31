@@ -1,8 +1,10 @@
+import { cmap } from '../../core/cmap.ts';
 import { concat } from '../../core/bytes.ts';
 import type { Bytes, Cell, Input, Opened, View } from '../../core/types.ts';
 import { type Cff, readCff, readTtf, type2 } from '../postscript/outline.ts';
-import { bad, byName, clean, type Dots, dOf, type Drawn, enc, type FontView, inflate, many, pixels, Reader, shapes, sids, std } from './kit.ts';
+import { bad, byName, clean, type Dots, dOf, type Drawn, type FontView, inflate, many, pixels, Reader, shapes, sids, std } from './kit.ts';
 
+export { cmap };
 export type Tables = Map<string, Bytes>;
 const W2 = 'cmap head hhea hmtx maxp name OS/2 post cvt  fpgm glyf loca prep CFF  VORG EBDT EBLC gasp hdmx kern LTSH PCLT VDMX vhea vmtx BASE GDEF GPOS GSUB EBSC JSTF MATH CBDT CBLC COLR CPAL SVG  sbix acnt avar bdat bloc bsln cvar fdsc feat fmtx fvar gvar hsty just lcar mort morx opbd prop trak Zapf Silf Glat Gloc Feat Sill'.match(/.{4}( |$)/g)!.map(s => s.slice(0, 4));
 
@@ -33,37 +35,99 @@ function names(b?: Bytes): Map<number, string> {
   const out = new Map<number, string>(), rank = new Map<number, number>(); if (!b || b.length < 6) return out; const r = new Reader(b, false, 2), n = r.u16(), at = r.u16();
   try { for (let i = 0; i < n; i++) { const p = r.u16(), e = r.u16(), l = r.u16(), id = r.u16(), len = r.u16(), o = r.u16(), k = p === 3 ? l === 0x409 ? 4 : (l & 255) === 9 ? 3 : 1 : p === 1 ? e === 0 && l === 0 ? 2 : 0 : p === 0 ? 2 : 0; if (k <= (rank.get(id) ?? -1)) continue; const d = b.subarray(at + o, at + o + len), s = clean(new TextDecoder(p === 1 ? 'macintosh' : 'utf-16be').decode(d)); if (s) { out.set(id, s); rank.set(id, k); } } } catch { /* a cut list of names */ } return out;
 }
-/** Character to glyph, best table first. */
-export function cmap(b?: Bytes): Map<number, number> {
-  const out = new Map<number, number>(); if (!b || b.length < 4) return out; const r = new Reader(b, false, 2), n = Math.min(r.u16(), 64), subs: [number, number, number][] = []; for (let i = 0; i < n && r.left >= 8; i++) subs.push([r.u16(), r.u16(), r.u32()]);
-  const rank = ([p, e]: number[]) => p === 3 && e === 10 ? 6 : p === 0 && (e === 4 || e === 6) ? 5 : p === 3 && e === 1 ? 4 : p === 0 && e < 5 ? 3 : p === 3 && e === 0 ? 2 : p === 1 ? 1 : 0, best = subs.filter(rank).sort((a, z) => rank(z) - rank(a))[0]; if (!best) return out;
-  const [plat, , at] = best, set = (c: number, g: number) => { if (g && c <= 0x10ffff) out.set(c, g); }, mac = enc('macintosh');
-  try {
-    const f = r.seek(at).u16(); if (f === 0) { r.seek(at + 6); for (let c = 0; c < 256; c++) { const g = r.u8(), u = plat === 1 ? c < 128 ? c : mac(c) : c; if (u !== undefined) set(u, g); } }
-    else if (f === 4) { const k = r.seek(at + 6).u16() >> 1, E = at + 14, S = E + 2 * k + 2, D = S + 2 * k, O = D + 2 * k, u = (p: number) => p + 2 <= b.length ? b[p] << 8 | b[p + 1] : 0; for (let i = 0; i < k; i++) { const s = u(S + 2 * i), e = Math.min(u(E + 2 * i), 0xfffe), d = u(D + 2 * i), o = u(O + 2 * i); for (let c = s; c <= e; c++) { const g = o ? u(O + 2 * i + o + 2 * (c - s)) : c; set(c, g || !o ? g + d & 0xffff : 0); } } }
-    else if (f === 6) { r.seek(at + 6); const s = r.u16(), c = r.u16(); for (let i = 0; i < c; i++) set(s + i, r.u16()); }
-    else if (f === 12) { const g = Math.min(r.seek(at + 12).u32(), 1e5); for (let i = 0; i < g && out.size < 2e5; i++) { const s = r.u32(), e = Math.min(r.u32(), s + 2e5), id = r.u32(); for (let c = s; c <= e; c++) set(c, id + c - s); } }
-  } catch { /* what was read so far stands */ } return out;
+// Keep the same small set of aliases for a fallback outline and for a bitmap.
+function characters(t: Tables) {
+  const back = new Map<number, number[]>();
+  for (const [c, g] of cmap(t.get('cmap'), t.get('maxp'))) {
+    const codes = back.get(g);
+    if (!codes) back.set(g, [c]);
+    else if (codes.length < 4) codes.push(c);
+  }
+  return back;
 }
 
 /** Bitmap letters kept inside a font (EBDT, or bdat on a Mac): the biggest size, and the others. */
 function strikes(t: Tables, name: string): { name: string; view: FontView; ppem: number }[] {
-  const loc = t.get('EBLC') ?? t.get('bloc'), dat = t.get('EBDT') ?? t.get('bdat'); if (!loc || !dat) return []; const r = new Reader(loc, false, 4), n = Math.min(r.u32(), 64), out: { name: string; view: FontView; ppem: number }[] = [], back = new Map<number, number>(); for (const [c, g] of cmap(t.get('cmap'))) if (!back.has(g)) back.set(g, c);
+  const loc = t.get('EBLC') ?? t.get('bloc'), dat = t.get('EBDT') ?? t.get('bdat'); if (!loc || !dat) return []; const r = new Reader(loc, false, 4), n = Math.min(r.u32(), 64), out: { name: string; view: FontView; ppem: number }[] = [], back = characters(t);
+  const maxp = t.get('maxp'), total = maxp && maxp.length >= 6 ? maxp[4] << 8 | maxp[5] : 65536;
+  // Budget decoded ink and the padded cells together, across all sizes. Different
+  // index tables can point back to the same bytes, even for empty letters.
+  let room = 1 << 26, runs = 1 << 17, records = 1 << 19;
   for (let i = 0; i < n; i++) {
-    r.seek(8 + i * 48); const arr = r.u32(); r.skip(4); const subs = Math.min(r.u32(), 65535); r.skip(4); const asc = r.i8(), desc = r.i8(); r.skip(26); const ppem = r.u8(); r.skip(1); const depth = r.u8(), list: Dots[] = [];
-    const big = () => ({ h: d.u8(), w: d.u8(), x: d.i8(), y: d.i8(), adv: d.u8() }), d = new Reader(dat, false);
-    const draw = (g: number, o: number, fmt: number, met?: { h: number; w: number; x: number; y: number; adv: number }) => {
-      d.seek(o); let m = met; if ([1, 2, 8].includes(fmt)) m = big(); else if ([6, 7, 9].includes(fmt)) { m = big(); d.skip(3); } if (!m) return; const { w, h } = m; if (fmt > 7) return; const tight = fmt === 2 || fmt === 5 || fmt === 7, row = w * depth + 7 >> 3, ink = new Uint8Array(w * h), max = (1 << depth) - 1, need = tight ? w * h * depth + 7 >> 3 : row * h, p = d.pos; if (p + need > dat.length) return;
-      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const q = tight ? (y * w + x) * depth : y * row * 8 + x * depth; ink[y * w + x] = (dat[p + (q >> 3)] >> 8 - depth - (q & 7) & max) * 255 / max; }
-      list.push({ code: back.get(g), w, h, x: m.x, top: -m.y, adv: m.adv, ink });
+    r.seek(8 + i * 48); const arr = r.u32(), size = r.u32(), subs = r.u32(); r.skip(4); const asc = r.i8(), desc = r.i8(); r.skip(26); const ppem = r.u8(); r.skip(1); const depth = r.u8(), list: Dots[] = [];
+    if (![1, 2, 4, 8].includes(depth) || arr + size > loc.length || subs > 65535 || subs * 8 > size) continue;
+    const index = new Reader(loc.subarray(arr, arr + size), false);
+    const metrics = (d: Reader) => ({ h: d.u8(), w: d.u8(), x: d.i8(), y: d.i8(), adv: d.u8() });
+    const seen = new Set<number>();
+    const draw = (g: number, o: number, end: number, fmt: number, met?: ReturnType<typeof metrics>) => {
+      if (!g || g >= total || seen.has(g) || o < 4 || end <= o || end > dat.length) return;
+      const d = new Reader(dat.subarray(o, end), false);
+      if (![1, 2, 5, 6, 7].includes(fmt) || d.left < (fmt === 5 ? 0 : fmt >= 6 ? 8 : 5)) return;
+      const m = fmt === 5 ? met : metrics(d);
+      if (!m) return;
+      if (fmt >= 6) d.skip(3);
+      const { w, h } = m, tight = fmt === 2 || fmt === 5 || fmt === 7, row = w * depth + 7 >> 3;
+      const need = tight ? w * h * depth + 7 >> 3 : row * h;
+      if (need > d.left) return;
+      if ((room -= w * h) < 0) return;
+      const ink = new Uint8Array(w * h), max = (1 << depth) - 1, src = d.bytes(need);
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const q = tight ? (y * w + x) * depth : y * row * 8 + x * depth;
+        ink[y * w + x] = (src[q >> 3] >> 8 - depth - (q & 7) & max) * 255 / max;
+      }
+      seen.add(g);
+      for (const code of back.get(g) ?? [undefined]) {
+        list.push({ code, w, h, x: m.x, top: -m.y, adv: m.adv, ink });
+      }
     };
-    for (let s = 0; s < subs; s++) try {
-      r.seek(arr + s * 8); const first = r.u16(), last = r.u16(), at = arr + r.u32(); r.seek(at); const f = r.u16(), fmt = r.u16(), base = r.u32(); if (last < first) continue;
-      if (f === 1 || f === 3) { let a = f === 1 ? r.u32() : r.u16(); for (let g = first; g <= last; g++) { const z = f === 1 ? r.u32() : r.u16(); if (z > a) draw(g, base + a, fmt); a = z; } }
-      else if (f === 2 || f === 5) { const size = r.u32(), m = { h: r.u8(), w: r.u8(), x: r.i8(), y: r.i8(), adv: r.u8() }; r.skip(3); if (f === 2) for (let g = first; g <= last; g++) draw(g, base + (g - first) * size, fmt, m); else { const c = r.u32(); for (let k = 0; k < c; k++) draw(r.u16(), base + k * size, fmt, m); } }
-      else if (f === 4) { const c = r.u32(); let g = r.u16(), a = r.u16(); for (let k = 0; k < c; k++) { const g2 = r.u16(), z = r.u16(); draw(g, base + a, fmt); g = g2; a = z; } }
-    } catch { /* one damaged run of letters */ }
-    if (!list.length) continue; let up = Math.max(0, asc); for (const g of list) if (g.h) up = Math.max(up, -g.top!); for (const g of list) g.top! += up; out.push({ name: `${ppem} px`, ppem, view: pixels(name, list, Math.max(1, up - Math.min(0, desc))) });
+    for (let s = 0; s < subs; s++) {
+      if (--runs < 0) bad('This font is too big.');
+      try {
+        index.seek(s * 8);
+        const first = index.u16(), last = index.u16(), at = index.u32();
+        if (at < subs * 8) continue;
+        index.seek(at);
+        const f = index.u16(), fmt = index.u16(), base = index.u32();
+        if (last < first || last >= total) continue;
+        const count = last - first + 1;
+        if ((records -= count) < 0) break;
+        if (f === 1 || f === 3) {
+          const offset = () => f === 1 ? index.u32() : index.u16();
+          let a = offset();
+          for (let g = first; g <= last; g++) {
+            const z = offset(); draw(g, base + a, base + z, fmt); a = z;
+          }
+        } else if (f === 2 || f === 5) {
+          const size = index.u32(), m = metrics(index); index.skip(3);
+          const n = f === 2 ? count : index.u32();
+          if (!size || n > count) continue;
+          for (let k = 0; k < n; k++) {
+            const g = f === 2 ? first + k : index.u16();
+            if (g >= first && g <= last) draw(g, base + k * size, base + (k + 1) * size, fmt, m);
+          }
+        } else if (f === 4) {
+          const n = index.u32();
+          if (n > count) continue;
+          let g = index.u16(), a = index.u16();
+          for (let k = 0; k < n; k++) {
+            const next = index.u16(), z = index.u16();
+            if (g >= first && g <= last) draw(g, base + a, base + z, fmt);
+            g = next; a = z;
+          }
+        }
+      } catch { /* one damaged run of letters */ }
+    }
+    if (room < 0 || records < 0 || list.length > 40000) bad('This font is too big.');
+    if (!list.length) continue;
+    let up = Math.max(0, asc), down = Math.max(0, -desc), width = 0;
+    for (const g of list) {
+      if (g.h) { up = Math.max(up, -g.top!); down = Math.max(down, g.top! + g.h); }
+      width += Math.max(1, g.adv!, g.x! + g.w) - Math.min(0, g.x!);
+    }
+    const height = Math.max(1, up + down);
+    if ((room -= width * height) < 0) bad('This font is too big.');
+    for (const g of list) g.top! += up;
+    out.push({ name: `${ppem} px`, ppem, view: pixels(name, list, height) });
   }
   return out.sort((a, z) => z.ppem - a.ppem);
 }
@@ -82,7 +146,7 @@ export async function face(b: Bytes, t: Tables, fallback: string, whole = b): Pr
 }
 /** Every letter drawn, with the character that leads to it. */
 export function outlines(t: Tables): { glyphs: Drawn[]; em: number } {
-  const chars = cmap(t.get('cmap')), back = new Map<number, number[]>(); for (const [c, g] of chars) { const l = back.get(g); if (l) { if (l.length < 4) l.push(c); } else back.set(g, [c]); }
+  const back = characters(t);
   const cf = t.get('CFF '), hm = t.get('hmtx'), hh = t.get('hhea'), nh = hh && hh.length > 35 ? hh[34] << 8 | hh[35] : 0; let n: number, em: number, draw: (g: number) => { d: ArrayLike<number>; w: number };
   if (cf) { const c = readCff(cf, sids, std); n = c.glyphs.length; const head = t.get('head'); em = head && head.length > 19 ? head[18] << 8 | head[19] : 1000; draw = g => { const o = cffGlyph(c, g), p = Math.min(g, nh - 1) * 4; return { d: o.d, w: nh && hm && p + 1 < hm.length ? hm[p] << 8 | hm[p + 1] : o.w }; }; }
   else { const need = new Map([...t].filter(([k]) => ['head', 'loca', 'glyf', 'hmtx', 'hhea', 'maxp'].includes(k))), f = readTtf(pack(need)); n = f.count; em = f.upem; draw = g => f.glyph(g); }

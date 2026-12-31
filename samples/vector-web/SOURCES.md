@@ -22,6 +22,7 @@
 | boxicons-solid.iconjar | atisawd/boxicons 1.9.2, the Solid set only | CC BY 4.0 |
 | flat-color-icons.json | @iconify-json/flat-color-icons 1.2.3 | MIT |
 | icomoon-free.icomoon.json | Keyamoon/IcoMoon-Free, Font/selection.json, first 140 icons | CC BY 4.0 |
+| controls.svg | Original hand-written reference for vector-legacy/controls.fxg | CC0-1.0 |
 | tide.svgz | Made for the test | CC0-1.0 |
 
 `remote.json` lists a larger Rive file from the same MIT project. It is fetched for testing and not kept here.

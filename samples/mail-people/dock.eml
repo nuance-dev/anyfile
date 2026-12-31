@@ -1,0 +1,67 @@
+From: =?UTF-8?Q?Port_de_S=C3=A8te?= <port@example.org>
+To: Crew <crew@example.org>
+Subject: =?UTF-8?Q?Caf=C3=A9_?=
+ =?UTF-8?B?4piV?=
+Date: Sat, 11 Jul 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="dock"
+
+--dock
+Content-Type: multipart/alternative; boundary="route"
+
+--route
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Caf=C3=A9 quay=
+side & gate 8
+--route
+Content-Type: multipart/related; boundary="card"
+
+--card
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><head><style>
+@import "https://images.invalid/paint";
+p { color: #124052; background-image: url(https://images.invalid/paper) }
+</style></head><body>
+<p onclick=3D"return false">Caf=C3=A9 <b>quayside</b> &amp; gate 8</p>
+<img src=3D"cid:flag@example.org" alt=3D"Teal flag">
+<img src=3D"cid:bad%FF" alt=3D"Missing map">
+<img src=3D"https://images.invalid/card" alt=3D"Route card" width=3D"80" he=
+ight=3D"60">
+<img src=3D"https://images.invalid/pixel" width=3D"1" height=3D"1" alt=3D"P=
+ixel">
+<a href=3D"https://example.org/route" ping=3D"https://images.invalid/log">S=
+chedule</a>
+<a href=3D"file:///discard">Discard</a>
+<form action=3D"https://images.invalid/reply"><input name=3D"address"></for=
+m>
+<script type=3D"application/json">{"unwanted":true}</script>
+</body></html>
+--card
+Content-Type: image/png; name="flag.png"
+Content-ID: <flag@example.org>
+Content-Disposition: inline
+Content-Transfer-Encoding: base64
+
+iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAEUlEQVR4nGMQ
+nrgIjhiI4wAACSIUYfIrrekAAAAASUVORK5CYII=
+--card--
+--route--
+--dock
+Content-Type: application/octet-stream
+Content-Disposition: attachment;
+ filename*0*=utf-8''mar%C3%A9; filename*1=e.bin
+Content-Transfer-Encoding: base64
+
+AID/Kg
+==
+--dock
+Content-Type: application/octet-stream
+Content-Disposition: attachment; filename*=utf-8''folder%2Fmar%C3%A9e.bin
+Content-Transfer-Encoding: quoted-printable
+
+=01=02=3D=FF
+--dock--

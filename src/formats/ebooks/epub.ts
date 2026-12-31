@@ -34,9 +34,27 @@ export async function epub(id: string, bytes: Bytes): Promise<Opened> {
   const images: Record<string, Blobby> = {}; if (spine.some(s => shut(s.path))) { const b = coverPath && await load(coverPath), t = b && mimeOf(b); if (b && t) images[coverPath!] = { type: t, data: b }; return locked(info, images, coverPath); }
 
   const at = new Map(spine.map((s, i) => [s.path, i])), wanted = new Set<string>(), src = (from: string) => (u: string) => { if (/^[a-z][a-z\d+.-]*:/i.test(u)) return null; const p = real(join(dir(from), plain(u.split(/[?#]/)[0]))); if (!p || p.endsWith('/')) return null; wanted.add(p); return `img:${p.replace(/["\\]/g, '')}`; };
-  const href = (from: string, n: number) => (h: string) => { if (/^(https?|mailto|tel):/i.test(h)) return h; if (/^[a-z][a-z\d+.-]*:/i.test(h)) return null; const [f, a] = h.split('#'), k = f ? at.get(join(dir(from), plain(f))) : n; return k === undefined ? null : `#c${k}${a ? `-${plain(a)}` : ''}`; };
-  // Styles may call other styles.
-  const sheet = async (path: string, seen = new Set<string>()): Promise<string> => { const r = real(path); if (!r || seen.has(r) || seen.size > 30) return ''; seen.add(r); return pull(markup(await zip.read(r)), r, seen); };
+  const href = (from: string, n: number) => (h: string) => {
+    if (/^(https?|mailto|tel):/i.test(h)) return h;
+    if (/^[a-z][a-z\d+.-]*:/i.test(h)) return null;
+    const [path, a] = h.split('#', 2), f = path.split('?', 1)[0], k = f ? at.get(join(dir(from), plain(f))) : n;
+    return k === undefined || k < 0 ? null : `#c${k}${a ? `-${plain(a)}` : ''}`;
+  };
+  // A relative @import can expand the same archive entry once per chapter directory.
+  // Charge each read in the flowing document, including nested imports.
+  let styleBytes = 32 << 20, omitted = false;
+  const sheet = async (path: string, seen = new Set<string>()): Promise<string> => {
+    const r = real(path);
+    if (!r || seen.has(r) || seen.size > 30) return '';
+    seen.add(r);
+    if (pre && id !== 'ibooks') return pull(markup(await zip.read(r)), r, seen);
+    const entry = zip.entries.get(r)!;
+    if (entry.size > styleBytes || (entry.method === 0 && entry.packed > styleBytes)) { omitted = true; return ''; }
+    const bytes = await zip.read(r, styleBytes);
+    styleBytes -= bytes.length;
+    if (styleBytes < 0) { omitted = true; return ''; }
+    return pull(markup(bytes), r, seen);
+  };
   const pull = async (t: string, from: string, seen: Set<string>) => { t = cut(t, '/*', '*/'); let pre = ''; for (const m of t.matchAll(/@import\s+(?:url\(\s*)?["']?([^"')\s;]+)["']?\s*\)?[^;]*;/gi)) pre += await sheet(join(dir(from), plain(m[1])), seen); return pre + t.replace(/@import[^;]*;/gi, '').replace(/url\(\s*(["']?)(?!data:|#|\w+:)([^"')]+)\1\s*\)/gi, (_, q, u) => `url("/${join(dir(from), plain(u)).replace(/"/g, '')}")`); };
 
   const read = async (n: number, fixed: boolean) => {
@@ -69,15 +87,25 @@ export async function epub(id: string, bytes: Bytes): Promise<Opened> {
     return { view: { kind: 'pages', count: leaves.length, size: first }, page, facts: { Title: info.title, Author: info.author, Publisher: info.publisher, Pages: leaves.length } };
   }
 
-  const parts: Part[] = [], sets: string[][] = [], texts = new Map<string, string>(); let lost = 0;
+  const parts: Part[] = [], texts = new Map<string, { text: string; users: number[] }>(); let lost = 0;
   for (let n = 0; n < spine.length; n++) {
-    if (!real(spine[n].path)) { lost++; continue; } let r; try { r = await read(n, false); } catch { lost++; continue; } const keys: string[] = [];
-    for (const c of r.css) { if (!texts.has(c)) texts.set(c, await sheet(c).catch(() => '')); if (texts.get(c)) keys.push(c); } if (r.style?.trim()) { const k = `<${r.style}`; if (!texts.has(k)) texts.set(k, await pull(r.style, spine[n].path, new Set())); keys.push(k); }
-    sets.push(keys); parts.push({ id: `c${n}`, html: r.html, cls: r.cls, attrs: r.attrs });
+    if (!real(spine[n].path)) { lost++; continue; } let r; try { r = await read(n, false); } catch { lost++; continue; }
+    for (const c of new Set(r.css)) {
+      if (!texts.has(c)) texts.set(c, { text: await sheet(c).catch(() => ''), users: [] });
+      texts.get(c)!.users.push(parts.length);
+    }
+    if (r.style?.trim()) {
+      // The same inline CSS can name different files in different chapter directories.
+      const base = /url\(|@import/i.test(r.style) ? dir(spine[n].path) : '';
+      const k = `<${base.length}:${base}${r.style}`;
+      if (!texts.has(k)) texts.set(k, { text: await pull(r.style, spine[n].path, new Set()), users: [] });
+      texts.get(k)!.users.push(parts.length);
+    }
+    parts.push({ id: `c${n}`, html: r.html, cls: r.cls, attrs: r.attrs });
   }
   if (!parts.length) throw new Error('This book has lost its pages.');
   // A stylesheet that every chapter uses speaks to all; any other keeps to its own chapters.
-  let css = '', k = 0; for (const [key, t] of texts) { const users = sets.map((s, i) => s.includes(key) ? i : -1).filter(i => i >= 0), all = users.length === parts.length, cls = `bk-s${k++}`; if (!t || !users.length) continue; if (!all) for (const i of users) parts[i].cls += ` ${cls}`; css += restyle(id === 'ibooks' ? t.replace(/line-height\s*:\s*0?\.\d+em/gi, 'line-height:1.3').replace(/([{;\s])(?:position|top|left|right|bottom|width|height|transform|z-index|opacity|visibility|text-shadow|box-shadow|background(?:-[a-z]+)?|padding(?:-[a-z]+)?)\s*:[^;}]*/gi, '$1') : t, { scope: all ? '' : `.${cls}`, src: src('') }); }
+  let css = '', k = 0; for (const { text: t, users } of texts.values()) { const all = users.length === parts.length, cls = `bk-s${k++}`; if (!t || !users.length) continue; if (!all) for (const i of users) parts[i].cls += ` ${cls}`; css += restyle(id === 'ibooks' ? t.replace(/line-height\s*:\s*0?\.\d+em/gi, 'line-height:1.3').replace(/([{;\s])(?:position|top|left|right|bottom|width|height|transform|z-index|opacity|visibility|text-shadow|box-shadow|background(?:-[a-z]+)?|padding(?:-[a-z]+)?)\s*:[^;}]*/gi, '$1') : t, { scope: all ? '' : `.${cls}`, src: src('') }); }
 
   const toc: Toc[] = [], nav = [...man.values()].find(m => /\bnav\b/.test(m.props)), ncx = man.get(opf.find('spine')?.attr.toc ?? '') ?? [...man.values()].find(m => /ncx/.test(m.type)); if (coverPath) wanted.add(real(coverPath) ?? coverPath);
   const add = (title: string | undefined, from: string, to: string | undefined, depth: number) => { const h = to && href(from, -1)(to); if (title && h) toc.push({ title, href: h, depth }); };
@@ -85,5 +113,5 @@ export async function epub(id: string, bytes: Bytes): Promise<Opened> {
   if (!toc.length && ncx && real(ncx.path)) { const pts = (o: Xml, d: number) => { for (const p of o.of('navPoint')) { add(words(p.one('navLabel')), ncx.path, p.one('content')?.attr.src, d); pts(p, d + 1); } }; const m = Xml.parse(markup(await zip.read(real(ncx.path)!))).find('navMap'); if (m) pts(m, 0); }
 
   let sum = 0, big = 0; for (const p of wanted) { const z = zip.entries.get(p); if (!z) continue; if ((sum += z.size) > 6e8) { big++; continue; } const b = await load(p).catch(() => null), t = b && (mimeOf(b) ?? (/^(audio|video)\//.test(byPath.get(p)?.type ?? '') ? byPath.get(p)!.type : null)); if (b && t) images[p.replace(/["\\]/g, '')] = { type: t, data: b }; }
-  return bind({ info, parts, css, images, cover: coverPath && (real(coverPath) ?? coverPath), toc, facts: { Missing: lost ? `${lost} ${lost > 1 ? 'chapters' : 'chapter'}` : undefined, 'Left out': big ? `${big} pictures, too large` : undefined } });
+  return bind({ info, parts, css, images, cover: coverPath && (real(coverPath) ?? coverPath), toc, facts: { Styles: omitted ? 'Some styles were too large' : undefined, Missing: lost ? `${lost} ${lost > 1 ? 'chapters' : 'chapter'}` : undefined, 'Left out': big ? `${big} pictures, too large` : undefined } });
 }

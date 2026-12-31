@@ -12,6 +12,7 @@ const open: Open = async (id, input) => {
     case 'ctrl-a': return (await import('./ansi.ts')).controlA(b);
     case 'rexpaint': return (await import('./ansi.ts')).rexpaint(b);
     case 'durdraw': return (await import('./ansi.ts')).durdraw(b);
+    case 'nft': return (await import('./nft.ts')).nft(b);
     case 'petscii': return (await import('./petscii.ts')).petscii(b);
     case 'petmate': return (await import('./petscii.ts')).petmate(b);
     case 'atascii': return (await import('./petscii.ts')).atascii(b);

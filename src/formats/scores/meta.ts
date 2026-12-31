@@ -22,7 +22,7 @@ export default [
   { id: 'guitar-pro-6', name: 'Guitar Pro 6 tab', ext: ['gpx'], group: 'music', magic: [{ is: "'BCFZ" }, { is: "'BCFS" }] },
   { id: 'guitar-pro-7', name: 'Guitar Pro tab', ext: ['gp'], group: 'music', sniff: zip(/Content\/(score\.gpif|BinaryStylesheet|PartConfiguration)/) },
   { id: 'alphatex', name: 'alphaTex tab', ext: ['atex', 'alphatex'], group: 'music' },
-  { id: 'tabledit', name: 'TablEdit tab', ext: ['tef'], group: 'music', magic: [{ at: 56, is: 'debt' }] },
+  { id: 'tabledit', name: 'TablEdit tab', ext: ['tef'], group: 'music', magic: [{ at: 56, is: "'debt" }] },
   { id: 'capella-xml', name: 'Capella score', ext: ['capx'], group: 'music', sniff: (b, n) => named(b, n, 'capx') || has(/<score\s+xmlns="http:\/\/www\.whc\.de/, 2048)(b) },
   { id: 'mscz', name: 'MuseScore score', ext: ['mscz'], group: 'music', sniff: zip(/[^\/\\\x00-\x1f]\.mscx/) },
   { id: 'mscx', name: 'MuseScore score, open form', ext: ['mscx'], group: 'music', sniff: has(/<museScore\s+version=/, 2048) },

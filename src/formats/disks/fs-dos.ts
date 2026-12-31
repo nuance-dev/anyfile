@@ -1,6 +1,6 @@
 import type { Bytes } from '../../core/types.ts';
 import { ascii, Reader } from '../../core/bytes.ts';
-import { cap, chars, Dev, GONE, nul, Runs, spread, u16s, type Kid, type Vol } from './dev.ts';
+import { cap, chars, Dev, GONE, MOST, nul, Runs, spread, u16s, type Kid, type Vol } from './dev.ts';
 import { lznt1 } from './unpack.ts';
 
 const dosDate = (d: number, t: number) => d ? Date.UTC((d >> 9) + 1980, (d >> 5 & 15) - 1, d & 31, t >> 11, t >> 5 & 63, (t & 31) * 2) : undefined;
@@ -13,31 +13,94 @@ export function fatShape(b: Bytes, size: number): Shape | null {
   const old: Record<number, number[]> = { 163840: [1, 1, 64, 0xfe], 184320: [1, 2, 64, 0xfc], 327680: [2, 1, 112, 0xff], 368640: [2, 2, 112, 0xfd], 737280: [2, 3, 112, 0xf9], 1228800: [1, 7, 224, 0xf9], 1474560: [1, 9, 224, 0xf0] }, o = old[size]; if (!o || b[512] !== o[3] || b[513] !== 255 || b[514] !== 255) return null;
   const total2 = size / 512; return { bits: 12, ss: 512, spc: o[0], res: 1, nf: 2, fs: o[1], root: o[2], total: total2, n: Math.floor((total2 - 1 - 2 * o[1] - o[2] / 16) / o[0]), r32: 0 };
 }
+/** Stop before a repeated cluster. A directory can still show its prefix, but a
+ * file must have enough distinct clusters for all its initialized bytes. */
+function chains(d: Dev, base: number, cs: number, n: number, next: (c: number) => number) {
+  const more: { Warning?: string } = {};
+  function chain(c: number, bytes: number) {
+    const runs: { at: number; n: number }[] = [], seen = new Set<number>();
+    let previous = -2;
+    while (bytes > 0 && c >= 2 && c < n + 2) {
+      if (seen.has(c)) { more.Warning = 'A cluster chain loops back on itself.'; break; }
+      seen.add(c);
+      if (c === previous + 1) runs[runs.length - 1].n += cs;
+      else {
+        if (runs.length >= MOST) throw new Error('Too many fragments on this disk.');
+        runs.push({ at: base + (c - 2) * cs, n: cs });
+      }
+      bytes -= cs; if (bytes <= 0) break;
+      previous = c; c = next(c);
+    }
+    return new Runs(d, runs);
+  }
+  return { chain, more };
+}
+
 export function fat(d: Dev): Vol {
   const s = fatShape(d.some(0, 4096), d.size); if (!s) throw new Error('This is not a FAT disk.'); const { ss, spc, bits, n } = s, cs = ss * spc, F = d.some(s.res * ss, Math.min(s.fs * ss, 2 ** 28)), first = s.res + s.nf * s.fs, data = first + Math.ceil(s.root * 32 / ss), fr = new Reader(F);
   const next = (c: number) => { const p = bits === 12 ? c + (c >> 1) : bits === 16 ? c * 2 : c * 4; if (p + (bits === 32 ? 4 : 2) > F.length) return -1; const v = bits === 12 ? fr.seek(p).u16() >> (c & 1 ? 4 : 0) & 0xfff : bits === 16 ? fr.seek(p).u16() : fr.seek(p).u32() & 0xfffffff; return v < 2 || v >= n + 2 ? -1 : v; };
-  const chain = (c: number, size = Infinity) => { const runs: { at: number; n: number }[] = []; let left = Math.min(Math.ceil(size / cs), n + 1), p = -2; while (c >= 2 && c < n + 2 && left-- > 0) { if (c === p + 1) runs[runs.length - 1].n += cs; else runs.push({ at: (data + (c - 2) * spc) * ss, n: cs }); p = c; c = next(c); } return new Runs(d, runs); };
+  const { chain, more } = chains(d, data * ss, cs, n, next);
+  const directory = (c: number) => { const x = chain(c, 2 ** 24); return x.get(0, Math.min(x.size, 2 ** 24)); };
   let label = '';
   const list = (b: Bytes): Kid[] => {
     const out: Kid[] = []; let long: string[] = [], sum = -1;
     for (let p = 0; p + 32 <= b.length; p += 32) {
+      if (out.length >= MOST) break;
       const f = b[p], a = b[p + 11]; if (!f) break; if (f === 0xe5) { long = []; continue; } const r = new Reader(b, true, p);
       if ((a & 0x3f) === 15) { const k = f & 31; if (f & 64) { long = []; sum = b[p + 13]; } if (k && b[p + 13] === sum) { const t = new Uint8Array(26); t.set(b.subarray(p + 1, p + 11)); t.set(b.subarray(p + 14, p + 26), 10); t.set(b.subarray(p + 28, p + 32), 22); long[k - 1] = u16s(t); } continue; }
       let c = 0; for (let i = 0; i < 11; i++) c = ((c & 1) << 7) + (c >> 1) + b[p + i] & 255; const raw = b.slice(p, p + 11); if (raw[0] === 5) raw[0] = 0xe5; if (a & 8) { label ||= chars(raw, 'dos').trim(); long = []; continue; }
       if (raw[0] < 33 || raw.some(x => x < 32)) { long = []; continue; } let stem = chars(raw.subarray(0, 8), 'dos').trimEnd(), ex = chars(raw.subarray(8), 'dos').trimEnd(); const low = b[p + 12]; if (low & 8) stem = stem.toLowerCase(); if (low & 16) ex = ex.toLowerCase(); let name = stem + (ex ? '.' + ex : ''); if (long.length && c === sum && !long.includes(undefined as never)) name = long.join('').replace(/\0[\s\S]*$/, ''); long = []; if (name === '.' || name === '..') continue;
-      const at = r.seek(p + 26).u16() + (bits === 32 ? r.seek(p + 20).u16() * 65536 : 0), size = r.seek(p + 28).u32(), date = dosDate(r.seek(p + 24).u16(), r.seek(p + 22).u16()); if (size > n * cs) continue;
-      out.push(a & 16 ? { name, date, key: at, list: () => { const x = chain(at); return list(x.get(0, Math.min(x.size, 2 ** 24))); } } : { name, date, size, get: () => { if (!size) return new Uint8Array(); const x = chain(at, size); if (x.size < size) throw new Error(GONE); return x.get(0, cap(size)); } });
+      const at = r.seek(p + 26).u16() + (bits === 32 ? r.seek(p + 20).u16() * 65536 : 0), size = r.seek(p + 28).u32(), date = dosDate(r.seek(p + 24).u16(), r.seek(p + 22).u16()); if (size > n * cs) { more.Warning = 'Some entries have invalid lengths and were skipped.'; continue; }
+      out.push(a & 16 ? { name, date, key: at, list: () => list(directory(at)) } : { name, date, size, get: () => { if (!size) return new Uint8Array(); return chain(at, cap(size)).get(0, size); } });
     } return out;
   };
-  let top: Bytes; if (bits === 32) { const x = chain(s.r32); top = x.get(0, Math.min(x.size, 2 ** 24)); } else top = d.get(first * ss, s.root * 32); const items = spread(list(top)); return { type: `FAT${bits}`, label, items };
+  const top = bits === 32 ? directory(s.r32) : d.get(first * ss, s.root * 32);
+  return { type: `FAT${bits}`, items: spread(list(top), bits === 32 ? s.r32 : undefined), label, more };
 }
 
 export function exfat(d: Dev): Vol {
-  const r = d.r(0, 512); if (r.seek(3).str(8) !== 'EXFAT   ') throw new Error('This is not an exFAT disk.'); r.seek(80); const fo = r.u32(), fl = r.u32(), heap = r.u32(), n = r.u32(), root = r.u32(); r.seek(108); const ss = 2 ** Math.min(r.u8(), 12), cs = ss * 2 ** Math.min(r.u8(), 16), F = d.r(fo * ss, Math.min(fl * ss, (n + 2) * 4)); let label = '';
-  const chain = (c: number, size: number, flat: boolean) => { if (flat) return d.part(heap * ss + (c - 2) * cs, Math.ceil(size / cs) * cs); const runs: { at: number; n: number }[] = []; let left = Math.min(Math.ceil(size / cs), n + 1), p = -2; while (c >= 2 && c < n + 2 && left-- > 0) { if (c === p + 1) runs[runs.length - 1].n += cs; else runs.push({ at: heap * ss + (c - 2) * cs, n: cs }); p = c; c = F.seek(c * 4).u32(); } return new Runs(d, runs); };
-  const list = (b: Bytes): Kid[] => { const out: Kid[] = []; for (let p = 0; p + 32 <= b.length; p += 32) { const t = b[p]; if (!t) break; if (t === 0x83) label = u16s(b.subarray(p + 2, p + 2 + Math.min(b[p + 1], 15) * 2)); if (t !== 0x85) continue; const k = b[p + 1]; if (k < 2 || p + (k + 1) * 32 > b.length) continue; const e = new Reader(b, true, p + 4), at = e.u16(); e.seek(p + 12); const tm = e.u16(), dt = e.u16(), s = p + 32; if (b[s] !== 0xc0) continue; const fl = b[s + 1], nl = b[s + 3], valid = e.seek(s + 8).u64(), c = e.seek(s + 20).u32(), size = e.u64(), tz = b[p + 23]; let name = ''; for (let i = 2; i <= k; i++) if (b[p + i * 32] === 0xc1) name += u16s(b.subarray(p + i * 32 + 2, p + i * 32 + 32)); name = name.slice(0, nl); let date = dosDate(dt, tm); if (date && tz & 128) date -= (tz << 25 >> 25) * 900000; p += k * 32; const flat = !!(fl & 2); if (size > n * cs) continue;
-      out.push(at & 16 ? { name, date, key: c, list: () => { const x = chain(c, size || Infinity, flat); return list(x.get(0, Math.min(x.size, 2 ** 28))); } } : { name, date, size, get: () => { const o = new Uint8Array(cap(size)), v = Math.min(valid, size); if (v) { const x = chain(c, size, flat); if (x.size < v) throw new Error(GONE); o.set(x.get(0, v)); } return o; } }); } return out; };
-  const x = chain(root, Infinity, false), items = spread(list(x.get(0, Math.min(x.size, 2 ** 28))), root); return { type: 'exFAT', label, items };
+  const r = d.r(0, 512); if (r.seek(3).str(8) !== 'EXFAT   ') throw new Error('This is not an exFAT disk.');
+  const volume = r.seek(72).u64(), fo = r.u32(), fl = r.u32(), heap = r.u32(), n = r.u32(), root = r.u32();
+  r.seek(108); const shift = r.u8(), per = r.u8();
+  if (shift < 9 || shift > 12 || shift + per > 25) throw new Error(GONE);
+  const ss = 2 ** shift, cs = ss * 2 ** per, base = heap * ss;
+  if (fo < 24 || fo + fl > heap || (n + 2) * 4 > fl * ss || n > 0xfffffff5 ||
+      heap + n * 2 ** per > volume || root < 2 || root >= n + 2) throw new Error(GONE);
+  // Read one FAT sector at a time, never an allocation sized by the whole volume.
+  let page = -1, table: Reader, label = '';
+  const { chain, more } = chains(d, base, cs, n, c => {
+    const sector = Math.floor(c * 4 / ss);
+    if (page !== sector) { table = d.r((fo + sector) * ss, ss); page = sector; }
+    return table.seek(c * 4 % ss).u32();
+  });
+  const stream = (c: number, size: number, flat: boolean) => flat ? d.part(base + (c - 2) * cs, size) : chain(c, size);
+  const directory = (c: number, size: number, flat: boolean) => {
+    const limit = Math.min(size, 2 ** 28), x = stream(c, limit, flat);
+    return x.get(0, Math.min(limit, x.size));
+  };
+  const list = (b: Bytes): Kid[] => {
+    const out: Kid[] = [];
+    for (let p = 0; p + 32 <= b.length; p += 32) {
+      if (out.length >= MOST) break;
+      const t = b[p]; if (!t) break; if (t === 0x83) label = u16s(b.subarray(p + 2, p + 2 + Math.min(b[p + 1], 15) * 2)); if (t !== 0x85) continue;
+      const k = b[p + 1]; if (k < 2 || p + (k + 1) * 32 > b.length) continue; const e = new Reader(b, true, p + 4), at = e.u16(); e.seek(p + 12); const tm = e.u16(), dt = e.u16(), s = p + 32; if (b[s] !== 0xc0) continue;
+      const fl = b[s + 1], nl = b[s + 3], valid = e.seek(s + 8).u64(), c = e.seek(s + 20).u32(), size = e.u64(), tz = b[p + 23];
+      let name = ''; for (let i = 2; i <= k && name.length < nl; i++) if (b[p + i * 32] === 0xc1) name += u16s(b.subarray(p + i * 32 + 2, p + i * 32 + 32)); name = name.slice(0, nl);
+      let date = dosDate(dt, tm); if (date && tz & 128) date -= (tz << 25 >> 25) * 900000; p += k * 32; const flat = !!(fl & 2), dir = !!(at & 16);
+      if (!nl || name.length !== nl || valid > size || size > n * cs || (dir && (!size || valid !== size || size % cs)) ||
+          (size && (c < 2 || c >= n + 2 || (flat && size > (n + 2 - c) * cs)))) {
+        more.Warning = 'Some entries have invalid lengths or clusters and were skipped.'; continue;
+      }
+      out.push(dir ? { name, date, key: c, list: () => list(directory(c, size, flat)) } : { name, date, size, get: () => {
+        cap(size);
+        const bytes = valid ? stream(c, valid, flat).get(0, valid) : new Uint8Array();
+        if (valid === size) return bytes;
+        const out = new Uint8Array(size); out.set(bytes); return out;
+      } });
+    } return out;
+  };
+  const items = spread(list(directory(root, 2 ** 28, false)), root);
+  return { type: 'exFAT', label, items, more };
 }
 
 const nt = (lo: number, hi: number) => (hi * 2 ** 32 + lo) / 1e4 - 11644473600000;

@@ -25,6 +25,20 @@ export class Words {
   private c: Ctx; private look: Look; private space = true; private ins = false; private tabs = 0; private right = false; private ahead = 0;
   constructor(c: Ctx, look: Look = { para: {} }) { this.c = c; this.look = look; }
 
+  // Only the running text has page breaks. Cells, notes and shapes have their own Words.
+  private page?: { started: boolean; after: boolean };
+  document(list: (Xml | string)[]): string {
+    this.page = { started: false, after: false };
+    return this.blocks(list);
+  }
+  private boundary(p: Props): string {
+    if (!this.page) return '';
+    const cut = this.page.started && (this.page.after || p['fo:break-before'] === 'page');
+    this.page.started = true;
+    this.page.after = p['fo:break-after'] === 'page';
+    return cut ? '<hr class="pb">' : '';
+  }
+
   blocks(list: (Xml | string)[]): string { let s = ''; for (const k of list) if (typeof k !== 'string') s += this.block(k); return s; }
   block(x: Xml): string {
     const t = x.tag; if (SKIP.test(t)) { if (t === 'office:annotation') this.c.seen.comments++; if (t === 'text:tracked-changes') this.regions(x); return ''; }
@@ -58,7 +72,7 @@ export class Words {
     const z = this.tallest(x); if (z) css += `font-size:${n2(z)}px;`; if (deck && h) css += 'font-weight:inherit;'; if (this.tabs) { const at = stops.map(t => len(t.attr['style:position'])).find(v => v > 4), d = len(s.defaultOf('paragraph', 'paragraph')['style:tab-stop-distance'], 47); css += `white-space:pre-wrap;tab-size:${n2(at ?? d)}px;`; }
     const drop = deck ? undefined : s.inside('paragraph', name, 'style:drop-cap'), lines = +(drop?.attr['style:lines'] ?? 0); let k = this.k(css); if (lines > 1 && lines < 12) { const f = this.c.sheet.cls(`float:left;font-size:${n2(lines * 1.26)}em;line-height:.82;padding:.05em .08em 0 0;`, '::first-letter'); k = k ? k.replace(/"$/, ` ${f}"`) : ` class="${f}"`; }
     const label = item ? item.pic ? `<img class="${this.c.sheet.cls(`height:.8em;width:auto;display:inline-block;margin-right:${n2(Math.max(4, item.hang - 13))}px;`)}" src="${item.pic}" alt="">` : item.label ? `<span${this.k(`display:inline-block;text-indent:0;white-space:pre;min-width:${n2(Math.max(0, item.hang))}px;${item.hang > 0 ? '' : 'padding-inline-end:.4em;'}${item.css}`)}>${esc(item.label)}</span>` : '' : num ? `<span>${esc(num)} </span>` : '';
-    const tag = h && !empty ? `h${h}` : BLOCKS.test(body) ? 'div' : 'p', id = h && !empty ? ` id="h:${esc(x.text.replace(/\s+/g, ' ').trim().slice(0, 120))}"` : ''; return `<${tag}${k}${id}>${label}${body || '<br>'}</${tag}>`;
+    const tag = h && !empty ? `h${h}` : BLOCKS.test(body) ? 'div' : 'p', id = h && !empty ? ` id="h:${esc(x.text.replace(/\s+/g, ' ').trim().slice(0, 120))}"` : ''; return this.boundary(p) + `<${tag}${k}${id}>${label}${body || '<br>'}</${tag}>`;
   }
 
   /* Lists */
@@ -138,7 +152,7 @@ export class Words {
       if (head !== open) { html += head ? '<thead>' : '</thead>'; open = head; } html += `<tr${h || hue(rp['fo:background-color']) ? this.k((h ? `height:${n2(h)}px;` : '') + boxCss(rp)) : ''}>${tds}</tr>`;
     }); if (open) html += '</thead>';
     const al = tp['table:align'], ml = len(tp['fo:margin-left']), wide = box ? `${n2(box.w)}px` : full >= this.c.width * .96 || al === 'margins' && !ml ? '100%' : `${n2(full)}px`; const css = `border-collapse:${tp['table:border-model'] === 'separating' ? 'separate;border-spacing:0' : 'collapse'};width:${wide};${cols.length ? 'table-layout:fixed;' : ''}font-size:inherit;line-height:inherit;margin:${n2(len(tp['fo:margin-top']))}px ${al === 'center' ? 'auto' : '0'} ${n2(len(tp['fo:margin-bottom']))}px ${al === 'center' ? 'auto' : al === 'right' ? 'auto' : `${n2(Math.max(0, ml))}px`};${box ? `height:${n2(box.h)}px;` : ''}${boxCss(tp)}`;
-    return `<table${this.k(css)}><colgroup>${cols.map(k => `<col${this.k(`width:${n2(width(k))}px;`)}>`).join('')}</colgroup>${html}</table>`;
+    return (x.tag === 'table:table' ? this.boundary(tp) : '') + `<table${this.k(css)}><colgroup>${cols.map(k => `<col${this.k(`width:${n2(width(k))}px;`)}>`).join('')}</colgroup>${html}</table>`;
   }
   private cell(name: string | undefined, base?: string): { css: string; look: Look } {
     const s = this.c.styles, get = (part: 'table-cell' | 'paragraph' | 'text' | 'graphic'): Props => ({ ...(this.c.deck ? s.get('table-cell', 'default', part, true) : {}), ...(base ? s.get('table-cell', base, part) : {}), ...s.get('table-cell', name, part) }), p = { ...get('paragraph'), ...get('table-cell') }, g = get('graphic'), all = { ...g, ...p }; if (g['draw:fill'] === 'none') delete all['fo:background-color']; else if (hue(g['draw:fill-color']) && g['draw:fill'] !== 'none' && !hue(p['fo:background-color'])) all['fo:background-color'] = g['draw:fill-color'];

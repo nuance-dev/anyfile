@@ -21,6 +21,7 @@ body { user-select: none; -webkit-user-select: none; cursor: default; -webkit-ta
 body.waiting .view.in { opacity: .14; }
 /* Something is held over the window: the file makes room for it. */
 body.over { background: color-mix(in srgb, var(--ink) 11%, var(--bg)); } body.over #stage:has(.view) { transform: scale(.965); border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), var(--shadow); } body.over :is(#pill, #top) { opacity: 0; }
+.sr-only { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; pointer-events: none; }
 .scroll { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; } .text-ok { user-select: text; -webkit-user-select: text; cursor: auto; }
 /* The name on top, the pill below. They appear when the pointer moves and leave by themselves. */
 #pill, #top, #find { background: var(--glass); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); box-shadow: 0 0 0 .5px var(--glass-edge), var(--shadow); }

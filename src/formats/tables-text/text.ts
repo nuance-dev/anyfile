@@ -40,8 +40,21 @@ async function decoded(b: Bytes, say?: string): Promise<Source> {
   try { return { text: new TextDecoder('utf-8', { fatal: true }).decode(b), rest, packed }; } catch { /* something older */ }
   let even = 0, odd = 0; const n = Math.min(b.length, 4096); for (let i = 0; i < n; i++) if (!b[i]) i & 1 ? odd++ : even++;
   if (odd > n / 5) return out('utf-16le', 'UTF-16'); if (even > n / 5) return out('utf-16be', 'UTF-16'); if (even + odd > n / 50) throw new Error('This is not a text table');
-  // A cut or a stray byte in an otherwise good UTF-8 file.
-  const loose = new TextDecoder().decode(b.subarray(0, 1 << 22)), wrong = loose.split('\ufffd').length - 1; if (wrong * 20 < (loose.match(/[\u0080-\ufffc]/g)?.length ?? 0)) return out('utf-8');
+  // A cut or a stray byte in otherwise good UTF-8. Count code units in chunks
+  // instead of keeping a split or match result for every non-ASCII character.
+  const decoder = new TextDecoder(), end = Math.min(b.length, 1 << 22), step = 65536;
+  let wrong = 0, good = 0;
+  for (let i = 0; i < end; i += step) {
+    const next = Math.min(i + step, end), chunk = decoder.decode(b.subarray(i, next), { stream: next < end });
+    for (let k = 0; k < chunk.length; k++) {
+      const c = chunk.charCodeAt(k);
+      if (c === 0xfffd) wrong++; else if (c >= 0x80 && c < 0xfffd) good++;
+    }
+    // Even one good unit per remaining byte (plus up to three pending UTF-8
+    // bytes) cannot change a rejection once this many replacements were seen.
+    if (wrong * 20 >= good + (end - next) + 3) break;
+  }
+  if (wrong * 20 < good) return out('utf-8');
   if (say) try { return out(say, say); } catch { /* a name nobody knows */ }
   const [enc, name] = old(b); return out(enc, name);
 }

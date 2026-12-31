@@ -75,17 +75,38 @@ const place = (n: Node, scale = 'scale'): Mat => {
 };
 
 interface Look { color?: V3; opacity?: number; rough?: number; metal?: number; texture?: Bitmap; glow?: V3; uv?: (u: number, v: number) => [number, number] }
-/** A set of faces given by lists of corners, with colours and picture positions each on their own list. */
-function faces(pts: number[], index: number[], look: Look, o: { ccw?: boolean; col?: number[]; colAt?: (face: number, corner: number, pt: number) => number; uvs?: number[]; uvAt?: number[] }): Mesh | null {
-  const p = new Floats(index.length * 3), c = o.col?.length && o.colAt ? new Floats() : null, wantUv = !!look.texture, t = wantUv ? new Floats() : null, V = pts.length / 3, poly: number[] = []; let f = 0, start = 0, map: ((i: number) => [number, number]) | null = null;
+type Binding = (face: number, corner: number, point: number) => number;
+const binding = (perVertex: boolean, indices: number[]): Binding => perVertex
+  ? (_face, corner, point) => indices.length ? indices[corner] : point
+  : face => indices.length ? indices[face] : face;
+
+/** Attribute indices refer to the original corners and faces, before triangulation or winding changes. */
+function faces(pts: number[], index: number[], look: Look, o: {
+  ccw?: boolean; col?: number[]; colAt?: Binding; uvs?: number[]; uvAt?: number[];
+  normal?: number[]; normalAt?: Binding; notes?: Set<string>;
+}): Mesh | null {
+  let normals = o.normal?.length && o.normalAt ? new Floats(Math.min(index.length * 3, 3072)) : undefined;
+  const p = new Floats(index.length * 3), c = o.col?.length && o.colAt ? new Floats() : null, wantUv = !!look.texture, t = wantUv ? new Floats() : null, V = Math.floor(pts.length / 3), poly: number[] = []; let f = 0, start = 0, map: ((i: number) => [number, number]) | null = null;
   if (wantUv && !o.uvs?.length) { const lo = [1e99, 1e99, 1e99], hi = [-1e99, -1e99, -1e99]; for (let i = 0; i < pts.length; i++) { lo[i % 3] = Math.min(lo[i % 3], pts[i]); hi[i % 3] = Math.max(hi[i % 3], pts[i]); } const d = hi.map((h, k) => h - lo[k]), [a, b] = [0, 1, 2].sort((x, y) => d[y] - d[x]); map = i => [(pts[i * 3 + a] - lo[a]) / (d[a] || 1), (pts[i * 3 + b] - lo[b]) / (d[a] || 1)]; }
   const shut = (end: number) => {
-    if (poly.length > 2) polygon(poly.length, i => { const q = poly[i] * 3; return [pts[q], pts[q + 1], pts[q + 2]]; }, (x, y, z) => {
-      for (const i of o.ccw === false ? [x, z, y] : [x, y, z]) { const q = poly[i], at = start + i; p.add(pts[q * 3], pts[q * 3 + 1], pts[q * 3 + 2]); if (c) { const k = Math.max(0, o.colAt!(f, at, q)) * 3; k + 2 < o.col!.length ? c.add(o.col![k], o.col![k + 1], o.col![k + 2]) : c.add(o.col![0], o.col![1], o.col![2]); } if (t) { const w = map ? map(q) : (e => [o.uvs![e * 2] ?? 0, o.uvs![e * 2 + 1] ?? 0] as [number, number])(o.uvAt?.length ? o.uvAt[at] ?? 0 : q), [u, v] = look.uv ? look.uv(w[0], w[1]) : w; t.two(u, 1 - v); } }
+    // Removing just one bad index would invent an edge and shift the corner attributes.
+    if (poly.length !== end - start) o.notes?.add('Damaged faces are left out');
+    else if (poly.length > 2) polygon(poly.length, i => { const q = poly[i] * 3; return [pts[q], pts[q + 1], pts[q + 2]]; }, (x, y, z) => {
+      for (const i of o.ccw === false ? [x, z, y] : [x, y, z]) {
+        const q = poly[i], at = start + i; p.add(pts[q * 3], pts[q * 3 + 1], pts[q * 3 + 2]);
+        if (normals) {
+          const j = o.normalAt!(f, at, q), k = j * 3, v = o.normal!;
+          const length = Number.isInteger(j) && j >= 0 && k + 2 < v.length ? Math.hypot(v[k], v[k + 1], v[k + 2]) : 0;
+          if (length > 0 && Number.isFinite(length)) normals.add(v[k] / length, v[k + 1] / length, v[k + 2] / length);
+          else { normals = undefined; o.notes?.add('Damaged normals are left out'); }
+        }
+        if (c) { const k = Math.max(0, o.colAt!(f, at, q) ?? 0) * 3; k + 2 < o.col!.length ? c.add(o.col![k], o.col![k + 1], o.col![k + 2]) : c.add(o.col![0], o.col![1], o.col![2]); }
+        if (t) { const w = map ? map(q) : (e => [o.uvs![e * 2] ?? 0, o.uvs![e * 2 + 1] ?? 0] as [number, number])(o.uvAt?.length ? o.uvAt[at] ?? 0 : q), [u, v] = look.uv ? look.uv(w[0], w[1]) : w; t.two(u, 1 - v); }
+      }
     }); if (end > start) f++; poly.length = 0;
   };
-  for (let i = 0; i < index.length; i++) { const k = index[i]; if (k < 0) { shut(i); start = i + 1; } else if (k < V) poly.push(k); } shut(index.length);
-  return p.n ? { positions: p.done(), colors: c?.done(), uvs: t?.done(), color: c ? undefined : look.color, opacity: look.opacity, rough: look.rough, metal: look.metal, texture: look.texture } : null;
+  for (let i = 0; i < index.length; i++) { const k = index[i]; if (k === -1) { shut(i); start = i + 1; } else if (Number.isInteger(k) && k >= 0 && k < V) poly.push(k); } shut(index.length);
+  return p.n ? { positions: p.done(), normals: normals?.done(), colors: c?.done(), uvs: t?.done(), color: c ? undefined : look.color, opacity: look.opacity, rough: look.rough, metal: look.metal, texture: look.texture } : null;
 }
 const wire = (pts: number[], index: number[], look: Look, col?: number[], colAt?: (line: number, corner: number, pt: number) => number): Mesh | null => { const p = new Floats(), c = col?.length && colAt ? new Floats() : null, V = pts.length / 3; let last = -1, line = 0; for (let i = 0; i < index.length; i++) { const k = index[i]; if (k < 0 || k >= V) { last = -1; line++; continue; } if (last >= 0) for (const j of [last, i]) { const q = index[j] * 3; p.add(pts[q], pts[q + 1], pts[q + 2]); if (c) { const e = Math.max(0, colAt!(line, j, index[j])) * 3; c.add(col![e] ?? 1, col![e + 1] ?? 1, col![e + 2] ?? 1); } } last = i; } return p.n ? { positions: p.done(), colors: c?.done(), color: c ? undefined : look.glow ?? look.color, mode: 'lines', size: 1.5 } : null; };
 const solidOf = (s: Shape, look: Look): Mesh => { const uvs = look.texture && s.uvs ? s.uvs.slice() : undefined; if (uvs && look.uv) for (let i = 0; i < uvs.length; i += 2) { const [u, v] = look.uv(uvs[i], 1 - uvs[i + 1]); uvs[i] = u; uvs[i + 1] = 1 - v; } return { positions: s.positions, indices: s.indices, uvs, color: look.color, opacity: look.opacity, rough: look.rough, metal: look.metal, texture: uvs ? look.texture : undefined }; };
@@ -104,14 +125,23 @@ function extrusion(n: Node, look: Look): Mesh | null {
 }
 
 const LINES = /LineSet$|^(Polyline2D|Circle2D|Arc2D)$/;
-function geometry(n: Node, look: Look): (Mesh | null)[] {
-  const pts = nums(kid(n, /^Coordinate(Double)?$/), 'point'), V = pts.length / 3, col = kid(n, /^Color(RGBA)?$/), wide = col?.type === 'ColorRGBA', raw = nums(col, 'color'), cv = wide ? raw.filter((_, i) => i % 4 < 3) : raw, ci = nums(n, 'colorIndex'), per = flag(n, 'colorPerVertex', true), uvs = nums(kid(n, /^TextureCoordinate$/), 'point'), ccw = flag(n, 'ccw', true), seq = Array.from({ length: Math.min(V, 5e6) }, (_, i) => i);
+function geometry(n: Node, look: Look, notes: Set<string>): (Mesh | null)[] {
+  const pts = nums(kid(n, /^Coordinate(Double)?$/), 'point'), V = pts.length / 3, col = kid(n, /^Color(RGBA)?$/), wide = col?.type === 'ColorRGBA', raw = nums(col, 'color'), cv = wide ? raw.filter((_, i) => i % 4 < 3) : raw, ci = nums(n, 'colorIndex'), per = flag(n, 'colorPerVertex', true), uvs = nums(kid(n, /^TextureCoordinate$/), 'point'), ccw = flag(n, 'ccw', true), seq = n.type === 'IndexedFaceSet' ? [] : Array.from({ length: Math.min(V, 5e6) }, (_, i) => i);
   const tris = (ix: number[]) => { const o: number[] = []; for (let i = 0; i + 2 < ix.length; i += 3) o.push(ix[i], ix[i + 1], ix[i + 2], -1); return [faces(pts, o, look, { ccw, col: cv, colAt: (_f, _c, p) => p, uvs })]; }, strip = (ix: number[], sizes: number[] | null, fan: boolean) => { const o: number[] = [], runs: number[][] = []; if (sizes) { let a = 0; for (const s of sizes) { runs.push(ix.slice(a, a + s)); a += s; } } else { let r: number[] = []; for (const i of ix) if (i < 0) { runs.push(r); r = []; } else r.push(i); runs.push(r); } for (const r of runs) for (let i = 2; i < r.length; i++) fan ? o.push(r[0], r[i - 1], r[i]) : i & 1 ? o.push(r[i - 1], r[i - 2], r[i]) : o.push(r[i - 2], r[i - 1], r[i]); return tris(o); };
   switch (n.type) {
     case 'Box': { const s = v3(n, 'size', [2, 2, 2]); return [solidOf(crate(...s), look)]; }
     case 'Sphere': return [solidOf(ball(one(n, 'radius', 1)), look)];
     case 'Cylinder': case 'Cone': { const r = one(n, n.type === 'Cone' ? 'bottomRadius' : 'radius', 1), h = one(n, 'height', 2), top = n.type === 'Cone' ? one(n, 'topRadius', 0) : r, side = flag(n, 'side', true), low = flag(n, 'bottom', true), up = flag(n, 'top', true) && top > 0; return [...side ? [solidOf(lathe([[r, -h / 2], [top, h / 2]]), look)] : [], ...low || up ? [solidOf(tube(r, top, h, low, up, false), look)] : []]; }
-    case 'IndexedFaceSet': { const ix = nums(n, 'coordIndex'); return [faces(pts, ix, look, { ccw, col: cv, colAt: per ? ci.length ? (_f, c) => ci[c] ?? 0 : (_f, _c, p) => p : ci.length ? f => ci[f] ?? 0 : f => f, uvs, uvAt: nums(n, 'texCoordIndex') })]; }
+    case 'IndexedFaceSet': {
+      const ix = nums(n, 'coordIndex'), normal = nums(kid(n, /^Normal$/), 'vector');
+      let normalAt: Binding | undefined;
+      if (normal.length) {
+        const ni = nums(n, 'normalIndex'), perVertex = flag(n, 'normalPerVertex', true);
+        if (perVertex && ni.length && ix.some((k, i) => k === -1 && ni[i] !== -1)) notes.add('Damaged normals are left out');
+        else normalAt = binding(perVertex, ni);
+      }
+      return [faces(pts, ix, look, { ccw, col: cv, colAt: binding(per, ci), uvs, uvAt: nums(n, 'texCoordIndex'), normal, normalAt, notes })];
+    }
     case 'IndexedTriangleSet': return tris(nums(n, 'index')); case 'TriangleSet': return tris(seq); case 'IndexedTriangleStripSet': return strip(nums(n, 'index'), null, false); case 'IndexedTriangleFanSet': return strip(nums(n, 'index'), null, true); case 'TriangleStripSet': return strip(seq, nums(n, 'stripCount'), false); case 'TriangleFanSet': return strip(seq, nums(n, 'fanCount'), true);
     case 'QuadSet': case 'IndexedQuadSet': { const ix = n.type === 'QuadSet' ? seq : nums(n, 'index'), o: number[] = []; for (let i = 0; i + 3 < ix.length; i += 4) o.push(ix[i], ix[i + 1], ix[i + 2], ix[i + 3], -1); return [faces(pts, o, look, { ccw, col: cv, colAt: (_f, _c, p) => p, uvs })]; }
     case 'IndexedLineSet': return [wire(pts, nums(n, 'coordIndex'), look, cv, per ? ci.length ? (_l, c) => ci[c] ?? 0 : (_l, _c, p) => p : ci.length ? l => ci[l] ?? 0 : l => l)];
@@ -134,7 +164,7 @@ function pixels(v: number[]): Bitmap | undefined { const [w, h, k] = v; if (!(w 
 const uvMove = (n: Node | undefined, scale = 'scale') => { if (!n) return undefined; const t = nums(n, 'translation', [0, 0]), s = nums(n, scale, [1, 1]), c = nums(n, 'center', [0, 0]), r = one(n, 'rotation', 0), C = Math.cos(r), S = Math.sin(r); return (u: number, v: number): [number, number] => { u += t[0] - c[0]; v += t[1] - c[1]; const x = u * C - v * S, y = u * S + v * C; return [x * s[0] + c[0], y * s[1] + c[1]]; }; };
 
 export async function scene(input: Input, kind: 'text' | 'xml', old: boolean): Promise<Opened> {
-  const meshes: Mesh[] = [], cache = new Map<string, Bitmap | undefined>(), lost = new Set<string>(); let text = 0, left = 400000, files = 0;
+  const meshes: Mesh[] = [], cache = new Map<string, Bitmap | undefined>(), lost = new Set<string>(), notes = new Set<string>(); let text = 0, left = 400000, files = 0;
   const load = async (b: Bytes) => { if (b[0] === 0x1f && b[1] === 0x8b) b = await inflate(b, 'gzip', 1 << 29); return /^\s*(\ufeff)?<(\?xml|!DOCTYPE X3D|X3D)/i.test(decodeText(b.subarray(0, 300))) ? fromXml(decodeText(b)) : classic(b); };
   const near = async (url: string[]) => { for (const u of url) { const p = u.replace(/\\/g, '/').replace(/^\.\//, ''); for (const q of new Set([p, p.split('/').pop()!])) { if (!q || /^[a-z]+:/i.test(q)) continue; const b = await input.sibling(q).catch(() => null); if (b?.length) return b; } } if (url[0]) lost.add(url[0].split('/').pop()!); return null; };
   const image = async (url: string[]) => { const k = url.join(); if (!cache.has(k)) { const d = url.find(u => /^data:image\/\w+;base64,/.test(u)), b = d ? Uint8Array.from(atob(d.slice(d.indexOf(',') + 1)), c => c.charCodeAt(0)) : await near(url); cache.set(k, b ? picture(b, url[0]) : undefined); } return cache.get(k); };
@@ -149,7 +179,7 @@ export async function scene(input: Input, kind: 'text' | 'xml', old: boolean): P
       const ap = kid(n, /^Appearance$/), mt = kid(ap, /^(Material|TwoSidedMaterial|UnlitMaterial|PhysicalMaterial)$/), look: Look = {}, geo = n.kids.find(k => k !== ap && !/^(Appearance|Metadata\w+)$/.test(k.type)); if (!geo) return; if (geo.type === 'Text') { text++; return; }
       if (mt) { const e = v3(mt, 'emissiveColor', [0, 0, 0]); look.color = mt.type === 'PhysicalMaterial' ? v3(mt, 'baseColor', [1, 1, 1]) : mt.type === 'UnlitMaterial' ? v3(mt, 'emissiveColor', [1, 1, 1]) : tone(v3(mt, 'diffuseColor', [.8, .8, .8]), e); if (Math.max(...e) > 0) look.glow = e; const o = 1 - one(mt, 'transparency', 0); if (o < 1 && (o > 0 || !LINES.test(geo.type))) { if (o <= .01) return; look.opacity = o; } if (mt.type === 'PhysicalMaterial') { look.rough = one(mt, 'roughness', 1); look.metal = one(mt, 'metallic', 1); } else look.rough = Math.max(.15, .75 - one(mt, 'shininess', .2) * .6); }
       const tx = kid(ap, /Texture$/), src = tx?.type === 'MultiTexture' ? tx.kids[0] : tx; if (src?.type === 'ImageTexture') look.texture = await image(words(src, 'url')); else if (src?.type === 'PixelTexture') look.texture = pixels(nums(src, 'image')); if (look.texture) { look.uv = uvMove(kid(ap, /^TextureTransform$/)); if (mt && Math.max(...look.color!) < .03) look.color = [1, 1, 1]; }
-      return add(geometry(geo, look), m);
+      return add(geometry(geo, look, notes), m);
     }
     if (n.type === 'Inline') { if (++files > 200 || deep > 60) return; const b = await near(words(n, 'url')); if (b) await walk(await load(b), m, deep + 40); return; }
     const kids = n.kids.filter(k => k.as !== 'proxy'); if (/^(Transform|CADPart|HAnimJoint|HAnimSite|HAnimHumanoid|EspduTransform)$/.test(n.type)) m = mul(m, place(n)); if (n.type === 'HAnimHumanoid') { for (const k of kids) if (k.as === 'skeleton' || k.as === undefined && k.type === 'HAnimJoint') await walk(k, m, deep + 1); return; }
@@ -186,6 +216,6 @@ export async function scene(input: Input, kind: 'text' | 'xml', old: boolean): P
   };
   let b = input.bytes; if (b[0] === 0x1f && b[1] === 0x8b) { b = await inflate(b, 'gzip', 1 << 29); old = /^#(VRML V1|Inventor)/.test(decodeText(b.subarray(0, 64))); }
   const root = kind === 'xml' ? fromXml(decodeText(b)) : await load(b); if (old) await run(root, { m: ONE, pts: [], bind: 'OVERALL', uvs: [], ccw: true }, 0); else await walk(root, ONE, 0);
-  if (!meshes.length) throw new Error(text ? 'This scene holds only words, which cannot be drawn yet.' : 'This scene has no shapes in it.'); const t = count(meshes);
-  return { view: { kind: 'mesh', meshes }, facts: { Triangles: t || undefined, Shapes: meshes.length, 'Not found': [...lost].slice(0, 4).join(', ') || undefined, Note: text ? 'Words in the scene are not drawn' : undefined }, also: b.length < 3e6 ? [{ name: 'Text', view: { kind: 'text', text: decodeText(b), lang: kind === 'xml' ? 'xml' : undefined } }] : undefined };
+  if (!meshes.length) throw new Error(text ? 'This scene holds only words, which cannot be drawn yet.' : 'This scene has no shapes in it.'); const t = count(meshes); if (text) notes.add('Words in the scene are not drawn');
+  return { view: { kind: 'mesh', meshes }, facts: { Triangles: t || undefined, Shapes: meshes.length, 'Not found': [...lost].slice(0, 4).join(', ') || undefined, Note: [...notes].join('. ') || undefined }, also: b.length < 3e6 ? [{ name: 'Text', view: { kind: 'text', text: decodeText(b), lang: kind === 'xml' ? 'xml' : undefined } }] : undefined };
 }

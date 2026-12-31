@@ -1,0 +1,16 @@
+[Script Info]
+Title: Lock gates
+ScriptType: v4.00+
+PlayResX: 640
+PlayResY: 360
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,22,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,1,0,2,10,10,10,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,1:00:06.01,1:00:07.04,Default,,0,0,0,,Gate 3 < 5, rising.
+Dialogue: 0,0:59:59.87,1:00:12.75,Default,Lock & Tow,0,0,0,,{\i1}Hold & wait.{\i0}\NDisplay: <open>.
+Dialogue: 1,1:00:00.05,1:00:00.50,Default,North,0,0,0,,Ready.
+Dialogue: 2,1:00:00.05,1:00:01.02,Default,South,0,0,0,,Ready.

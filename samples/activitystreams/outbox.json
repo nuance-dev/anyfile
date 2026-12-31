@@ -1,0 +1,59 @@
+{
+  "@context": "https://www.w3.org/ns/activitystreams",
+  "id": "https://observatory.example/outbox",
+  "type": "OrderedCollection",
+  "totalItems": 3,
+  "orderedItems": [
+    {
+      "id": "https://observatory.example/events/3",
+      "type": "Create",
+      "actor": "https://observatory.example/station",
+      "published": "2026-05-16T21:10:00Z",
+      "to": ["https://www.w3.org/ns/activitystreams#Public"],
+      "object": {
+        "id": "https://observatory.example/posts/3",
+        "type": "Note",
+        "attributedTo": "https://observatory.example/station",
+        "published": "2026-05-16T21:10:00Z",
+        "to": ["https://www.w3.org/ns/activitystreams#Public"],
+        "inReplyTo": "https://observatory.example/posts/1",
+        "content": "<p>The north dome is open. Clouds &amp; haze cleared at dusk.</p><p>Red lights only past the <a href=\"https://observatory.example/map\">footbridge</a>.</p>"
+      }
+    },
+    {
+      "id": "https://observatory.example/events/2",
+      "type": "Create",
+      "actor": "https://observatory.example/station",
+      "published": "2026-05-16T18:30:00Z",
+      "to": ["https://www.w3.org/ns/activitystreams#Public"],
+      "object": {
+        "id": "https://observatory.example/posts/2",
+        "type": "Question",
+        "attributedTo": "https://observatory.example/station",
+        "to": ["https://www.w3.org/ns/activitystreams#Public"],
+        "content": "<p>What should we sketch at the next open night?</p>",
+        "oneOf": [
+          { "type": "Note", "name": "Lunar craters" },
+          { "type": "Note", "name": "Double stars" },
+          { "type": "Note", "name": "The Milky Way" }
+        ]
+      }
+    },
+    {
+      "id": "https://observatory.example/events/1",
+      "type": "Create",
+      "actor": "https://observatory.example/station",
+      "published": "2026-05-16T16:00:00Z",
+      "to": ["https://www.w3.org/ns/activitystreams#Public"],
+      "object": {
+        "id": "https://observatory.example/posts/1",
+        "type": "Article",
+        "attributedTo": "https://observatory.example/station",
+        "to": ["https://www.w3.org/ns/activitystreams#Public"],
+        "name": "A field guide to the dome",
+        "mediaType": "text/plain",
+        "content": "Follow the lanterns from the west gate to the telescope.\nBring a pencil and a warm layer. We have spare charts."
+      }
+    }
+  ]
+}

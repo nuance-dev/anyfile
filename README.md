@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/icon.png" width="144" alt="Muestro icon: a white glass asterisk on graphite"></p>
 <h1 align="center">Muestro</h1>
-<p align="center">Opens any file. <a href="FORMATS.md">4,414 types</a> so far.</p>
+<p align="center">Opens any file. <a href="FORMATS.md">4,436 types</a> so far.</p>
 
 <p align="center"><a href="https://nuance-dev.github.io/muestro/desk/"><img src="docs/hero.webp" width="800" alt="A desktop with fifteen files. Each is double-clicked and opens in Muestro: Figma, a car in 3D, an embroidery pattern, a raw photo, a SolidWorks assembly, Procreate, a protein, Rive, SketchUp, a Commodore 64 picture, Andromeda, a brick lighthouse, a Super Nintendo game, a circuit board and a colour font"></a></p>
 

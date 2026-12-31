@@ -19,7 +19,17 @@ export default [
   { id: 'jsonl', far: 'lines', name: 'JSON lines', ext: ['jsonl', 'ndjson', 'jsonlines', 'ldjson', 'jsonl.gz', 'ndjson.gz'], group: 'table', sniff: (h, n) => gz(h, n, /\.(jsonl|ndjson)\.gz$/i) || (loose(n) || ext(n) === 'json') && top(h).l.length > 1 && obj(top(h).l[0]) && obj(top(h).l[1]) },
   { id: 'json-seq', name: 'JSON text sequence', ext: ['json-seq', 'jsonseq', 'geojsons'], group: 'table', magic: [{ is: '1E 7B' }, { is: '1E 5B' }] },
   { id: 'usv', name: 'Unicode separated values', ext: ['usv'], group: 'table', sniff: (h, n) => (loose(n) || ext(n) === 'usv') && /\xe2\x90\x9f[\s\S]*\xe2\x90\x9e/.test(top(h).t) },
-  { id: 'asv', name: 'ASCII separated values', ext: ['asv', 'ascii'], group: 'table', sniff: (h, n) => (loose(n) || ext(n) === 'asv') && h[0] !== 0x1f && !/[\x00-\x08]/.test(top(h).t) && /\x1f[^\x1e]*\x1e/.test(top(h).t) && !/[\x0e-\x1b\x7f]/.test(top(h).t) },
+  { id: 'asv', name: 'ASCII separated values', ext: ['asv', 'ascii'], group: 'table', sniff: (h, n) => {
+    if (h[0] === 0x1f || !loose(n) && ext(n) !== 'asv') return false;
+    const t = top(h).t;
+    // ComputerCraft drawings can start with an apparent empty record. Both separators set colours.
+    if (h[0] === 0x1e && loose(n)) {
+      const head = h.subarray(0, 4096);
+      if (head.some(c => c === 10 || c >= 128 && c < 160) && !/[\x1e\x1f](?:[^0-9a-f]|$)/i.test(t)
+          && (t.match(/[\x1e\x1f]/g)?.length ?? 0) >= 4) return false;
+    }
+    return !/[\x00-\x08\x0e-\x1b\x7f]/.test(t) && /\x1f[^\x1e]*\x1e/.test(t);
+  } },
   { id: 'rec', name: 'GNU recutils database', ext: ['rec'], group: 'table', sniff: h => /^%rec:\s*\S/m.test(top(h).t) },
   { id: 'ltsv', name: 'Labelled tab separated values', ext: ['ltsv'], group: 'table', sniff: (h, n) => loose(n) && most(h, /^[\w.-]+:[^\t]*(\t[\w.-]+:[^\t]*){2,}$/, 1) },
   { id: 'logfmt', far: 'lines', name: 'Logfmt log', ext: ['logfmt'], group: 'table', sniff: (h, n) => loose(n) && most(h, /^[\w.@/-]+=("([^"\\]|\\.)*"|[^\s"]*)( +[\w.@/-]+=("([^"\\]|\\.)*"|[^\s"]*)){2,}\s*$/, .8) },

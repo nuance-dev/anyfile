@@ -7,6 +7,14 @@ const memo = <A extends number[]>(f: (h: Uint8Array, ...a: A) => string) => { le
 const latin = memo((h: Uint8Array, n = 65536) => { let s = ''; for (let i = 0; i < Math.min(n, h.length); i += 8192) s += String.fromCharCode(...h.subarray(i, Math.min(n, i + 8192, h.length))); return s; });
 const zip = (inside: string, only: string[] = []) => (h: Uint8Array, n: string) => h[0] === 0x50 && h[1] === 0x4b && (!only.length || ends(n, only)) && latin(h).includes(inside);
 const m = (id: string, name: string, ext: string[], sniff?: Meta['sniff'], more: Partial<Meta> = {}): Meta => ({ id, name, ext, group: 'document', ...sniff ? { sniff } : {}, ...more });
+// SpreadsheetML also has Worksheet elements, but only as children of Workbook.
+function maple(h: Uint8Array, name: string) {
+  if (!ends(name, ['mw', 'maple', 'xml'])) return false;
+  const s = text(h), skip = /\s+|<\?[^]*?\?>|<!--[^]*?-->/y;
+  let i = 0;
+  while (skip.test(s)) i = skip.lastIndex;
+  return /^<Worksheet[\s>]/.test(s.slice(i));
+}
 const sci = { group: 'science' } as const, code = { group: 'code' } as const;
 const metas: Meta[] = [
   m('ipynb', 'Jupyter notebook', ['ipynb'], (h, n) => { const t = text(h, 65536); return /^\s*\{/.test(t) && (/"nbformat(_minor)?"\s*:/.test(t) && /"(cells|worksheets)"\s*:/.test(t) || /^\s*\{\s*"cells"\s*:\s*\[\s*\{[^{}]{0,200}"cell_type"\s*:/.test(t)) && !ends(n, ['json']) || /"nbformat"\s*:\s*\d/.test(t) && /"cell_type"\s*:/.test(t); }),
@@ -18,7 +26,7 @@ const metas: Meta[] = [
   m('observable', 'Observable notebook', ['html', 'ojs'], (h, n) => { const t = text(h); return /<notebook\b[^>]*>/.test(t) && /<script\b[^>]*type="(text\/markdown|module|text\/x-|application\/(sql|vnd))/.test(t) || ends(n, ['ojs']); }), m('sagews', 'SageMath worksheet', ['sagews'], h => latin(h, 4000).includes('\u00ef\u00b8\u00a0') || latin(h, 4000).includes('\u00ef\u00b8\u00a1')), m('deepnote', 'Deepnote project', ['deepnote'], has(/^\s*notebooks:/m, ['deepnote'], 60000)),
   m('mlx', 'MATLAB live script', ['mlx'], zip('matlab/document.xml')), m('matlab-live-text', 'MATLAB live script (text)', ['m', 'mlx'], has(/^%\[text\]|^%\[appendix\]\{/m, [], 65536), { magic: [{ is: "'%[text]" }] }),
   m('wxm', 'wxMaxima session', ['wxm'], has(/\/\* \[wxMaxima(: \w+\s+start|\s+batch file)/)), m('wxmx', 'wxMaxima document', ['wxmx'], zip('text/x-wxmathml')),
-  m('maple-worksheet', 'Maple worksheet', ['mw', 'maple'], has(/<Worksheet\b/, ['mw', 'maple', 'xml'])), m('maple-classic', 'Maple classic worksheet', ['mws'], has(/^\s*\{VERSION \d/)),
+  m('maple-worksheet', 'Maple worksheet', ['mw', 'maple'], maple), m('maple-classic', 'Maple classic worksheet', ['mws'], has(/^\s*\{VERSION \d/)),
   m('mathematica', 'Mathematica notebook', ['nb', 'nbp'], (h, n) => { const t = latin(h, 20000); return !ends(n, ['cdf']) && (/^\s*\(\*[^]{0,200}(Content-type: application\/(vnd\.wolfram\.)?mathematica|CreatedBy='(Mathematica|Wolfram))/i.test(t) && /\bNotebook\[\{/.test(t) || /^\s*Notebook\[\{/.test(t)); }), m('wolfram-cdf', 'Wolfram interactive document', ['cdf'], (h, n) => ends(n, ['cdf']) && /application\/vnd\.wolfram|Notebook\[\{/.test(latin(h, 20000))),
   m('mathcad-xml', 'Mathcad worksheet', ['xmcd', 'xmct'], has(/schemas\.mathsoft\.com\/worksheet/)), m('mathcad-prime', 'Mathcad Prime worksheet', ['mcdx', 'mctx'], zip('mathcad/')), m('smath', 'SMath worksheet', ['sm', 'smz'], has(/<\?application progid="SMath Studio|smath\.info\/schemas\/worksheet/)),
   m('mathml', 'MathML formula', ['mml', 'mathml'], h => /^\s*(<\?xml[^>]*>\s*)?(<!DOCTYPE\s+math\b[^>]*>\s*)?<((m|mml):)?math[\s>]/.test(text(h, 1200))), m('omml', 'Office formula', ['omml'], has(/<m:oMath(Para)?[\s>][^]*officeDocument\/2006\/math|^\s*(<\?xml[^>]*>\s*)?<m:oMath/, ['omml', 'xml'], 2000)),

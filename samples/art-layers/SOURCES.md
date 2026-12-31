@@ -12,5 +12,6 @@
 | x-watercolour.myb with its picture, pencil-2b.myb | github.com/mypaint/mypaint-brushes, brushes/deevad | CC0 |
 | three-hills.kra, three-hills.krz, dry-chalk.kpp, dusk-and-lamplight.kgm, planed-wood.kse, red-sail.dptxt | made for the test: own pictures, written by a separate script from the published layouts, not saved by Krita or Drawpile. The readers were first checked on the real files in remote.json | CC0 |
 | evening.dprec | made for the test, written from the published message list | CC0 |
+| sailboat.ora | Original pixel art written from the published format layout for `scripts/layers.test.mjs`. Six paint layers, including a hidden draft and a flag in a hidden folder. | CC0 |
 
 `remote.json` lists bigger ones that are fetched when needed: space-trader, ringed-planet and spellbook (OpenGameArt, CC0), pizza.acorn (the maker's sample for developers), krita-4-resources.bundle (CC0), textures.bundle (CC BY-SA), rgba-brushes.bundle (shipped with Krita), landscape.ora (MyPaint tests, GPL-2.0+), and the test files of Krita, KDE, gimpFormats and Drawpile, whose projects are GPL or LGPL.

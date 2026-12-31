@@ -1,0 +1,16 @@
+# XDI/1.0 Muestro/1.0
+# Column.1: i0
+# Column.2: energy keV
+# Column.3: itrans
+# Column.4: iref
+# Element.symbol: Fe
+# Element.edge: K
+# ///
+# Synthetic step scan with an interrupted transmission channel
+#----
+# i0 energy itrans iref
+80 7.10 40 20
+80 7.11 NaN 15
+80 7.12 0 16
+80 7.13 20 17
+80 7.14 10 18

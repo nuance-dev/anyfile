@@ -1,0 +1,70 @@
+{
+  "spreadsheetId": "sample-nursery-152",
+  "properties": { "title": "Spring nursery", "locale": "en_US" },
+  "sheets": [
+    {
+      "properties": { "sheetId": 0, "title": "Seedlings", "index": 0, "sheetType": "GRID", "gridProperties": { "rowCount": 1000, "columnCount": 26 } },
+      "data": [
+        {
+          "rowData": [
+            { "values": [
+              { "effectiveValue": { "stringValue": "Variety" } },
+              { "effectiveValue": { "stringValue": "Trays" } },
+              { "effectiveValue": { "stringValue": "Price per tray" } },
+              { "effectiveValue": { "stringValue": "Ready" } }
+            ] },
+            { "values": [
+              { "effectiveValue": { "stringValue": "Lemon basil" } },
+              { "effectiveValue": { "numberValue": 12 }, "formattedValue": "12" },
+              { "effectiveValue": { "numberValue": 5.5 }, "formattedValue": "$5.50" },
+              { "effectiveValue": { "boolValue": true }, "formattedValue": "TRUE" }
+            ] },
+            { "values": [
+              { "effectiveValue": { "stringValue": "Blue sage" } },
+              { "effectiveValue": { "numberValue": 0 } },
+              {},
+              { "effectiveValue": { "boolValue": false }, "formattedValue": "FALSE" }
+            ] },
+            { "values": [
+              { "effectiveValue": { "stringValue": "Silver thyme" } },
+              { "effectiveValue": { "numberValue": 8 } },
+              { "effectiveValue": { "numberValue": 6 }, "formattedValue": "$6.00" },
+              { "effectiveValue": { "boolValue": true } }
+            ] }
+          ]
+        },
+        {
+          "startRow": 5,
+          "startColumn": 1,
+          "rowData": [
+            { "values": [
+              { "userEnteredValue": { "formulaValue": "=SUM(B2:B4)" }, "effectiveValue": { "numberValue": 20 }, "formattedValue": "20" },
+              { "effectiveValue": { "stringValue": "trays total" } }
+            ] }
+          ]
+        }
+      ]
+    },
+    {
+      "properties": { "sheetId": 41, "title": "Dispatch", "index": 1, "sheetType": "GRID", "gridProperties": { "rowCount": 1000, "columnCount": 26 } },
+      "data": [
+        {
+          "rowData": [
+            { "values": [
+              { "effectiveValue": { "stringValue": "Destination" } },
+              { "effectiveValue": { "stringValue": "Trays" } }
+            ] },
+            { "values": [
+              { "effectiveValue": { "stringValue": "East garden" } },
+              { "userEnteredValue": { "formulaValue": "=Seedlings!B2" }, "effectiveValue": { "numberValue": 12 } }
+            ] },
+            { "values": [
+              { "effectiveValue": { "stringValue": "Courtyard" } },
+              { "userEnteredValue": { "formulaValue": "=Seedlings!B4" }, "effectiveValue": { "numberValue": 8 } }
+            ] }
+          ]
+        }
+      ]
+    }
+  ]
+}

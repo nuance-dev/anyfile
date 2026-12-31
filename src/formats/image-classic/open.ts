@@ -25,6 +25,6 @@ const open: Open = async (id, input): Promise<Opened> => {
   const p = await (READ[id] ?? bad('unknown'))(input.bytes, input); if ('text' in p) return { view: { kind: 'text', text: p.text, wrap: true }, facts: { Kept: 'Text' } };
   const facts: Opened['facts'] = id.endsWith('-colours') ? {} : { Dimensions: `${p.w} × ${p.h}` }; for (const [k, v] of Object.entries(p.facts ?? {})) if (v !== undefined && v !== '') facts[k] = v;
   if (p.pages) { const { count, size, get } = p.pages; return { view: { kind: 'pages', count, size }, facts, page: get }; }
-  return { view: { kind: 'image', w: p.w, h: p.h, ...(p.blob && !p.rgba ? { blob: p.blob } : { rgba: p.rgba }), ...(p.frames ? { frames: p.frames } : {}), pixelated: p.pixelated }, facts, also: p.also?.map(a => ({ name: a.name, view: lay(a.pics) })) };
+  return { view: { kind: 'image', w: p.w, h: p.h, ...(p.blob && !p.rgba ? { blob: p.blob } : { rgba: p.rgba }), ...(p.frames ? { frames: p.frames, repetitions: p.repetitions } : {}), pixelated: p.pixelated }, facts, also: p.also?.map(a => ({ name: a.name, view: lay(a.pics) })) };
 };
 export default open;

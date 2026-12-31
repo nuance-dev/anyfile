@@ -32,3 +32,10 @@ Written by small scripts from the format descriptions, not with this project's r
 Larger files, fetched only for the tests, are listed in remote.json with their licences.
 
 Names, folders and addresses of the people who saved these files were blanked in these copies.
+
+## Original conformance drawings (MIT)
+
+`haloalkene.ket` and `haloalkene.mol` are hand-written Ketcher and MDL V2000
+drawings of Cl–CH=CH–C(Br)(F)–C≡N. Both use the same original coordinates.
+The alkene geometry is unspecified (crossed double bond). The solid wedge
+to Br and hashed wedge to F both start at the tetrahedral carbon.

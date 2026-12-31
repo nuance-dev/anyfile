@@ -2,6 +2,7 @@
 // Lines are pairs of points; their size, and a point's, is in CSS pixels (a point size under 1 is in the model's units). Matrices are column-major. A model with y up faces +z, one with z up faces -y.
 import * as THREE from 'three';
 import type { Mount } from '../core/host.ts';
+import { watchResolution } from '../core/resolution.ts';
 import type { Bitmap } from '../core/types.ts';
 import { build, type Part } from './mesh-build.ts';
 import { Orbit } from './mesh-orbit.ts';
@@ -72,13 +73,22 @@ const mount: Mount<'mesh'> = async (host, v, ctx) => {
     let best = 99, hit: THREE.Vector3 | null = null; for (let j = 0; j < 9; j++) for (let i = 0; i < 9; i++) { const k = (j * 9 + i) * 4, d = Math.hypot(i - 4, j - 4); if (b[k + 3] && d < best) { best = d; hit = new THREE.Vector3((x + i - 4 + .5) / w * 2 - 1, 1 - (y - (j - 4) + .5) / h * 2, (b[k] / 255 + b[k + 1] / 65025 + b[k + 2] / 16581375) * 2 - 1).unproject(cam); } } return hit;
   };
 
-  const measure = () => { const r = host.getBoundingClientRect(); w = host.clientWidth || r.width; h = host.clientHeight || r.height; if (!w || !h) return; const d = Math.min(devicePixelRatio || 1, 2); gl.setPixelRatio(d); gl.setSize(w, h, false); o.resize(); };
-  measure(); if (!weak && !matchMedia('(prefers-reduced-motion: reduce)').matches) o.enter(); o.place(); render(true); let first = true;
-  const ro = new ResizeObserver(() => { if (first) { first = false; return; } measure(); o.place(); render(true); }); ro.observe(host);
+  const measure = () => {
+    const width = host.clientWidth, height = host.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
+    const resized = w !== width || h !== height;
+    if (!resized && gl.getPixelRatio() === d) return false;
+    w = width; h = height; if (!w || !h) return false;
+    gl.setDrawingBufferSize(w, h, d);
+    if (resized) o.resize(); else wake();
+    return true;
+  };
+  measure(); if (!weak && !matchMedia('(prefers-reduced-motion: reduce)').matches) o.enter(); o.place(); render(true);
+  const resize = () => { if (measure()) { o.place(); render(true); } };
+  const ro = new ResizeObserver(resize), unwatch = watchResolution(resize); ro.observe(host);
   c.addEventListener('webglcontextrestored', () => { gl.setClearColor(0, 0); gl.setClearAlpha(0); relight(); wake(); }); const [aw, ah] = o.seen, k = Math.sqrt(760e3 / (Math.min(1.7, Math.max(.8, aw / ah)))); ctx.shape(Math.round(k * Math.min(1.7, Math.max(.8, aw / ah))), Math.round(k)); wake();
   return {
     zoom: by => { const r = host.getBoundingClientRect(); by === 'fit' || by === 'actual' ? o.fit() : o.zoomAt(r.left + w / 2, r.top + h / 2, by, 8); },
-    dispose() { gone = true; cancelAnimationFrame(raf); ro.disconnect(); for (const p of pics.values()) { p.map.dispose(); p.bmp.close(); } st.dispose(); gl.dispose(); gl.forceContextLoss(); },
+    dispose() { gone = true; cancelAnimationFrame(raf); unwatch(); ro.disconnect(); for (const p of pics.values()) { p.map.dispose(); p.bmp.close(); } st.dispose(); gl.dispose(); gl.forceContextLoss(); },
   };
 };
 export default mount;

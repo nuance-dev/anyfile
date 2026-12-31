@@ -42,7 +42,9 @@ export function rich(t: string, extra?: (tag: string, attr: string, close: boole
     if (tag === 'br') { out += '<br>'; continue; }
     if (m[1]) { const k = stack.findLastIndex(x => x.t === tag.split('.')[0]); if (k >= 0) { now = stack[k].l; stack.length = k; } continue; }
     const base = tag.split('.')[0], l: Look = { ...now }; if (base === 'b' || base === 'strong') l.b = true; else if (base === 'i' || base === 'em') l.i = true; else if (base === 'u') l.u = true; else if (base === 's' || base === 'strike') l.s = true; else if (base === 'rt') l.ruby = true; else if (base === 'font') l.c = colour(/color\s*=\s*["']?([^"'\s>]+(?:\([^)]*\))?)/i.exec(m[3])?.[1]) ?? l.c;
-    extra?.(tag, m[3], false, l); if (!/\/\s*$/.test(m[3]) && stack.length < 64) { stack.push({ t: base, l: now }); now = l; }
+    // WebVTT voice annotations contain character references just like cue text.
+    extra?.(tag, base === 'v' ? ent(m[3]).replace(/[ \t\n\f\r]+/g, ' ') : m[3], false, l);
+    if (!/\/\s*$/.test(m[3]) && stack.length < 64) { stack.push({ t: base, l: now }); now = l; }
   }
   return out + run(ent(t.slice(at)), now);
 }

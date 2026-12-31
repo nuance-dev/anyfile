@@ -1,8 +1,10 @@
-import { concat, Reader } from '../../core/bytes.ts';
+import { Reader } from '../../core/bytes.ts';
 import { near } from '../../core/far.ts';
 import type { Bytes, Cell, Far, Input, Opened } from '../../core/types.ts';
 import { big, blob, CAP, tables, when, type Sheet } from './kit.ts';
 
+// Bound the temporary buffer for a single record, even for a file read in pieces.
+const MAX_RECORD = 64 * 1024 * 1024, MAX_COLUMNS = 32767;
 type Val = null | number | bigint | string | Uint8Array;
 interface Col { name: string; type: string; key: boolean; virtual: boolean; def: Cell }
 interface Table { name: string; root: number; sql: string; cols: Col[]; id: number; keyed: number[] | null }
@@ -19,23 +21,44 @@ export function split(s: string, by = ','): string[] {
   }
   out.push(s.slice(from)); return out.map(x => x.trim()).filter(Boolean);
 }
-const bare = (s: string) => s.replace(/('(?:[^']|'')*'|"(?:[^"]|"")*"|`[^`]*`|\[[^\]]*\])|--[^\n]*|\/\*[\s\S]*?\*\//g, (_, q) => q ?? ' ');
+// Keep offsets into the original SQL so a quoted ")" cannot end a key list.
+// Mask quoted tokens with non-whitespace to avoid joining unrelated keywords.
+const tokens = /('(?:[^']|'')*(?:'|$)|"(?:[^"]|"")*(?:"|$)|`(?:[^`]|``)*(?:`|$)|\[[^\]]*(?:\]|$))|--[^\n]*|\/\*[\s\S]*?(?:\*\/|$)/g;
+const bare = (s: string) => s.replace(tokens, (_, q) => q ?? ' ');
+const syntax = (s: string) => s.replace(tokens, token => '?'.repeat(token.length));
+// SQLite folds ASCII only when matching identifiers.
+const fold = (s: string) => s.replace(/[A-Z]/g, c => c.toLowerCase());
 /** The name a definition starts with, and what follows it. */
 export function named(s: string): [string, string, boolean] {
   s = s.trim(); const m = /^(?:"((?:[^"]|"")*)"|`((?:[^`]|``)*)`|\[([^\]]*)\]|'((?:[^']|'')*)'|([^\s(,"'`[]+))/.exec(s); if (!m) return ['', s, false];
   return [m[1]?.replace(/""/g, '"') ?? m[2]?.replace(/``/g, '`') ?? m[3] ?? m[4]?.replace(/''/g, "'") ?? m[5], s.slice(m[0].length).trim(), m[5] === undefined];
 }
 function columns(sql: string): { cols: Col[]; id: number; keyed: number[] | null } {
-  const s = bare(sql), a = s.indexOf('('), e = s.lastIndexOf(')'), cols: Col[] = []; let pk: string[] = [], ipk = '';
+  const s = bare(sql), code = syntax(s), a = code.indexOf('('), e = code.lastIndexOf(')'), cols: Col[] = [];
+  let pk: string[] = [], descending = false;
   for (const d of split(s.slice(a + 1, e))) {
     const [name, rest, quoted] = named(d);
-    if (!quoted && /^(constraint|primary|unique|check|foreign)$/i.test(name)) { const p = /primary\s+key\s*\(([\s\S]*?)\)/i.exec(d); if (p && !/^(check|foreign|unique)$/i.test(name)) pk = split(p[1]).map(x => named(x)[0].toLowerCase()); continue; }
-    const type = /^[^(]*?(?=\s+(?:constraint|primary|not|null|unique|check|default|collate|references|generated|as)\b|\s*\(|$)/i.exec(rest)?.[0].trim() ?? '', key = /\bprimary\s+key\b/i.test(rest), gen = /\bas\s*\(/i.test(rest), dm = /\bdefault\s+(?:'((?:[^']|'')*)'|([-+]?[\d.]+(?:e[-+]?\d+)?)|(true|false)\b)/i.exec(rest);
-    if (key) { pk = [name.toLowerCase()]; if (/^integer$/i.test(type) && !/primary\s+key\s+desc/i.test(rest)) ipk = pk[0]; }
-    cols.push({ name, type, key, virtual: gen && !/\bstored\b/i.test(rest), def: dm ? dm[1]?.replace(/''/g, "'") ?? (dm[2] !== undefined ? +dm[2] : /true/i.test(dm[3]) ? 1 : 0) : null });
+    if (!quoted && /^(constraint|primary|unique|check|foreign)$/i.test(name)) {
+      const p = /\bprimary\s+key\s*\(([^)]*)\)/i.exec(syntax(d));
+      if (p && /^(constraint|primary)$/i.test(name)) {
+        const end = p.index + p[0].length - 1;
+        pk = split(d.slice(end - p[1].length, end)).map(x => fold(named(x)[0]));
+      }
+      continue;
+    }
+    const flags = syntax(rest), key = /\bprimary\s+key\b/i.test(flags), gen = /\bas\s*\(/i.test(flags);
+    const type = /^[^(]*?(?=\s+(?:constraint|primary|not|null|unique|check|default|collate|references|generated|as)\b|\s*\(|$)/i.exec(rest)?.[0].trim() ?? '';
+    const start = /\bdefault\s+/i.exec(flags);
+    const dm = start && /^(?:'((?:[^']|'')*)'|([-+]?[\d.]+(?:e[-+]?\d+)?)|(true|false)\b)/i.exec(rest.slice(start.index + start[0].length));
+    if (key) { pk = [fold(name)]; descending = /\bprimary\s+key\s+desc\b/i.test(flags); }
+    if (cols.length >= MAX_COLUMNS) throw new Error('Too many SQLite columns.');
+    cols.push({ name, type, key, virtual: gen && !/\bstored\b/i.test(flags), def: dm ? dm[1]?.replace(/''/g, "'") ?? (dm[2] !== undefined ? +dm[2] : /true/i.test(dm[3]) ? 1 : 0) : null });
   }
-  const at = (n: string) => cols.findIndex(c => c.name.toLowerCase() === n); if (!ipk && pk.length === 1 && /^integer$/i.test(cols[at(pk[0])]?.type ?? '')) ipk = pk[0];
-  const without = /\bwithout\s+rowid\b/i.test(s.slice(e)); return { cols, id: without || !ipk ? -1 : at(ipk), keyed: without ? pk.map(at).filter(i => i >= 0) : null };
+  const positions = new Map(cols.map((c, i) => [fold(c.name), i]));
+  const keys = pk.map(n => positions.get(n) ?? -1).filter(i => i >= 0);
+  const without = /\bwithout\s+rowid\b/i.test(code.slice(e));
+  const alias = !without && !descending && keys.length === 1 && /^integer$/i.test(cols[keys[0]].type);
+  return { cols, id: alias ? keys[0] : -1, keyed: without ? keys : null };
 }
 
 export class Sqlite {
@@ -80,22 +103,42 @@ export class Sqlite {
     }
   }
   private record(p: Bytes, r: Reader, table: boolean): Val[] {
-    const size = varint(r), id = table ? varint(r) : 0n, n = Number(size), U = this.use; if (n > this.f.size + this.log.size * this.page) throw new Error('damaged');
+    const size = varint(r), id = table ? varint(r) : 0n, n = Number(size), U = this.use; if (n < 1 || n > MAX_RECORD || n > this.f.size + this.log.size * this.page) throw new Error('damaged');
     const max = table ? U - 35 : Math.floor((U - 12) * 64 / 255) - 23, min = Math.floor((U - 12) * 32 / 255) - 23, k = min + (n - min) % (U - 4), here = n <= max ? n : k <= max ? k : min; let d = r.bytes(here);
-    if (here < n) { const parts = [d]; let left = n - here, next = r.u32(); while (left > 0 && next) { const q = this.get(next), m = Math.min(U - 4, left); parts.push(q.subarray(4, 4 + m)); left -= m; next = new Reader(q, false).u32(); } d = concat(parts); }
-    const c = new Reader(d, false), end = Number(varint(c)), types: number[] = []; while (c.pos < end) types.push(Number(varint(c))); c.seek(end);
+    if (here < n) {
+      const data = new Uint8Array(n), visited = new Set<number>(); data.set(d);
+      let next = r.u32();
+      for (let at = here; at < n;) {
+        if (!next || visited.has(next)) throw new Error('damaged');
+        visited.add(next);
+        const q = this.get(next), m = Math.min(U - 4, n - at);
+        if (q.length < 4 + m) throw new Error('cut short');
+        data.set(q.subarray(4, 4 + m), at); at += m; next = new Reader(q, false).u32();
+      }
+      if (next) throw new Error('damaged');
+      d = data;
+    }
+    const c = new Reader(d, false), end = Number(varint(c)), types: number[] = [];
+    if (end < c.pos || end > d.length) throw new Error('damaged');
+    while (c.pos < end) {
+      if (types.length >= MAX_COLUMNS) throw new Error('damaged');
+      types.push(Number(varint(c)));
+    }
+    if (c.pos !== end) throw new Error('damaged');
     const out: Val[] = types.map(t => {
       if (t === 0) return null; if (t === 8) return 0; if (t === 9) return 1; if (t === 7) return c.f64(); if (t === 6) { const v = c.v.getBigInt64(c.pos, false); c.skip(8); return big(v) as number | string; }
       if (t === 1) return c.i8(); if (t === 2) return c.i16(); if (t === 3) return c.u24() << 8 >> 8; if (t === 4) return c.i32(); if (t === 5) return c.i16() * 2 ** 32 + c.u32(); if (t < 12) throw new Error('damaged');
-      const b = c.bytes(Math.min(c.left, t - 12 >> 1)); return t & 1 ? this.text.decode(b) : b;
+      const b = c.bytes(Math.floor((t - 12) / 2)); return t & 1 ? this.text.decode(b) : b;
     });
     if (table) out.push(big(id) as number | string); return out;
   }
   /** One table as rows of plain values. */
   read(t: Table, cap = CAP): { rows: Cell[][]; total: number; cut: boolean } {
-    const rows: Cell[][] = [], tally: { n: number; from: number; cut?: boolean } = { n: 0, from: cap }, order: number[] = [], real = t.cols.map((_, i) => i).filter(i => !t.cols[i].virtual); if (t.keyed) order.push(...t.keyed, ...real.filter(i => !t.keyed!.includes(i))); else order.push(...real);
+    const rows: Cell[][] = [], tally: { n: number; from: number; cut?: boolean } = { n: 0, from: cap };
+    const real = t.cols.map((_, i) => i).filter(i => !t.cols[i].virtual), keys = new Set(t.keyed);
+    const order = t.keyed ? [...keys, ...real.filter(i => !keys.has(i))] : real;
     for (const v of this.walk(t.root, tally)) {
-      const have = t.keyed ? v.length : v.length - 1, row: Cell[] = t.cols.map(c => c.def); order.forEach((c, i) => { if (i < have) { const x = v[i]; row[c] = x instanceof Uint8Array ? blob(x) : x as Cell; } });
+      const have = t.keyed ? v.length : v.length - 1, row: Cell[] = t.cols.map(c => c.def); order.forEach((c, i) => { if (i < have) { const x = v[i]; row[c] = x instanceof Uint8Array ? (x.length ? blob(x) : "X''") : x as Cell; } });
       if (t.id >= 0) row[t.id] ??= v[v.length - 1] as Cell; rows.push(real.length < t.cols.length ? real.map(i => row[i]) : row);
     }
     return { rows, total: tally.n, cut: !!tally.cut };

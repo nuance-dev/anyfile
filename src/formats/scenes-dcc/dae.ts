@@ -1,4 +1,4 @@
-import type { Input, Mesh, Opened } from '../../core/types.ts';
+import type { Cell, Input, Mesh, Opened, View } from '../../core/types.ts';
 import { Xml, Zip, decodeText } from '../../core/bytes.ts';
 import { ID, apply, build, count, done, lines, move, mul, pictures, rad, scale, turn, type Mat, type Poly, type RGB } from './scene.ts';
 
@@ -6,6 +6,45 @@ import { ID, apply, build, count, done, lines, move, mul, pictures, rad, scale, 
 const nums = (s: string | undefined) => { const o: number[] = []; if (!s) return o; const comma = s.includes(',') && !s.slice(0, 2000).includes('.') && /^\s*-?\d+,\d+(\s|$)/.test(s); if (comma) s = s.replace(/,/g, '.'); for (const m of s.matchAll(/[^\s,]+/g)) { const v = +m[0]; o.push(Number.isNaN(v) ? parseFloat(m[0]) || 0 : v); } return o; };
 const ref = (s: string | undefined) => (s ?? '').replace(/^.*#/, '');
 const turned = (m: number[]) => m.length < 16 ? ID : [0, 4, 8, 12, 1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15].map(i => m[i]);
+
+const unit = (x: number, y: number, z: number) => {
+  const length = Math.hypot(x, y, z);
+  return length && Number.isFinite(length) ? [x / length, y / length, z / length] : undefined;
+};
+const unitCross = (a: number[], b: number[]) => unit(a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]);
+
+/** Build the local pose with the node looking down its negative Z axis. */
+function lookAt(text: string) {
+  if (text.length > 1024) return;
+  const n = text.trim().split(/\s+/, 10).map(Number);
+  if (n.length !== 9 || !n.every(Number.isFinite)) return;
+  const z = unit(n[0] - n[3], n[1] - n[4], n[2] - n[5]), x = z && unitCross(n.slice(6), z), y = z && x && unitCross(z, x);
+  if (x && y && z) return [...x, 0, ...y, 0, ...z, 0, n[0], n[1], n[2], 1];
+}
+
+function place(x: Xml) {
+  let m = ID;
+  for (const k of x.nodes) {
+    if (k.is('lookat')) {
+      const pose = lookAt(k.text); if (!pose) return;
+      m = mul(m, pose);
+    } else if (k.is('matrix')) m = mul(m, turned(nums(k.text)));
+    else if (k.is('translate')) { const n = nums(k.text); m = mul(m, move(n[0] || 0, n[1] || 0, n[2] || 0)); }
+    else if (k.is('rotate')) { const n = nums(k.text); m = mul(m, turn(n[0], n[1], n[2], (n[3] || 0) * rad)); }
+    else if (k.is('scale')) { const n = nums(k.text); m = mul(m, scale(n[0] ?? 1, n[1] ?? 1, n[2] ?? 1)); }
+  }
+  if (m.every(Number.isFinite)) return m;
+}
+
+function lens(camera: Xml) {
+  const optics = camera.one('optics')?.one('technique_common'), perspective = optics?.one('perspective'), projection = perspective ?? optics?.one('orthographic');
+  if (!projection) return;
+  const values = ['xfov', 'yfov', 'xmag', 'ymag', 'aspect_ratio', 'znear', 'zfar'].map(key => {
+    const s = projection.one(key)?.text.trim();
+    return s && Number.isFinite(+s) ? +s : null;
+  });
+  return { projection: perspective ? 'Perspective' : 'Orthographic', values };
+}
 
 export async function dae(input: Input): Promise<Opened> {
   if (input.bytes[0] === 0x50 && input.bytes[1] === 0x4b) {
@@ -47,13 +86,51 @@ export async function dae(input: Input): Promise<Opened> {
   };
 
   /* The scene */
-  const place = (x: Xml) => { let m = ID; for (const k of x.nodes) { const n = k.is('matrix') || k.is('translate') || k.is('rotate') || k.is('scale') || k.is('lookat') ? nums(k.text) : []; if (k.is('matrix')) m = mul(m, turned(n)); else if (k.is('translate')) m = mul(m, move(n[0] || 0, n[1] || 0, n[2] || 0)); else if (k.is('rotate')) m = mul(m, turn(n[0], n[1], n[2], (n[3] || 0) * rad)); else if (k.is('scale')) m = mul(m, scale(n[0] ?? 1, n[1] ?? 1, n[2] ?? 1)); } return m; };
-  const todo: { part: Part; m: number[]; mat: Mat; name?: string }[] = [], bones: number[] = [], world = new Map<Xml, number[]>(), later: (() => void)[] = []; let budget = 20000;
-  const use = (inst: Xml, geo: Xml | undefined, m: number[], name?: string, bend?: (g: Poly) => Poly) => { if (!geo) return; const bind = new Map<string, string>(); for (const i of inst.all('instance_material')) bind.set(i.attr.symbol, ref(i.attr.target)); for (const part of shape(geo).parts) { const id = bind.get(part.sym) ?? (bind.size === 1 && !part.sym ? [...bind.values()][0] : part.sym); todo.push({ part: bend ? { ...part, g: bend(part.g) } : part, m, mat: material(id), name: name ?? geo.attr.name }); } };
+  const axis = doc.one('asset')?.one('up_axis')?.text.trim(), X = axis === 'X_UP' ? [0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] : null;
+  const rows: Cell[][] = [['Camera', 'Projection', 'X', 'Y', 'Z', 'Forward X', 'Forward Y', 'Forward Z', 'Up X', 'Up Y', 'Up Z', 'X FOV (°)', 'Y FOV (°)', 'X mag', 'Y mag', 'Aspect', 'Near', 'Far']];
+  const lenses = new Map<Xml, ReturnType<typeof lens>>(), poses = new Map<Xml, ReturnType<typeof place>>(), path = new Set<Xml>();
+  let skipped = false;
+  const camera = (inst: Xml, m: number[], name?: string) => {
+    const url = inst.attr.url, c = url?.startsWith('#') && by(url);
+    if (!c || !c.is('camera')) { skipped = true; return; }
+    if (!lenses.has(c)) lenses.set(c, lens(c));
+    const l = lenses.get(c), w = X ? mul(X, m) : m;
+    const forward = unit(-w[8], -w[9], -w[10]), right = forward && unitCross(forward, w.slice(4, 7)), up = forward && right && unitCross(right, forward);
+    if (!l || !forward || !up) { skipped = true; return; }
+    rows.push([(name || c.attr.name || c.attr.id).slice(0, 120), l.projection, ...w.slice(12, 15), ...forward, ...up, ...l.values]);
+  };
+  const todo: { part: Part; m: number[]; mat: Mat; name?: string }[] = [], bones: number[] = [], world = new Map<Xml, number[]>(), later: (() => void)[] = []; let budget = 20000, instances = 20000;
+  let partsLeft = 100000;
+  const use = (inst: Xml, geo: Xml | undefined, m: number[], name?: string, bend?: (g: Poly) => Poly) => {
+    if (!geo) return;
+    const bind = new Map<string, string>();
+    for (const i of inst.all('instance_material')) bind.set(i.attr.symbol, ref(i.attr.target));
+    for (const part of shape(geo).parts) {
+      if (--partsLeft < 0) { skipped = true; break; }
+      const id = bind.get(part.sym) ?? (bind.size === 1 && !part.sym ? [...bind.values()][0] : part.sym);
+      todo.push({ part: bend ? { ...part, g: bend(part.g) } : part, m, mat: material(id), name: name ?? geo.attr.name });
+    }
+  };
   const node = (x: Xml, m0: number[], deep: number) => {
-    if (budget-- < 0 || deep > 200) return; const m = mul(m0, place(x)); if (!world.has(x)) world.set(x, m); const name = x.attr.name;
+    if (--budget < 0 || deep > 200 || path.has(x)) { skipped = true; return; }
+    if (!poses.has(x)) poses.set(x, place(x));
+    const local = poses.get(x), m = local && mul(m0, local);
+    if (!m || !m.every(Number.isFinite)) { skipped = true; return; }
+    // Detect cycles along this path while allowing siblings to reuse a node.
+    path.add(x);
+    if (!world.has(x)) world.set(x, m); const name = x.attr.name;
     for (const k of x.nodes) {
-      if (k.is('node')) { node(k, m, deep + 1); if (x.attr.type === 'JOINT' && k.attr.type === 'JOINT') { const b = world.get(k)!; bones.push(m[12], m[13], m[14], b[12], b[13], b[14]); } } else if (k.is('instance_node') || k.is('instance') && by(k.attr.url)?.is('node')) { const t = by(k.attr.url); if (t) node(t, m, deep + 1); } else if (k.is('instance_geometry') || k.is('instance') && by(k.attr.url)?.is('geometry')) use(k, by(k.attr.url), m, name);
+      if (budget < 0) break;
+      if ((k.is('instance_camera') || k.is('instance_geometry') || k.is('instance_controller') || k.is('instance')) && --instances < 0) { skipped = true; break; }
+      if (k.is('instance_camera')) {
+        camera(k, m, name);
+      } else if (k.is('node')) {
+        node(k, m, deep + 1);
+        const b = world.get(k);
+        if (b && x.attr.type === 'JOINT' && k.attr.type === 'JOINT') bones.push(m[12], m[13], m[14], b[12], b[13], b[14]);
+      } else if (k.is('instance_node') || k.is('instance') && by(k.attr.url)?.is('node')) {
+        const t = by(k.attr.url); if (t?.is('node')) node(t, m, deep + 1);
+      } else if (k.is('instance_geometry') || k.is('instance') && by(k.attr.url)?.is('geometry')) use(k, by(k.attr.url), m, name);
       else if (k.is('instance_controller')) later.push(() => {
         let c = by(k.attr.url), skin = c?.one('skin'), geo = by((skin ?? c?.one('morph'))?.attr.source); if (geo?.one('morph')) geo = by(geo.one('morph')!.attr.source); if (geo?.one('skin')) geo = by(geo.one('skin')!.attr.source); if (!skin) return use(k, geo, m, name);
         const js = skin.one('joints')?.of('input') ?? [], bsm = turned(nums(skin.one('bind_shape_matrix')?.text)), nameSrc = by(js.find(i => i.attr.semantic === 'JOINT')?.attr.source), names = (nameSrc?.find('Name_array') ?? nameSrc?.find('IDREF_array'))?.text.trim().split(/\s+/) ?? [], inv = source(js.find(i => i.attr.semantic === 'INV_BIND_MATRIX')?.attr.source), vw = skin.one('vertex_weights'), wi = vw?.of('input') ?? [], ws = source(wi.find(i => i.attr.semantic === 'WEIGHT')?.attr.source), jo = +(wi.find(i => i.attr.semantic === 'JOINT')?.attr.offset ?? 0), wo = +(wi.find(i => i.attr.semantic === 'WEIGHT')?.attr.offset ?? 1), step = Math.max(1, ...wi.map(i => +i.attr.offset + 1)), vc = nums(vw?.one('vcount')?.text), vv = nums(vw?.one('v')?.text);
@@ -62,11 +139,24 @@ export async function dae(input: Input): Promise<Opened> {
         const done = new Map<ArrayLike<number>, Float32Array>(); use(k, geo, ID, name, g => { let p = done.get(g.p); if (!p) { p = new Float32Array(g.p.length); let c = 0; for (let i = 0; i < p.length / 3; i++) { let t = 0; const o = [0, 0, 0]; for (let q = 0; q < (vc[i] ?? 0); q++, c++) { const j = vv[c * step + jo], w = ws.a[vv[c * step + wo]] || 0, mm = M[j]; if (!mm) continue; const a = apply(mm, g.p[i * 3], g.p[i * 3 + 1], g.p[i * 3 + 2]); t += w; for (let z = 0; z < 3; z++) o[z] += a[z] * w; } const a = t ? o.map(q => q / t) : apply(bsm, g.p[i * 3], g.p[i * 3 + 1], g.p[i * 3 + 2]); p.set(a, i * 3); } done.set(g.p, p); } return { ...g, p, nor: undefined }; });
       });
     }
+    path.delete(x);
   };
-  const vs = by(doc.one('scene')?.one('instance_visual_scene')?.attr.url) ?? doc.find('visual_scene'); for (const n of (vs ?? doc.one('scene'))?.of('node') ?? []) node(n, ID, 0); for (const f of later) f(); if (!todo.length) for (const g of doc.all('geometry') ?? []) use(g, g, ID);
-  const missing = await pictures(todo.map(t => t.mat), input), made = new Map<Poly, Map<Mat, Mesh[]>>(), axis = doc.one('asset')?.one('up_axis')?.text.trim(), X = axis === 'X_UP' ? [0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] : null, out: Mesh[] = [];
+  const scene = doc.one('scene'), selected = scene?.one('instance_visual_scene');
+  const vs = selected ? by(selected.attr.url) : doc.find('visual_scene');
+  if (selected && !vs?.is('visual_scene')) throw new Error('The selected scene is missing.');
+  for (const n of (vs ?? scene)?.of('node') ?? []) node(n, ID, 0);
+  for (const f of later) f();
+  // A camera-only scene must not inherit unplaced geometry from the library.
+  if (!todo.length && !vs && !skipped && rows.length === 1) for (const g of doc.all('geometry')) use(g, g, ID);
+  const missing = await pictures(todo.map(t => t.mat), input), made = new Map<Poly, Map<Mat, Mesh[]>>(), out: Mesh[] = [];
   for (const { part, m, mat, name } of todo) { let q = made.get(part.g); if (!q) made.set(part.g, q = new Map()); let l = q.get(mat); if (!l) q.set(mat, l = part.wire ? [wires(part.g, mat.color)] : build(mat.texture ? { ...part.g, col: undefined } : part.g, [mat])); for (const k of l) out.push({ ...k, matrix: X ? mul(X, m) : m, name }); }
-  if (!out.some(k => k.positions.length) && bones.length) out.push(lines(bones)); const l = done(out, 'There is no model in this file.'), tool = doc.one('asset')?.find('authoring_tool')?.text.trim();
-  return { view: { kind: 'mesh', meshes: l, up: axis === 'Z_UP' ? 'z' : 'y' }, facts: { Made: tool?.split(/[;|(]| v?\d/)[0].trim().slice(0, 40) || undefined, Triangles: count(l), Pictures: missing ? `${missing} not next to the file` : undefined } };
+  if (!out.some(k => k.positions.length) && bones.length) out.push(lines(bones));
+  const cameras: View | undefined = rows.length > 1 ? { kind: 'table', sheets: [{ name: 'Cameras', rows, header: true }] } : undefined;
+  const tool = doc.one('asset')?.find('authoring_tool')?.text.trim();
+  const facts = { Made: tool?.split(/[;|(]| v?\d/)[0].trim().slice(0, 40) || undefined, Pictures: missing ? `${missing} not next to the file` : undefined,
+    Cameras: rows.length - 1 || undefined, 'Not shown': skipped ? 'Some scene nodes or cameras' : undefined };
+  if (cameras && !out.some(k => k.positions.length)) return { view: cameras, facts };
+  const l = done(out, 'There is no model in this file.');
+  return { view: { kind: 'mesh', meshes: l, up: axis === 'Z_UP' ? 'z' : 'y' }, facts: { ...facts, Triangles: count(l) }, also: cameras && [{ name: 'Cameras', view: cameras }] };
 }
 const wires = (g: Poly, color?: RGB): Mesh => { const s: number[] = []; for (let f = 0; f < g.at.length - 1; f++) for (let i = g.at[f]; i < g.at[f + 1] - 1; i++) for (const q of [g.v[i], g.v[i + 1]]) s.push(g.p[q * 3] || 0, g.p[q * 3 + 1] || 0, g.p[q * 3 + 2] || 0); return lines(s, undefined, color); };

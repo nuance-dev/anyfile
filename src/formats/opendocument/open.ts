@@ -21,8 +21,8 @@ async function text(p: Pack, i: Input): Promise<Opened> {
   const pg = s.page(first(p.body) ?? 'Standard'), side = (k: string) => len(pg.props[`fo:margin-${k}`] ?? pg.props['fo:margin'], 75), W = Math.max(240, Math.min(980, pg.w - side('left') - side('right'))), sheet = new Sheet(), assets = new Assets(false), c = context(p, s, sheet, assets, false, W, { left: String(side('left')), top: String(side('top')) }), inserts = new Map<Xml, string>(); c.inserts = inserts;
   const edges = ['style:header', 'style:footer'].map(t => pg.master?.one(t + '-first') ?? pg.master?.one(t)); await assets.load(p, [p.body, ...edges, p.common?.one('office:styles'), p.content.one('office:automatic-styles'), p.common?.one('office:automatic-styles')]);
   // A master document may only point at its chapters.
-  let parts = 0; for (const q of p.body.all('text:section')) { const h = q.one('text:section-source')?.attr['xlink:href']; if (!h || q.nodes.some(k => k.text.trim() || k.find('draw:frame'))) continue; let n = h.split('/').pop()!; try { n = decodeURIComponent(n); } catch { /* as written */ } const b = parts++ < 60 ? await i.sibling(n).catch(() => null) : null; if (!b) { c.seen.missing.add(n); inserts.set(q, `<p style="opacity:.6">${esc(n)}</p>`); continue; } try { const sub = await Pack.open(b); if (sub.kind !== 'text') continue; await assets.load(sub, [sub.body]); const d = { ...c, pack: sub, styles: Styles.of(sub).body, counters: new Map(), changes: new Map() }; inserts.set(q, new Words(d).blocks(sub.body.kids)); } catch { c.seen.missing.add(n); } }
-  const html = new Words(c).blocks(p.body.kids), rim = edges.map(e => { if (!e) return ''; const keep: Xml = new Xml('x'); keep.kids = e.nodes.filter(k => !k.find('text:page-number') && (k.text.trim() || k.find('draw:frame') || k.find('draw:custom-shape'))); return keep.kids.length ? `<div class="edge">${new Words({ ...c, styles: master }).blocks(keep.kids)}</div>` : ''; });
+  let parts = 0; for (const q of p.body.all('text:section')) { const h = q.one('text:section-source')?.attr['xlink:href']; if (!h || q.nodes.some(k => k.text.trim() || k.find('draw:frame'))) continue; let n = h.split('/').pop()!; try { n = decodeURIComponent(n); } catch { /* as written */ } const b = parts++ < 60 ? await i.sibling(n).catch(() => null) : null; if (!b) { c.seen.missing.add(n); inserts.set(q, `<p style="opacity:.6">${esc(n)}</p>`); continue; } try { const sub = await Pack.open(b); if (sub.kind !== 'text') continue; await assets.load(sub, [sub.body]); const d = { ...c, pack: sub, styles: Styles.of(sub).body, counters: new Map(), changes: new Map() }; inserts.set(q, new Words(d).document(sub.body.kids)); } catch { c.seen.missing.add(n); } }
+  const html = new Words(c).document(p.body.kids), rim = edges.map(e => { if (!e) return ''; const keep: Xml = new Xml('x'); keep.kids = e.nodes.filter(k => !k.find('text:page-number') && (k.text.trim() || k.find('draw:frame') || k.find('draw:custom-shape'))); return keep.kids.length ? `<div class="edge">${new Words({ ...c, styles: master }).blocks(keep.kids)}</div>` : ''; });
   
   const tail = (l: typeof c.notes) => l.length ? `<section class="footnotes" role="doc-endnotes">${l.map(n => `<div id="${n.id}" role="doc-footnote" class="note"><a href="#${n.id}-ref" class="back" role="doc-backlink">${esc(n.label)}</a>${n.html}</div>`).join('')}</section>` : '';
   const dp = s.defaultOf('paragraph', 'text'), page = hue(pg.props['fo:background-color']); const css = `${await faces(p)}.doc{max-width:${n2(W)}px;line-height:normal;text-wrap:wrap;hanging-punctuation:none;overflow-wrap:break-word;isolation:isolate;font-size:16px;${textCss({ 'style:font-name': '', ...dp }, s)}${page && page.toLowerCase() !== '#ffffff' ? `background-color:${page};` : ''}}${RESET}.note{display:flow-root;position:relative;padding-left:2em}.note .back{position:absolute;left:0}\n${sheet.css}`;
@@ -32,6 +32,42 @@ async function text(p: Pack, i: Input): Promise<Opened> {
 
 /* Pages */
 const PAGE = '.pg{position:absolute;inset:0;line-height:normal;font-size:16px}p,h1,h2,h3,h4,h5,h6,ul,ol,li{margin:0;padding:0;list-style:none;font-size:inherit;font-weight:inherit}a{color:inherit}td,th{padding:0;text-align:left;font-weight:inherit}img,svg{max-width:none}';
+/** Notes are plain text. Empty inline elements carry separators that Xml.text would lose. */
+function speakerNotes(pages: Xml[], missing: Set<string>): string {
+  const out: string[] = [], paragraphs: string[] = [];
+  let room = 4e6; // count text and separators before escaping, across the whole deck
+  function visit(x: Xml, depth: number, line?: string[]) {
+    if (depth > 64) { missing.add('deeply nested notes'); return; }
+    const paragraph = !line && (x.tag === 'text:p' || x.tag === 'text:h');
+    if (paragraph) line = [];
+    for (const k of x.kids) {
+      if (room < 0) return;
+      if (typeof k === 'string') {
+        if (line && (room -= k.length) >= 0) line.push(k.replace(/[\t\n\r ]+/g, ' '));
+      } else if (k.tag === 'text:line-break' || k.tag === 'text:tab' || k.tag === 'text:tab-stop' || k.tag === 'text:s') {
+        // Collapse explicit spaces like HTML whitespace. Never expand the file's text:c count.
+        if (line && --room >= 0) line.push(k.tag === 'text:line-break' ? '\n' : ' ');
+      } else if (k.tag !== 'office:annotation' && k.tag !== 'office:binary-data') visit(k, depth + 1, line);
+    }
+    if (paragraph && room >= 0) {
+      const text = line!.join('').trim();
+      if (text && (room -= 7) >= 0) paragraphs.push(`<p>${esc(text).replace(/\n/g, '<br>')}</p>`);
+    }
+  }
+  for (const [n, page] of pages.entries()) {
+    paragraphs.length = 0;
+    for (const k of kids(page.one('presentation:notes'))) {
+      if (k.tag === 'draw:frame' && k.attr['presentation:class'] === 'notes') visit(k, 0);
+    }
+    if (paragraphs.length) {
+      const name = page.attr['draw:name'];
+      if ((room -= name?.length ?? 0) >= 0) out.push(`<h3>${esc(name && !/^page\d+$/.test(name) ? name : `Slide ${n + 1}`)}</h3>`, paragraphs.join(''));
+    }
+    if (room < 0) { missing.add('oversized notes'); break; }
+  }
+  return out.join('');
+}
+
 async function deck(p: Pack, template: boolean): Promise<Opened> {
   const { body: s, master: ms } = Styles.of(p), list = kids(p.body).filter(k => k.tag === 'draw:page'), assets = new Assets(true), decl = (t: string, n: string | undefined) => n ? kids(p.body).find(k => k.tag === `presentation:${t}-decl` && k.attr['presentation:name'] === n)?.text ?? '' : ''; if (!list.length) throw new Error('This file has no pages in it.'); const seen = { comments: 0, missing: new Set<string>() }, fonts = await faces(p); let shared = false;
   const make = async (n: number): Promise<Page> => {
@@ -42,7 +78,8 @@ async function deck(p: Pack, template: boolean): Promise<Opened> {
     const show = (k: Xml) => { const q = k.attr['presentation:class']; if (!q) return true; const f = ({ header: 'header', footer: 'footer', 'date-time': 'date-time', 'page-number': 'page-number' } as Record<string, string>)[q]; return !!f && own[`presentation:display-${f}`] === 'true'; }, mc: Ctx = { ...page, styles: ms }; const under = own['presentation:background-objects-visible'] !== 'false' && pg.master ? kids(pg.master).filter(show).map(k => shape(k, mc)).join('') : '';
     const over = kids(x).map(k => shape(k, page)).join(''); return { w: W, h: H, name: x.attr['draw:name'] && !/^(page|Seite|Slide|Folie)\s*\d+$/i.test(x.attr['draw:name']) ? x.attr['draw:name'] : undefined, html: `<style>${fonts}${PAGE}\n${sheet.css}</style><div class="pg">${back}${under}${over}</div>` };
   };
-  const pages: Page[] = []; let size = 0; for (let n = 0; n < list.length && size < 3e7; n++) { const q = await make(n); size += q.html!.length; pages.push(q); } const all = pages.length === list.length; const notes = list.map((x, n) => { const l = x.one('presentation:notes')?.nodes.filter(k => k.tag === 'draw:frame' && k.attr['presentation:class'] === 'notes').flatMap(k => k.all('text:p')).map(q => q.text.trim()).filter(Boolean) ?? []; return l.length ? `<h3>${esc(x.attr['draw:name'] && !/^page\d+$/.test(x.attr['draw:name']) ? x.attr['draw:name'] : `Slide ${n + 1}`)}</h3>${l.map(t => `<p>${esc(t)}</p>`).join('')}` : ''; }).join('');
+  const pages: Page[] = []; let size = 0; for (let n = 0; n < list.length && size < 3e7; n++) { const q = await make(n); size += q.html!.length; pages.push(q); } const all = pages.length === list.length;
+  const notes = speakerNotes(list, seen.missing);
   const f = { ...facts(p, seen, assets), Words: undefined, [p.kind === 'presentation' ? 'Slides' : 'Pages']: list.length }, also: Opened['also'] = notes ? [{ name: 'Notes', view: { kind: 'doc', html: notes } }] : undefined;
   return all ? { view: { kind: 'pages', pages }, facts: f, also } : { view: { kind: 'pages', count: list.length, size: [pages[0].w, pages[0].h] }, page: n => pages[n] ?? make(n), facts: f, also };
 }

@@ -11,8 +11,22 @@ import { flacPicture, id3, id3Size, merge, tail, vorbis } from './tags.ts';
 
 function flacFile(b: Bytes, tags: Tags): Song {
   if (ascii(b, 0, 4) !== 'fLaC') throw new Error('Not a FLAC file'); const r = new Reader(b, false, 4); let info: ReturnType<typeof streaminfo> | null = null;
-  while (r.left >= 4) { const h = r.u8(), n = r.u24(), t = h & 127; if (n > r.left) throw new Error('This file was cut off'); const x = r.bytes(n); if (t === 0) info = streaminfo(x); else if (t === 4) vorbis(x, tags); else if (t === 6) { if (!tags.art || new Reader(x, false).u32() === 3) tags.art = flacPicture(x) ?? tags.art; } if (h & 128) break; }
-  if (!info || r.left < 6) throw new Error('There is no sound in this file'); return { sound: file('flac', b), ...info, tags };
+  for (;;) {
+    if (r.left < 4) throw new Error('This file was cut off');
+    const h = r.u8(), n = r.u24(), t = h & 127;
+    if (n > r.left) throw new Error('This file was cut off');
+    const x = r.bytes(n);
+    if (t === 0) {
+      if (info || n !== 34) throw new Error('Damaged FLAC settings');
+      info = streaminfo(x);
+    } else if (!info) throw new Error('Damaged FLAC settings');
+    else if (t === 4) vorbis(x, tags);
+    else if (t === 6 && (!tags.art || new Reader(x, false).u32() === 3)) tags.art = flacPicture(x) ?? tags.art;
+    if (h & 128) break;
+  }
+  // Even a constant subframe needs a header, a sample and the frame checksum.
+  if (r.left < 10 || b[r.pos] !== 0xff || (b[r.pos + 1] & 0xfe) !== 0xf8) throw new Error('There is no sound in this file');
+  return { sound: file('flac', b), ...info, tags };
 }
 /** Files that are nothing but frames, with tags before or after. What is inside decides, not the name. */
 async function bare(id: string, b: Bytes): Promise<Song> {

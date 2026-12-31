@@ -22,7 +22,9 @@ logos=objective-c logtalk=prolog lsfusion=java lsl=c lua=lua luau=luau lumerical
 
 const open: Open = (id, { name, bytes }) => {
   const r = rows.find(x => x.id === id); if (!r || !looksText(bytes)) throw new Error('This is not a text file.');
-  const text = decodeText(bytes).replace(/^\ufeff/, ''); if (r.only && ends(r, name) && !text.startsWith('#!') && !r.is!.test(text.slice(0, 200000))) throw new Error(`This is not ${r.name}.`);
+  const text = decodeText(bytes).replace(/^\ufeff/, '');
+  if (text.slice(0, 4096).includes('\0')) throw new Error('This is not a text file.');
+  if (r.only && ends(r, name) && !text.startsWith('#!') && !r.is!.test(text.slice(0, 200000))) throw new Error(`This is not ${r.name}.`);
   let n = text ? 1 : 0; for (let i = text.indexOf('\n'); i >= 0 && i < text.length - 1; i = text.indexOf('\n', i + 1)) n++;
   return { view: { kind: 'text', text, lang: id === 'c' && /^\s*(@interface|@protocol|#import)\b/m.test(text.slice(0, 20000)) ? 'objective-c' : lang[id] ?? 'text' }, facts: { Lines: n } };
 };

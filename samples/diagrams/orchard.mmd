@@ -1,0 +1,11 @@
+flowchart LR
+  accTitle: Orchard packing line
+  accDescr {
+    Pick fruit before lunch.
+    Keep <b>labels</b> with each crate.
+  }
+  A[Pick fruit] -->|ripe| B[Pack crates]
+  B --> C[Cool store]
+  B --- D[Scale]
+  C ~~~ D
+  E[Reserve]

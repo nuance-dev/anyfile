@@ -74,10 +74,16 @@ export class Pdf {
     }
     p.pdfium.HEAP32[m + 200 >> 2] = 0;
     for (let i = 0; i < 5000 && p.FPDFLink_Enumerate(page, m + 200, m + 204); i++) {
-      const link = p.pdfium.HEAP32[m + 204 >> 2]; if (!p.FPDFLink_GetAnnotRect(link, m + 208)) continue; const [x0, y0] = to(this.f32(m + 208), this.f32(m + 212)), [x1, y1] = to(this.f32(m + 216), this.f32(m + 220));
+      const link = p.pdfium.HEAP32[m + 204 >> 2], annot = p.FPDFLink_GetAnnot(page, link); if (!annot) continue;
+      // Link enumeration includes Hidden and NoView annotations, even on screen.
+      try { if (p.FPDFAnnot_GetFlags(annot) & (2 | 32)) continue; } finally { p.FPDFPage_CloseAnnot(annot); }
+      if (!p.FPDFLink_GetAnnotRect(link, m + 208)) continue;
+      const [x0, y0] = to(this.f32(m + 208), this.f32(m + 212)), [x1, y1] = to(this.f32(m + 216), this.f32(m + 220));
+      const x = Math.max(0, Math.min(x0, x1)), y = Math.max(0, Math.min(y0, y1)), width = n2(Math.min(w, Math.max(x0, x1)) - x), height = n2(Math.min(h, Math.max(y0, y1)) - y);
+      if (!(width > 0 && height > 0)) continue;
       let dest = p.FPDFLink_GetDest(this.doc, link), href = ''; if (!dest) { const act = p.FPDFLink_GetAction(link); if (act) { if (p.FPDFAction_GetType(act) === 3) href = this.string((b, l) => p.FPDFAction_GetURIPath(this.doc, act, b, l), false); else dest = p.FPDFAction_GetDest(this.doc, act); } }
       if (dest) { const d = p.FPDFDest_GetDestPageIndex(this.doc, dest); if (d >= 0) href = `#page=${d + 1}`; }
-      if (/^(https?:|mailto:|#)/i.test(href)) out.push(`<a href="${esc(href)}"><rect x="${n2(Math.min(x0, x1))}" y="${n2(Math.min(y0, y1))}" width="${n2(Math.abs(x1 - x0))}" height="${n2(Math.abs(y1 - y0))}"/></a>`);
+      if (/^(https?:|mailto:|#)/i.test(href)) out.push(`<a href="${esc(href)}"><rect x="${n2(x)}" y="${n2(y)}" width="${width}" height="${height}"/></a>`);
     }
     return { letters, words: out.length ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n4(w)} ${n4(h)}" fill="transparent" font-family="Helvetica,Arial,sans-serif" style="white-space:pre">${out.join('')}</svg>` : '' };
   }

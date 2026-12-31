@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Interchange" version="3.3">
+  <Scene>
+    <Transform translation="1 -2 3" scale="2 1 4">
+      <Shape>
+        <Appearance>
+          <Material diffuseColor="0.25 0.5 0.75" transparency="0.25"/>
+        </Appearance>
+        <IndexedFaceSet ccw="false" coordIndex="0 3 2 1 -1 0 1 4"
+                        normalIndex="1 0 2 3 -1 4 4 4">
+          <Coordinate point="0 0 0, 3 0 0, 3 2 0, 0 2 0, 0 0 1"/>
+          <Normal vector="0 0.6 0.8, 0 0 1, 0.6 0 0.8, -0.6 0 0.8, 0 1 0"/>
+        </IndexedFaceSet>
+      </Shape>
+    </Transform>
+  </Scene>
+</X3D>

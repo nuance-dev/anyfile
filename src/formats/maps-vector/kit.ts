@@ -38,7 +38,7 @@ export async function atlas(layers: Layer[], more: More = {}): Promise<Opened> {
   if (more.table !== false && some.some(l => (l.rows ?? l.feats).some(f => f.props && Object.keys(f.props).length))) also.unshift({ name: 'Table', view: table(some) });
   if (more.source && more.source.length < 3e6) also.push({ name: 'Source', view: { kind: 'text', text: more.source, lang: more.lang } });
   const layersSaid = some.length > 1 ? some.length <= 4 ? some.map(l => l.name).join(', ') : some.length : undefined;
-  return { view: map, facts: { Features: all, Layers: layersSaid, Projection: names.length === 1 ? names[0] : undefined, ...more.facts, Shown: cut || shown < all ? `The first ${shown.toLocaleString('en')}` : more.facts?.Shown }, also: also.slice(0, 3) };
+  return { view: map, facts: { Features: all, Layers: layersSaid, Projection: names.length === 1 ? names[0] : undefined, ...more.facts, Shown: cut ? `The first ${shown.toLocaleString('en')}` : shown < all ? shown : more.facts?.Shown }, also: also.slice(0, 3) };
 }
 /** Without a word about the system, small numbers are degrees. */
 export function degrees(feats: Feat[]) { let n = 0, odd = 0; for (const f of feats) { for (const p of f.coords) for (let i = 0; i < p.length; i += Math.max(1, p.length >> 3)) { n++; if (Math.abs(p[i][0]) > 361 || Math.abs(p[i][1]) > 90.01) odd++; } if (n > 20000) break; } return odd <= n * .02; }

@@ -45,7 +45,9 @@ const mount: Mount<'video'> = async (host, v, ctx) => {
   el('style', '', host, CSS); const box = el('div', 'vid wait', host), glow = el('canvas', '', box), film = el('video', '', box), was = places.get(ctx.bytes); glow.width = 32; glow.height = 18; const g = glow.getContext('2d')!;
   film.playsInline = true; film.preload = 'auto'; film.disableRemotePlayback = true; film.muted = was?.muted ?? false; let unfeed: (() => void) | null = null;
   if ('stream' in v) { let u = ''; const stop = feed(film, v.stream, v.seconds, ctx.film, m => u = URL.createObjectURL(m)); unfeed = () => { stop?.(); URL.revokeObjectURL(u); }; } else film.src = 'self' in v ? ctx.self(v.self) : ctx.url(v.blob);
-  let gone = false, length = 0, want: number | null = null, asked: number | null = null, frame = 1 / 30, last = -1, raf = 0, seekable = true;
+  // Seed single steps before playback has supplied any frame timestamps.
+  let frame = v.fps && v.fps >= 1 && v.fps <= 240 ? 1 / v.fps : 1 / 30;
+  let gone = false, length = 0, want: number | null = null, asked: number | null = null, last = -1, raf = 0, seekable = true;
   const until = (name: string, ms: number) => new Promise<void>(ok => { const t = setTimeout(done, ms); function done() { clearTimeout(t); film.removeEventListener(name, done); film.removeEventListener('error', done); ok(); } film.addEventListener(name, done); film.addEventListener('error', done); });
   const stop = () => { gone = true; unfeed?.(); cancelAnimationFrame(raf); clearTimeout(idle); film.pause(); film.removeAttribute('src'); film.load(); };
   let idle = 0, wait = false;
@@ -59,14 +61,19 @@ const mount: Mount<'video'> = async (host, v, ctx) => {
   const long = length >= 3600, now = () => want ?? film.currentTime;
   const pill = () => { if (!gone) ctx.pill({ play: { on: !film.paused && !film.ended, toggle, wait }, ...(seekable && length ? { scrub: { value: Math.min(now(), length), max: length, on: seek } } : {}), text: length ? `${clock(now(), long)} / ${clock(length, long)}` : clock(now(), long) }); };
   // A drag asks for more places than a decoder can reach: only the newest waits.
-  function seek(t: number) { want = Math.min(Math.max(0, t), length || t); if (!film.seeking) film.currentTime = asked = want; pill(); }
+  function seek(t: number) { if (gone || !seekable || !Number.isFinite(t)) return; last = -1; want = Math.max(0, Math.min(t, length || t)); if (!film.seeking) film.currentTime = asked = want; pill(); }
   film.addEventListener('seeked', () => { if (want !== null) { if (want !== asked) film.currentTime = asked = want; else want = asked = null; } paint(true); pill(); });
   function toggle() { if (film.paused || film.ended) { if (film.ended) film.currentTime = 0; film.play().catch(() => {}); } else film.pause(); pill(); }
-  const step = (n: number) => { film.pause(); seek(Math.min((Math.floor(now() / frame + .01) + n + .5) * frame, length - frame / 2)); };
+  const step = (n: number) => {
+    film.pause();
+    // At End the playhead is past the last picture. Count back from the visible one.
+    const end = Math.max(0, length - frame / 2), i = Math.floor(Math.min(now(), end) / frame + .01);
+    seek(Math.min((i + n + .5) * frame, end));
+  };
 
   let count = 0; const paint = (sharp = false) => { if (!film.videoWidth || film.readyState < 2) return; g.globalAlpha = sharp || film.paused ? 1 : .12; try { g.drawImage(film, 0, 0, 32, 18); } catch { /* the next frame will do */ } };
   const gaps: number[] = [], rv = film as HTMLVideoElement & { requestVideoFrameCallback?(f: (n: number, m: { mediaTime: number }) => void): number };
-  const onFrame = (_: number, m: { mediaTime: number }) => { if (gone) return; const d = m.mediaTime - last; if (last >= 0 && !film.paused && d > .004 && d < .2 && gaps.length < 90) { gaps.push(d); const s = [...gaps].sort((a, b) => a - b); frame = s[s.length >> 2]; } last = m.mediaTime; if (++count % 3 === 0 || film.paused) paint(); rv.requestVideoFrameCallback!(onFrame); }; rv.requestVideoFrameCallback?.(onFrame);
+  const onFrame = (_: number, m: { mediaTime: number }) => { if (gone) return; const d = m.mediaTime - last; if (last >= 0 && !film.paused && !film.seeking && d > .004 && d < .2 && gaps.length < 90) { gaps.push(d); const s = [...gaps].sort((a, b) => a - b); frame = s[s.length >> 2]; } last = m.mediaTime; if (++count % 3 === 0 || film.paused) paint(); rv.requestVideoFrameCallback!(onFrame); }; rv.requestVideoFrameCallback?.(onFrame);
   let shown = 0; const loop = (t: number) => { if (gone || film.paused) return; if (t - shown > 60) { shown = t; if (!rv.requestVideoFrameCallback) paint(); pill(); } raf = requestAnimationFrame(loop); };
   const keep = () => places.set(ctx.bytes, { t: film.ended ? 0 : film.currentTime, on: !film.paused && !film.ended, muted: film.muted });
   for (const e of ['play', 'pause', 'ended', 'volumechange']) film.addEventListener(e, () => { if (gone) return; if (e === 'play') wait = false; keep(); pill(); if (e === 'play') { cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); } rest(); }); film.addEventListener('timeupdate', () => { if (!gone) keep(); });

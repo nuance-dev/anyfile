@@ -18,6 +18,8 @@
 
 Made for the test, by separate scripts from what is known of each format, CC0 unless told otherwise:
 
+- steps-360.ecg: original synthetic steps in two interleaved leads, 13 frames at 360 Hz, 5000 and 2500 nV per count ([ISHNE format](https://www.amps-llc.com/uploads/2017-12-7/The_ISHNE_Format.pdf)).
+- two-rates.edf: original synthetic steps in two half-second records, 8 Hz with a nonzero offset and 4 Hz with negative gain ([EDF format](https://www.edfplus.info/specs/edf.html)). Run `node --test scripts/check-waveforms.mjs` for the expected samples of both files and an in-memory [EDF+D](https://www.edfplus.info/specs/edfplus.html) variant.
 - resting.scp, resting-muse.xml, holter.ecg: the curves of twelve-leads.dat (PTB-XL, CC BY 4.0) in other formats
 - motor-imagery.gdf, eyes-closed.set, eyes-closed.cnt, eyes-closed.trc, task.xdf: the curves of eyes-closed.edf (ODC-BY 1.0) in other formats
 - hippocampus.rhd, stimulation.rhs, array.ns5, raster.nev, tetrode.ncs, single-cell.nse, 100_CH1.continuous, tetrode.spikes, maze-run.plx, theta-cells.nex5, dish.raw: invented cells

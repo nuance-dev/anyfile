@@ -3,6 +3,7 @@
 | File | Where from | Licence |
 | --- | --- | --- |
 | solar-system.sqlite, sqlite-dump.sql | made for the test with SQLite 3 | CC0 |
+| quoted.sqlite, _quoted.sql | Original SQLite 3.53.1 fixture. Create a fresh database with `sqlite3 quoted.sqlite < _quoted.sql` and verify the preview with `node --test scripts/check-sqlite.mjs` from the repository root. | CC0 |
 | coredata.sqlite | made for the test: the tables Core Data writes, laid out by hand with SQLite 3 | CC0 |
 | postgres-dump.sql, solar-system.dump | made for the test with pg_dump 16 | CC0 |
 | cache.rdb, commands.aof | made for the test with Redis 7.0 | CC0 |

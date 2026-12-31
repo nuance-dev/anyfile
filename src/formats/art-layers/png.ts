@@ -20,9 +20,9 @@ const undo = (d: Uint8Array, at: number, stride: number, rows: number, bpp: numb
     else if (f === 4) for (let i = 0; i < stride; i++) { const a = i >= bpp ? d[o + i - bpp] : 0, b = up >= 0 ? d[up + i] : 0, c = i >= bpp && up >= 0 ? d[up + i - bpp] : 0, p = a + b - c, x = Math.abs(p - a), z = Math.abs(p - b), q = Math.abs(p - c); d[o + i] += x <= z && x <= q ? a : z <= q ? b : c; } }
 };
 /** Pixels of a PNG, for pictures that still have to be mixed. */
-export function png(b: Bytes): Pixels {
+export function png(b: Bytes, maxPixels = 2.2e8): Pixels {
   if (!isPng(b)) throw new Error('not a PNG'); const idat: Bytes[] = []; let pal: Bytes | undefined, tr: Bytes | undefined, hd: Bytes | undefined; for (const { type, data } of pngChunks(b)) { if (type === 'IHDR') hd = data; if (type === 'PLTE') pal = data; if (type === 'tRNS') tr = data; if (type === 'IDAT') idat.push(data); }
-  const r = new Reader(hd ?? new Uint8Array(), false), w = r.u32(), h = r.u32(), depth = r.u8(), ct = r.u8(); r.skip(2); const lace = r.u8(), ch = [1, 0, 3, 1, 2, 0, 4][ct]; if (!w || !h || w * h > 2.2e8 || !ch || ![1, 2, 4, 8, 16].includes(depth)) throw new Error('bad PNG');
+  const r = new Reader(hd ?? new Uint8Array(), false), w = r.u32(), h = r.u32(), depth = r.u8(), ct = r.u8(); r.skip(2); const lace = r.u8(), ch = [1, 0, 3, 1, 2, 0, 4][ct]; if (!w || !h || w * h > maxPixels || !ch || ![1, 2, 4, 8, 16].includes(depth)) throw new Error('bad PNG');
   const passes = lace ? [[0, 0, 8, 8], [4, 0, 8, 8], [0, 4, 4, 8], [2, 0, 4, 4], [0, 2, 2, 4], [1, 0, 2, 2], [0, 1, 1, 2]] : [[0, 0, 1, 1]], bpp = Math.max(1, ch * depth >> 3), rgba = new Uint8Array(w * h * 4); let need = 0;
   const parts = passes.map(([x, y, dx, dy]) => { const pw = Math.ceil((w - x) / dx), ph = Math.ceil((h - y) / dy), stride = Math.ceil(pw * ch * depth / 8), at = need; if (pw > 0 && ph > 0) need += (stride + 1) * ph; return { x, y, dx, dy, pw, ph, stride, at }; });
   const d = new Uint8Array(need); unzlibSync(u8(concat(idat)), { out: d }); const max = (1 << depth) - 1, key = tr && ct !== 3 ? Array.from({ length: ch }, (_, i) => tr![i * 2] << 8 | tr![i * 2 + 1]) : null;

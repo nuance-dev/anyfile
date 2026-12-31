@@ -17,12 +17,12 @@ const rate = (f?: number) => f && f > 1 && f < 400 ? Math.round(f * 100) / 100 :
 const codec = (t: Track): string => { switch (t.codec) {
   case 'h264': return t.bits <= 8 && t.chroma === 11 ? h264(t.profile, 0, t.level || 40) : ''; case 'hevc': return t.chroma === 11 ? h265(t.profile, t.level) : ''; case 'vp8': return 'vp8'; case 'vp9': return vp9(Math.max(0, t.profile), t.bits); case 'av1': return av1(Math.max(0, t.profile), t.bits);
   case 'aac': return t.profile > 4 && t.profile !== 28 ? '' : 'mp4a.40.2'; case 'mp3': return 'mp3'; case 'opus': return 'opus'; case 'vorbis': return 'vorbis'; case 'flac': return 'flac'; } return ''; };
-const film = (b: Bytes | Far, type: string, f: Opened['facts']): Opened => ({ view: 'get' in b ? { kind: 'video', self: type } : { kind: 'video', blob: { type, data: b } }, facts: f });
+const film = (b: Bytes | Far, type: string, f: Opened['facts'], fps?: number): Opened => ({ view: 'get' in b ? { kind: 'video', fps, self: type } : { kind: 'video', fps, blob: { type, data: b } }, facts: f });
 
 /** The browser can take the file as it is, or not at all. */
 async function ready(b: Bytes | Far, l: Look | null, type: string, ext: string): Promise<Opened | null> {
   if (!l) return null; const v = l.parts.filter(p => p.type === 'v'), a = l.parts.filter(p => p.type === 'a'); if (!l.same || !v.length) return null; if (!await plays(v[0]) || (a.length && !await plays(a[0]))) return null;
-  if (ext === 'm4a') return null; return film(b, type, facts({ title: l.title, w: v[0].w, h: v[0].h, seconds: l.seconds, fps: v[0].fps, video: v[0].name, sound: a[0] && a[0].name + ears(a[0].channels) }));
+  if (ext === 'm4a') return null; return film(b, type, facts({ title: l.title, w: v[0].displayW ?? v[0].w, h: v[0].displayH ?? v[0].h, seconds: l.seconds, fps: v[0].fps, video: v[0].name, sound: a[0] && a[0].name + ears(a[0].channels) }), v[0].fps);
 }
 
 const PATIENCE = 9000, SOUND = /^(mka|weba|m4a|m4b|m4r|aac|wma|ra|ram|oga|ogg|opus|asf)$/;
@@ -32,7 +32,7 @@ async function stream(far: Far, f: Film, again: () => Promise<Film | null>): Pro
   let a = (best(as) as Track | undefined) ?? null; if (a && !a.can) a = null; const vc = { type: 'v', codec: codec(v), w: v.w, h: v.h }; if (!/^(avc1|hvc1|vp09|av01)/.test(vc.codec) || !await plays(vc)) return null;
   const keepA = !!a && codec(a) === 'mp4a.40.2' && a.channels <= 2, job: Job = { v, a, keepV: true, keepA, kind: 'mp4', w: v.w, h: v.h }, seconds = n.seconds || v.seconds, side = v.turn & 1, dw = Math.round(v.w * v.sar); let next = f.live(job, 0), first: Reel | null = next(); if (!first.data.length && first.end) throw new Error('there are no pictures inside');
   return {
-    view: { kind: 'video', stream: `video/mp4; codecs="${[vc.codec, ...(a ? ['mp4a.40.2'] : [])].join(', ')}"`, seconds },
+    view: { kind: 'video', fps: v.fps, stream: `video/mp4; codecs="${[vc.codec, ...(a ? ['mp4a.40.2'] : [])].join(', ')}"`, seconds },
     facts: { ...facts({ title: n.title, w: side ? v.h : dw, h: side ? dw : v.h, seconds, fps: v.fps, video: named(v.codec), sound: as.length ? named((a ?? as[0]).codec) + ears((a ?? as[0]).channels) : '' }), ...(as.length && !a ? { Sound: 'cannot be read here' } : {}) },
     async film(from) { if (from !== null && !(first && !from)) { first = null; const f = await again(); if (!f) throw new Error('the film is gone'); next = f.live(job, from); } if (first) { const r = first; first = null; return r; } return next(); },
   };
@@ -48,12 +48,12 @@ async function remake(f: Film, again: () => Promise<Film | null>, ext: string): 
   let film_: Film | null = f;
   if (keepV) {   // mp4 for the H.26x family, webm for the others
     const kind = /^(avc1|hvc1)/.test(vc.codec) ? 'mp4' : 'webm', keepA = clean && (kind === 'mp4' ? /^(mp4a|mp3|flac|opus)/ : /^(opus|vorbis)/).test(ac!.codec), job: Job = { v, a, keepV, keepA, kind, w: v.w, h: v.h };
-    for (const j of [job, { ...job, keepA: false }]) { try { film_ ??= await again(); if (film_) { const m = await film_.make(j, PATIENCE * 1.5); if (m.pictures > 1 && (m.whole || m.seconds > 20)) return film(m.bytes, `video/${kind}`, about({ Shown: m.whole ? undefined : `the first ${clock(m.seconds)}`, Sound: mute ?? (m.sounds || !a ? undefined : 'silent') ?? about({}).Sound })); } } catch { /* the next way is slower and surer */ } film_ = null; if (!keepA) break; }
+    for (const j of [job, { ...job, keepA: false }]) { try { film_ ??= await again(); if (film_) { const m = await film_.make(j, PATIENCE * 1.5); if (m.pictures > 1 && (m.whole || m.seconds > 20)) return film(m.bytes, `video/${kind}`, about({ Shown: m.whole ? undefined : `the first ${clock(m.seconds)}`, Sound: mute ?? (m.sounds || !a ? undefined : 'silent') ?? about({}).Sound }), v.fps); } } catch { /* the next way is slower and surer */ } film_ = null; if (!keepA) break; }
   }
   if (!v.can) throw new Error(`nobody here can read ${named(v.codec)} pictures`);
   const fast = typeof VideoEncoder !== 'undefined', frames = Math.max(1, (seconds || 60) * Math.min(v.fps || 25, 60)), room = Math.min(fast ? 1920 * 1080 : 1280 * 720, Math.max(640 * 360, (fast ? 7e7 : 2.6e7) * PATIENCE / 1000 / frames)), k = Math.min(1, Math.sqrt(room / (W * H))), even = (x: number) => Math.max(16, Math.round(x * k / 2) * 2);
   for (const sound of a ? [a, null] : [null]) {
-    try { film_ ??= await again(); if (!film_) break; const m = await film_.make({ v, a: sound, keepV: false, keepA: !!sound && clean && /^(opus|vorbis)/.test(ac!.codec), kind: 'webm', w: even(W), h: even(H) }, PATIENCE); if (!m.pictures) throw new Error('the pictures are damaged'); return film(m.bytes, 'video/webm', about({ Shown: m.whole ? undefined : `the first ${clock(m.seconds)}`, ...(sound || !as.length ? {} : { Sound: 'cannot be read here' }) })); }
+    try { film_ ??= await again(); if (!film_) break; const m = await film_.make({ v, a: sound, keepV: false, keepA: !!sound && clean && /^(opus|vorbis)/.test(ac!.codec), kind: 'webm', w: even(W), h: even(H) }, PATIENCE); if (!m.pictures) throw new Error('the pictures are damaged'); return film(m.bytes, 'video/webm', about({ Shown: m.whole ? undefined : `the first ${clock(m.seconds)}`, ...(sound || !as.length ? {} : { Sound: 'cannot be read here' }) }), v.fps); }
     catch (e) { film_ = null; if (!sound) throw e; }
   }
   throw new Error('the pictures cannot be read');

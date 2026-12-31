@@ -43,6 +43,7 @@ Written from the published layouts by a separate script that shares no code with
 - From Cozette, MIT: cozette.bdf (fewer letters), cozette.pcf.gz, cozette.psfu.gz, cozette.snf, cozette-rockbox.fnt, cozette-playdate.fnt, cozette.font with cozette/x-13.
 - From Bungee Inline, OFL: arcade.fnt with x-arcade.png, sunset-28.
 - From Goudy Bookletter 1911, OFL: goudy-40.vlw.
+- signal.ttf, signal.otf and signal.otb are original MIT fixtures drawn for Muestro. A pennant and a wedge leave B missing. The OpenType outline font also maps U+1F6A9 to the pennant. In the bitmap font C and D share the wedge. Rebuild with `python3 scripts/fixtures/fonts.py` using fontTools 4.61.1 and check with `node --test scripts/font-glyphs.mjs`.
 - Drawn or written for this folder: school.ch8, school-atari.fnt, school.64c, school-small.64c, accents.vf, kern-sample.fea.
 
 The Amiga readers were also tried on an original font, which is not included because it is only free to pass on whole. No original was at hand for snf, vf, c64-charset, atari-charset and spectrum-charset.

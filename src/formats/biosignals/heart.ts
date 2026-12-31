@@ -1,24 +1,49 @@
 // Recordings from hospitals and sport: EDF and its relatives, PhysioNet, and the ways an electrocardiogram is stored.
 import { ascii, decodeText, Reader, Xml } from '../../core/bytes.ts';
 import type { Bytes, Input, Opened, Page } from '../../core/types.ts';
-import { bad, day, marks, micro, real, room, signal, span, sweeps, when, type Ch, type Mark } from './util.ts';
+import { bad, day, marks, micro, real, ROOM, room, signal, span, sweeps, when, type Ch, type Mark } from './util.ts';
+
+const uncalibrated = 'Channels without valid calibration are shown in raw counts.';
 
 /* EDF, EDF+, BDF */
 export function edf(b: Bytes): Opened {
-  const r = new Reader(b), wide = b[0] === 0xff, w = wide ? 3 : 2, num = (n: number) => parseFloat(r.str(n).trim()); r.seek(168); const date = r.str(8), time = r.str(8), head = num(8), plus = r.str(44); let records = num(8); const dur = num(8), ns = num(4);
-  if (!(ns > 0 && ns <= 4096) || !(head >= 256 * (ns + 1))) bad(); const col = (n: number) => Array.from({ length: ns }, () => r.str(n).trim());
-  const label = col(16); r.skip(80 * ns); const unit = col(8), pmin = col(8).map(Number), pmax = col(8).map(Number), dmin = col(8).map(Number), dmax = col(8).map(Number); r.skip(80 * ns); const spr = col(8).map(Number);
-  if (spr.some(x => !(x >= 0 && x < 1e8))) bad(); const size = spr.reduce((a, x) => a + x, 0) * w, fit = Math.floor((b.length - head) / size); if (!(size > 0) || fit < 1) bad(); if (!(records > 0) || records > fit) records = fit;
-  const notes = label.map(l => /^(EDF|BDF) Annotations$/.test(l)), mark: Mark[] = [], begin = new Float64Array(records), D = plus.startsWith('EDF+D') || plus.startsWith('BDF+D'), offs = spr.map((_, i) => spr.slice(0, i).reduce((a, x) => a + x, 0) * w);
-  for (let k = 0; k < records; k++) { begin[k] = k * dur; let first = true; for (let c = 0; c < ns; c++) if (notes[c]) { const p = head + k * size + offs[c], t = decodeText(b.subarray(p, p + spr[c] * w)); for (const tal of t.split('\0')) { const m = /^([+-][\d.]+)(?:\x15([\d.]+))?\x14([^]*)$/.exec(tal); if (!m) continue; if (first) { if (D) begin[k] = +m[1]; first = false; } for (const s of m[3].split('\x14')) if (s && mark.length < 1e6) mark.push({ t: +m[1], d: m[2] ? +m[2] : undefined, what: s }); } } }
+  const r = new Reader(b), wide = b[0] === 0xff, w = wide ? 3 : 2, decimal = (s: string) => /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(s) ? Number(s) : NaN;
+  const num = (n: number) => decimal(r.str(n).trim()); r.seek(168); const date = r.str(8), time = r.str(8), head = num(8), plus = r.str(44); let records = num(8); const dur = num(8), ns = num(4);
+  if (!Number.isInteger(ns) || ns < 1 || ns > 4096 || !Number.isInteger(head) || head < 256 * (ns + 1) || head > b.length) bad();
+  if (!Number.isInteger(records) || records < -1 || !Number.isFinite(dur) || dur < 0) bad();
+  const col = (n: number) => Array.from({ length: ns }, () => r.str(n).trim());
+  const label = col(16); r.skip(80 * ns); const unit = col(8), pmin = col(8).map(decimal), pmax = col(8).map(decimal), dmin = col(8).map(decimal), dmax = col(8).map(decimal); r.skip(80 * ns); const spr = col(8).map(decimal);
+  if (spr.some(x => !Number.isInteger(x) || x < 0 || x >= 1e8)) bad();
+  let size = 0; const offs = spr.map(x => { const offset = size; size += x * w; return offset; });
+  if (!size || size > b.length - head) bad();
+  const fit = Math.floor((b.length - head) / size); if (records <= 0 || records > fit) records = fit;
+  const notes = label.map(l => /^(EDF|BDF) Annotations$/.test(l)), mark: Mark[] = [], D = plus.startsWith('EDF+D') || plus.startsWith('BDF+D');
+  const annotations = notes.flatMap((note, i) => note && spr[i] ? [i] : []);
+  if (D && (!annotations.length || records > ROOM / 2)) bad();
+  const begin = new Float64Array(D ? records : 0).fill(NaN);
+  if (annotations.length) for (let k = 0; k < records; k++) { let first = true; for (const c of annotations) { const p = head + k * size + offs[c], t = decodeText(b.subarray(p, p + spr[c] * w)); for (const tal of t.split('\0')) { const m = /^([+-][\d.]+)(?:\x15([\d.]+))?\x14([^]*)$/.exec(tal); if (!m) continue; if (first) { if (D) begin[k] = +m[1]; first = false; } for (const s of m[3].split('\x14')) if (s && mark.length < 1e6) mark.push({ t: +m[1], d: m[2] ? +m[2] : undefined, what: s }); } } }
   const use = label.map((_, i) => i).filter(i => !notes[i] && spr[i] > 0 && !(wide && /^status$/i.test(label[i]))), p = /(\d\d).(\d\d).(\d\d)/.exec(date), q = /(\d\d).(\d\d).(\d\d)/.exec(time), y = p ? +p[3] + (+p[3] < 85 ? 2000 : 1900) : 0, start = p && q ? when(y, +p[2], +p[1], +q[1], +q[2], +q[3]) : undefined;
   if (!use.length || !(dur > 0)) { if (!mark.length) bad(); return staged(mark, start) ?? { view: marks(mark)[0].view, facts: { Recorded: day(real(start)), Events: mark.length } }; }
-  const t0 = begin[0]; let gaps = false; for (let k = 1; k < records; k++) { if (begin[k] < begin[k - 1]) { for (let j = 0; j < records; j++) begin[j] = j * dur; gaps = false; break; } if (begin[k] - begin[k - 1] > dur * 1.5) gaps = true; }
-  const per = use.reduce((a, i) => a + spr[i] / dur, 0), whole = begin[records - 1] - t0 + dur, keep = room(per, whole); let n = records; while (n > 1 && begin[n - 1] - t0 + dur > keep + 1e-6) n--;
-  const ch: Ch[] = use.map(i => { const s = spr[i], k = (pmax[i] - pmin[i]) / (dmax[i] - dmin[i]), good = Number.isFinite(k) && k !== 0, d = new Float32Array(gaps ? Math.round((begin[n - 1] - t0) / dur * s) + s : n * s); if (gaps) d.fill(NaN);
-    for (let j = 0; j < n; j++) { let q = head + j * size + offs[i], o = gaps ? Math.round((begin[j] - t0) / dur * s) : j * s; for (let z = 0; z < s; z++, q += w) { const v = wide ? (b[q] | b[q + 1] << 8 | b[q + 2] << 16) << 8 >> 8 : (b[q] | b[q + 1] << 8) << 16 >> 16; d[o++] = good ? (v - dmin[i]) * k + pmin[i] : v; } }
-    return { name: label[i].replace(/^EEG (?=\S)/, '').replace(/\.+$/, ''), unit: micro(unit[i]), rate: s / dur, data: d }; });
-  return signal(ch, { start, whole, also: marks(mark) });
+  const samples = use.reduce((a, i) => a + spr[i], 0);
+  if (samples > ROOM || !Number.isFinite(samples / dur) || !Number.isFinite(records * dur)) bad();
+  // In EDF+D each record has its own onset. Even a short gap can span several samples.
+  const t0 = begin[0] ?? 0;
+  for (let k = 0; k < begin.length; k++) if (!Number.isFinite(begin[k]) || (k > 0 && begin[k] <= begin[k - 1])) bad();
+  const whole = D ? begin[records - 1] - t0 + dur : records * dur;
+  if (!Number.isFinite(whole)) bad();
+  let n = Math.min(records, Math.floor(ROOM / samples));
+  while (D && n > 1 && ((begin[n - 1] - t0) / dur + 1) * samples > ROOM) n--;
+  let raw = false;
+  const ch: Ch[] = use.map(i => {
+    const s = spr[i], k = (pmax[i] - pmin[i]) / (dmax[i] - dmin[i]);
+    const good = Number.isInteger(dmin[i]) && Number.isInteger(dmax[i]) && dmax[i] > dmin[i] &&
+      Number.isFinite(Math.fround(pmin[i])) && Number.isFinite(Math.fround(pmax[i])) && Number.isFinite(k) && k !== 0;
+    if (!good) raw = true;
+    const offset = (j: number) => D ? Math.round((begin[j] - t0) / dur * s) : j * s;
+    const d = new Float32Array(offset(n - 1) + s); if (D) d.fill(NaN);
+    for (let j = 0; j < n; j++) { let q = head + j * size + offs[i], o = offset(j); for (let z = 0; z < s; z++, q += w) { const v = wide ? (b[q] | b[q + 1] << 8 | b[q + 2] << 16) << 8 >> 8 : (b[q] | b[q + 1] << 8) << 16 >> 16; d[o++] = good ? (v - dmin[i]) * k + pmin[i] : v; } }
+    return { name: label[i].replace(/^EEG (?=\S)/, '').replace(/\.+$/, ''), unit: good ? micro(unit[i]) : 'counts', rate: s / dur, data: d }; });
+  return signal(ch, { start, whole, also: marks(mark), note: raw ? uncalibrated : undefined });
 }
 /** The stairs with their names, over the hours of the clock when the file knows them. */
 function night(x: number[], y: number[], start?: number): Page {
@@ -135,10 +160,19 @@ export function muse(b: Bytes): Opened {
 }
 const HOLTER = ['', '', 'X', 'Y', 'Z', 'I', 'II', 'III', 'aVR', 'aVL', 'aVF', 'V1', 'V2', 'V3', 'V4', 'V5', 'V6', 'ES', 'AS', 'AI'];
 export function ishne(b: Bytes): Opened {
-  const r = new Reader(b), total = r.seek(14).i32(), at = r.seek(22).i32(); r.seek(138); const d = r.i16(), mo = r.i16(), y = r.i16(); r.seek(150); const h = r.i16(), mi = r.i16(), s = r.i16(), n = r.i16(); if (!(n > 0 && n <= 12) || at < 522 - 10) bad(); const spec = Array.from({ length: 12 }, () => r.i16()); r.skip(24); const res = Array.from({ length: 12 }, () => r.i16()), rate = r.seek(272).i16(); if (!(rate > 0)) bad();
-  const fit = Math.floor((b.length - at) / 2 / n), cnt = Math.min(fit, total > 0 ? (total > fit && Math.floor(total / n) <= fit ? Math.floor(total / n) : total) : fit); if (cnt < 2) bad(); const keep = Math.floor(room(n * rate, cnt / rate) * rate);
-  const v = new DataView(b.buffer, b.byteOffset + at), ch = Array.from({ length: n }, (_, c): Ch => { const o = new Float32Array(keep), k = (res[c] > 0 ? res[c] : 1000) / 1e6; for (let i = 0; i < keep; i++) { const q = v.getInt16((i * n + c) * 2, true); o[i] = q === -32768 ? NaN : q * k; } return { name: HOLTER[spec[c]] || `Channel ${c + 1}`, unit: 'mV', rate, data: o }; });
-  return signal(ch, { start: when(y, mo, d, h, mi, s), whole: cnt / rate });
+  const r = new Reader(b), extra = r.seek(10).i32(), total = r.i32(), at = r.seek(22).i32();
+  if (extra < 0 || at < 522 + extra || at > b.length) bad();
+  r.seek(138); const d = r.i16(), mo = r.i16(), y = r.i16(); r.seek(150); const h = r.i16(), mi = r.i16(), s = r.i16(), n = r.i16(); if (!(n > 0 && n <= 12)) bad(); const spec = Array.from({ length: 12 }, () => r.i16()); r.skip(24); const res = Array.from({ length: 12 }, () => r.i16()), rate = r.seek(272).i16(); if (!(rate > 0)) bad();
+  // Count complete interleaved frames in integers. A round trip through seconds can lose the last frame.
+  const fit = Math.floor((b.length - at) / (2 * n)), cnt = total > 0 ? Math.min(fit, total) : fit;
+  if (cnt < 2) bad();
+  const keep = Math.min(cnt, Math.floor(ROOM / n)), v = new DataView(b.buffer, b.byteOffset + at, keep * n * 2);
+  const ch = Array.from({ length: n }, (_, c): Ch => {
+    const o = new Float32Array(keep), calibrated = res[c] > 0, k = calibrated ? res[c] / 1e6 : 1;
+    for (let i = 0; i < keep; i++) { const q = v.getInt16((i * n + c) * 2, true); o[i] = q === -32768 ? NaN : q * k; }
+    return { name: HOLTER[spec[c]] || `Channel ${c + 1}`, unit: calibrated ? 'mV' : 'counts', rate, data: o };
+  });
+  return signal(ch, { start: when(y, mo, d, h, mi, s), whole: cnt / rate, note: ch.some(c => c.unit === 'counts') ? uncalibrated : undefined });
 }
 
 /* SCP-ECG: numbered sections, the curves as differences of differences in a Huffman code. */

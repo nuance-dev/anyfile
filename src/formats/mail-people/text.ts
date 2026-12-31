@@ -14,7 +14,23 @@ const utf7 = (s: string) => s.replace(/\+([A-Za-z0-9+/]*)-?/g, (_, x: string) =>
 export const page = (n?: number) => !n || n === 20127 ? '' : n === 65001 ? 'utf-8' : n === 65000 ? 'utf-7' : n === 1200 ? 'utf-16le' : n === 932 ? 'shift_jis' : n === 936 ? 'gbk' : n === 949 ? 'euc-kr' : n === 950 ? 'big5' : n === 20866 ? 'koi8-r' : n === 21866 ? 'koi8-u' : n === 50220 || n === 50221 || n === 50222 ? 'iso-2022-jp' : n === 51932 ? 'euc-jp' : n === 54936 ? 'gb18030' : n >= 28591 && n <= 28606 ? `iso-8859-${n - 28590}` : `windows-${n}`;
 
 const B64 = new Int8Array(256).fill(-1); [...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'].forEach((c, i) => { B64[c.charCodeAt(0)] = i; }); B64[45] = 62; B64[95] = 63;
-export function unb64(s: string): Uint8Array { const o = new Uint8Array(Math.floor(s.length * 3 / 4) + 3); let n = 0, a = 0, k = 0; for (let i = 0; i < s.length; i++) { const v = B64[s.charCodeAt(i) & 255]; if (v < 0) { if (s[i] === '=') { k = 0; a = 0; } continue; } a = (a << 6 | v) & 0xffffff; if (++k === 4) { o[n++] = a >> 16; o[n++] = a >> 8; o[n++] = a; a = 0; k = 0; } else if (k > 1 && (i + 1 >= s.length || s[i + 1] === '=')) { if (k === 2) o[n++] = a >> 4; else { o[n++] = a >> 10; o[n++] = a >> 2; } k = 0; a = 0; } } return o.slice(0, n); }
+/** Count or emit complete bytes as digits arrive. MIME line breaks can even precede padding. */
+function scan64(s: string, out?: Uint8Array): number {
+  let n = 0, a = 0, bits = 0;
+  for (let i = 0; i < s.length; i++) {
+    const v = B64[s.charCodeAt(i)];
+    if (v === undefined || v < 0) { if (s[i] === '=') bits = a = 0; continue; }
+    a = a << 6 | v; bits += 6;
+    if (bits >= 8) { bits -= 8; if (out) out[n] = a >> bits & 255; n++; }
+  }
+  return n;
+}
+export const base64Size = (s: string) => scan64(s);
+export function unb64(s: string): Uint8Array {
+  const out = new Uint8Array(base64Size(s));
+  scan64(s, out);
+  return out;
+}
 export function b64(b: Bytes): string { let s = ''; for (let i = 0; i < b.length; i += 24573) s += btoa(String.fromCharCode(...b.subarray(i, i + 24573))); return s; }
 export function unqp(s: string, head = false): Uint8Array { return raw((head ? s.replace(/_/g, ' ') : s.replace(/[ \t]+(?=\r?\n|$)/g, '').replace(/=\r?\n/g, '')).replace(/=([\da-f]{2})/gi, (_, h: string) => String.fromCharCode(parseInt(h, 16)))); }
 
@@ -33,7 +49,12 @@ export function lines(text: string): Line[] {
     if (soft) while (parts.at(-1)!.endsWith('=') && i + 1 < src.length) { parts[parts.length - 1] = parts.at(-1)!.slice(0, -1); parts.push(src[++i]); }
     while (i + 1 < src.length && (src[i + 1][0] === ' ' || src[i + 1][0] === '\t')) parts.push(src[++i].slice(1)); l = parts.join('');
     const c = split(l); if (c < 0) continue; const [h, ...ps] = cut(l.slice(0, c), ';'), dot = h.lastIndexOf('.'), p: Line['p'] = {};
-    for (const x of ps) { const e = x.indexOf('='), k = e < 0 ? (/^(quoted-printable|base64|b|8bit)$/i.test(x) ? 'ENCODING' : 'TYPE') : x.slice(0, e).trim().toUpperCase(); (p[k] ??= []).push(...cut(e < 0 ? x : x.slice(e + 1), ',').map(v => v.replace(/^"|"$/g, '').replace(/\^n/g, '\n').replace(/\^'/g, '"').replace(/\^\^/g, '^'))); }
+    for (const x of ps) {
+      const e = x.indexOf('='), k = e < 0 ? (/^(quoted-printable|base64|b|8bit)$/i.test(x) ? 'ENCODING' : 'TYPE') : x.slice(0, e).trim().toUpperCase();
+      const values = p[k] ??= [];
+      // RFC 6868 escapes consume two characters once. In ^^n the n is literal.
+      for (const v of cut(e < 0 ? x : x.slice(e + 1), ',')) values.push(v.replace(/^"|"$/g, '').replace(/\^([\^n'])/g, (_, c) => c === 'n' ? '\n' : c === "'" ? '"' : '^'));
+    }
     let v = l.slice(c + 1); if (/quoted-printable/i.test(p.ENCODING?.[0] ?? '')) v = decode(/[^\x00-\xff]/.test(v) ? bytesOf(v.replace(/=([\da-f]{2})/gi, (_, x) => String.fromCharCode(parseInt(x, 16)))) : unqp(v), p.CHARSET?.[0] ?? 'utf-8').replace(/\r\n?/g, '\n');
     out.push({ name: h.slice(dot + 1).trim().toUpperCase(), group: dot > 0 ? h.slice(0, dot) : undefined, p, v });
   }

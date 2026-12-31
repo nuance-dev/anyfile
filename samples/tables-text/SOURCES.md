@@ -2,6 +2,8 @@
 
 | File | From | Licence |
 |---|---|---|
+| field-notes.csv, transect.tsv | Original fictional field observations, including multiline cells, literal backslashes and Unicode | CC0-1.0 |
+| orchard.csv | Original fictional harvest data for the viewer accessibility test | MIT |
 | co2/ | [datasets/co2-ppm](https://github.com/datasets/co2-ppm), measurements by NOAA Global Monitoring Laboratory and Scripps | Public domain (US government data) |
 | consumer-prices.px | [statisticssweden/PxWeb](https://github.com/statisticssweden/PxWeb/blob/HEAD/PXWeb/Resources/PX/Databases/Example/Month/PR0101B3.px) | Apache-2.0 |
 | genes.gct | [igvteam/igv](https://github.com/igvteam/igv/blob/HEAD/test/data/gct/affy_human.gct) | MIT |

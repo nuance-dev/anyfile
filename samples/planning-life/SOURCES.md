@@ -2,6 +2,7 @@
 
 | File | From | Licence |
 |---|---|---|
+| Night sky.mochi, Print shop.mochi | Original cards and archives made with Python zipfile for these tests. [Mochi v2](https://mochi.cards/docs/import-and-export/mochi-format-reference/) with deflated EDN and stored [Transit JSON](https://github.com/cognitect/transit-format), respectively. No external media. | MIT |
 | xmind file structure.xmind | [zhuifengshen/xmind](https://github.com/zhuifengshen/xmind), docs | MIT |
 | snakemq.mm | [dsiroky/snakemq](https://github.com/dsiroky/snakemq), doc/snakemq.mm | MIT |
 | kotcity.mm | [kotcity/kotcity](https://github.com/kotcity/kotcity), design_docs/KotCity.mm | Apache-2.0 |
@@ -49,6 +50,7 @@
 | apple rice pudding.mxp, german.mmf | [pspsalex/cooked-slop](https://github.com/pspsalex/cooked-slop), tests/samples | MIT |
 | cheesecakes.mx2 | [jgreely/hugo-theme-recipe](https://github.com/jgreely/hugo-theme-recipe), cheesecakes.mx2 | MIT |
 | grilled cheese.xml | [Apress/java-xml-json](https://github.com/Apress/java-xml-json), gcs.xml | MIT |
+| orange fennel salad.jsonld | Original recipe written by hand for Muestro using [Schema.org Recipe](https://schema.org/Recipe) and [HowToSection](https://schema.org/HowToSection) | CC0 |
 | fried rice.cook | [cooklang/spec](https://github.com/cooklang/spec), examples/Fried Rice.cook | MIT |
 | odipa.xml | [pezholio/odipa](https://github.com/pezholio/odipa), the Open Data Institute's own beer | CC BY 4.0 |
 | beer brexit.bsmx | [beerbrewing/beerbrewing.github.io](https://github.com/beerbrewing/beerbrewing.github.io), Beer Brexit.bsmx | Apache-2.0 |

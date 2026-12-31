@@ -7,11 +7,12 @@ export function roomFor(w: number, h: number, bytes = Infinity, ratio = 4000) {
   if (!(w > 0 && h > 0) || w * h > 2 ** 28 || w > 1e6 || h > 1e6) throw new Error('impossible size'); if (w * h > bytes * ratio + 65536) throw new Error('far more pixels than data');
 }
 
-export function develop(w: number, h: number, row: Row, o: { alpha?: boolean; straight?: boolean; hold?: boolean } = {}) {
-  const line = new Float32Array(w * 4), out = new Uint8ClampedArray(w * h * 4), lum: number[] = [], peak: number[] = []; let aMax = 0, aLow = false;
+// An explicit alpha channel (TIFF ExtraSamples) is binding even if all sampled pixels are clear.
+export function develop(w: number, h: number, row: Row, o: { alpha?: boolean | 'explicit'; straight?: boolean; hold?: boolean } = {}) {
+  const line = new Float32Array(w * 4), out = new Uint8ClampedArray(w * h * 4), lum: number[] = [], peak: number[] = []; let aMax = 0;
   const sy = Math.max(1, Math.floor(h / 256)), sx = Math.max(1, Math.floor(w / 256));
-  for (let y = sy >> 1; y < h; y += sy) { row(y, line); for (let x = sx >> 1; x < w; x += sx) { const i = x * 4, a = line[i + 3]; if (a > aMax) aMax = a; const r = line[i], g = line[i + 1], b = line[i + 2], l = .2126 * r + .7152 * g + .0722 * b, m = Math.max(r, g, b); if (l > 1e-7 && m < 1e30) { lum.push(Math.log2(l)); peak.push(m); } } }
-  const useA = !!o.alpha && aMax > 0; peak.sort((a, b) => a - b); const at = (q: number) => peak.length ? peak[Math.min(peak.length - 1, Math.floor(q * peak.length))] : 1;
+  for (let y = sy >> 1; y < h; y += sy) { row(y, line); for (let x = sx >> 1; x < w; x += sx) { const i = x * 4, a = line[i + 3]; if (o.alpha === 'explicit' && !(a > 0)) continue; if (a > aMax) aMax = a; const r = line[i], g = line[i + 1], b = line[i + 2], l = .2126 * r + .7152 * g + .0722 * b, m = Math.max(r, g, b); if (l > 1e-7 && m < 1e30) { lum.push(Math.log2(l)); peak.push(m); } } }
+  const useA = o.alpha === 'explicit' || !!o.alpha && aMax > 0; peak.sort((a, b) => a - b); const at = (q: number) => peak.length ? peak[Math.min(peak.length - 1, Math.floor(q * peak.length))] : 1;
   let gain = 1;
   if (!o.hold && lum.length) { const key = 2 ** (lum.reduce((a, b) => a + b, 0) / lum.length); gain = Math.min(Math.max(key, .07), .42) / key; if (gain > 1) gain = Math.max(1, Math.min(gain, 1 / Math.max(at(.97), 1e-30))); if (gain < 1 && at(.97) < 1.5) gain = 1; if (!Number.isFinite(gain)) gain = 1; }
   // The shoulder keeps hue by scaling all three channels together, then lets the very brightest drift to white.
@@ -20,7 +21,7 @@ export function develop(w: number, h: number, row: Row, o: { alpha?: boolean; st
     row(y, line);
     for (let i = 0, p = y * w * 4, n = w * 4; i < n; i += 4, p += 4) {
       let r = line[i], g = line[i + 1], b = line[i + 2], a = 1; r = r > 0 ? Math.min(r, 1e30) : 0; g = g > 0 ? Math.min(g, 1e30) : 0; b = b > 0 ? Math.min(b, 1e30) : 0;
-      if (useA) { a = line[i + 3]; a = a > 0 ? Math.min(a, 1) : 0; if (!o.straight) { const m = Math.max(r, g, b); if (m > 0) { if (a < 1e-3) a = Math.min(1, m); if (a < 1) { r /= a; g /= a; b /= a; } } } }
+      if (useA) { a = line[i + 3]; a = a > 0 ? Math.min(a, 1) : 0; if (!o.straight) { const m = Math.max(r, g, b); if (m > 0) { if (a < 1e-3 && o.alpha !== 'explicit') a = Math.min(1, m); if (a > 0 && a < 1) { r /= a; g /= a; b /= a; } } } }
       r *= gain; g *= gain; b *= gain; const m = Math.max(r, g, b);
       if (soft && m > knee) { const t = m - knee, n = Math.min(1, knee + k * t / (k + t)), s = n / m, f = 1 - 1 / (1 + .12 * (m - n)); r = r * s + (n - r * s) * f; g = g * s + (n - g * s) * f; b = b * s + (n - b * s) * f; }
       out[p] = enc(r); out[p + 1] = enc(g); out[p + 2] = enc(b); out[p + 3] = a * 255;
@@ -40,7 +41,17 @@ export function stretch(w: number, h: number, get: (i: number) => number, depth 
 /** Pixels that are not square: widen or heighten so circles are round. */
 export function square(p: { w: number; h: number; rgba: Uint8ClampedArray }, aspect: number) {
   if (!(aspect > .2 && aspect < 5) || Math.abs(aspect - 1) < .01) return p; const { w, h, rgba: s } = p, W = aspect > 1 ? Math.round(w * aspect) : w, H = aspect < 1 ? Math.round(h / aspect) : h; if (W * H > 2 ** 27) return p; const out = new Uint8ClampedArray(W * H * 4);
-  for (let y = 0; y < H; y++) { const fy = Math.min(h - 1, Math.max(0, (y + .5) * h / H - .5)), y0 = fy | 0, y1 = Math.min(h - 1, y0 + 1), ty = fy - y0; for (let x = 0; x < W; x++) { const fx = Math.min(w - 1, Math.max(0, (x + .5) * w / W - .5)), x0 = fx | 0, x1 = Math.min(w - 1, x0 + 1), tx = fx - x0, a = (y0 * w + x0) * 4, b = (y0 * w + x1) * 4, c = (y1 * w + x0) * 4, d = (y1 * w + x1) * 4, o = (y * W + x) * 4; for (let k = 0; k < 4; k++) out[o + k] = (s[a + k] * (1 - tx) + s[b + k] * tx) * (1 - ty) + (s[c + k] * (1 - tx) + s[d + k] * tx) * ty; } }
+  // Only one axis grows. Interpolate in premultiplied space so hidden RGB cannot
+  // tint the edge, then return straight RGBA like the other image readers.
+  const horizontal = W !== w, from = horizontal ? w : h, to = horizontal ? W : H;
+  for (let y = 0, o = 0; y < H; y++) for (let x = 0; x < W; x++, o += 4) {
+    const u = Math.min(from - 1, Math.max(0, ((horizontal ? x : y) + .5) * from / to - .5));
+    const i = Math.floor(u), t = u - i, a = (horizontal ? y * w + i : i * w + x) * 4;
+    const b = i + 1 < from ? a + (horizontal ? 4 : w * 4) : a;
+    const left = (1 - t) * s[a + 3], right = t * s[b + 3], alpha = left + right;
+    out[o + 3] = alpha;
+    if (alpha) for (let k = 0; k < 3; k++) out[o + k] = (s[a + k] * left + s[b + k] * right) / alpha;
+  }
   return { w: W, h: H, rgba: out };
 }
 

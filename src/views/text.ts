@@ -130,8 +130,8 @@ const mount: Mount<'text'> = async (host, v, ctx) => {
   let query = '', hits = new Uint32Array(1024), found = 0, cur = -1, from = 0, scan = 0; const MAX = 2e6;
   const firstAt = (p: number) => { let l = 0, h = found; while (l < h) { const m = (l + h) >> 1; if (hits[m] < p) l = m + 1; else h = m; } return l; };
   const tell = (busy: boolean) => { ctx.pill(null); if (query) ctx.pill({ text: found ? `${(cur + 1).toLocaleString('en')} of ${found.toLocaleString('en')}${busy || found >= MAX ? '+' : ''}` : busy ? 'Looking' : 'Not found' }); };
-  function find(q: string, next?: boolean) {
-    const back = next && (event as KeyboardEvent | undefined)?.shiftKey; if (next && q === query) { if (found) { cur = (cur + (back ? found - 1 : 1)) % found; show(); tell(false); } return found; }
+  function find(q: string, next?: boolean, back?: boolean) {
+    if (next && q === query) { if (found) { cur = (cur + (back ? found - 1 : 1)) % found; show(); tell(false); } return found; }
     if (!query) from = lines.starts[rowAt(top - PT + 1)] ?? 0; else if (cur >= 0) from = hits[cur]; clearTimeout(scan); query = q; found = 0; cur = -1; if (!q) { mark(); tell(false); return 0; }
     const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), STEP = 1 << 21; let p = 0;
     const run = (ms: number) => {
@@ -172,7 +172,7 @@ const mount: Mount<'text'> = async (host, v, ctx) => {
   return {
     edit: code ? async () => { const m = await import('./text-edit.ts'), k = ends(), at = ([i, o]: [number, number]) => Math.min(lines.end(i), lines.starts[i] + o), first = lines.starts[rowAt(top - PT + 1)] ?? 0, a = k ? at(k.a) : first, b = k ? at(k.f) : first; if (dead) return; quit(); box.remove(); ed = m.editor(host, text, code, { size, LH, gut, pad, wrap, digits, lang: v.lang, ext: v.wrap ? undefined : ctx.ext, top: top < PT ? 0 : first, from: a, to: b }, ctx); } : undefined,
     undo: a => ed?.undo?.(a), saved: () => ed?.saved?.(),
-    find: (q, n, b) => ed ? ed.find!(q, n, b) : find(q, n), zoom: by => { if (ed) return ed.zoom!(by); want = 0; if (typeof by !== 'number') return resize(base); resize((by > 1 ? SIZES.find(x => x > size + .1) : SIZES.findLast(x => x < size - .1)) ?? size); },
+    find: (q, n, b) => ed ? ed.find!(q, n, b) : find(q, n, b), zoom: by => { if (ed) return ed.zoom!(by); want = 0; if (typeof by !== 'number') return resize(base); resize((by > 1 ? SIZES.find(x => x > size + .1) : SIZES.findLast(x => x < size - .1)) ?? size); },
     key(e) { if (ed) return ed.key!(e); if (e.key === 'w') { wrap = !wrap; layout(); return true; } if (/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(e.key)) box.focus({ preventScroll: true }); },
     dispose() { if (ed) ed.dispose!(); else quit(); },
   };

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2">
+  <Activities>
+    <Activity Sport="Biking">
+      <Id>2024-01-01T12:00:00Z</Id>
+      <Lap StartTime="2024-01-01T12:00:00Z">
+        <TotalTimeSeconds>20</TotalTimeSeconds>
+        <DistanceMeters>200</DistanceMeters>
+        <Calories>4</Calories>
+        <Intensity>Active</Intensity>
+        <TriggerMethod>Manual</TriggerMethod>
+        <Track>
+          <Trackpoint>
+            <Time>2024-01-01T12:00:00Z</Time>
+            <Position><LatitudeDegrees>3</LatitudeDegrees><LongitudeDegrees>4</LongitudeDegrees></Position>
+            <AltitudeMeters>12</AltitudeMeters><DistanceMeters>0</DistanceMeters>
+            <HeartRateBpm><Value>110</Value></HeartRateBpm>
+          </Trackpoint>
+          <Trackpoint>
+            <Time>2024-01-01T12:00:10Z</Time>
+            <Position><LatitudeDegrees>3.0009</LatitudeDegrees><LongitudeDegrees>4</LongitudeDegrees></Position>
+            <AltitudeMeters>14</AltitudeMeters><DistanceMeters>100</DistanceMeters>
+            <HeartRateBpm><Value>115</Value></HeartRateBpm>
+          </Trackpoint>
+        </Track>
+        <Track>
+          <Trackpoint>
+            <Time>2024-01-01T13:00:00Z</Time>
+            <Position><LatitudeDegrees>3.02</LatitudeDegrees><LongitudeDegrees>4</LongitudeDegrees></Position>
+            <AltitudeMeters>80</AltitudeMeters><DistanceMeters>100</DistanceMeters>
+            <HeartRateBpm><Value>120</Value></HeartRateBpm>
+          </Trackpoint>
+          <Trackpoint>
+            <Time>2024-01-01T13:00:10Z</Time>
+            <Position><LatitudeDegrees>3.0209</LatitudeDegrees><LongitudeDegrees>4</LongitudeDegrees></Position>
+            <DistanceMeters>200</DistanceMeters>
+            <HeartRateBpm><Value>121</Value></HeartRateBpm>
+          </Trackpoint>
+        </Track>
+      </Lap>
+    </Activity>
+  </Activities>
+</TrainingCenterDatabase>

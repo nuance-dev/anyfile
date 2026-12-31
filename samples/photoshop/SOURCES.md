@@ -6,5 +6,6 @@
 | cmyk.psd, artboards.psd | ag-psd test files, github.com/Agamnentzar/ag-psd | MIT |
 | indexed.psd, bitmap.psd | our own drawing, saved by ImageMagick | CC0 |
 | lab.psd, duotone.psd, three-inks.psd, dunes.pdd | our own drawing, made for the test from the published file specification | CC0 |
+| sailboat.psd | Original pixel art written from the published format layout for `scripts/layers.test.mjs`. Six paint layers, including a hidden draft and a flag in a hidden folder. | CC0 |
 
 `remote.json` lists real PhotoDeluxe files. They are fetched for testing and not kept here.

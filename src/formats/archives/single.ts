@@ -8,7 +8,7 @@ import { CUT, Grow, le16, le32 } from './out.ts';
 export interface Inside { data: Uint8Array; name?: string; date?: number }
 export async function gunzip(b: Bytes): Promise<Inside> {
   if (b[0] !== 0x1f || b[1] !== 0x8b || b[2] !== 8) throw new Error('not gzip'); const f = b[3], date = le32(b, 4) * 1000; let p = 10, name: string | undefined; if (f & 4) p += 2 + le16(b, p); if (f & 8) { const z = b.indexOf(0, p); if (z < 0) throw new Error('damaged'); try { name = new TextDecoder('utf-8', { fatal: true }).decode(b.subarray(p, z)); } catch { name = new TextDecoder('latin1').decode(b.subarray(p, z)); } }
-  let data: Uint8Array | null = null; try { data = await inflate(b, 'gzip', 1.6e9); } catch { /* tried again below, which keeps what comes before the damage */ }
+  let data: Uint8Array | null = null; try { data = await inflate(b, 'gzip', 1.6e9); } catch (e) { if (e instanceof RangeError) throw e; /* retry damaged streams below */ }
   // Browsers stop after the first of several streams in one file, so the length written at the end is compared.
   if (!data || data.length % 2 ** 32 !== le32(b, b.length - 4)) { const { Gunzip } = await import('fflate'), out = new Grow(b.length * 4); const all = out.keep(() => { const g = new Gunzip(d => out.add(d)); for (let i = 0; i < b.length; i += 1 << 20) g.push(b.subarray(i, i + (1 << 20)) as Uint8Array, i + (1 << 20) >= b.length); }); if (!data || all.length > data.length) data = all; else if (b.length > 18) CUT.add(data); }
   return { data, name: name?.split(/[\\/]/).pop() || undefined, date: date || undefined };

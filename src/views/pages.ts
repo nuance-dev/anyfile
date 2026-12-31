@@ -138,12 +138,22 @@ const mount: Mount<'pages'> = async (host, v, ctx) => {
   }
 
   /* Finding */
-  const texts: (string | undefined)[] = new Array(n), hits = new Int32Array(n).fill(-1); let re: RegExp | null = null, query = '', origin = 0, hit: [number, number] | null = null, seek: [number, number] | null = null, reading = false;
+  const texts: (string | undefined)[] = new Array(n), hits = new Int32Array(n).fill(-1); let re: RegExp | null = null, query = '', origin = 0, hit: [number, number] | null = null, seek: [number, number, 1 | -1] | null = null, reading = false;
   const count = (i: number) => { let c = 0; if (texts[i]) for (const _ of texts[i]!.matchAll(re!)) { void _; c++; } return c; };
   const known = (i: number) => hits[i] >= 0 || (texts[i] !== undefined && (hits[i] = count(i), true)), done = () => { for (let i = 0; i < n; i++) if (hits[i] < 0) return false; return true; };
   const counted = () => { let c = 0; for (const h of hits) if (h > 0) c += h; return c; }, before = (i: number) => { let c = 0; for (let k = 0; k < i; k++) c += Math.max(0, hits[k]); return c; };
-  /** The next match from seek on. Waits, by returning, when it reaches a page that has not been read yet. */
-  function look() { if (!seek || !re) return; let [i, k] = seek; for (let j = 0; j <= n; j++) { if (!known(i)) { seek = [i, k]; return; } if (hits[i] > k) { hit = [i, k]; seek = null; leaves.forEach(mark); if (!leaves.get(i)?.hits) goTo(i); return reveal(); } i = (i + 1) % n; k = 0; } seek = null; hit = null; }
+  /** Keep the direction while waiting for an unread page. Count backwards from its last hit. */
+  function look() {
+    if (!seek || !re) return;
+    let [i, k, step] = seek;
+    for (let j = 0; j <= n; j++) {
+      if (!known(i)) { seek = [i, k, step]; return; }
+      if (step < 0) k = Math.min(k, hits[i] - 1);
+      if (k >= 0 && k < hits[i]) { hit = [i, k]; seek = null; leaves.forEach(mark); if (!leaves.get(i)?.hits) goTo(i); return reveal(); }
+      i = (i + n + step) % n; k = step < 0 ? Infinity : 0;
+    }
+    seek = null; hit = null;
+  }
   function reveal() { const b = hit && leaves.get(hit[0])?.hits?.[hit[1]]?.[0]; if (b) { wanted = false; show(hit![0], b.getBoundingClientRect()); } else wanted = true; }
   let wanted = false;
   async function index() {
@@ -155,11 +165,11 @@ const mount: Mount<'pages'> = async (host, v, ctx) => {
     if (live.on) return; l.hits?.flat().forEach(b => b.remove()); l.hits = undefined; if (!re || !l.ink) return; const root = l.ink.root; l.hits = root ? matches(root, re, l.el).map((m, k) => m.slice(0, 40).map(r => { const b = el('div', `pages-hit${hit?.[0] === l.i && hit[1] === k ? ' on' : ''}`, l.el); b.style.cssText = `left:${r.x * 100}%;top:${r.y * 100}%;width:${r.w * 100}%;height:${r.h * 100}%`; return b; })) : [];
     if (wanted && hit?.[0] === l.i) reveal();
   }
-  function find(q: string, next?: boolean) {
-    settle(); if (next && re && q === query) { if (hit) { seek = [hit[0], hit[1] + 1]; look(); pill(); } return done() ? counted() : undefined; }
+  function find(q: string, next?: boolean, back?: boolean) {
+    settle(); if (next && re && q === query) { if (hit) { const step = back ? -1 : 1; seek = [hit[0], hit[1] + step, step]; look(); pill(); } return done() ? counted() : undefined; }
     if (!re) origin = cur; query = q; re = pattern(q); hits.fill(-1); hit = seek = null; wanted = false; if (!re) { leaves.forEach(mark); pill(); return 0; }
     if (own) { const t = performance.now(); for (let j = 0; j < n && performance.now() - t < 24; j++) { const i = (origin + j) % n; texts[i] ??= wordsOf(own[i]); } }
-    seek = [origin, 0]; look(); leaves.forEach(mark); pill(); if (done()) return counted(); void index();
+    seek = [origin, 0, 1]; look(); leaves.forEach(mark); pill(); if (done()) return counted(); void index();
   }
 
   let frame = 0; desk.addEventListener('scroll', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); }, { passive: true });

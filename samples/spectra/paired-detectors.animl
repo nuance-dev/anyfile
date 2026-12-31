@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AnIML xmlns="urn:org:astm:animl:schema:core:draft:0.90" version="0.90">
+  <ExperimentStepSet>
+    <ExperimentStep name="Twin detectors" experimentStepID="E1">
+      <Result name="Voltage sweep">
+        <SeriesSet name="Signals" length="5">
+          <Series name="West" dependency="dependent" seriesID="w" seriesType="Float64">
+            <IndividualValueSet><D>3</D><D>1</D><D>NaN</D><D>0</D><D>4</D></IndividualValueSet>
+            <Unit label="mV"/>
+          </Series>
+          <Series name="Wavelength" dependency="independent" seriesID="x" seriesType="Float64">
+            <AutoIncrementedValueSet><StartValue><D>620</D></StartValue><Increment><D>-5</D></Increment></AutoIncrementedValueSet>
+            <Unit label="nm"/>
+          </Series>
+          <Series name="East" dependency="dependent" seriesID="e" seriesType="Float64">
+            <IndividualValueSet><D>5</D><D>0</D><D>2</D><D>9</D><D>1</D></IndividualValueSet>
+            <Unit label="mV"/>
+          </Series>
+        </SeriesSet>
+      </Result>
+    </ExperimentStep>
+  </ExperimentStepSet>
+</AnIML>
