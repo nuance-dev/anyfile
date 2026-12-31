@@ -28,6 +28,7 @@ if (mac) {
 });
 
 export default {
+  frame: () => convertFileSrc('', 'page'),
   title(t: string) { say('title', { title: t }); }, shape(w: number, h: number) { say('shape', { w, h }); },
   async pick() { const p = await invoke<string | null>('pick'); return p ? load(p) : null; },
   async start(go: (s: Source) => void) {

@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>Page</title>
+<!-- Someone else's page runs here, in a frame with no origin of its own: it cannot see Muestro, other files or anything stored. Opened in any other way, this does nothing. -->
+<script>
+if (self.origin === 'null' && parent !== self) {
+  addEventListener('message', function on(e) { if (e.source !== parent || typeof e.data?.live !== 'string') return; removeEventListener('message', on); const t = e.data.live; document.open(); document.write(t); document.close(); });
+  parent.postMessage({ live: 'ready' }, '*');
+}
+</script>

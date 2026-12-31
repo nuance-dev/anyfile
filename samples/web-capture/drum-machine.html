@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Drum machine</title>
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  body { min-height: 100vh; display: grid; place-content: center; gap: 28px; background: #f4efe6; color: #2b2622; font: 500 15px/1 ui-rounded, system-ui, sans-serif; user-select: none; -webkit-user-select: none }
+  .rows { display: grid; gap: 10px }
+  .row { display: grid; grid-template-columns: 64px repeat(16, minmax(20px, 40px)); gap: 7px; align-items: center }
+  .row span { color: #9a8f82 }
+  .row button { aspect-ratio: 1; border: 0; border-radius: 10px; background: #e6ddcf; cursor: pointer; transition: transform .12s, background .12s }
+  .row button:nth-child(8n+2), .row button:nth-child(8n+3), .row button:nth-child(8n+4), .row button:nth-child(8n+5) { background: #ded3c2 }
+  .row button.on { background: var(--c) }
+  .row button.now { transform: scale(.86) }
+  .row button.on.now { transform: scale(1.14) }
+  .bar { display: flex; align-items: center; justify-content: center; gap: 22px }
+  #play { width: 58px; height: 58px; border: 0; border-radius: 50%; background: #2b2622; color: #f4efe6; font-size: 19px; cursor: pointer }
+  input { width: 200px; accent-color: #2b2622 }
+  output { width: 70px; font-variant-numeric: tabular-nums }
+</style>
+<div class="rows" id="rows"></div>
+<div class="bar"><button id="play" aria-label="Play">▶</button><input id="speed" type="range" min="70" max="170" value="112" aria-label="Speed"><output id="says">112 bpm</output></div>
+<script>
+  const kit = [['Hat', '#e0a526', '..x...x...x...xx'], ['Clap', '#d2603a', '....x.......x...'], ['Tom', '#7a9a5b', '......x....x....'], ['Kick', '#3d6f8e', 'x...x...x...x...']];
+  const rows = document.getElementById('rows'), play = document.getElementById('play'), speed = document.getElementById('speed'), says = document.getElementById('says');
+  const pads = kit.map(([name, colour, beat]) => { const r = document.createElement('div'); r.className = 'row'; r.style.setProperty('--c', colour); r.innerHTML = `<span>${name}</span>`; rows.append(r); return [...beat].map((c, i) => { const b = document.createElement('button'); b.ariaLabel = `${name} ${i + 1}`; b.classList.toggle('on', c === 'x'); b.onclick = () => { b.classList.toggle('on'); if (b.classList.contains('on')) hit(name); }; r.append(b); return b; }); });
+  let sound, step = 0, timer = 0;
+  function hit(name) {
+    sound ??= new AudioContext(); const t = sound.currentTime, g = sound.createGain(); g.connect(sound.destination);
+    if (name === 'Kick' || name === 'Tom') { const o = sound.createOscillator(), f = name === 'Kick' ? 150 : 240; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f / 3.4, t + .16); g.gain.setValueAtTime(.8, t); g.gain.exponentialRampToValueAtTime(.001, t + .3); o.connect(g); o.start(t); o.stop(t + .32); }
+    else { const long = name === 'Clap' ? .17 : .05, n = sound.createBuffer(1, sound.sampleRate * long, sound.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const s = sound.createBufferSource(), f = sound.createBiquadFilter(); s.buffer = n; f.type = name === 'Clap' ? 'bandpass' : 'highpass'; f.frequency.value = name === 'Clap' ? 1500 : 7800; g.gain.setValueAtTime(name === 'Clap' ? .7 : .3, t); g.gain.exponentialRampToValueAtTime(.001, t + long); s.connect(f).connect(g); s.start(t); }
+  }
+  function tick() { pads.forEach((r, k) => { r.forEach((b, i) => b.classList.toggle('now', i === step)); if (r[step].classList.contains('on')) hit(kit[k][0]); }); step = (step + 1) % 16; timer = setTimeout(tick, 15000 / speed.value); }
+  play.onclick = () => { if (timer) { clearTimeout(timer); timer = 0; play.textContent = '▶'; } else { play.textContent = '■'; tick(); } };
+  speed.oninput = () => { says.textContent = `${speed.value} bpm`; };
+</script>
+</html>

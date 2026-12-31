@@ -200,8 +200,8 @@ fn make(app: &AppHandle) -> tauri::Result<String> { let desk = app.state::<Desk>
 fn build(app: &AppHandle, label: String) -> tauri::Result<String> {
     let desk = app.state::<Desk>();
     let b = WebviewWindowBuilder::new(app, &label, WebviewUrl::default()).title("Muestro").inner_size(860., 620.).min_inner_size(LEAST.0, LEAST.1).center().visible(false)
-        .on_navigation(|u| u.scheme() == "tauri" || u.host_str() == Some("tauri.localhost") || (cfg!(debug_assertions) && u.host_str() == Some("localhost")))
-        .on_new_window(|_, _| NewWindowResponse::Deny)
+        .on_navigation(|u| matches!(u.scheme(), "tauri" | "page" | "about") || u.host_str() == Some("page.localhost") || u.host_str() == Some("tauri.localhost") || (cfg!(debug_assertions) && u.host_str() == Some("localhost")))
+        .on_new_window(|u, _| { if matches!(u.scheme(), "http" | "https" | "mailto" | "tel") { let _ = open::that_detached(u.as_str()); } NewWindowResponse::Deny })
         .on_download(|_, _| false);
     #[cfg(target_os = "macos")]
     let b = b.title_bar_style(tauri::TitleBarStyle::Overlay).hidden_title(true).accept_first_mouse(true);
@@ -262,6 +262,8 @@ fn main() {
     app.plugin(tauri_plugin_dialog::init())
         .manage(Desk::default())
         .register_asynchronous_uri_scheme_protocol("piece", |ctx, ask, answer| { let (app, label) = (ctx.app_handle().clone(), ctx.webview_label().to_owned()); thread::spawn(move || answer.respond(piece(&app, &label, &ask.uri().to_string()))); })
+        // the empty frame that somebody else's page runs in: another address than the app's, so none of the app's rules or powers come with it
+        .register_uri_scheme_protocol("page", |_, _| http::Response::builder().header("content-type", "text/html; charset=utf-8").body(include_bytes!("../../public/live.html").to_vec()).unwrap())
         .invoke_handler(tauri::generate_handler![read, weigh, sibling, step, title, shape, pick, first, ready, lights, close, quit])
         .setup(|app| {
             let app = app.handle();

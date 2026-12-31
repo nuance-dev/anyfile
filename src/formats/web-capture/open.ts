@@ -1,5 +1,6 @@
-import type { Input, Open, Opened } from '../../core/types.ts';
+import type { Input, Open, Opened, View } from '../../core/types.ts';
 import { htmlText } from './html.ts';
+import { does, live } from './live.ts';
 import { page, shown } from './page.ts';
 
 /** A page on its own, with whatever lies next to it. */
@@ -8,6 +9,10 @@ async function html({ name, bytes, sibling }: Input): Promise<Opened> {
   const near = (u: string) => { const to = u.replace(/^file:\/\/\//, '').replace(/[?#].*$/, '').split('/'); let i = 0; while (i < dir.length && i < to.length - 1 && dir[i] === to[i]) i++; return [...dir.slice(i).map(() => '..'), ...to.slice(i)].map(s => { try { return decodeURIComponent(s); } catch { return s; } }).join('/'); };
   const m = await page(text, base, async u => { if (!u.startsWith('file:///')) return null; const b = await sibling(near(u)); return b && { data: b }; });
   const read = m.bare ? (await import('./reading.ts')).reading(text, m.title) : null, seen = shown(m, text); if (read) { seen.also = [{ name: 'Whole page', view: seen.view }, ...seen.also ?? []]; seen.view = read; }
+  const act = does(text); if (act.runs && (act.own || !m.empty)) {   // a saved article with nothing but far scripts is still better read
+    const run: View = { kind: 'live', html: await live(text, base, async f => sibling(near(f))) }, source = seen.also?.find(a => a.name === 'Source') ?? { name: 'Source', view: { kind: 'text', text, lang: 'html' } as View };
+    if (read && !act.own) seen.also = [{ name: 'Live', view: run }, ...seen.also ?? []].slice(0, 3); else { seen.also = [source]; seen.view = run; }
+  }
   return { ...seen, read: async p => { const b = await sibling(p); if (!b) throw new Error('This page is not here.'); return b; }, facts: { Title: m.title || undefined, Pictures: Object.values(m.view.images ?? {}).filter(b => b.type.startsWith('image/')).length || undefined } };
 }
 
