@@ -21,6 +21,8 @@ const html = (r: Run[]) => r.map(x => { let s = esc(x.t); if (x.s & 4) s = `<u>$
 const CSS = `<style>.l{position:absolute;margin:0;white-space:pre;font:12px/12px "Courier Prime","Courier New",Courier,"Nimbus Mono PS","Liberation Mono",monospace;color:#111}</style>`;
 const put = (l: Line, y: number) => { const w = flat(l.r).length * CW, x = l.right ? 540 - w : l.mid ? 324 - w / 2 : l.x; return `<p class="l" style="left:${x.toFixed(1)}px;top:${y}px">${html(l.r)}</p>`; };
 
+export { set as screenplayPages, type Bit as ScreenplayBit };
+
 function set(s: Script): Page[] {
   const pages: Page[] = []; if (s.front.length) { const mid = s.front.filter(f => f.a === 'c'), low = s.front.filter(f => f.a !== 'c'); let y = 264, h = ''; for (const f of mid) for (const l of wrap(f.r, 60)) { h += put({ x: 0, r: l, mid: true }, y); y += LH; } const L = low.filter(f => f.a === 'l').flatMap(f => wrap(f.r, 34)), R = low.filter(f => f.a === 'r').flatMap(f => wrap(f.r, 34)); L.forEach((l, i) => { h += put({ x: 108, r: l }, 708 - (L.length - i) * LH); }); R.forEach((l, i) => { h += put({ x: 0, r: l, right: true }, 708 - (R.length - i) * LH); }); pages.push({ w: 612, h: 792, html: CSS + h, name: 'Title' }); }
   let rows: (Line[] | null)[] = [], no = 1; const turn = () => { while (rows.length && !rows.at(-1)) rows.pop(); if (!rows.length) return; pages.push({ w: 612, h: 792, html: CSS + (no > 1 ? put({ x: 0, r: [{ t: `${no}.`, s: 0 }], right: true }, 36) : '') + rows.map((r, i) => r ? r.map(l => put(l, TOP + i * LH)).join('') : '').join('') }); no++; rows = []; }; const space = (n: number) => { if (rows.length) for (let i = 0; i < n; i++) rows.push(null); };

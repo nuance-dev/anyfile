@@ -1,0 +1,134 @@
+{
+  "id": "6a50a1ef-c175-4a79-8611-066f25ba50a6",
+  "version": "1.0.0",
+  "title": {
+    "en": "The Second Hand"
+  },
+  "lang": "en",
+  "charset": "utf-8",
+  "dir": "ltr",
+  "authors": [
+    {
+      "id": "3c1cf96c-10c8-4a85-92f4-bb32420560b8",
+      "given": "Sample",
+      "family": "Studio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "d20e2ddc-7c5b-4622-b90a-badd5a22aa10",
+      "name": "Keeper"
+    },
+    {
+      "id": "36c1837f-d47b-411b-8007-fdb37584e45d",
+      "name": "Clock"
+    }
+  ],
+  "document": {
+    "cover": {
+      "title": {
+        "en": "The Second Hand"
+      },
+      "authors": [
+        "3c1cf96c-10c8-4a85-92f4-bb32420560b8"
+      ]
+    },
+    "scenes": [
+      {
+        "id": "b681757c-1b70-49f6-b27f-4446c98a90ac",
+        "authors": [
+          "3c1cf96c-10c8-4a85-92f4-bb32420560b8"
+        ],
+        "heading": {
+          "no": 1,
+          "context": "INT",
+          "setting": "GREENHOUSE",
+          "time": "DAWN"
+        },
+        "body": [
+          {
+            "id": "b0269517-0574-4b35-ad22-490007e74efe",
+            "authors": [
+              "3c1cf96c-10c8-4a85-92f4-bb32420560b8"
+            ],
+            "type": "action",
+            "text": {
+              "en": "A brass seed splits. Two tiny hands spring out and start to tick."
+            }
+          },
+          {
+            "id": "497788f5-a7a6-4526-8876-b32373eab20c",
+            "authors": [
+              "3c1cf96c-10c8-4a85-92f4-bb32420560b8"
+            ],
+            "type": "character",
+            "character": "d20e2ddc-7c5b-4622-b90a-badd5a22aa10"
+          },
+          {
+            "id": "26b4dd96-9359-42c2-9595-7ab3bca9debe",
+            "authors": [
+              "3c1cf96c-10c8-4a85-92f4-bb32420560b8"
+            ],
+            "type": "parenthetical",
+            "text": {
+              "en": "to the sprout"
+            }
+          },
+          {
+            "id": "fb3848d1-1697-4f96-9eed-b558394ee635",
+            "authors": [
+              "3c1cf96c-10c8-4a85-92f4-bb32420560b8"
+            ],
+            "type": "dialogue",
+            "character": "d20e2ddc-7c5b-4622-b90a-badd5a22aa10",
+            "text": {
+              "en": "You’re early."
+            }
+          },
+          {
+            "id": "6a8a76e9-775c-47d8-9d31-4cb0acf62f32",
+            "authors": [
+              "3c1cf96c-10c8-4a85-92f4-bb32420560b8"
+            ],
+            "type": "dialogue",
+            "character": "36c1837f-d47b-411b-8007-fdb37584e45d",
+            "origin": "O.S.",
+            "text": {
+              "en": "You planted me in the past."
+            }
+          },
+          {
+            "id": "191c54b1-97aa-4b75-b961-1e4839fe71bb",
+            "authors": [
+              "3c1cf96c-10c8-4a85-92f4-bb32420560b8"
+            ],
+            "type": "shot",
+            "text": {
+              "en": "CLOSE ON THE POT"
+            }
+          },
+          {
+            "id": "c157fcc2-a08f-47da-a35a-0b4e59cd7a46",
+            "authors": [
+              "3c1cf96c-10c8-4a85-92f4-bb32420560b8"
+            ],
+            "type": "action",
+            "text": {
+              "en": "The soil settles. The seed seals itself shut."
+            }
+          },
+          {
+            "id": "14838712-8bd3-4e5c-80d3-e8459decd595",
+            "authors": [
+              "3c1cf96c-10c8-4a85-92f4-bb32420560b8"
+            ],
+            "type": "transition",
+            "text": {
+              "en": "CUT TO BLACK."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
