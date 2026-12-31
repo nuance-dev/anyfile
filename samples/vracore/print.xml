@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<v:vra xmlns:v="http://www.vraweb.org/vracore4.htm">
+  <v:work id="w2" refid="P-08">
+    <v:dateSet>
+      <v:date type="creation"><v:earliestDate>1996</v:earliestDate><v:latestDate>1996</v:latestDate></v:date>
+    </v:dateSet>
+    <v:descriptionSet>
+      <v:description>Two inked blocks overlap to make a third, darker stripe.</v:description>
+    </v:descriptionSet>
+    <v:materialSet>
+      <v:material type="medium">ink</v:material>
+      <v:material type="support">paper</v:material>
+    </v:materialSet>
+    <v:measurementsSet>
+      <v:display>24 × 16 cm</v:display>
+      <v:notes>Sheet size</v:notes>
+      <v:measurements type="height" unit="cm">24</v:measurements>
+      <v:measurements type="width" unit="cm">16</v:measurements>
+    </v:measurementsSet>
+    <v:stateEditionSet><v:stateEdition type="impression" num="3" count="12"/></v:stateEditionSet>
+    <v:subjectSet><v:subject><v:term type="descriptiveTopic">stripes</v:term></v:subject></v:subjectSet>
+    <v:techniqueSet><v:technique>woodcut</v:technique></v:techniqueSet>
+    <v:titleSet><v:title>Indigo &amp; ochre</v:title></v:titleSet>
+    <v:worktypeSet><v:worktype>print</v:worktype></v:worktypeSet>
+  </v:work>
+</v:vra>
