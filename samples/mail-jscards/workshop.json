@@ -1,0 +1,36 @@
+{
+  "@type": "Group",
+  "uid": "46211128-e69a-4280-9852-abfc5bd50e82",
+  "updated": "2025-03-10T14:10:00Z",
+  "title": "Print workshop",
+  "entries": [
+    {
+      "@type": "Event",
+      "uid": "db20b2dc-1c0b-4451-9046-74843e117685",
+      "updated": "2025-03-10T14:08:00Z",
+      "title": "Two-colour printing",
+      "start": "2025-04-12T10:30:00",
+      "timeZone": "Europe/London",
+      "duration": "PT1H30M",
+      "locations": {
+        "room": { "@type": "Location", "name": "Kite & Quill", "description": "Studio 2" }
+      },
+      "participants": {
+        "team": { "@type": "Participant", "name": "Print club", "roles": { "attendee": true }, "participationStatus": "accepted" }
+      },
+      "description": "Bring a pencil and an apron. Paper and ink are provided."
+    },
+    {
+      "@type": "Task",
+      "uid": "2710c535-8e02-441b-a065-e7f5a0820414",
+      "updated": "2025-03-10T14:10:00Z",
+      "title": "Cut paper for the class",
+      "due": "2025-04-11T17:00:00",
+      "timeZone": "Europe/London",
+      "estimatedDuration": "PT45M",
+      "progress": "in-process",
+      "percentComplete": 50,
+      "description": "Prepare 60 A5 sheets and 12 test strips."
+    }
+  ]
+}
