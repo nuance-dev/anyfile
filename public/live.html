@@ -2,6 +2,8 @@
 <!-- Someone else's page runs here, in a frame with no origin of its own: it cannot see Muestro, other files or anything stored. Opened in any other way, this does nothing. -->
 <script>
 if (self.origin === 'null' && parent !== self) {
+  // the rules of a page without internet belong to the frame itself, whatever is written into it
+  if (location.search !== '?online') { const m = document.createElement('meta'); m.httpEquiv = 'Content-Security-Policy'; m.content = "default-src data: blob: 'unsafe-inline' 'unsafe-eval'; form-action 'none'; frame-src 'none'; object-src 'none'"; document.head.append(m); }
   addEventListener('message', function on(e) { if (e.source !== parent || typeof e.data?.live !== 'string') return; removeEventListener('message', on); const t = e.data.live; document.open(); document.write(t); document.close(); });
   parent.postMessage({ live: 'ready' }, '*');
 }

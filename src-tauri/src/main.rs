@@ -14,6 +14,11 @@ use tauri::{http, AppHandle, DragDropEvent, Emitter, EventTarget, LogicalPositio
 use tauri_plugin_dialog::{DialogExt, MessageDialogButtons, MessageDialogKind, MessageDialogResult};
 
 const LEAST: (f64, f64) = (420., 320.);
+/// Where the app's own page lives.
+const HOME: &str = if cfg!(dev) { "http://localhost:5199" } else if cfg!(windows) { "http://tauri.localhost" } else { "tauri://localhost" };
+/// What somebody else's page may do, and what it may not without the person's word: anything that needs the internet.
+const BOX: &str = "sandbox allow-scripts allow-forms allow-pointer-lock";
+const OFFLINE: &str = "default-src data: blob: 'unsafe-inline' 'unsafe-eval'; form-action 'none'; frame-src 'none'; object-src 'none'";
 
 struct Pane {
     given: Given,
@@ -63,6 +68,16 @@ impl Desk {
     fn ours(&self, label: &str) { self.with(label, |p| p.ours = Instant::now() + Duration::from_millis(700)); }
 }
 
+/// A link that may leave the app, for the browser or the mail program. Some mail programs attach any file that a letter's address names, so only the harmless parts of one go along.
+fn outside(mut u: tauri::Url) -> Option<String> {
+    match u.scheme() {
+        "http" | "https" | "tel" => {}
+        "mailto" => { let rest = u.query().unwrap_or_default().split('&').filter(|p| matches!(p.split('=').next().unwrap_or_default().to_ascii_lowercase().as_str(), "to" | "cc" | "bcc" | "subject" | "body")).collect::<Vec<_>>().join("&"); u.set_query((!rest.is_empty()).then_some(&rest)); }
+        _ => return None,
+    }
+    Some(u.into())
+}
+
 /* What the page may ask. Each window reads only what it was given itself. */
 
 #[tauri::command(async)]
@@ -92,9 +107,9 @@ fn piece(app: &AppHandle, label: &str, address: &str) -> http::Response<Vec<u8>>
         (Some(path), Some(at), Some(n)) => app.state::<Desk>().with(label, |p| p.given.file(path)).unwrap_or(Err(No::Unknown)).and_then(|f| disk::piece(&f, at, n)),
         _ => Err(No::Unknown),
     };
-    if got.is_ok() { app.state::<Desk>().with(label, |p| { p.full = true; p.taken = true; }); }
-    // the page has another address than the piece; what may be read depends on the window, not on this
-    http::Response::builder().status(if got.is_ok() { 200 } else { 404 }).header("access-control-allow-origin", "*").header("content-type", "application/octet-stream").header("cache-control", "no-store").body(got.unwrap_or_default()).unwrap()
+    if got.is_ok() { app.state::<Desk>().with(label, |p| { p.full = true; p.taken = true; if number("at") == Some(0) && let Some(path) = ask.get("path") && let Some(m) = p.given.file(path).ok().and_then(|f| disk::mark(&f)) { p.seen.insert(path.clone(), m); } }); }
+    // the app's own page has another address than the piece, and only that page may read the answer: not somebody else's page in a frame of this window
+    http::Response::builder().status(if got.is_ok() { 200 } else { 404 }).header("access-control-allow-origin", HOME).header("content-type", "application/octet-stream").header("cache-control", "no-store").body(got.unwrap_or_default()).unwrap()
 }
 
 #[tauri::command(async)]
@@ -187,6 +202,8 @@ fn write(window: WebviewWindow, desk: State<Desk>, request: Request<'_>) -> Resu
 fn keep(window: WebviewWindow, desk: State<Desk>, request: Request<'_>) -> Result<Option<String>, String> {
     let _busy = Busy::new(&window); let (name, data) = sent(&request)?; let Some(to) = window.dialog().file().set_file_name(called(Path::new(&name))).set_parent(&window).blocking_save_file().and_then(|f| f.into_path().ok()) else { return Ok(None) };
     put(&to, data)?;
+    // what comes out of a download is as foreign as the download
+    if let Some(words) = desk.with(window.label(), |p| p.given.foreign()).flatten() { disk::tag::write(&to, &words); }
     Ok(desk.with(window.label(), |p| { let t = p.given.give(&to)?; if let Some(m) = disk::mark(&to) { p.seen.insert(t.clone(), m); } Some(t) }).flatten())
 }
 
@@ -287,7 +304,7 @@ fn build(app: &AppHandle, label: String) -> tauri::Result<String> {
     let desk = app.state::<Desk>();
     let b = WebviewWindowBuilder::new(app, &label, WebviewUrl::default()).title("Muestro").inner_size(860., 620.).min_inner_size(LEAST.0, LEAST.1).center().visible(false)
         .on_navigation(|u| matches!(u.scheme(), "tauri" | "page" | "about") || u.host_str() == Some("page.localhost") || u.host_str() == Some("tauri.localhost") || (cfg!(debug_assertions) && u.host_str() == Some("localhost")))
-        .on_new_window(|u, _| { if matches!(u.scheme(), "http" | "https" | "mailto" | "tel") { let _ = open::that_detached(u.as_str()); } NewWindowResponse::Deny })
+        .on_new_window(|u, _| { if let Some(u) = outside(u) { let _ = open::that_detached(u); } NewWindowResponse::Deny })
         .on_download(|_, _| false);
     #[cfg(target_os = "macos")]
     let b = b.title_bar_style(tauri::TitleBarStyle::Overlay).hidden_title(true).accept_first_mouse(true);
@@ -356,7 +373,7 @@ fn main() {
         .register_asynchronous_uri_scheme_protocol("piece", |ctx, ask, answer| { let (app, label) = (ctx.app_handle().clone(), ctx.webview_label().to_owned()); thread::spawn(move || answer.respond(piece(&app, &label, &ask.uri().to_string()))); })
         // the empty frame that somebody else's page runs in: another address than the app's, so none of the app's rules or powers come with it
         // the rule in the answer holds even if the frame lost its own: such a page never has an origin, and without one the app does not listen to it
-        .register_uri_scheme_protocol("page", |_, _| http::Response::builder().header("content-type", "text/html; charset=utf-8").header("content-security-policy", "sandbox allow-scripts allow-forms allow-pointer-lock").body(include_bytes!("../../public/live.html").to_vec()).unwrap())
+        .register_uri_scheme_protocol("page", |_, ask| http::Response::builder().header("content-type", "text/html; charset=utf-8").header("content-security-policy", if ask.uri().query() == Some("online") { BOX.to_owned() } else { format!("{BOX}; {OFFLINE}") }).body(include_bytes!("../../public/live.html").to_vec()).unwrap())
         .invoke_handler(tauri::generate_handler![read, weigh, sibling, step, title, shape, pick, first, ready, lights, close, quit, write, keep, dirty, ask, left, update::about, update::look, update::arrived, update::renew, update::again, update::page, wanted])
         .setup(|app| {
             let app = app.handle();
@@ -404,6 +421,12 @@ mod tests {
         assert_eq!(fit(1000., 9000., 1600., 900.), (420., 900.));
         assert_eq!(fit(16., 16., 1600., 900.), LEAST);
         assert_eq!((within(-50., 0., 200.), within(500., 0., 200.), within(9., 30., -10.)), (0., 200., 30.));
+    }
+    #[test] fn links_out() {
+        let out = |u: &str| outside(tauri::Url::parse(u).unwrap());
+        for no in ["file:///etc/passwd", "javascript:alert(1)", "smb://host/share", "ms-msdt:/id", "vbscript:x", "data:text/html,x", "tauri://localhost/", "page://localhost/"] { assert_eq!(out(no), None, "{no}"); }
+        assert_eq!(out("https://example.com/a?attach=1").unwrap(), "https://example.com/a?attach=1");
+        assert_eq!(out("mailto:a@b.org?subject=Hi&attach=/etc/passwd&Attachment=x&body=ok").unwrap(), "mailto:a@b.org?subject=Hi&body=ok"); assert_eq!(out("mailto:a@b.org?attach=x").unwrap(), "mailto:a@b.org");
     }
     #[test] fn two_files_at_once() {
         let desk = Desk::default(); let mut panes = desk.panes.lock().unwrap(); let first = desk.claim(&mut panes); let second = desk.claim(&mut panes);

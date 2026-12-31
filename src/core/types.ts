@@ -58,7 +58,7 @@ export type View =
   | { kind: 'boards'; boards: (Page & { x: number; y: number; page?: string })[]; background?: string }   // infinite canvas: Figma, CAD, maps of screens
   | { kind: 'text'; text: string; lang?: string; wrap?: boolean }               // lang: a Shiki language id
   | { kind: 'doc'; html: string; css?: string; images?: Record<string, Blobby> }  // flowing document; <img src="img:key"> reads from images
-  | { kind: 'live'; html: string }                                              // a page with scripts, run in a frame that can reach nothing of ours
+  | { kind: 'live'; html: string; near?: string[] }                              // a page with scripts, run in a frame that can reach nothing of ours; `near` are the files beside it that it holds
   | { kind: 'table'; sheets: { name: string; rows: Cell[][]; header?: boolean; widths?: number[]; total?: number }[] }
   | { kind: 'mesh'; meshes: Mesh[]; up?: 'y' | 'z' }
   | { kind: 'molecule'; atoms: { el: string; x: number; y: number; z: number; chain?: string; res?: string; ca?: boolean }[]; bonds?: [number, number, number?][]; ribbon?: boolean }

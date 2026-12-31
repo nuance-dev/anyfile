@@ -28,6 +28,9 @@ impl Given {
 
     pub fn file(&self, path: &str) -> Result<PathBuf, No> { self.0.get(path).cloned().ok_or(No::Unknown) }
 
+    /// The system's note that one of these came from the internet, if there is one.
+    pub fn foreign(&self) -> Option<Vec<u8>> { self.0.values().find_map(|p| tag::read(p)) }
+
     /// A file beside an opened one, or in a folder below it. Names come out of the file itself, so they are hostile until proven otherwise.
     pub fn beside(&self, path: &str, name: &str) -> Result<PathBuf, No> {
         let file = self.file(path)?;
@@ -161,6 +164,33 @@ pub fn write(path: &Path, data: &[u8]) -> Result<(), (io::Error, Option<PathBuf>
     Ok(())
 }
 
+/* A Mac and Windows write on a file that it was downloaded, and warn before a program in it is started. What is taken out of such a file has to carry the same words. */
+
+#[cfg(target_os = "macos")]
+pub mod tag {
+    use std::{ffi::{CStr, CString, c_char, c_int, c_void}, os::unix::ffi::OsStrExt, path::Path, ptr::null_mut};
+    unsafe extern "C" {
+        fn getxattr(path: *const c_char, name: *const c_char, value: *mut c_void, size: usize, position: u32, options: c_int) -> isize;
+        fn setxattr(path: *const c_char, name: *const c_char, value: *const c_void, size: usize, position: u32, options: c_int) -> c_int;
+    }
+    const NAME: &CStr = c"com.apple.quarantine";
+    pub fn read(path: &Path) -> Option<Vec<u8>> {
+        let p = CString::new(path.as_os_str().as_bytes()).ok()?; let n = unsafe { getxattr(p.as_ptr(), NAME.as_ptr(), null_mut(), 0, 0, 0) }; if n <= 0 { return None; }
+        let mut out = vec![0u8; n as usize]; let n = unsafe { getxattr(p.as_ptr(), NAME.as_ptr(), out.as_mut_ptr().cast(), out.len(), 0, 0) }; if n <= 0 { return None; } out.truncate(n as usize); Some(out)
+    }
+    pub fn write(path: &Path, value: &[u8]) { if let Ok(p) = CString::new(path.as_os_str().as_bytes()) { unsafe { setxattr(p.as_ptr(), NAME.as_ptr(), value.as_ptr().cast(), value.len(), 0, 0); } } }
+}
+#[cfg(windows)]
+pub mod tag {
+    use std::{fs, path::{Path, PathBuf}};
+    fn beside(path: &Path) -> PathBuf { let mut p = path.as_os_str().to_owned(); p.push(":Zone.Identifier"); p.into() }
+    /// Zones 3 and 4 are the internet and places that are not trusted. The address it came from stays behind.
+    pub fn read(path: &Path) -> Option<Vec<u8>> { let t = fs::read(beside(path)).ok()?; let t = String::from_utf8_lossy(&t); t.lines().any(|l| matches!(l.trim(), "ZoneId=3" | "ZoneId=4")).then(|| b"[ZoneTransfer]\r\nZoneId=3\r\n".to_vec()) }
+    pub fn write(path: &Path, value: &[u8]) { let _ = fs::write(beside(path), value); }
+}
+#[cfg(not(any(target_os = "macos", windows)))]
+pub mod tag { use std::path::Path; pub fn read(_: &Path) -> Option<Vec<u8>> { None } pub fn write(_: &Path, _: &[u8]) {} }
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -232,6 +262,14 @@ mod tests {
         let big = root.join("in/big.bin"); fs::File::create(&big).unwrap().set_len(5 << 30).unwrap(); assert_eq!(size(&big), Ok(5 << 30)); assert_eq!(piece(&big, (5 << 30) - 2, 9).unwrap(), [0, 0]); assert_eq!(piece(&big, 0, PIECE + 1), Err(No::TooLarge)); fs::remove_file(big).unwrap();
     }
     #[test] fn a_lone_file_has_no_next() { let root = place("lone"); let mut g = Given::default(); let p = g.give(&root.join("in/textures")).unwrap(); assert!(p.ends_with("Wood.PNG")); assert_eq!(g.step(&p, 1), None); }
+    #[test] fn a_download_stays_marked() {
+        let root = place("marked"); let (mut g, p) = opened(&root); assert_eq!(g.foreign(), None); let to = root.join("in/out.exe");
+        #[cfg(windows)] let words: &[u8] = b"[ZoneTransfer]\r\nZoneId=3\r\nHostUrl=https://example.com/secret\r\n";
+        #[cfg(not(windows))] let words: &[u8] = b"0081;65920080;Safari;";
+        tag::write(&g.file(&p).unwrap(), words); g.give(&root.join("in/9.png")).unwrap(); write(&to, b"x").unwrap();
+        #[cfg(any(windows, target_os = "macos"))] { let w = g.foreign().unwrap(); tag::write(&to, &w); assert!(tag::read(&to).is_some()); assert!(!String::from_utf8_lossy(&w).contains("example.com")); let f = g.file(&p).unwrap(); write(&f, b"edited").unwrap(); assert!(tag::read(&f).is_some(), "an edited download is still a download"); }
+        #[cfg(not(any(windows, target_os = "macos")))] assert_eq!(g.foreign(), None);
+    }
     #[test] fn natural_order() {
         assert_eq!(sorted(&["img12.png", "img10.png", "IMG2.png", "img1.png", "a", "B", "img002.png"]), ["a", "B", "img1.png", "IMG2.png", "img002.png", "img10.png", "img12.png"]);
         assert_eq!(sorted(&["99999999999999999999999999", "100000000000000000000000000", "7"]), ["7", "99999999999999999999999999", "100000000000000000000000000"]);

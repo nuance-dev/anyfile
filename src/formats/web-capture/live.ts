@@ -15,9 +15,9 @@ export function does(html: string): { runs: boolean; own: boolean } {
     if (DOES.test(t.name) && attr(t, 'type') !== 'hidden' || t.attrs.some(a => /^on[a-z]+$/.test(a.name))) runs = own = true; }); return { runs, own };
 }
 
-export async function live(html: string, base: string, near: Near): Promise<string> {
-  const asked = new Map<string, Promise<string | null>>(); let weight = 0;
-  const local = (u: string, at: string) => { const f = join(u, at); return f?.startsWith('file:') ? f : null; }, load = async (f: string) => { const b = await near(f).catch(() => null); return b && (weight += b.length) < MOST ? b : null; };
+export async function live(html: string, base: string, near: Near): Promise<{ html: string; near: string[] }> {
+  const asked = new Map<string, Promise<string | null>>(), used = new Set<string>(); let weight = 0;
+  const local = (u: string, at: string) => { const f = join(u, at); return f?.startsWith('file:') ? f : null; }, load = async (f: string) => { const b = await near(f).catch(() => null); if (!b || (weight += b.length) >= MOST) return null; used.add(decodeURIComponent(f.replace(/[?#].*$/, '').split('/').pop()!)); return b; };
   const once = (k: string, make: () => Promise<string | null>) => { let p = asked.get(k); if (!p) asked.set(k, p = make().catch(() => null)); return p; };
   const swapped = async (s: string, re: RegExp, by: (...m: string[]) => Promise<string>) => { const jobs: Promise<string>[] = []; s.replace(re, (...m) => { jobs.push(by(...m as string[])); return ''; }); const done = await Promise.all(jobs); let i = 0; return s.replace(re, () => done[i++]); };
   const css = async (t: string, at: string, deep = 0): Promise<string> => { const found = new Map<string, string>(), jobs: Promise<unknown>[] = []; let i = 0; const key = (p: Promise<string | null>, u: string) => { const k = `\u0001${deep}:${i++}\u0002`; jobs.push(p.then(r => found.set(k, r ?? u))); return k; }; const s = cssUrls(t, u => { const f = local(u, at); return f ? key(deep < 5 && /\.css([?#]|$)/i.test(f) ? sheet(f, deep + 1) : file(f), u) : u; }); await Promise.all(jobs); return i ? s.replace(new RegExp(`\u0001${deep}:\\d+\u0002`, 'g'), k => found.get(k) ?? '') : s; };
@@ -39,5 +39,5 @@ export async function live(html: string, base: string, near: Near): Promise<stri
       } else if (a.name === 'srcset') swap(a.from, a.to, swapped(a.value, /([^\s,][^\s]*)(\s+[\d.]+[wx])?/g, async (all, u, d) => { const f = local(u, here), r = f && await file(f); return r ? r + (d ?? '') : all; }).then(quote));
     }
   });
-  set.sort((a, b) => a.from - b.from); const e = new Edit(html); for (const s of set) e.cut(s.from, s.to, await s.by); return e.done();
+  set.sort((a, b) => a.from - b.from); const e = new Edit(html); for (const s of set) e.cut(s.from, s.to, await s.by); return { html: e.done(), near: [...used] };
 }

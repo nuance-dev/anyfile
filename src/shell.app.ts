@@ -6,8 +6,10 @@ import { FAR, HEAD } from './core/far.ts';
 
 const here = getCurrentWebviewWindow(), mac = /Mac/.test(navigator.userAgent), say = (c: string, a?: Record<string, unknown>) => void invoke(c, a).catch(() => {});
 const get = async (c: string, a: Record<string, unknown>) => new Uint8Array(await invoke<ArrayBuffer>(c, a));
+/** A big file that has to be held whole comes in parts: as one answer, 700 MB had not arrived after 16 seconds on Linux. */
+const PART = 2 ** 26;
 /** A big file stays on the disk. The app answers this address with the parts it is asked for, and only to the window that was given the file. */
-const beginning = async (path: string, size: number) => { const url = `${convertFileSrc('', 'piece')}?path=${encodeURIComponent(path)}`, r = await fetch(`${url}&at=0&n=${HEAD}`); if (!r.ok) throw new Error('not read'); return { bytes: new Uint8Array(await r.arrayBuffer()), far: { size, url }, whole: () => get('read', { path }) }; };
+const beginning = async (path: string, size: number) => { const url = `${convertFileSrc('', 'piece')}?path=${encodeURIComponent(path)}`, r = await fetch(`${url}&at=0&n=${HEAD}`); if (!r.ok) throw new Error('not read'); return { bytes: new Uint8Array(await r.arrayBuffer()), far: { size, url }, whole: async () => { const all = new Uint8Array(size); for (let at = 0; at < size; at += PART) { const r = await fetch(`${url}&at=${at}&n=${PART}`), b = r.ok ? new Uint8Array(await r.arrayBuffer()) : null; if (b?.length !== Math.min(PART, size - at)) throw new Error('not read'); all.set(b, at); } return all; } }; };
 const load = async (path: string): Promise<Source> => { const size = await invoke<number>('weigh', { path }).catch(() => 0); return ({
   name: path.split(mac ? '/' : /[\\/]/).pop()!, ...(size > FAR ? await beginning(path, size) : { bytes: await get('read', { path }) }),
   path, sibling: name => get('sibling', { path, name }).catch(() => null),

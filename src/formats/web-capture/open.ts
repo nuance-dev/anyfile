@@ -10,7 +10,7 @@ async function html({ name, bytes, sibling }: Input): Promise<Opened> {
   const m = await page(text, base, async u => { if (!u.startsWith('file:///')) return null; const b = await sibling(near(u)); return b && { data: b }; });
   const read = m.bare ? (await import('./reading.ts')).reading(text, m.title) : null, seen = shown(m, text); if (read) { seen.also = [{ name: 'Whole page', view: seen.view }, ...seen.also ?? []]; seen.view = read; }
   const act = does(text); if (act.runs && (act.own || !m.empty)) {   // a saved article with nothing but far scripts is still better read
-    const run: View = { kind: 'live', html: await live(text, base, async f => sibling(near(f))) }, source = seen.also?.find(a => a.name === 'Source') ?? { name: 'Source', view: { kind: 'text', text, lang: 'html' } as View };
+    const run: View = { kind: 'live', ...await live(text, base, async f => sibling(near(f))) }, source = seen.also?.find(a => a.name === 'Source') ?? { name: 'Source', view: { kind: 'text', text, lang: 'html' } as View };
     if (read && !act.own) seen.also = [{ name: 'Live', view: run }, ...seen.also ?? []].slice(0, 3); else { seen.also = [source]; seen.view = run; }
   }
   return { ...seen, read: async p => { const b = await sibling(p); if (!b) throw new Error('This page is not here.'); return b; }, facts: { Title: m.title || undefined, Pictures: Object.values(m.view.images ?? {}).filter(b => b.type.startsWith('image/')).length || undefined } };

@@ -8,8 +8,10 @@
 <a href="https://nuance-dev.github.io/muestro/"><b>Try it in the browser</b></a> &nbsp;·&nbsp;
 <a href="https://github.com/nuance-dev/muestro/releases/latest/download/Muestro-mac.dmg"><b>Mac</b></a> &nbsp;·&nbsp;
 <a href="https://github.com/nuance-dev/muestro/releases/latest/download/Muestro-windows.exe"><b>Windows</b></a> &nbsp;·&nbsp;
-<a href="https://github.com/nuance-dev/muestro/releases/latest"><b>Linux</b></a>
+<a href="https://github.com/nuance-dev/muestro/releases/latest/download/Muestro-linux.AppImage"><b>Linux</b></a>
 </p>
+
+<p align="center"><sub>Windows warns about the download, because that version is not signed yet. <a href="SECURITY.md">Check it first</a>, or use the browser.</sub></p>
 
 <p align="center"><code>brew install --cask nuance-dev/tap/muestro</code></p>
 
@@ -19,10 +21,14 @@ Drop a file. That is the whole interface.
 
 Files never leave your computer. [Check it](SECURITY.md).
 
+Stuck with one? [Publisher, winmail.dat, Pages, Project, Outlook](https://nuance-dev.github.io/muestro/open/).
+
 Spreadsheets, tables, text and code can be changed too. Double-click a cell, save with `⌘S`.
 
 `←` `→` next file · `I` facts · `⌘F` find
 
 ---
 
-[Add a format](CONTRIBUTING.md) · [What it is built from](NOTICE.md) · MIT
+[Add a format](CONTRIBUTING.md) · [What it is built from](NOTICE.md) · [Every release](https://github.com/nuance-dev/muestro/releases) · MIT
+
+<sub>Not a medical device: not for diagnosis or treatment.</sub>

@@ -1,6 +1,18 @@
+# New versions wait a week before they are taken, because a stolen package is mostly found within days. Security fixes do not wait.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
+    cooldown: { default-days: 7 }
     groups: { actions: { patterns: ['*'] } }
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly }
+    cooldown: { default-days: 7 }
+    groups: { npm: { patterns: ['*'] } }
+  - package-ecosystem: cargo
+    directory: /src-tauri
+    schedule: { interval: monthly }
+    cooldown: { default-days: 7 }
+    groups: { cargo: { patterns: ['*'] } }

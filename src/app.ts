@@ -73,7 +73,7 @@ function read(src: Source, first?: string, password?: string) {
   const w = spare ?? born(), calls = new Map<number, [(v: never) => void, (e: Error) => void]>(); spare = null; let n = 0;
   const call = (fn: string, arg: unknown) => new Promise<never>((ok, no) => { calls.set(++n, [ok, no]); w.postMessage({ call: n, fn, arg }); });
   const done = new Promise<Reply>((ok, no) => {
-    w.onmessage = async ({ data: d }) => { if (d.ask) { const b = await src.sibling(d.name).catch(() => null); w.postMessage({ answer: d.ask, bytes: b }); } else if (d.call) { const c = calls.get(d.call)!; calls.delete(d.call); d.e ? c[1](new Error(d.e)) : c[0](d.r as never); } else d.ok ? ok(d) : no(new Error(d.why)); };
+    w.onmessage = async ({ data: d }) => { if (d.ask) { const b = await src.sibling(d.name).catch(() => null); w.postMessage({ answer: d.ask, bytes: b }); } else if (d.call) { const c = calls.get(d.call)!; calls.delete(d.call); d.e ? c[1](new Error(d.e)) : c[0](d.r as never); } else d.ok || d.whole ? ok(d) : no(new Error(d.why)); };
     w.onerror = e => { const x = new Error(e.message || 'worker'); no(x); calls.forEach(c => c[1](x)); calls.clear(); };
     try { w.postMessage({ open: 1, name: src.name, bytes: src.bytes, first, password, far: src.far }); } catch (e) { no(e as Error); }
   }); return { w, call, done };

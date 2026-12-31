@@ -7,7 +7,9 @@ permissions: { contents: read }
 concurrency: { group: 'release-${{ github.ref }}', cancel-in-progress: true }
 
 jobs:
+  checks: { uses: ./.github/workflows/checks.yml }
   build:
+    needs: checks
     strategy:
       fail-fast: false
       matrix:
@@ -26,7 +28,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with: { node-version: 24, cache: npm }
+        with: { node-version: 24, package-manager-cache: false }   # nothing older than this run goes into a release
       - name: Tag and version agree
         if: github.ref_type == 'tag'
         run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
@@ -65,7 +67,7 @@ jobs:
       - name: Build
         run: |
           set -o pipefail
-          npx tauri build --ci --target ${{ matrix.target }} --bundles ${{ matrix.bundles }} --config '{"build":{"beforeBuildCommand":""}}' 2>&1 | sed -E 's/(Developer ID [A-Za-z]+: ).*/\1(hidden)/; s/(Authority|TeamIdentifier)=.*/\1=(hidden)/'
+          npx tauri build --ci --target ${{ matrix.target }} --bundles ${{ matrix.bundles }} --config '{"build":{"beforeBuildCommand":""}}' -- --locked 2>&1 | sed -E 's/(Developer ID [A-Za-z]+: ).*/\1(hidden)/; s/(Authority|TeamIdentifier)=.*/\1=(hidden)/'
       # Next to a content type a Mac ignores the endings of the same entry, so no entry may hold many endings and a content type.
       - name: Every ending reaches the Mac
         if: runner.os == 'macOS'
