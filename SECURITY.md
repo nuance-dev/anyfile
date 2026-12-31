@@ -8,7 +8,7 @@
 
 **It changes a file only when you save.** The new version is written beside the old one first, then put in its place.
 
-**Check the download.** From 1.3.0 the Windows and Linux files carry GitHub's proof that they were built from this code, in the open:
+**Check the download.** From 1.3.1 the Windows and Linux files carry GitHub's proof that they were built from this code, in the open:
 
 ```
 gh attestation verify Muestro-windows.exe --repo nuance-dev/muestro

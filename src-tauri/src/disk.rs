@@ -140,16 +140,21 @@ pub fn piece(path: &Path, at: u64, n: u64) -> Result<Vec<u8>, No> {
 pub fn mark(path: &Path) -> Option<(u64, SystemTime)> { fs::metadata(path).ok().and_then(|m| Some((m.len(), m.modified().ok()?))) }
 
 /// Puts new contents in an old file. They are written beside it first, so that a full disk or a crash never leaves half a file; then into the file itself, which keeps its tags, rights and place.
-pub fn write(path: &Path, data: &[u8]) -> io::Result<()> {
-    if fs::metadata(path).is_ok_and(|m| m.permissions().readonly()) { return Err(io::ErrorKind::PermissionDenied.into()); }
-    let real = fs::canonicalize(path)?; let name = real.file_name().unwrap_or_default().to_string_lossy().into_owned();
+pub fn write(path: &Path, data: &[u8]) -> Result<(), (io::Error, Option<PathBuf>)> {
+    let plain = |e: io::Error| (e, None);
+    if fs::metadata(path).is_ok_and(|m| m.permissions().readonly()) { return Err(plain(io::ErrorKind::PermissionDenied.into())); }
+    let real = fs::canonicalize(path).map_err(plain)?; let name = real.file_name().unwrap_or_default().to_string_lossy().into_owned();
     let safe = real.with_file_name(format!(".{name}.muestro-{}", std::process::id()));
     let put = |to: &Path, new: bool| { let mut f = fs::OpenOptions::new().write(true).truncate(!new).create_new(new).open(to)?; f.write_all(data)?; f.sync_all() };
-    let beside = put(&safe, true); if let Err(e) = &beside { if e.kind() != io::ErrorKind::PermissionDenied { let _ = fs::remove_file(&safe); return Err(io::Error::new(e.kind(), e.to_string())); } }
+    let beside = put(&safe, true); if let Err(e) = &beside { if e.kind() != io::ErrorKind::PermissionDenied { let _ = fs::remove_file(&safe); return Err(plain(io::Error::new(e.kind(), e.to_string()))); } }
     let old = if beside.is_err() { fs::read(&real).ok() } else { None };   // no room beside it: the old contents are kept in memory instead
     let done = put(&real, false);
-    match (&done, old) { (Ok(()), _) => { let _ = fs::remove_file(&safe); } (Err(_), Some(o)) => { let _ = fs::write(&real, o); } _ => {} }
-    done
+    match (done, old) {
+        (Ok(()), _) => { let _ = fs::remove_file(&safe); Ok(()) }
+        (Err(e), Some(o)) => { let _ = fs::write(&real, o); Err((e, None)) }
+        // the new contents are whole in the file beside it: it gets a name that people can see
+        (Err(e), None) => { let seen = (1..99).map(|n| real.with_file_name(format!("Copy {n} of {name}"))).find(|p| !p.exists()).unwrap_or_else(|| safe.clone()); Err((e, Some(if fs::rename(&safe, &seen).is_ok() { seen } else { safe }))) }
+    }
 }
 
 #[cfg(test)]

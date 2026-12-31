@@ -164,7 +164,8 @@ fn write(window: WebviewWindow, desk: State<Desk>, request: Request<'_>) -> Resu
     let (file, seen) = desk.with(window.label(), |p| p.given.file(&path).map(|f| (f, p.seen.get(&path).copied()))).unwrap_or(Err(No::Unknown)).map_err(|_| "This could not be saved.")?;
     let name = called(&file); let now = disk::mark(&file);
     if now.is_some() && now != seen && !window.dialog().message(format!("Another app has changed “{name}” since it was opened. Save over it?")).title("Muestro").kind(MessageDialogKind::Warning).buttons(MessageDialogButtons::OkCancelCustom("Save".into(), "Cancel".into())).parent(&window).blocking_show() { return Ok(None); }
-    let done = if now.is_none() { std::fs::write(&file, data) } else { disk::write(&file, data) }; done.map_err(|e| unwritten(&name, &e))?;
+    let done = if now.is_none() { std::fs::write(&file, data).map_err(|e| (e, None)) } else { disk::write(&file, data) };
+    done.map_err(|(e, copy)| match copy { Some(c) => format!("{} Your version is beside it as “{}”.", unwritten(&name, &e), called(&c)), None => unwritten(&name, &e) })?;
     desk.with(window.label(), |p| if let Some(m) = disk::mark(&file) { p.seen.insert(path.clone(), m); }); Ok(Some(path))
 }
 
@@ -333,7 +334,8 @@ fn main() {
         .manage(Desk::default())
         .register_asynchronous_uri_scheme_protocol("piece", |ctx, ask, answer| { let (app, label) = (ctx.app_handle().clone(), ctx.webview_label().to_owned()); thread::spawn(move || answer.respond(piece(&app, &label, &ask.uri().to_string()))); })
         // the empty frame that somebody else's page runs in: another address than the app's, so none of the app's rules or powers come with it
-        .register_uri_scheme_protocol("page", |_, _| http::Response::builder().header("content-type", "text/html; charset=utf-8").body(include_bytes!("../../public/live.html").to_vec()).unwrap())
+        // the rule in the answer holds even if the frame lost its own: such a page never has an origin, and without one the app does not listen to it
+        .register_uri_scheme_protocol("page", |_, _| http::Response::builder().header("content-type", "text/html; charset=utf-8").header("content-security-policy", "sandbox allow-scripts allow-forms allow-pointer-lock").body(include_bytes!("../../public/live.html").to_vec()).unwrap())
         .invoke_handler(tauri::generate_handler![read, weigh, sibling, step, title, shape, pick, first, ready, lights, close, quit, write, keep, dirty, ask, left])
         .setup(|app| {
             let app = app.handle();

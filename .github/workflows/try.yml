@@ -30,7 +30,7 @@ jobs:
           # a film with 3 GB of nothing after it, and a 3 GB archive: both are read in pieces
           Copy-Item samples/video-common/rodent.mp4 film-3gb.mp4; $s = [IO.File]::Open("$PWD/film-3gb.mp4", 'Append'); $s.Write([byte[]](0,0,0,0,0x66,0x72,0x65,0x65), 0, 8); $s.Close(); $s = [IO.File]::OpenWrite("$PWD/film-3gb.mp4"); $s.SetLength(3GB); $s.Close()
           python -c "import zipfile`nz=zipfile.ZipFile('archive-3gb.zip','w',zipfile.ZIP_STORED)`nz.write('README.md','first/README.md')`nw=z.open(zipfile.ZipInfo('films/long.bin'),'w',force_zip64=True)`nfor i in range(3072): w.write(bytes(1<<20))`nw.close()`nz.write('LICENSE','last/LICENSE')`nz.close()"
-          Get-ChildItem *-3gb.* | ForEach-Object { "$($_.Name) $($_.Length)" }; $files += 'film-3gb.mp4','archive-3gb.zip','samples/scenes-dcc/dog.max','samples/cad-apps/fan.iam','samples/reports/spend.pbix','samples/web-capture/drum-machine.html','samples/excel/planets.xlsx'
+          Get-ChildItem *-3gb.* | ForEach-Object { "$($_.Name) $($_.Length)" }; $files += 'film-3gb.mp4','archive-3gb.zip','samples/scenes-dcc/dog.max','samples/cad-apps/fan.iam','samples/reports/spend.pbix','samples/web-capture/drum-machine.html','scripts/probe.html','samples/excel/planets.xlsx'
           foreach ($f in $files) {
             $p = Start-Process "app/Muestro-$env:ARCH-portable.exe" -ArgumentList (Resolve-Path $f).Path -PassThru; Start-Sleep 14
             Shot ((Split-Path $f -Leaf) + '-portable'); "$f running: $(-not $p.HasExited)"
