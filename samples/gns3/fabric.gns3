@@ -1,0 +1,64 @@
+{
+  "name": "Switch pair",
+  "project_id": "aaa00000-1111-4000-8000-000000000000",
+  "revision": 9,
+  "version": "2.2.52",
+  "type": "topology",
+  "topology": {
+    "computes": [],
+    "drawings": [],
+    "nodes": [
+      {
+        "name": "Leaf A", "node_type": "ethernet_switch", "compute_id": "local",
+        "node_id": "aaa00000-1111-4000-8000-000000000001",
+        "x": -150, "y": -80, "width": 72, "height": 32
+      },
+      {
+        "name": "Leaf B", "node_type": "ethernet_switch", "compute_id": "local",
+        "node_id": "aaa00000-1111-4000-8000-000000000002",
+        "x": 150, "y": -80, "width": 72, "height": 32
+      },
+      {
+        "name": "PC-1", "node_type": "vpcs", "compute_id": "local",
+        "node_id": "aaa00000-1111-4000-8000-000000000003",
+        "x": -143, "y": 80, "width": 58, "height": 50
+      },
+      {
+        "name": "PC-2", "node_type": "vpcs", "compute_id": "local",
+        "node_id": "aaa00000-1111-4000-8000-000000000004",
+        "x": 157, "y": 80, "width": 58, "height": 50
+      }
+    ],
+    "links": [
+      {
+        "link_id": "bbb00000-1111-4000-8000-000000000001",
+        "nodes": [
+          {"node_id": "aaa00000-1111-4000-8000-000000000001", "adapter_number": 0, "port_number": 0, "label": {"text": "e0"}},
+          {"node_id": "aaa00000-1111-4000-8000-000000000002", "adapter_number": 0, "port_number": 0, "label": {"text": "e0"}}
+        ]
+      },
+      {
+        "link_id": "bbb00000-1111-4000-8000-000000000002",
+        "suspend": true,
+        "nodes": [
+          {"node_id": "aaa00000-1111-4000-8000-000000000002", "adapter_number": 0, "port_number": 1, "label": {"text": "e1"}},
+          {"node_id": "aaa00000-1111-4000-8000-000000000001", "adapter_number": 0, "port_number": 1, "label": {"text": "e1"}}
+        ]
+      },
+      {
+        "link_id": "bbb00000-1111-4000-8000-000000000003",
+        "nodes": [
+          {"node_id": "aaa00000-1111-4000-8000-000000000003", "adapter_number": 0, "port_number": 0, "label": {"text": "eth0"}},
+          {"node_id": "aaa00000-1111-4000-8000-000000000001", "adapter_number": 0, "port_number": 2, "label": {"text": "e2"}}
+        ]
+      },
+      {
+        "link_id": "bbb00000-1111-4000-8000-000000000004",
+        "nodes": [
+          {"node_id": "aaa00000-1111-4000-8000-000000000002", "adapter_number": 0, "port_number": 3},
+          {"node_id": "aaa00000-1111-4000-8000-000000000004", "adapter_number": 0, "port_number": 0}
+        ]
+      }
+    ]
+  }
+}
