@@ -70,6 +70,7 @@ Some packages carry the work of others, compiled:
 
 - `src/formats/archives-retro/`: unarc-rs, delharc, stuffit-rs, unretro, deark, cabriolet, exav (MIT), ancient and acefile (BSD-2-Clause), `src/formats/archives-retro/LICENSES.txt`
 - `src/formats/scans-comics/ace.ts`: acefile, BSD-2-Clause, `src/formats/scans-comics/ace.LICENSE.txt`
+- `src/formats/video-common/braw.ts`, `braw-tables.ts`: braw_rs, MIT, `src/formats/video-common/braw.LICENSE.txt`
 - `src/formats/image-modern/flif.ts`: the FLIF decoder, Apache-2.0
 - `src/formats/trackers/hively.ts`: the HivelyTracker replayer, BSD-3-Clause
 - `src/formats/scores/nwc.ts`: field order from music21, BSD-3-Clause

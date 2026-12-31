@@ -1958,7 +1958,7 @@ dependencies = [
 
 [[package]]
 name = "muestro"
-version = "1.4.0"
+version = "1.4.1"
 dependencies = [
  "objc2",
  "objc2-app-kit",

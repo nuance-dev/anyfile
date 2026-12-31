@@ -1,9 +1,9 @@
 //! What only a Mac has: the menu bar, files that arrive while the app runs, and the three buttons in the corner.
 use crate::{new_or_empty, open};
-use objc2::runtime::Bool;
+use objc2::{class, ffi::class_addMethod, msg_send, runtime::{AnyObject, Bool, Imp, Sel}, sel};
 use objc2_app_kit::{NSAnimatablePropertyContainer, NSWindow, NSWindowButton};
 use objc2_foundation::{NSData, NSString, NSURL, NSURLBookmarkCreationOptions, NSURLBookmarkResolutionOptions};
-use std::{fs, hash::{DefaultHasher, Hash, Hasher}, path::{Path, PathBuf}, sync::{atomic::{AtomicBool, Ordering}, Mutex}, thread, time::Duration};
+use std::{fs, hash::{DefaultHasher, Hash, Hasher}, path::{Path, PathBuf}, sync::{atomic::{AtomicBool, Ordering}, Mutex, OnceLock}, thread, time::Duration};
 use tauri::{AppHandle, Emitter, EventTarget, Manager, RunEvent, Wry, WebviewWindow, menu::{AboutMetadata, Menu, MenuEvent, MenuItem, PredefinedMenuItem as Item, Submenu}};
 use tauri_plugin_dialog::DialogExt;
 
@@ -37,8 +37,24 @@ pub fn on_menu(app: &AppHandle, event: MenuEvent) {
     }
 }
 
+/// Quit in the Dock, a log out and a shut down ask the app's delegate instead of the menu, and one that has no answer is taken as a yes.
+fn answer_quit(app: &AppHandle) {
+    static APP: OnceLock<AppHandle> = OnceLock::new();
+    extern "C-unwind" fn may(_: *mut AnyObject, _: Sel, _: *mut AnyObject) -> usize {
+        let Some(app) = APP.get().filter(|a| a.state::<crate::Desk>().changed()) else { return 1 };
+        thread::spawn(move || crate::leave_all(app)); 0   // not now: the windows with changes ask first, and the last answer quits
+    }
+    if APP.set(app.clone()).is_err() { return; }
+    // SAFETY: this runs once on the main thread, and `may` has the arguments and the answer that AppKit expects of applicationShouldTerminate:.
+    unsafe {
+        let it: *mut AnyObject = msg_send![class!(NSApplication), sharedApplication]; let who: *mut AnyObject = msg_send![it, delegate]; let Some(kind) = who.as_ref().map(|w| w.class()) else { return };
+        class_addMethod(std::ptr::from_ref(kind).cast_mut(), sel!(applicationShouldTerminate:), std::mem::transmute::<extern "C-unwind" fn(*mut AnyObject, Sel, *mut AnyObject) -> usize, Imp>(may), c"Q@:@".as_ptr());
+    }
+}
+
 pub fn on_run(app: &AppHandle, event: RunEvent) {
     match event {
+        RunEvent::Ready => answer_quit(app),
         RunEvent::Opened { urls } => { let (app, files) = (app.clone(), urls.iter().filter_map(|u| u.to_file_path().ok()).collect()); thread::spawn(move || open(&app, files, None)); }
         RunEvent::Reopen { has_visible_windows: false, .. } => { let app = app.clone(); thread::spawn(move || new_or_empty(&app)); }
         // closing the last window leaves the app in the Dock, as other document apps do

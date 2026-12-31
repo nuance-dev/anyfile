@@ -50,5 +50,6 @@ export default ([
   { id: 'vc1', name: 'VC-1 stream', ext: ['vc1', 'rcv'], group: 'video', magic: [{ is: '00 00 01 0F' }] },
   { id: 'dirac', name: 'Dirac film', ext: ['drc', 'dirac', 'vc2'], group: 'video', magic: [{ is: "'BBCD" }] },
   { id: 'mjpeg', name: 'Motion JPEG film', ext: ['mjpeg', 'mjpg'], group: 'video', sniff: (h, n) => ext(n, 'mjpeg', 'mjpg') && h[0] === 0xff && h[1] === 0xd8 },
+  { id: 'braw', name: 'Blackmagic RAW film', ext: ['braw'], group: 'video', sniff: (h, n) => ext(n, 'braw') && ['ftyp', 'wide', 'mdat', 'moov', 'free', 'skip'].some(t => at(h, 4, t)) },
   { id: 'hls', name: 'Streaming playlist (HLS)', ext: ['m3u8'], group: 'video', sniff: h => at(h, h[0] === 0xef ? 3 : 0, '#EXTM3U') && has(h, '#EXT-X-', 8192) },
 ] satisfies Meta[] as Meta[]).map(m => /^(hls|yuv|video-cd)$/.test(m.id) ? m : { ...m, far: true });

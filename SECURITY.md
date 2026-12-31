@@ -10,7 +10,7 @@
 
 **An update has to be ours.** The app takes a new version only if it carries our signature. The key for it is on no server. It never updates by itself; a copy older than six weeks says so, from its own date. Copies from a store are updated by the store.
 
-**Check the download.** From 1.4.0 the Windows and Linux files carry GitHub's proof that they were built from this code, in the open:
+**Check the download.** From 1.4.1 the Windows and Linux files carry GitHub's proof that they were built from this code, in the open:
 
 ```
 gh attestation verify Muestro-windows.exe --repo nuance-dev/muestro
