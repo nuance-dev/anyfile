@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "meshes": [
+    {"mesh_id":1,"coordinates":[0,0,0,2,0,0,2,0.32,0,0,0.32,0,0,0,0.16,2,0,0.16,2,0.32,0.16,0,0.32,0.16],"indices":[0,2,1,0,3,2,4,5,6,4,6,7,0,1,5,0,5,4,1,2,6,1,6,5,2,3,7,2,7,6,3,0,4,3,4,7]}
+  ],
+  "elements": [
+    {"mesh_id":1,"vector":{"x":400000,"y":5600000,"z":0},"rotation":{"qx":0,"qy":0,"qz":0,"qw":1},"guid":"c4fa45ff-465d-435e-b4fa-9ae8e99a7da0","type":"Tread","color":{"r":198,"g":189,"b":164,"a":255},"info":{"Material":"Sandstone"}},
+    {"mesh_id":1,"vector":{"x":400000,"y":5600000.32,"z":0.16},"rotation":{"qx":0,"qy":0,"qz":0,"qw":1},"guid":"1b9cd4bc-a905-47df-89fe-3e5b408d7546","type":"Tread","color":{"r":198,"g":189,"b":164,"a":255},"info":{"Material":"Sandstone"}},
+    {"mesh_id":1,"vector":{"x":400000,"y":5600000.64,"z":0.32},"rotation":{"qx":0,"qy":0,"qz":0,"qw":1},"guid":"5ee59e7d-46ad-40a6-a0a3-2e6e95d632c1","type":"Tread","color":{"r":198,"g":189,"b":164,"a":255},"info":{"Material":"Sandstone"}},
+    {"mesh_id":1,"vector":{"x":400000,"y":5600000.96,"z":0.48},"rotation":{"qx":0,"qy":0,"qz":0,"qw":1},"guid":"8c379799-1be9-4237-94a3-1b21b34e99ce","type":"Tread","color":{"r":198,"g":189,"b":164,"a":255},"info":{"Material":"Sandstone"}},
+    {"mesh_id":1,"vector":{"x":400000,"y":5600001.28,"z":0.64},"rotation":{"qx":0,"qy":0,"qz":0,"qw":1},"guid":"bf3dfd88-444f-4bbf-a89f-5d17f05f2679","type":"Tread","color":{"r":198,"g":189,"b":164,"a":255},"info":{"Material":"Sandstone"}},
+    {"mesh_id":1,"vector":{"x":400000,"y":5600001.6,"z":0.8},"rotation":{"qx":0,"qy":0,"qz":0,"qw":1},"guid":"150f35bd-0a95-4962-8463-2eca6f916269","type":"Tread","color":{"r":198,"g":189,"b":164,"a":255},"info":{"Material":"Sandstone"}},
+    {"mesh_id":1,"vector":{"x":400000,"y":5600001.92,"z":0.96},"rotation":{"qx":0,"qy":0,"qz":0,"qw":1},"guid":"9a94f9a9-234c-4a6b-924f-8b34cf64b605","type":"Tread","color":{"r":198,"g":189,"b":164,"a":255},"info":{"Material":"Sandstone"}},
+    {"mesh_id":1,"vector":{"x":400000,"y":5600002.24,"z":1.12},"rotation":{"qx":0,"qy":0,"qz":0,"qw":1},"guid":"ac50114b-8dd6-46cb-8f94-4bde112a3b8b","type":"Tread","color":{"r":198,"g":189,"b":164,"a":255},"info":{"Material":"Sandstone"}},
+    {"mesh_id":1,"vector":{"x":400000,"y":5600002.56,"z":1.28},"rotation":{"qx":0,"qy":0,"qz":0,"qw":1},"guid":"fe1951aa-6513-47fa-96a4-3e1839476051","type":"Tread","color":{"r":198,"g":189,"b":164,"a":255},"info":{"Material":"Sandstone"}}
+  ],
+  "info": {"Name":"Garden steps"}
+}
