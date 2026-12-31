@@ -1,0 +1,57 @@
+# Packs the released Windows app for the Microsoft Store, installs the package on a real Windows and opens a few files with it.
+# The Store signs what it gets. The signature made here is only for the test and never leaves the machine.
+name: Store
+on:
+  workflow_dispatch:
+  push: { paths: [.github/workflows/store.yml, scripts/store.mjs] }
+permissions: { contents: write }   # drafts are only shown to those who may write
+jobs:
+  pack:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env: { GH_TOKEN: '${{ github.token }}', STORE_NAME: '${{ vars.STORE_NAME }}', STORE_PUBLISHER: '${{ vars.STORE_PUBLISHER }}' }
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --ignore-scripts
+      - shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'; $PSNativeCommandUseErrorActionPreference = $true
+          $v = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $tag = gh release list --limit 1 --json tagName --jq '.[0].tagName'; "packing $tag"   # the newest one, a draft too
+          gh release download $tag --pattern 'Muestro-windows*-portable.exe' --dir app
+          $kit = (Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin\10.*\x64\makeappx.exe' | Sort-Object FullName | Select-Object -Last 1).DirectoryName
+          New-Item -ItemType Directory out, one, shots | Out-Null
+          foreach ($a in @(@('x64', 'windows'), @('arm64', 'windows-arm64'))) {
+            node scripts/store.mjs "app/Muestro-$($a[1])-portable.exe" $a[0] "pack-$($a[0])"
+            Push-Location "pack-$($a[0])"; & "$kit\makepri.exe" createconfig /cf ..\pri.xml /dq en-US /o | Out-Null; & "$kit\makepri.exe" new /pr . /cf ..\pri.xml /of resources.pri /mn AppxManifest.xml /o | Select-Object -Last 2; Pop-Location
+            & "$kit\makeappx.exe" pack /d "pack-$($a[0])" /p "one\Muestro-$($a[0]).msix" /o | Select-Object -Last 3
+          }
+          & "$kit\makeappx.exe" bundle /d one /p "out\Muestro-$v.msixbundle" /bv "$v.0" /o | Select-Object -Last 2
+          Get-ChildItem one, out | ForEach-Object { "$($_.Name) $($_.Length)" }
+
+          $who = ([xml](Get-Content pack-x64/AppxManifest.xml -Raw)).Package.Identity.Publisher
+          $c = New-SelfSignedCertificate -Type Custom -Subject $who -KeyUsage DigitalSignature -FriendlyName test -CertStoreLocation Cert:\CurrentUser\My -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}')
+          Export-Certificate $c -FilePath test.cer | Out-Null; Import-Certificate test.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+          Copy-Item one\Muestro-x64.msix test.msix; & "$kit\signtool.exe" sign /fd SHA256 /sha1 $c.Thumbprint test.msix
+          Add-AppxPackage test.msix; $p = Get-AppxPackage | Where-Object { $_.Publisher -eq $who }; "installed: $($p.PackageFullName)"
+
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Shot($name) {
+            $r = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = New-Object System.Drawing.Bitmap $r.Width, $r.Height
+            [System.Drawing.Graphics]::FromImage($b).CopyFromScreen($r.Location, [System.Drawing.Point]::Empty, $r.Size); $b.Save("$PWD/shots/$name.png")
+          }
+          Start-Process "shell:AppsFolder\$($p.PackageFamilyName)!Muestro"; Start-Sleep 12; Shot 'started'
+          $key = Get-ChildItem 'HKCU:\Software\Classes' | Where-Object { $_.PSChildName -like 'AppX*' -and (Get-ItemProperty "$($_.PSPath)\Application" -ErrorAction SilentlyContinue).AppUserModelID -like "$($p.PackageFamilyName)*" } | Select-Object -First 1; "file class: $($key.PSChildName)"
+          foreach ($e in '.glb', '.psd', '.fig', '.py') { "$e offers it: $([bool]((Get-Item "HKCU:\Software\Classes\$e\OpenWithProgids" -ErrorAction SilentlyContinue).Property -contains $key.PSChildName))" }
+          Add-Type -TypeDefinition 'using System;using System.Runtime.InteropServices;public static class Open{[StructLayout(LayoutKind.Sequential,CharSet=CharSet.Unicode)]public struct I{public int cb;public uint mask;public IntPtr hwnd;public string verb,file,args,dir;public int show;public IntPtr inst,idl;public string cls;public IntPtr key;public uint hot;public IntPtr icon,proc;}[DllImport("shell32.dll",CharSet=CharSet.Unicode,SetLastError=true)]static extern bool ShellExecuteExW(ref I i);public static bool With(string f,string c){var i=new I{mask=1,verb="open",file=f,cls=c,show=5};i.cb=Marshal.SizeOf(i);return ShellExecuteExW(ref i);}}'
+          foreach ($f in 'samples/scenes-modern/fox.glb', 'samples/excel/planets.xlsx', 'samples/photoshop/three-inks.psd') { "$f $([Open]::With((Resolve-Path $f).Path, $key.PSChildName))"; Start-Sleep 12; Shot (Split-Path $f -Leaf) }
+          "running: $((Get-Process muestro -ErrorAction SilentlyContinue).Path)"
+          if (-not (Get-Process muestro -ErrorAction SilentlyContinue)) { exit 1 }
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: { name: store-shots, path: shots }
+      - uses: actions/upload-artifact@v7
+        with: { name: store-package, path: out }
