@@ -38,7 +38,9 @@ async function canvas(d: Doc, pics: Pics): Promise<View> {
 async function reading(d: Doc, pics: Pics): Promise<View> {
   const k = 4 / 3, h = new Html(k), notes: { n: string; blocks: import('./model.ts').Block[] }[] = [], look = { flow: true, notes: { list: notes, from: 0 } }, f = d.flow!; let html = h.blocks(f.blocks, look) + f.loose.map(i => `<div style="position:relative;margin:20px auto;width:${i.kind === 'pic' && i.crop ? i.crop.w * k : i.w * k}px;height:${(i.kind === 'pic' && i.crop ? i.crop.h : i.h) * k}px;max-width:100%">${h.item({ ...i, x: i.kind === 'pic' && i.crop ? -i.crop.x : 0, y: i.kind === 'pic' && i.crop ? -i.crop.y : 0, angle: 0 })}</div>`).join('');
   if (notes.length) html += `<hr>${notes.map(n => `<aside id="n${n.n}">${h.blocks(n.blocks.map((b, i) => i ? b : { ...b, runs: [{ t: `${n.n} `, c: {} }, ...b.runs] }))}</aside>`).join('')}`; const images: Record<string, Blobby> = {}; for (const m of html.matchAll(/"img:([^"]*)"/g)) { const n = plain(m[1]), b = await pics.get(n); if (b) images[n] = b; }
-  return { kind: 'doc', html: `<div class="iw">${html}</div>`, css: `${h.sheet().replace(/<\/?style>/g, '')}.doc{max-width:${Math.round((d.w - 144) * k)}px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;white-space:normal}.iw{white-space:pre-wrap}`, images };
+  // a table may reach into the margins, though not past the paper
+  const wide = Math.min(d.w * k, Math.max((d.w - 144) * k, ...[...html.matchAll(/<table style="[^"]*;width:([\d.]+)px/g)].map(m => Math.ceil(+m[1])))) || 0;
+  return { kind: 'doc', html: `<div class="iw">${html}</div>`, css: `${h.sheet().replace(/<\/?style>/g, '')}.doc{max-width:${Math.round(wide)}px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;white-space:normal}.iw{white-space:pre-wrap}`, images };
 }
 
 const open: Open = async (_id, { bytes }): Promise<Opened> => {

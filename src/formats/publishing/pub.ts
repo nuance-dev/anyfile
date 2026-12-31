@@ -4,7 +4,7 @@ import { esc, hex, image, n2, page, type Pic } from './draw.ts';
 import { face, wide, type Face } from './fonts.ts';
 import { streams } from './ole.ts';
 import { blip, preset, route } from './shapes.ts';
-import { compose, fit, type Cell, type Frame, type Look, type Para } from './type.ts';
+import { compose, whole, type Cell, type Frame, type Look, type Para } from './type.ts';
 
 const EMU = 12700, WIDTH: Record<number, number> = { 0x78: 0, 5: 0, 8: 0, 0xa: 0, 7: 2, 0x10: 2, 0x12: 2, 0x18: 2, 0x1a: 2, 0x20: 4, 0x22: 4, 0x58: 4, 0x68: 4, 0x70: 4, 0xb8: 4, 0x28: 8, 0x38: 16, 0x48: 24 };
 interface Block { id: number; t: number; n: number; a: number; e: number }
@@ -147,7 +147,7 @@ class Doc {
     // Frames that share a story are filled in turn.
     const chains = new Map<number, { sp: Sp; sh: Shape }[]>(), all: Sp[] = [], walk = (l: Sp[]) => { for (const p of l) { all.push(p); if (p.kids) walk(p.kids); } }; walk(this.sps);
     for (const sp of all) { const sh = this.shapes.get(sp.seq); if (sh?.text !== undefined && !sh.table && this.stories.has(sh.text)) { const l = chains.get(sh.text) ?? []; l.push({ sp, sh }); chains.set(sh.text, l); } }
-    const set = new Map<Sp, string>(); for (const [id, l] of chains) { l.sort((a, b) => a.sh.order - b.sh.order); const r = fit(this.words(this.stories.get(id)!), l.map(({ sp, sh }) => { const f = this.frame(sp, sh), b = this.block(sp, (sh.push ?? []).map(q => all.findIndex(z => z.seq === q)).filter(q => q > all.indexOf(sp)).map(q => all[q])); if (b) f.blocked = b; return f; }), .75); l.forEach(({ sp }, i) => set.set(sp, r.svg[i])); }
+    const set = new Map<Sp, string>(); for (const [id, l] of chains) { l.sort((a, b) => a.sh.order - b.sh.order); const r = whole(this.words(this.stories.get(id)!), l.map(({ sp, sh }) => { const f = this.frame(sp, sh), b = this.block(sp, (sh.push ?? []).map(q => all.findIndex(z => z.seq === q)).filter(q => q > all.indexOf(sp)).map(q => all[q])); if (b) f.blocked = b; return f; }), .75); l.forEach(({ sp }, i) => set.set(sp, r.svg[i])); }
     const by = new Map<number, Sp[]>(); for (const sp of this.sps) { const p = where(sp.seq); by.has(p) ? by.get(p)!.push(sp) : by.set(p, [sp]); }
     const list = (this.order.length ? this.order.filter(p => info.has(p)) : [...info.keys()]).filter(p => !info.get(p)!.isMaster && !(p > 0x10a && p < 0x120 && !info.get(p)!.n)), out: Page[] = [];
     for (const p of list) {

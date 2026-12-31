@@ -43,8 +43,10 @@ const tell = (s: string) => void import('./reach.ts').then(r => r.tell(s));
 let shapeOf = '';
 /** Other ways to see the same file sit at the end of the pill: press one to see it, press it again to go back. */
 let spec: PillSpec | null = null;
+/** A file out of an archive or a letter has no place on the disk yet. */
+const loose = () => !!now && trail.length > 0 && !now.src.path && !now.src.hold && !now.src.reply;
 function setPill(p: PillSpec | null) {
-  spec = p; const also = now?.reply.also ?? [], acts: [string, () => void][] = now?.m?.edit && !now.editing ? [['Edit', () => { const n = now; if (!n) return; n.editing = true; n.m?.edit?.(); setPill(spec); }]] : []; if (now?.draft) acts.push(['Save', () => void save()]);
+  spec = p; const also = now?.reply.also ?? [], acts: [string, () => void][] = now?.m?.edit && !now.editing ? [['Edit', () => { const n = now; if (!n) return; n.editing = true; n.m?.edit?.(); setPill(spec); }]] : []; if (now?.draft) acts.push(['Save', () => void save()]); else if (loose()) acts.push(['Save a copy', () => void save()]);
   if (!p && (also.length || acts.length)) p = {}; pill.toggleAttribute('data-stay', !!p?.play?.wait); if (!p) { shapeOf = ''; pill.replaceChildren(); return; }
   const k = [p.play && 'p', p.scrub && 's' + p.scrub.max, p.tabs && 't' + p.tabs.names.join('\n'), p.text !== undefined && 'x', also.map(a => a.name).join('\n'), acts.map(a => a[0]).join('\n')].join('|');
   if (k !== shapeOf) {
@@ -125,7 +127,8 @@ let saving: Promise<boolean> | null = null;
 /** One at a time, and never forgetting what was typed while an earlier one was still writing. */
 async function save(): Promise<boolean> { while (saving) await saving; return saving = store().finally(() => { saving = null; }); }
 async function store(): Promise<boolean> {
-  const n = now; await n?.m?.commit?.(); if (!n?.draft) return true;
+  const n = now; await n?.m?.commit?.(); if (!n?.draft && !(n && n === now && loose())) return true;
+  if (!n.draft) try { if (await shell.save({ name: n.src.name, bytes: n.src.bytes, sibling: n.src.sibling }, n.src.far ? await n.src.whole!() : n.src.bytes)) tell('Saved'); return true; } catch (e) { tell(e instanceof Error ? e.message : String(e)); return false; }
   try { const make = n.draft, b = await make(), done = await shell.save(n.src, b); if (!done) return false; if (typeof done === 'object') Object.assign(n.src, done); n.src.bytes = b; n.src.unsaved = false; n.m?.saved?.(); if (n.draft === make) mark(n, null); tell('Saved'); return true; }
   catch (e) { tell(e instanceof Error ? e.message : String(e)); return false; }
 }

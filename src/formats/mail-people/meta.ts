@@ -8,7 +8,7 @@ const ircLine = /^(?:\[?\(?\d\d:\d\d(?::\d\d)?[\])]?|\d{4}-\d\d-\d\d[ T]\d\d:\d\
 export default [
   { id: 'eml', name: 'Email', ext: ['eml', 'nws'], group: 'mail', sniff: b => letter(b) && !/^From \S/.test(text(b, 10)) && !/^(content-type:\s*multipart\/related[\s\S]*)?from: <?saved by/im.test(text(b, 1500)) },
   { id: 'emlx', name: 'Apple Mail message', ext: ['emlx'], group: 'mail', sniff: b => /^\d+\s*\n[\w-]+: /.test(text(b, 200)) },
-  { id: 'msg', name: 'Outlook message', ext: ['msg'], group: 'mail', sniff: (b, n) => b[0] === 0xd0 && b[1] === 0xcf && !/\.oft$/i.test(n) && /_\0_\0p\0r\0o\0p\0e\0r\0t\0i\0e\0s\0_\0v\0/.test(text(b, 65536)) },
+  { id: 'msg', name: 'Outlook message', ext: ['msg'], group: 'mail', sniff: (b, n) => b[0] === 0xd0 && b[1] === 0xcf && !/\.oft$/i.test(n) && /_\0_\0(p\0r\0o\0p\0e\0r\0t\0i\0e\0s\0_\0v\0|s\0u\0b\0s\0t\0g\x001\0)/.test(text(b, 65536)) },
   { id: 'oft', name: 'Outlook template', ext: ['oft'], group: 'mail', sniff: (b, n) => b[0] === 0xd0 && b[1] === 0xcf && /\.oft$/i.test(n) },
   { id: 'mbox', far: true, name: 'Mailbox', ext: ['mbox', 'mbx', 'mbs'], group: 'mail', sniff: (b, n) => !/\.eml$/i.test(n) && has(/^(?:[ \t]*\r?\n)*From (?:\S+ .*\d{4}|\?\?\?@\?\?\?|- |\S+\s+\w{3} \w{3}).*\r?\n>?[\w-]+[: ]/, 1000)(b) },
   { id: 'mmdf', name: 'MMDF mailbox', ext: ['mmdf'], group: 'mail', magic: [{ is: '01 01 01 01 0A' }, { is: '01 01 01 01 0D 0A' }] },

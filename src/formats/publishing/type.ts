@@ -162,3 +162,9 @@ export function fit(paras: Para[], frames: Frame[], max = .8): Set {
   const a = compose(paras, frames); if (!a.over || !frames.length || paras.every(p => p.pieces.every(q => q.s.face.own) && !p.table)) return a;
   for (let k = .97; k >= max - .001; k -= .03) { const b = compose(paras, frames, k); if (!b.over) return b; } return paras.length > 400 ? a : compose(paras, frames, .92);
 }
+/** The same, but no word is ever left out: what still runs over is set smaller, and at last it leaves the frame. */
+export function whole(paras: Para[], frames: Frame[], max?: number): Set {
+  const a = fit(paras, frames, max); if (!a.over || !frames.length) return a; const less = (m: number) => paras.map(p => ({ ...p, before: p.before * m, after: p.after * m, pieces: p.pieces.map(q => 's' in q && q.s ? { ...q, s: { ...q.s, size: q.s.size * m, lead: q.s.lead * m } } : q) }) as Para);
+  if (paras.length <= 400) for (let m = .95; m > .64; m -= .05) { const b = compose(less(m), frames, .92); if (!b.over) return b; }
+  const end = frames.at(-1)!; return compose(less(.8), [...frames.slice(0, -1), { ...end, bottom: 1e5, valign: 'top' }], .92);
+}
