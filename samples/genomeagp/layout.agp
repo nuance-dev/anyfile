@@ -1,0 +1,10 @@
+##agp-version 2.1
+# Synthetic layout with local identifiers
+chr1	1	1800	1	W	contig01	1	1800	+
+chr1	1801	2100	2	N	300	scaffold	yes	paired-ends;map
+chr1	2101	3500	3	W	contig02	51	1450	-
+chr1	3501	3600	4	U	100	contig	no	na
+chr1	3601	5000	5	W	contig03	1	1400	+
+chr2	1	1250	1	W	contig04	1	1250	-
+chr2	1251	1750	2	N	500	centromere	no	na
+chr2	1751	3000	3	W	contig05	1	1250	+
