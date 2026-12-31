@@ -11,6 +11,7 @@ export const h264 = (profile: number, flags: number, level: number) => `avc1.${h
 export const h265 = (profile: number, level: number) => `hvc1.${profile || 1}.${profile === 2 ? 4 : 6}.L${level || 93}.B0`;
 export const vp9 = (profile: number, bits: number) => `vp09.${two(profile)}.41.${two(bits || 8)}`;
 export const av1 = (profile: number, bits: number) => `av01.${profile}.08M.${two(bits || 8)}`;
+const SAFARI = typeof navigator !== 'undefined' && /AppleWebKit/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent);
 const NODE = typeof VideoDecoder === 'undefined', ELSE = /^(avc1\.(42|4D|58|64)|hvc1\.[12]\.|vp8|vp09|av01|mp4a|mp3|opus|vorbis|flac)/;
 /** Asks the browser. Where it cannot be asked, trusts it with what every one of them plays. */
 export async function plays(p: { type: string; codec: string; w?: number; h?: number; rate?: number; channels?: number; extra?: Bytes }): Promise<boolean> {
@@ -41,7 +42,8 @@ export function mp4(b: Bytes): Look | null {
       else if (/^(hvc1|hev1)$/.test(t)) { const a = c('hvcC'); name = 'H.265'; if (a) codec = h265(b[a.at + 1] & 31, b[a.at + 12]); if (t === 'hev1') out.same = false; }
       else if (t === 'vp09') { const a = c('vpcC'); name = 'VP9'; codec = a ? vp9(b[a.at + 4], b[a.at + 6] >> 4) : ''; } else if (t === 'vp08') { name = 'VP8'; codec = 'vp8'; } else if (t === 'av01') { const a = c('av1C'); name = 'AV1'; if (a) codec = av1(b[a.at + 1] >> 5, b[a.at + 2] & 64 ? b[a.at + 2] & 32 ? 12 : 10 : 8); }
       const mdhd = pick(b, trak, 'mdia', 'mdhd'), sz = pick(b, trak, 'mdia', 'minf', 'stbl', 'stsz'); let fps = 0; if (mdhd && sz) { r.seek(mdhd.at); const v = r.u8(); r.skip(v === 1 ? 19 : 11); const s = r.u32(), d = v === 1 ? r.u64() : r.u32(), n = r.seek(sz.at + 8).u32(); if (d && n > 1) fps = n * s / d; }
-      if (t === 'tmcd' || w < 2) continue; out.parts.push({ type: 'v', codec, name, w, h, fps, extra });
+      if (t === 'tmcd' || w < 2) continue; const el = pick(b, trak, 'edts', 'elst'); if (el && SAFARI && r.seek(el.at + 4).u32() && r.seek(el.at + (b[el.at] ? 16 : 12)).u32() === 0xffffffff) out.same = false;   // Safari shows nothing when the pictures start after the clock does
+      out.parts.push({ type: 'v', codec, name, w, h, fps, extra });
     } else {
       r.seek(e.at + 8); const v = r.u16(); r.skip(6); const channels = r.u16(); r.skip(6); const rate = r.u32() / 65536; let id = -1; for (let p = e.at + 28; p < e.end - 8 && p < e.at + 160; p++) if (b[p] === 0x65 && b[p + 1] === 0x73 && b[p + 2] === 0x64 && b[p + 3] === 0x73) { id = esds(b, { t: 'esds', at: p + 4, end: e.end }); break; }
       if (t === 'mp4a' || t === 'mp3 ' || t === '.mp3') { if (t !== 'mp4a' || id === 0x6b || id === 0x69) { codec = 'mp3'; name = 'MP3'; } else if (id === 0x40 || id === 0x67 || id === 0x66) { codec = 'mp4a.40.2'; name = 'AAC'; } } else if (t === 'Opus') { codec = 'opus'; name = 'Opus'; } else if (t === 'fLaC') { codec = 'flac'; name = 'FLAC'; } else if (t === 'alac') { codec = 'alac'; name = 'Apple Lossless'; }

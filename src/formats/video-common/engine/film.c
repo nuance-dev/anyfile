@@ -63,8 +63,17 @@ API(film_open) const char *film_open(double size, const char *fmt, const char *o
 
 static AVCodecContext *decoder(AVStream *s) { const AVCodec *c = avcodec_find_decoder(s->codecpar->codec_id); if (!c) return NULL; AVCodecContext *x = avcodec_alloc_context3(c); avcodec_parameters_to_context(x, s->codecpar); x->pkt_timebase = s->time_base; x->max_pixels = 45000000; x->strict_std_compliance = FF_COMPLIANCE_EXPERIMENTAL; if (s->codecpar->codec_type == AVMEDIA_TYPE_VIDEO) x->framerate = av_guess_frame_rate(in, s, NULL); if (avcodec_open2(x, c, NULL) < 0) { avcodec_free_context(&x); return NULL; } return x; }
 static double when(int64_t t, AVStream *s) { return t == AV_NOPTS_VALUE ? NAN : t * av_q2d(s->time_base) - zero; }
+/** Safari shows nothing of an MP4 whose pictures start after its clock does, so copied films wait here until their first picture is known, and that one is shown from the start. */
+static struct { AVPacket *p; int v; } early[4000]; static int nearly, vearly, settled; static int64_t vback, aback;
+static int put(AVPacket *p, int v) { int64_t b = v ? vback : aback; p->pts -= b; p->dts -= b; return av_interleaved_write_frame(out, p); }
+static int settle(void) {
+  AVPacket *a = NULL, *m = NULL; int r = 0; settled = 1; for (int i = 0; i < nearly; i++) if (early[i].v) { AVPacket *p = early[i].p; if (!a) a = p; if (!m || p->pts < m->pts) m = p; }
+  if (m && m->pts > 0) { if (a == m) { a->dts -= a->pts; a->pts = 0; } else { vback = m->pts; if (ao) aback = av_rescale_q(vback, vo->time_base, ao->time_base); } }
+  for (int i = 0; i < nearly; i++) { if (r >= 0) r = put(early[i].p, early[i].v); av_packet_free(&early[i].p); } nearly = 0; return r;
+}
 static int mux(AVPacket *p, AVStream *o, AVRational from) { av_packet_rescale_ts(p, from, o->time_base); p->stream_index = o->index; p->pos = -1; int64_t *l = &last_dts[o == ao];
-  if (p->dts == AV_NOPTS_VALUE) p->dts = p->pts; if (p->pts == AV_NOPTS_VALUE) p->pts = p->dts; if (p->dts == AV_NOPTS_VALUE) return AVERROR_INVALIDDATA; if (*l != AV_NOPTS_VALUE && p->dts <= *l) { p->dts = *l + 1; if (p->pts < p->dts) p->pts = p->dts; } *l = p->dts; if (o == vo) vcount++; else acount++; return av_interleaved_write_frame(out, p); }
+  if (p->dts == AV_NOPTS_VALUE) p->dts = p->pts; if (p->pts == AV_NOPTS_VALUE) p->pts = p->dts; if (p->dts == AV_NOPTS_VALUE) return AVERROR_INVALIDDATA; if (*l != AV_NOPTS_VALUE && p->dts <= *l) { p->dts = *l + 1; if (p->pts < p->dts) p->pts = p->dts; } *l = p->dts; if (o == vo) vcount++; else acount++;
+  if (settled) return put(p, o == vo); if (!(early[nearly].p = av_packet_clone(p))) return AVERROR(ENOMEM); early[nearly++].v = o == vo; return (o == vo && ++vearly == 40) || nearly == 4000 ? settle() : 0; }
 /** Matroska says when a picture is shown, never when it is decoded. The reader works that out only after the first few, so those wait here and are counted back from the first one that knows. */
 static AVPacket *held[40]; static int nheld;
 static int unhold(int64_t dts, AVStream *s) {
@@ -76,11 +85,11 @@ static void drain(AVCodecContext *e, AVStream *o) { while (avcodec_receive_packe
 
 /** Picks tracks, says what to do with each, opens the new file. w and h are the size of new pictures, upright and with square pixels. */
 API(film_start) int film_start(int v, int vm, int a, int am, const char *kind, int w, int h, int bits, int speed) {
-  vi = v; ai = a; vmode = v < 0 ? NONE : vm; amode = a < 0 ? NONE : am; W = w; H = h; zero = in->start_time != AV_NOPTS_VALUE ? in->start_time / 1e6 : 0; vlast = -1; reached = 0; last_dts[0] = last_dts[1] = AV_NOPTS_VALUE; while (nheld) av_packet_free(&held[--nheld]); got = av_frame_alloc(); pkt = av_packet_alloc(); enc = av_packet_alloc();
+  vi = v; ai = a; vmode = v < 0 ? NONE : vm; amode = a < 0 ? NONE : am; W = w; H = h; zero = in->start_time != AV_NOPTS_VALUE ? in->start_time / 1e6 : 0; vlast = -1; reached = 0; last_dts[0] = last_dts[1] = AV_NOPTS_VALUE; while (nheld) av_packet_free(&held[--nheld]); while (nearly) av_packet_free(&early[--nearly].p); vearly = 0; vback = aback = 0; settled = vmode != COPY; got = av_frame_alloc(); pkt = av_packet_alloc(); enc = av_packet_alloc();
   for (unsigned i = 0; i < in->nb_streams; i++) if ((int)i != v && (int)i != a) in->streams[i]->discard = AVDISCARD_ALL;
   if (avformat_alloc_output_context2(&out, NULL, kind, NULL) < 0) return -1; uint8_t *buf = av_malloc(1 << 16); out->pb = avio_alloc_context(buf, 1 << 16, 1, NULL, NULL, wr, wsk); out->flags |= AVFMT_FLAG_CUSTOM_IO | AVFMT_FLAG_BITEXACT; out->strict_std_compliance = FF_COMPLIANCE_EXPERIMENTAL; out->max_interleave_delta = 0;
-  if (vmode) { AVStream *s = in->streams[v]; AVRational f = av_guess_frame_rate(in, s, NULL); vgap = f.num > 0 && f.den > 0 && av_q2d(f) < 1000 ? 1 / av_q2d(f) : .04; vo = avformat_new_stream(out, NULL); turn = turn_of(s);
-    if (vmode == COPY) { avcodec_parameters_copy(vo->codecpar, s->codecpar); vo->codecpar->codec_tag = s->codecpar->codec_id == AV_CODEC_ID_HEVC ? MKTAG('h','v','c','1') : 0; vo->time_base = s->time_base; vo->avg_frame_rate = f; vo->sample_aspect_ratio = av_guess_sample_aspect_ratio(in, s, NULL);
+  if (vmode) { AVStream *s = in->streams[v]; AVRational f = av_guess_frame_rate(in, s, NULL); vgap = f.num > 0 && f.den > 0 && av_q2d(f) < 1000 ? 1 / av_q2d(f) : .04; vo = avformat_new_stream(out, NULL); turn = turn_of(s); vo->avg_frame_rate = f.num > 0 && f.den > 0 ? f : (AVRational){ 25, 1 };   // a film of one picture needs a length to be shown in Safari
+    if (vmode == COPY) { avcodec_parameters_copy(vo->codecpar, s->codecpar); vo->codecpar->codec_tag = s->codecpar->codec_id == AV_CODEC_ID_HEVC ? MKTAG('h','v','c','1') : 0; vo->time_base = s->time_base; vo->sample_aspect_ratio = av_guess_sample_aspect_ratio(in, s, NULL);
       int id = s->codecpar->codec_id; if ((id == AV_CODEC_ID_H264 || id == AV_CODEC_ID_HEVC) && (in->iformat->flags & AVFMT_NOTIMESTAMPS || !strcmp(in->iformat->name, "avi") || !strcmp(in->iformat->name, "h264") || !strcmp(in->iformat->name, "hevc"))) { if (av_bsf_alloc(av_bsf_get_by_name("dts2pts"), &fix) < 0) return -2; avcodec_parameters_copy(fix->par_in, s->codecpar); fix->time_base_in = AV_TIME_BASE_Q; if (av_bsf_init(fix) < 0) return -2; } }
     else { if (!(vd = decoder(s))) return -3; AVCodecParameters *p = vo->codecpar, *q = s->codecpar; const AVPixFmtDescriptor *pf = av_pix_fmt_desc_get(q->format); int rgb = pf && pf->flags & AV_PIX_FMT_FLAG_RGB; p->codec_type = AVMEDIA_TYPE_VIDEO; p->codec_id = AV_CODEC_ID_VP8; p->width = W; p->height = H; p->format = AV_PIX_FMT_YUV420P; vo->time_base = (AVRational){ 1, 1000 };
       p->color_range = AVCOL_RANGE_MPEG; int known = !rgb && q->color_space != AVCOL_SPC_UNSPECIFIED && q->color_space != AVCOL_SPC_RGB; p->color_space = known ? q->color_space : !rgb && q->height >= 720 ? AVCOL_SPC_BT709 : AVCOL_SPC_SMPTE170M; if (known && q->color_primaries != AVCOL_PRI_UNSPECIFIED) p->color_primaries = q->color_primaries; else p->color_primaries = p->color_space == AVCOL_SPC_SMPTE170M ? AVCOL_PRI_SMPTE170M : AVCOL_PRI_BT709; p->color_trc = known && q->color_trc != AVCOL_TRC_UNSPECIFIED ? q->color_trc : p->color_space == AVCOL_SPC_SMPTE170M ? AVCOL_TRC_SMPTE170M : AVCOL_TRC_BT709;
@@ -140,7 +149,7 @@ API(film_step) int film_step(void) {
 API(film_put) int film_put(uint8_t *b, int n, double us, int key) { AVPacket *p = av_packet_alloc(); if (av_new_packet(p, n) < 0) return -1; memcpy(p->data, b, n); p->pts = p->dts = llrint(us); if (key) p->flags |= AV_PKT_FLAG_KEY; int r = mux(p, vo, AV_TIME_BASE_Q); av_packet_free(&p); return r; }
 /** No more packets: hands out what the decoders and encoders still hold. */
 API(film_flush) void film_flush(void) { if (fix) { av_bsf_send_packet(fix, NULL); fixed(); } if (vd) feed(vd, NULL, picture); if (ve) { avcodec_send_frame(ve, NULL); drain(ve, vo); } if (ad) { feed(ad, NULL, heard); if (anext != AV_NOPTS_VALUE) sound(1); } if (ae) { avcodec_send_frame(ae, NULL); drain(ae, ao); } }
-API(film_end) int film_end(void) { if (nheld) unhold(AV_NOPTS_VALUE, in->streams[vi]); int r = av_write_trailer(out); avio_flush(out->pb); return r; }
+API(film_end) int film_end(void) { if (nheld) unhold(AV_NOPTS_VALUE, in->streams[vi]); if (!settled) settle(); int r = av_write_trailer(out); avio_flush(out->pb); return r; }
 API(film_reached) double film_reached(void) { return reached; }
 API(film_pictures) int film_pictures(void) { return vcount; }
 API(film_sounds) int film_sounds(void) { return acount; }

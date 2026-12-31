@@ -27,6 +27,12 @@ const CSS = `.font{background:var(--bg);scrollbar-width:thin;scrollbar-color:var
 .font-foot button{all:unset;color:var(--ink)}.font-foot button:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}`;
 
 let turn = 0;
+/** Safari draws boxes for the newer colour letters. Without their colour table it draws the same shapes in ink. */
+function plain(b: Uint8Array): Uint8Array {
+  if (globalThis.CSS.supports('font-tech(color-COLRv1)') || b.length < 12) return b; const d = new DataView(b.buffer, b.byteOffset, b.length), sig = d.getUint32(0), n = d.getUint16(4); if (sig !== 0x10000 && sig !== 0x4f54544f && sig !== 0x74727565 || 12 + n * 16 > b.length) return b;
+  for (let i = 0, p = 12; i < n; i++, p += 16) if (d.getUint32(p) === 0x434f4c52) { const at = d.getUint32(p + 8); if (at + 2 > b.length || d.getUint16(at) !== 1) return b; const o = b.slice(), w = new DataView(o.buffer), m = n - 1, e = Math.floor(Math.log2(Math.max(1, m))); o.copyWithin(p, p + 16, 12 + n * 16); o.fill(0, 12 + m * 16, 12 + n * 16); w.setUint16(4, m); w.setUint16(6, 16 << e); w.setUint16(8, e); w.setUint16(10, m * 16 - (16 << e)); return o; }
+  return b;
+}
 const SKIP = /[\p{Cc}\p{Cf}\p{Cs}\p{Z}\p{Variation_Selector}]/u, MARK = /\p{M}/u, U = (c: number) => c >= LOOSE ? `No. ${c - LOOSE + 1}` : `U+${c.toString(16).toUpperCase().padStart(4, '0')}`;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -45,7 +51,7 @@ const mount: Mount<'font'> = async (host, v, ctx) => {
   try {
     await give(`${id}n`, nothing()); const make = async (m: Made) => { await give(id, m.bytes); codes = m.codes; nameless = m.nameless; px = m.px ?? 0; family = `${id},${id}n`; };
     if (v.blob) try {
-      const b = v.blob.data; await give(id, b as BufferSource); family = `${id},${id}n`; known = await look(b).catch(() => null) ?? known; codes = known.codes?.length ? known.codes : probe(family);
+      const b = plain(v.blob.data as Uint8Array); await give(id, b as BufferSource); family = `${id},${id}n`; known = await look(b).catch(() => null) ?? known; codes = known.codes?.length ? known.codes : probe(family);
       const rest = v.glyphs?.filter(g => g.code === undefined && g.d) ?? []; if (rest.length) { const m = fromPaths(rest, v.em, v.up); await give(`${id}x`, m.bytes); family = `${id},${id}x,${id}n`; codes = [...codes, ...m.codes]; nameless = m.nameless; }
     } catch (e) { failed = e; }
     const pix = v.bitmapGlyphs?.length ? v.bitmapGlyphs : null;
