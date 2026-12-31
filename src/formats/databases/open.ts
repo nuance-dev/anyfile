@@ -4,7 +4,7 @@ const lite: Run = async i => (await import('./sqlite.ts')).sqlite(i), jet: Run =
 const level = async (id: string, i: Input) => (await import('./leveldb.ts')).leveldb(id, i);
 const sql = async (id: string, i: Input) => (await import('./mysql.ts')).mysql(id, i);
 const RUN: Record<string, Run> = {
-  sqlite: lite, coredata: lite, mdb: jet, accdb: jet, dbf: base, foxpro: base,
+  lrcat: async i => (await import('./lightroom.ts')).lightroom(i), sqlite: lite, coredata: lite, mdb: jet, accdb: jet, dbf: base, foxpro: base,
   dbt: async i => (await import('./dbf.ts')).memos('dbt', i), fpt: async i => (await import('./dbf.ts')).memos('fpt', i),
   paradox: async i => (await import('./paradox.ts')).paradox(i), 'paradox-mb': async i => (await import('./paradox.ts')).parts(i), 'sql-dump': async i => (await import('./sqldump.ts')).sqldump(i), 'pg-dump': async i => (await import('./pgdump.ts')).pgdump(i),
   'redis-rdb': async i => (await import('./redis.ts')).rdb(i), 'redis-aof': async i => (await import('./redis.ts')).aof(i),

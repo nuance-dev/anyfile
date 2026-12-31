@@ -17,3 +17,4 @@
 | links.realm | github.com/realm/realm-core, test/test_upgrade_database_4_23.realm | Apache-2.0 |
 
 The larger ones, and those whose licence is not clear, are in remote.json.
+| holidays.lrcat | Made here with SQLite, from the tables of a Lightroom catalog as described by github.com/hfiguiere/lrcat-extractor. No Lightroom catalog with an open licence was found | MIT |

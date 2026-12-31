@@ -6,6 +6,7 @@ const SQLITE = "'SQLite format 3\0", fox = [0x30, 0x31, 0x32, 0xf5, 0xfb];
 const table = (b: Bytes) => { const v = b[0], seven = v === 4 || v === 0x8c, two = v === 2; if (two) return b[3] < 13 && b[4] < 32 && u16(b, 6) > 1 && letter(b[8]) && 'CNLDF'.includes(String.fromCharCode(b[19])); const at = seven ? 68 : 32, head = u16(b, 8); return b[2] < 13 && b[3] < 32 && head > 32 && u16(b, 10) > 1 && letter(b[at]) && 'CNLDMFBGPYTIVWQO@+0'.includes(String.fromCharCode(b[at + (seven ? 32 : 11)])); };
 const SQL = /^[ \t]*(CREATE\s+(TEMP\w*\s+|UNLOGGED\s+|EXTERNAL\s+)?TABLE\b|INSERT\s+(INTO|IGNORE|\[|N?")|COPY\s+\S+.*\bFROM\s+stdin)|^-- (MySQL|MariaDB|PostgreSQL|phpMyAdmin|Adminer)\b.*\b(dump|database)/im;
 export default [
+  { id: 'lrcat', far: true, name: 'Lightroom catalog', ext: ['lrcat'], group: 'data', sniff: (b, n) => b[0] === 0x53 && b[1] === 0x51 && b[2] === 0x4c && (/\.lrcat$/i.test(n) || /Adobe_images/.test(latin(b)) && /AgLibrary/.test(latin(b))) },
   { id: 'sqlite', far: true, name: 'SQLite database', ext: ['sqlite', 'sqlite3', 'db', 'db3', 's3db', 'sl3', 'sdb'], group: 'data', magic: [{ is: SQLITE }] },
   { id: 'coredata', far: true, name: 'Core Data store', ext: ['storedata', 'sqlite'], group: 'data', magic: [{ is: SQLITE }], sniff: b => b[0] === 0x53 && b[1] === 0x51 && /Z_METADATA/.test(latin(b)) && /Z_PRIMARYKEY/.test(latin(b)) },
   { id: 'mdb', name: 'Access database', ext: ['mdb', 'mde', 'mda', 'mdt'], group: 'data', magic: [{ at: 4, is: "'Standard Jet DB" }] },
