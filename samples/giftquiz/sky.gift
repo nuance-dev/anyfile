@@ -1,0 +1,28 @@
+// A short observational astronomy lesson.
+$CATEGORY: Night sky
+
+Use a clear evening sky and imagine looking south from the northern hemisphere.
+
+::Twilight::Which object is a planet? {
+    ~Sirius#Sirius is a star.
+    =Venus#Venus is sometimes called the evening star.
+    ~The Moon#The Moon is Earth's natural satellite.
+    ####Planets shine by reflected sunlight in the visible sky.
+}
+
+::Phases::A full Moon rises near sunset. {TRUE#Picture the Moon opposite the Sun.#Exactly.}
+
+::Polar skies::The star {=Polaris =the North Star} lies close to the north celestial pole.
+
+::Light travel::Roughly how many seconds does sunlight take to reach Earth? {#
+    =499:5#Within five seconds.
+    =%50%480..520#Close to eight minutes.
+}
+
+::Constellations::Match each constellation to a star. {
+    =Orion -> Rigel
+    =Cygnus -> Deneb
+    =Lyra -> Vega
+}
+
+::Field notes::Describe how a constellation moves across the sky during the night. {}

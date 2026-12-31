@@ -1,0 +1,10 @@
+::Set membership::[plain]Select both elements of S \= \{2, 4\}. {
+    ~%50%2
+    ~%-50%3#3 is not in S.
+    ~%50%4
+    ~%-50%5
+}
+
+::Inequality::[plain]Read the expression\: 2 < 4.\nIs it false? {F}
+
+::Literals::[plain]What symbol starts a feedback comment in GIFT? {=\##The hash sign.}
