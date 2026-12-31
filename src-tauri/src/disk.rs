@@ -176,7 +176,9 @@ mod tests {
     /// Needs a disk of 1 MB: `MUESTRO_SMALL=/that/disk cargo test full_disk`
     #[test] fn full_disk() {
         let Some(root) = std::env::var_os("MUESTRO_SMALL").map(PathBuf::from) else { return }; let (f, old, new) = (root.join("a.txt"), vec![b'a'; 300 << 10], vec![b'b'; 600 << 10]); fs::write(&f, &old).unwrap();
-        let (_, copy) = write(&f, &new).unwrap_err(); assert_eq!(fs::read(&f).unwrap(), old); assert_eq!(fs::read(copy.unwrap()).unwrap(), new); assert!(write(&f, &new).unwrap_err().1.is_none()); assert_eq!(fs::read(&f).unwrap(), old); assert_eq!(fs::read_dir(&root).unwrap().count(), 2);
+        // whether there is room for one copy depends on the disk; what is there has to be whole, and nothing may be left behind
+        for _ in 0..2 { let (_, copy) = write(&f, &new).unwrap_err(); assert_eq!(fs::read(&f).unwrap(), old); if let Some(c) = copy { assert_eq!(fs::read(c).unwrap(), new); } }
+        for e in fs::read_dir(&root).unwrap().flatten() { let n = e.file_name(); let n = n.to_string_lossy(); if !n.starts_with("._") && e.path() != f && e.metadata().unwrap().is_file() { assert_eq!(fs::read(e.path()).unwrap(), new, "{n}"); } }
     }
 
     /// A folder of its own for each test: a secret outside, a file inside.

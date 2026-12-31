@@ -5,6 +5,8 @@ mod disk;
 #[cfg(target_os = "macos")]
 mod mac;
 mod update;
+#[cfg(windows)]
+mod windows;
 
 use disk::{Given, No};
 use std::{collections::HashMap, path::{Path, PathBuf}, sync::{atomic::{AtomicBool, Ordering}, Mutex}, thread, time::{Duration, Instant, SystemTime}};
@@ -206,6 +208,11 @@ fn left(window: WebviewWindow, desk: State<Desk>, go: bool) {
     desk.with(window.label(), |p| { p.leaving = None; if go { p.dirty = false; } });
     if go { let _ = window.close(); if desk.quitting.load(Ordering::Acquire) { let app = window.app_handle().clone(); let label = window.label().to_owned(); thread::spawn(move || { for _ in 0..40 { if app.get_webview_window(&label).is_none() { break; } thread::sleep(Duration::from_millis(50)); } leave_all(&app); }); } } else { desk.quitting.store(false, Ordering::Release); }
 }
+impl Desk {
+    /// Something somewhere is not saved yet.
+    #[allow(dead_code)]
+    pub(crate) fn changed(&self) -> bool { self.panes.lock().unwrap().values().any(|p| p.dirty) }
+}
 /// Quits, after every window with changes has been asked about, one at a time.
 pub(crate) fn leave_all(app: &AppHandle) {
     let desk = app.state::<Desk>(); let next = desk.panes.lock().unwrap().iter().find(|(_, p)| p.dirty).map(|(l, _)| l.clone());
@@ -285,6 +292,8 @@ fn build(app: &AppHandle, label: String) -> tauri::Result<String> {
     #[cfg(target_os = "macos")]
     let b = b.title_bar_style(tauri::TitleBarStyle::Overlay).hidden_title(true).accept_first_mouse(true);
     let window = match b.build() { Ok(w) => w, Err(e) => { desk.panes.lock().unwrap().remove(&label); return Err(e); } };
+    #[cfg(windows)]
+    windows::watch(&window);
     let _ = window.set_background_color(Some(if matches!(window.theme(), Ok(tauri::Theme::Dark)) { Color(16, 16, 17, 255) } else { Color(255, 255, 255, 255) }));
     #[cfg(target_os = "macos")]
     mac::fade(&window, false);
