@@ -5,8 +5,8 @@
 <p align="center"><a href="https://nuance-dev.github.io/muestro/desk/"><img src="docs/hero.webp" width="800" alt="A desktop with fifteen files. Each is double-clicked and opens in Muestro: Figma, a car in 3D, an embroidery pattern, a raw photo, a SolidWorks assembly, Procreate, a protein, Rive, SketchUp, a Commodore 64 picture, Andromeda, a brick lighthouse, a Super Nintendo game, a circuit board and a colour font"></a></p>
 
 <p align="center">
-<a href="https://github.com/nuance-dev/muestro/releases/latest"><b>Mac</b></a> &nbsp;·&nbsp;
-<a href="https://github.com/nuance-dev/muestro/releases/latest"><b>Windows</b></a> &nbsp;·&nbsp;
+<a href="https://github.com/nuance-dev/muestro/releases/latest/download/Muestro-mac.dmg"><b>Mac</b></a> &nbsp;·&nbsp;
+<a href="https://github.com/nuance-dev/muestro/releases/latest/download/Muestro-windows.exe"><b>Windows</b></a> &nbsp;·&nbsp;
 <a href="https://github.com/nuance-dev/muestro/releases/latest"><b>Linux</b></a> &nbsp;·&nbsp;
 <a href="https://nuance-dev.github.io/muestro/"><b>Browser</b></a>
 </p>
