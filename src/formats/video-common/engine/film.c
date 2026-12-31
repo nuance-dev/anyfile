@@ -65,11 +65,18 @@ static AVCodecContext *decoder(AVStream *s) { const AVCodec *c = avcodec_find_de
 static double when(int64_t t, AVStream *s) { return t == AV_NOPTS_VALUE ? NAN : t * av_q2d(s->time_base) - zero; }
 static int mux(AVPacket *p, AVStream *o, AVRational from) { av_packet_rescale_ts(p, from, o->time_base); p->stream_index = o->index; p->pos = -1; int64_t *l = &last_dts[o == ao];
   if (p->dts == AV_NOPTS_VALUE) p->dts = p->pts; if (p->pts == AV_NOPTS_VALUE) p->pts = p->dts; if (p->dts == AV_NOPTS_VALUE) return AVERROR_INVALIDDATA; if (*l != AV_NOPTS_VALUE && p->dts <= *l) { p->dts = *l + 1; if (p->pts < p->dts) p->pts = p->dts; } *l = p->dts; if (o == vo) vcount++; else acount++; return av_interleaved_write_frame(out, p); }
+/** Matroska says when a picture is shown, never when it is decoded. The reader works that out only after the first few, so those wait here and are counted back from the first one that knows. */
+static AVPacket *held[40]; static int nheld;
+static int unhold(int64_t dts, AVStream *s) {
+  AVRational f = av_guess_frame_rate(in, s, NULL); int64_t gap = f.num > 0 && f.den > 0 ? av_rescale_q(1, av_inv_q(f), s->time_base) : 1; int r = 0; if (gap < 1) gap = 1;
+  for (int i = 0; i < nheld; i++) { AVPacket *p = held[i]; if (dts != AV_NOPTS_VALUE) { p->dts = dts - (nheld - i) * gap; if (p->pts != AV_NOPTS_VALUE && p->dts > p->pts) p->dts = p->pts; } if (r >= 0) r = mux(p, vo, s->time_base); av_packet_free(&held[i]); }
+  nheld = 0; return r;
+}
 static void drain(AVCodecContext *e, AVStream *o) { while (avcodec_receive_packet(e, enc) >= 0) { if (mux(enc, o, e->time_base) < 0) failed++; av_packet_unref(enc); } }
 
 /** Picks tracks, says what to do with each, opens the new file. w and h are the size of new pictures, upright and with square pixels. */
 API(film_start) int film_start(int v, int vm, int a, int am, const char *kind, int w, int h, int bits, int speed) {
-  vi = v; ai = a; vmode = v < 0 ? NONE : vm; amode = a < 0 ? NONE : am; W = w; H = h; zero = in->start_time != AV_NOPTS_VALUE ? in->start_time / 1e6 : 0; vlast = -1; reached = 0; last_dts[0] = last_dts[1] = AV_NOPTS_VALUE; got = av_frame_alloc(); pkt = av_packet_alloc(); enc = av_packet_alloc();
+  vi = v; ai = a; vmode = v < 0 ? NONE : vm; amode = a < 0 ? NONE : am; W = w; H = h; zero = in->start_time != AV_NOPTS_VALUE ? in->start_time / 1e6 : 0; vlast = -1; reached = 0; last_dts[0] = last_dts[1] = AV_NOPTS_VALUE; while (nheld) av_packet_free(&held[--nheld]); got = av_frame_alloc(); pkt = av_packet_alloc(); enc = av_packet_alloc();
   for (unsigned i = 0; i < in->nb_streams; i++) if ((int)i != v && (int)i != a) in->streams[i]->discard = AVDISCARD_ALL;
   if (avformat_alloc_output_context2(&out, NULL, kind, NULL) < 0) return -1; uint8_t *buf = av_malloc(1 << 16); out->pb = avio_alloc_context(buf, 1 << 16, 1, NULL, NULL, wr, wsk); out->flags |= AVFMT_FLAG_CUSTOM_IO | AVFMT_FLAG_BITEXACT; out->strict_std_compliance = FF_COMPLIANCE_EXPERIMENTAL; out->max_interleave_delta = 0;
   if (vmode) { AVStream *s = in->streams[v]; AVRational f = av_guess_frame_rate(in, s, NULL); vgap = f.num > 0 && f.den > 0 && av_q2d(f) < 1000 ? 1 / av_q2d(f) : .04; vo = avformat_new_stream(out, NULL); turn = turn_of(s);
@@ -121,7 +128,9 @@ API(film_step) int film_step(void) {
   int r = av_read_frame(in, pkt); if (r < 0) return r == AVERROR(EAGAIN) ? 1 : 0; int i = pkt->stream_index; AVStream *s = in->streams[i]; r = 0; double t = when(pkt->pts != AV_NOPTS_VALUE ? pkt->pts : pkt->dts, s);
   if (i == vi && vmode == COPY) { if (t > reached) reached = t;
     if (fix) { if (pkt->dts == AV_NOPTS_VALUE) pkt->dts = pkt->pts; if (!strcmp(in->iformat->name, "avi") && pkt->dts != AV_NOPTS_VALUE) pkt->dts = av_rescale_q(pkt->dts, s->time_base, AV_TIME_BASE_Q); else pkt->dts = llrint(raw_n * vgap * 1e6); raw_n++; pkt->pts = AV_NOPTS_VALUE; pkt->duration = llrint(vgap * 1e6); if (av_bsf_send_packet(fix, pkt) < 0) r = -1; else r = fixed(); }
-    else { int64_t z = av_rescale_q(llrint(zero * 1e6), AV_TIME_BASE_Q, s->time_base); if (pkt->pts != AV_NOPTS_VALUE) pkt->pts -= z; if (pkt->dts != AV_NOPTS_VALUE) pkt->dts -= z; r = mux(pkt, vo, s->time_base); } }
+    else { int64_t z = av_rescale_q(llrint(zero * 1e6), AV_TIME_BASE_Q, s->time_base); if (pkt->pts != AV_NOPTS_VALUE) pkt->pts -= z; if (pkt->dts != AV_NOPTS_VALUE) pkt->dts -= z;
+      if (pkt->dts == AV_NOPTS_VALUE && !vcount && nheld < 40 && (held[nheld] = av_packet_clone(pkt))) { nheld++; av_packet_unref(pkt); return 1; }
+      if (nheld) r = unhold(pkt->dts, s); if (r >= 0) r = mux(pkt, vo, s->time_base); } }
   else if (i == vi && vd) feed(vd, pkt, picture);
   else if (i == ai && amode == COPY) { if (!vmode && t > reached) reached = t; int64_t z = av_rescale_q(llrint(zero * 1e6), AV_TIME_BASE_Q, s->time_base); if (pkt->pts != AV_NOPTS_VALUE) pkt->pts -= z; if (pkt->dts != AV_NOPTS_VALUE) pkt->dts -= z; r = mux(pkt, ao, s->time_base); }
   else if (i == ai && ad) feed(ad, pkt, heard);
@@ -131,7 +140,7 @@ API(film_step) int film_step(void) {
 API(film_put) int film_put(uint8_t *b, int n, double us, int key) { AVPacket *p = av_packet_alloc(); if (av_new_packet(p, n) < 0) return -1; memcpy(p->data, b, n); p->pts = p->dts = llrint(us); if (key) p->flags |= AV_PKT_FLAG_KEY; int r = mux(p, vo, AV_TIME_BASE_Q); av_packet_free(&p); return r; }
 /** No more packets: hands out what the decoders and encoders still hold. */
 API(film_flush) void film_flush(void) { if (fix) { av_bsf_send_packet(fix, NULL); fixed(); } if (vd) feed(vd, NULL, picture); if (ve) { avcodec_send_frame(ve, NULL); drain(ve, vo); } if (ad) { feed(ad, NULL, heard); if (anext != AV_NOPTS_VALUE) sound(1); } if (ae) { avcodec_send_frame(ae, NULL); drain(ae, ao); } }
-API(film_end) int film_end(void) { int r = av_write_trailer(out); avio_flush(out->pb); return r; }
+API(film_end) int film_end(void) { if (nheld) unhold(AV_NOPTS_VALUE, in->streams[vi]); int r = av_write_trailer(out); avio_flush(out->pb); return r; }
 API(film_reached) double film_reached(void) { return reached; }
 API(film_pictures) int film_pictures(void) { return vcount; }
 API(film_sounds) int film_sounds(void) { return acount; }
