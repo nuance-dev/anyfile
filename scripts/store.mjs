@@ -5,7 +5,7 @@ const [exe, arch, to] = process.argv.slice(2), F = 'src/formats', version = JSON
 const id = process.env.STORE_NAME || 'Nuanced.Muestro', publisher = process.env.STORE_PUBLISHER || 'CN=Muestro test';
 const metas = (await Promise.all(readdirSync(F).filter(f => existsSync(`${F}/${f}/meta.ts`)).map(f => import(`../${F}/${f}/meta.ts`)))).flatMap(m => m.default);
 // Things Windows starts or trusts by their ending. It keeps some more for itself, and passes over those in silence.
-const own = new Set('accountpicture-ms appref-ms appx bat cmd com cpl dll drv exe gadget hta inf jse lnk msc msi msp mst ocx pif ps1 psm1 reg scf scr settingcontent-ms shb shs sys url vbe vbs wsc wsf wsh'.split(' '));
+const own = new Set('accountpicture-ms application appref-ms appx bat cer chm cmd com cpl crt dll drv exe fon gadget hlp hta inf jse lnk msc msi msp mst ocx pif ps1 psm1 reg scf scr settingcontent-ms shb shs sys ttf url vbe vbs ws wsc wsf wsh'.split(' '));
 const ends = [...new Set(metas.flatMap(m => m.ext).map(e => e.toLowerCase().split('.').pop()))].filter(e => /^[a-z0-9][a-z0-9_+$-]*$/.test(e) && e.length < 64 && !own.has(e)).sort();
 // one association holds a thousand endings and no more
 const safe = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
