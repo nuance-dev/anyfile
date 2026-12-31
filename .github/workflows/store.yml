@@ -34,7 +34,7 @@ jobs:
 
           $who = ([xml](Get-Content pack-x64/AppxManifest.xml -Raw)).Package.Identity.Publisher
           $c = New-SelfSignedCertificate -Type Custom -Subject $who -KeyUsage DigitalSignature -FriendlyName test -CertStoreLocation Cert:\CurrentUser\My -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}')
-          Export-Certificate $c -FilePath test.cer | Out-Null; Import-Certificate test.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+          Export-Certificate -Cert $c -FilePath test.cer | Out-Null; Import-Certificate -FilePath test.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
           Copy-Item one\Muestro-x64.msix test.msix; & "$kit\signtool.exe" sign /fd SHA256 /sha1 $c.Thumbprint test.msix
           Add-AppxPackage test.msix; $p = Get-AppxPackage | Where-Object { $_.Publisher -eq $who }; "installed: $($p.PackageFullName)"
 
