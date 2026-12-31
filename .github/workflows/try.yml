@@ -21,6 +21,8 @@ jobs:
           New-Item 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\OOBE' -Force | New-ItemProperty -Name DisablePrivacyExperience -Value 1 -PropertyType DWord -Force | Out-Null
           Get-Process CloudExperienceHost*, WWAHost, UserOOBEBroker, WebExperienceHostApp, msoobe -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 3
           function Shot($name) {
+            # an open Start menu would lie over the picture
+            Get-Process StartMenuExperienceHost -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 1
             $r = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = New-Object System.Drawing.Bitmap $r.Width, $r.Height
             [System.Drawing.Graphics]::FromImage($b).CopyFromScreen($r.Location, [System.Drawing.Point]::Empty, $r.Size); $b.Save("$PWD/shots/$name.png")
           }

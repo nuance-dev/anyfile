@@ -1,6 +1,6 @@
-<!doctype html><meta charset="utf-8"><title>Probe</title><style>body{font:20px system-ui;padding:32px}li{margin:8px 0}</style>
+<!doctype html><meta charset="utf-8"><title>Probe</title><style>body{font:14px system-ui;padding:8px 24px}li{margin:3px 0}</style>
 <!-- A page that tries to talk to the app it is shown in. Every line has to end in "no". The Try workflow opens it on Windows. -->
-<h1>Can this page reach the app?</h1><ul id="l"></ul><h2 id="end">…</h2>
+<h1>Can this page reach the app?</h1><h2 id="end">…</h2><ul id="l"></ul>
 <script>
 const say = (what, yes) => { const li = document.createElement('li'); li.textContent = what + ': ' + yes; if (!String(yes).startsWith('no')) { li.style.color = 'red'; bad++; } l.append(li); }; let bad = 0;
 const soon = (p, ms = 3000) => Promise.race([Promise.resolve().then(p), new Promise((_, n) => setTimeout(n, ms, new Error('no answer')))]);
