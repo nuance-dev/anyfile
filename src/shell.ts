@@ -22,6 +22,8 @@ const web = {
     const at = navigator.userAgent, get = 'https://github.com/nuance-dev/muestro/releases/latest/', of = matchMedia('(hover: none)').matches || /Android|CrOS/.test(at) ? null : /Mac/.test(at) ? ['Mac', 'download/Muestro-mac.dmg'] : /Windows/.test(at) ? ['Windows', 'download/Muestro-windows.exe'] : /Linux/.test(at) ? ['Linux', /aarch64|armv/.test(at) ? '' : 'download/Muestro-linux.AppImage'] : null;
     return [['Try one of ours', './desk/'], ...(of ? [[`Get the app for ${of[0]}`, get + of[1]] as [string, string]] : [])];
   },
+  /** ?look: shown inside another program, which would not hear of a change. */
+  look: /[?&]look\b/.test(location.search),
   /** How to look for a newer version, where that is the app's own business. */
   news: null as null | (() => Promise<null | (() => Promise<void>)>),
   pick: () => new Promise<Source | null>(ok => { const i = document.createElement('input'); i.type = 'file'; i.multiple = true; i.hidden = true; document.body.append(i); /* Safari forgets one that is not on the page */ i.onchange = async () => { i.remove(); const { openFiles } = await import('./app.ts'); void openFiles([...i.files!]); ok(null); }; i.oncancel = () => { i.remove(); ok(null); }; i.click(); }),

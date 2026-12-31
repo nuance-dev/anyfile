@@ -31,7 +31,7 @@ if (mac) {
 
 export default {
   more: () => [],
-  frame: () => convertFileSrc('', 'page'),
+  frame: () => convertFileSrc('', 'page'), look: false,
   async save(s: Source, b: Uint8Array): Promise<boolean | Partial<Source>> {
     const send = (c: string, path: string) => invoke<string | null>(c, b, { headers: { path: encodeURIComponent(path) } });
     if (s.path) return await send('write', s.path) !== null; const path = await send('keep', s.name.split('/').pop()!); return path !== null && { path, name: path.split(mac ? '/' : /[\\/]/).pop()! };
