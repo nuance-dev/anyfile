@@ -6,7 +6,7 @@ export default [
   { id: 'edf', name: 'EDF recording', ext: ['edf', 'edf+', 'rec'], group: 'medical', sniff: h => /^0 {7}[^\0]{160}\d\d[.\-/:]\d\d[.\-/:]\d\d\d\d[.\-/:]\d\d[.\-/:]\d\d\d+ */.test(text(h, 192)) },
   { id: 'bdf-biosemi', name: 'BioSemi recording', ext: ['bdf', 'bdf+'], group: 'medical', magic: [{ is: 'FF 42 49 4F 53 45 4D 49' }] },
   { id: 'gdf-signal', name: 'General data format recording', ext: ['gdf'], group: 'medical', sniff: h => /^GDF [12]\.\d\d/.test(text(h, 8)) },
-  { id: 'wfdb', name: 'PhysioNet record', ext: ['hea'], group: 'medical', sniff: (h, n) => /\.hea$/i.test(n) && /^(#.*\r?\n|\s*\n)*[\w-]+(\/\d+)? +\d+( +[\d.]|\s*\n)/.test(text(h, 4096)) },
+  { id: 'wfdb', name: 'PhysioNet record', ext: ['hea'], group: 'medical', sniff: (h, n) => /\.hea$/i.test(n) && /^(#.*\r?\n|[^\S\n]*\n)*[\w-]+(\/\d+)? +\d+( +[\d.]|\s*\n)/.test(text(h, 4096)) },
   { id: 'wfdb-signal', name: 'PhysioNet signal', ext: ['dat'], group: 'medical' },
   { id: 'wfdb-beats', name: 'PhysioNet annotations', ext: ['atr', 'qrs', 'ecg', 'apn', 'ari'], group: 'medical' },
   { id: 'scp-ecg', name: 'SCP electrocardiogram', ext: ['scp', 'ecg'], group: 'medical', sniff: h => text(h.subarray(16, 22)) === 'SCPECG' || (u16(h, 8) === 0 && u32(h, 10) >= 136 && u32(h, 10) < 1000 && u32(h, 2) > 150 && u16(h, 22) === 0 && u32(h, 24) === u32(h, 10) && u32(h, 28) === 7) },

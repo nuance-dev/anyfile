@@ -4,7 +4,7 @@ const text = (h: Uint8Array) => new TextDecoder(h[0] === 0xff && h[1] === 0xfe ?
 const bare = (n: string) => !/[^/\\]\.[a-z0-9]{1,12}$/i.test(n);
 /** The first element, with its attributes. Neighbours own many kinds of XML, so these only speak up for .xml, for no extension, or for the extensions given. */
 let from: Uint8Array | null = null, first = '';
-const root = (re: RegExp, ...ext: string[]) => (h: Uint8Array, n: string) => { if (!bare(n) && !['xml', ...ext].includes(n.toLowerCase().split('.').pop()!)) return false; if (h !== from) { from = h; first = /<([a-z_][^\s<>/]*[^<>]*)>/i.exec(text(h).replace(/<!--[\s\S]*?-->|<\?[\s\S]*?\?>|<!DOCTYPE(?:[^>[]|\[[\s\S]*?\])*>/gi, ''))?.[1] ?? ''; } return !!first && re.test(first); };
+const root = (re: RegExp, ...ext: string[]) => (h: Uint8Array, n: string) => { if (!bare(n) && !['xml', ...ext].includes(n.toLowerCase().split('.').pop()!)) return false; if (h !== from) { from = h; first = /<([a-z_][^\s<>/]*[^<>]*)>/i.exec(text(h).replace(/<!--[\s\S]*?-->|<\?[\s\S]*?\?>|<!DOCTYPE(?:[^>[]|\[[^\]]*\])*>/gi, ''))?.[1] ?? ''; } return !!first && re.test(first); };
 const PLIST = /^(plist|sfl\d?|loctable|keyedarchive|bplist)$/i;
 const XSD = /^([\w.-]+:)?schema\s[\s\S]*www\.w3\.org\/(1999|2000|2001).*XMLSchema/i;
 
@@ -33,7 +33,7 @@ export default [
   { id: 'reg', name: 'Windows registry file', ext: ['reg'], group: 'system', magic: [{ is: "'Windows Registry Editor" }, { is: "'REGEDIT4" }, { is: 'FF FE 57 00 69 00 6E 00 64 00 6F 00 77 00 73 00 20 00 52 00 65 00 67 00' }] },
   { id: 'plist', name: 'Property list', ext: ['plist'], group: 'config', sniff: (h, n) => bare(n) && /^\s*(<\?xml|<!DOCTYPE plist|<plist)/.test(text(h)) && /<plist[\s>]/.test(text(h)) },
   { id: 'plist-binary', name: 'Binary property list', ext: ['plist', 'sfl', 'sfl2', 'sfl3', 'loctable'], group: 'config', sniff: (h, n) => (bare(n) || PLIST.test(n.split('.').pop()!)) && text(h.subarray(0, 6)) === 'bplist' },
-  { id: 'plist-openstep', name: 'OpenStep property list', ext: ['plist'], group: 'config', sniff: (h, n) => /\.plist$/i.test(n) && /^\s*(\/\*[\s\S]*?\*\/\s*|\/\/.*\s*)*[({]/.test(text(h)) },
+  { id: 'plist-openstep', name: 'OpenStep property list', ext: ['plist'], group: 'config', sniff: (h, n) => /\.plist$/i.test(n) && /^(\s|\/\*([^*]|\*(?!\/))*\*\/|\/\/.*[\r\n])*[({]/.test(text(h)) },
 
   { id: 'xsd', name: 'XML Schema', ext: ['xsd'], group: 'data', sniff: root(XSD, 'xsd') },
   { id: 'xsl', name: 'XSLT stylesheet', ext: ['xsl', 'xslt'], group: 'code', sniff: root(/^([\w.-]+:)?(stylesheet|transform)\s[\s\S]*XSL\/Transform/, 'xsl', 'xslt') },

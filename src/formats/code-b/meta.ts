@@ -37,7 +37,7 @@ const rows: Row[] = [
   { id: 'moonbit', name: 'MoonBit code', ext: ['mbt', 'mbti'] }, { id: 'moonscript', name: 'MoonScript code', ext: ['moon'] },
   { id: 'motoko', name: 'Motoko code', ext: ['mo'], sniff: on('mo', /\bactor\b[^\n]*\{|import .* "mo:/) },
   { id: 'move', name: 'Move contract', ext: ['move'] },
-  { id: 'mumps', name: 'MUMPS routine', ext: ['mps', 'mumps', 'm', 'rou'], sniff: on('m mps mumps rou', /^[A-Z%][A-Z0-9]*(\([^)\n]*\))?[ \t]+;.*\n([ \t]+[^\n]*\n)*[ \t]+(\. *)?(S|SET|W|WRITE|N|NEW|Q|QUIT|F|D|I|K)(:\S+)? /) },
+  { id: 'mumps', name: 'MUMPS routine', ext: ['mps', 'mumps', 'm', 'rou'], sniff: on('m mps mumps rou', /^[A-Z%][A-Z0-9]*(\([^)\n]*\))?[ \t]+;.*\n([ \t][^\n]*\n)*[ \t]+(\. *)?(S|SET|W|WRITE|N|NEW|Q|QUIT|F|D|I|K)(:\S+)? /) },
   { id: 'nasl', name: 'Nessus check (NASL)', ext: ['nasl'] }, { id: 'ncl', name: 'NCAR graphics script', ext: ['ncl'] },
   { id: 'nickel', name: 'Nickel configuration', ext: ['ncl'], sniff: on('ncl', /\|\s*(default|String|Number|doc)\b|\blet\s+\w+\s*=[^]*\bin\b/, /^\s*(begin|load ")/m) },
   { id: 'nmodl', name: 'NEURON cell model', ext: ['mod', 'nmodl'], sniff: on('mod', /^\s*NEURON\s*\{/m) },

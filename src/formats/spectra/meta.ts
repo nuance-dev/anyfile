@@ -12,7 +12,7 @@ export default [
   { id: 'mzdata', name: 'Mass spectrometry run (mzData)', ext: ['mzdata'], group: g, sniff: h => has(h, '<mzData', 4096) },
   { id: 'imzml', name: 'Mass spectrometry image', ext: ['imzml', 'ibd'], group: g, sniff: (h, n) => (has(h, '<mzML', 4096) && has(h, 'IMS:1000')) || (ends(n, 'ibd') && h[6] >> 4 > 0 && h[6] >> 4 < 9 && h[8] >> 6 === 2) },
   { id: 'mgf', name: 'Mascot peak lists', ext: ['mgf'], group: g, sniff: h => /^BEGIN IONS\s*$/m.test(text(h)) },
-  { id: 'ms2', name: 'Mass spectra (MS1 and MS2 text)', ext: ['ms2', 'ms1'], group: g, sniff: h => /^(H\t[^\n]*\r?\n)*S\t\d+\t\d+/.test(text(h, 8192)) },
+  { id: 'ms2', name: 'Mass spectra (MS1 and MS2 text)', ext: ['ms2', 'ms1'], group: g, sniff: h => /^(H\t[^\n]*\n)*S\t\d+\t\d+/.test(text(h, 8192)) },
   { id: 'ms-library', name: 'Mass spectral library', ext: ['msp', 'msl'], group: g, sniff: h => /^NAME: *\S[\s\S]*^Num ?Peaks *:/im.test(text(h, 8192)) },
   { id: 'andi', name: 'Chromatogram (ANDI)', ext: ['cdf'], group: g, sniff: h => at(h, 0, 'CDF') && (has(h, 'aia_template_revision') || has(h, 'ms_template_revision') || (has(h, 'scan_acquisition_time') && has(h, 'mass_values'))) },
   { id: 'agilent-ch', name: 'ChemStation chromatogram', ext: ['ch'], group: g, sniff: h => /^(\x02(30|81)|\x018|\x03(130|179|181))\0/.test(text(h, 5)) },

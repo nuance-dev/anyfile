@@ -88,7 +88,7 @@ export const rows: Row[] = [
   { id: 'clean', name: 'Clean code', ext: ['icl', 'dcl'], only: true, is: /^[ \t]*((definition|implementation|system)\s+)?module\s+\w/m },
   { id: 'click-router', name: 'Click router', ext: ['click'], only: true, is: /::|->/ },
   { id: 'clips', name: 'CLIPS rules', ext: ['clp'], only: true, is: /^[ \t]*\((def(class|facts|function|generic|global|instances|message-handler|method|module|rule|template))\b/m },
-  { id: 'cl-ibm', name: 'IBM i control language', ext: ['clle', 'clp'], only: true, is: /^[ \d]*(\w+:\s*)?(PGM|ENDPGM|DCL\s+(VAR\()?&|CHGVAR|MONMSG)\b/im },
+  { id: 'cl-ibm', name: 'IBM i control language', ext: ['clle', 'clp'], only: true, is: /^[ \d]*([a-z_$#@]\w*:\s*)?(PGM|ENDPGM|DCL\s+(VAR\()?&|CHGVAR|MONMSG)\b/im },
   { id: 'clojure', name: 'Clojure code', ext: ['clj', 'cljc', 'cljx', 'boot', 'bb'], names: ['riemann.config'], is: /^[ \t]*\((ns|require|def|defn|let|println)\b/m, run: /^(clojure|clj|bb|planck)$/ },
   { id: 'clojurescript', name: 'ClojureScript code', ext: ['cljs', 'cljs.hl', 'cljscm'] },
   { id: 'clue', name: 'Clue code', ext: ['clue'] },
