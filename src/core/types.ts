@@ -24,6 +24,8 @@ export interface Input {
   bytes: Bytes;
   /** A file next to this one (shapefile parts, .mtl, .bin). Null when there is none. */
   sibling(name: string): Promise<Bytes | null>;
+  /** What the person typed after a `locked` view. */
+  password?: string;
 }
 
 export interface Blobby { type: string; data: Bytes }
@@ -64,6 +66,7 @@ export type View =
   | { kind: 'font'; blob?: Blobby; name: string; glyphs?: { d: string; w: number; code?: number }[]; em?: number; up?: boolean; bitmapGlyphs?: Bitmap[] }
   | { kind: 'mail'; from?: string; to?: string; subject?: string; date?: string; html?: string; text?: string; attachments?: Entry[] }
   | { kind: 'cards'; cards: { title?: string; lines: [string, string][]; image?: Bitmap }[] }   // contacts, events, saves, certificates: few facts, well set
+  | { kind: 'locked'; wrong?: boolean }   // asks for the password, then open() runs again with it
   | { kind: 'hex'; note?: string };
 
 /** What open() returns. Functions stay in the worker; views reach them through ctx.call. */

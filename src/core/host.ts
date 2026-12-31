@@ -14,6 +14,8 @@ export interface Ctx {
   read(path: string): Promise<Bytes>; page(i: number): Promise<Page>;
   /** Open something that lives inside this file. Escape comes back. step gives the neighbour before (-1) or after (1), for the arrow keys. */
   enter(name: string, bytes: Bytes, step?: (by: number) => Promise<{ name: string; bytes: Bytes } | null>): void;
+  /** Opens the same file again with a password. */
+  unlock(password: string): void;
   pill(p: PillSpec | null): void;
   /** Object URL, released when the view goes. */
   url(b: Blobby): string;

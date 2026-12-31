@@ -9,11 +9,11 @@ async function rescue(bytes: Uint8Array, why: unknown): Promise<Opened> {
   const page = async (i: number) => { const v = await vectorPage(doc, i); return { w: v.w, h: v.h, svg: v.svg }; }, first = await page(0).catch(() => { throw why; }); return { view: { kind: 'pages', count: doc.numPages, size: [first.w, first.h] }, facts: { Pages: doc.numPages, State: 'Damaged, some parts may be missing' }, page: i => i ? page(i) : first };
 }
 
-const open: Open = async (id, { bytes, name }) => {
+const open: Open = async (id, { bytes, name, password }) => {
   if (id === 'fdf' || id === 'xfdf') return (await import('./forms.ts')).openForm(id, bytes);
   if (id === 'xps' || id === 'oxps') return (await import('./xps.ts')).openXps(bytes);
   const { Pdf: Reader, Locked } = await import('./pdfium.ts'), { pager } = await import('./pages.ts'); let pdf: Pdf;
-  try { pdf = await Reader.open(bytes); } catch (e) { if (e instanceof Locked) return { view: { kind: 'cards', cards: [{ title: 'Locked', lines: [['', 'This file opens with a password']] }] } }; return rescue(bytes, e); }
+  try { pdf = await Reader.open(bytes, password); } catch (e) { if (e instanceof Locked) return { view: { kind: 'locked', wrong: !!password } }; return rescue(bytes, e); }
   const seen = new Set<string>(), files = pdf.files().map(f => { let n = f.name.replace(/^<\d+>/, '').replace(/^.*[\\/]/, '') || 'File'; for (let i = 2; seen.has(n); i++) n = n.replace(/( \d+)?(\.[^.]*)?$/, (_, _n, e) => ` ${i}${e ?? ''}`); seen.add(n); return { ...f, name: n }; });
   if (!pdf.count && !files.length) throw new Error('no pages');
   const page = pager(pdf, bytes), size = pdf.count ? pdf.size(0) : [612, 792] as [number, number], pages: Opened['view'] = { kind: 'pages', count: pdf.count, size };

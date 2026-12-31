@@ -61,13 +61,13 @@ function setPill(p: PillSpec | null) {
 /* Opening. One worker waits warm, so a file never waits for one. */
 let spare: Worker | null = null, turn = 0, task: Worker | true | null = null, aim: Source | null = null, late = 0; const kept: { src: Source; w: Worker }[] = [];
 function born() { const w = new Worker(new URL('./core/worker.ts', import.meta.url), { type: 'module' }); w.onerror = () => { if (spare === w) spare = null; }; return w; }
-function read(src: Source, first?: string) {
+function read(src: Source, first?: string, password?: string) {
   const w = spare ?? born(), calls = new Map<number, [(v: never) => void, (e: Error) => void]>(); spare = null; let n = 0;
   const call = (fn: string, arg: unknown) => new Promise<never>((ok, no) => { calls.set(++n, [ok, no]); w.postMessage({ call: n, fn, arg }); });
   const done = new Promise<Reply>((ok, no) => {
     w.onmessage = async ({ data: d }) => { if (d.ask) { const b = await src.sibling(d.name).catch(() => null); w.postMessage({ answer: d.ask, bytes: b }); } else if (d.call) { const c = calls.get(d.call)!; calls.delete(d.call); d.e ? c[1](new Error(d.e)) : c[0](d.r as never); } else d.ok ? ok(d) : no(new Error(d.why)); };
     w.onerror = e => { const x = new Error(e.message || 'worker'); no(x); calls.forEach(c => c[1](x)); calls.clear(); };
-    try { w.postMessage({ open: 1, name: src.name, bytes: src.bytes, first }); } catch (e) { no(e as Error); }
+    try { w.postMessage({ open: 1, name: src.name, bytes: src.bytes, first, password }); } catch (e) { no(e as Error); }
   }); return { w, call, done };
 }
 /** A path beside another one, with .. worked out. */
@@ -84,10 +84,10 @@ function settle() { clearTimeout(late); document.body.classList.remove('waiting'
 function stop() { if (!task) return; turn++; if (task instanceof Worker) task.terminate(); settle(); aim = now?.src ?? null; const n = now ? base(now.src.name) : ''; document.title = n || 'Anyfile'; shell.title(n); if (now) setName(now.src.name); else empty.hidden = false; }
 wait.onclick = stop;
 
-export async function open(from: Source | Promise<Source>, o: { name?: string; first?: string; trail?: Source[]; way?: Way } = {}) {
+export async function open(from: Source | Promise<Source>, o: { name?: string; first?: string; password?: string; trail?: Source[]; way?: Way } = {}) {
   const t = begin(o.name ?? (from as Source).name ?? ''); let src: Source;
   try { src = from instanceof Promise ? await from : from; } catch (e) { if (t === turn) { stop(); tell((e as Error).name === 'TooBig' ? 'This file is too big to open here.' : 'This file could not be read.'); } return; }
-  if (t !== turn) return; aim = src; const r = read(src, o.first), get = (p: string): Promise<Bytes> => src.read ? src.read(p) : r.call('read', p); task = r.w; let reply: Reply;
+  if (t !== turn) return; aim = src; const r = read(src, o.first, o.password), get = (p: string): Promise<Bytes> => src.read ? src.read(p) : r.call('read', p); task = r.w; let reply: Reply;
   try { reply = src.reply ?? await r.done; } catch (e) { reply = { ok: true, id: 'unknown', format: 'Unknown', group: 'other', view: { kind: 'hex' }, facts: {}, why: String(e), can: {} }; }
   if (t !== turn) return r.w.terminate(); task = null;
   if (reply.why) console.info('[anyfile]', reply.why);
@@ -98,7 +98,7 @@ export async function open(from: Source | Promise<Source>, o: { name?: string; f
     const inside = (name: string, bytes: Bytes): Source => ({ name, bytes, sibling: async s => get(join(name, s)).catch(() => null), step: step && (async by => { const n = await step(by); return n && inside(n.name, n.bytes); }) });
     void open(inside(name, bytes), { trail: [...trail, src], way: 'in' }).then(() => { if (aim?.bytes === bytes && !task) title.on(2200); });
   };
-  const ctx = (): Ctx => ({ name: src.name, ext: src.name.toLowerCase().split('.').pop() ?? '', bytes: src.bytes, id: reply.id, group: reply.group, facts: reply.facts, dark: dark.matches, read: get, page: i => r.call('page', i) as Promise<Page>, enter, pill: p => { if (now === me) setPill(p); }, url: b => { const u = URL.createObjectURL(new Blob([b.data as BlobPart], { type: b.type })); urls.push(u); return u; }, bitmap, shape: (w, h) => { if (now === me && !trail.length) shell.shape(w, h); } });
+  const ctx = (): Ctx => ({ name: src.name, ext: src.name.toLowerCase().split('.').pop() ?? '', bytes: src.bytes, id: reply.id, group: reply.group, facts: reply.facts, unlock: password => void open(src, { first: reply.id, password, trail }), dark: dark.matches, read: get, page: i => r.call('page', i) as Promise<Page>, enter, pill: p => { if (now === me) setPill(p); }, url: b => { const u = URL.createObjectURL(new Blob([b.data as BlobPart], { type: b.type })); urls.push(u); return u; }, bitmap, shape: (w, h) => { if (now === me && !trail.length) shell.shape(w, h); } });
   const mount = async (v: View) => { const f = views[`./views/${v.kind}.ts`] ?? views['./views/hex.ts'], m = await (await f()).default(box, v, ctx()); if (me.off) m?.dispose?.(); else me.m = m; };
   stage.append(box);
   try { await mount(reply.view); } catch (e) { if (now === me) { console.error(e); box.replaceChildren(); box.dataset.broke = ''; await mount({ kind: 'hex', note: reply.view.kind === 'image' ? undefined : `${reply.format} that could not be shown` }); } }

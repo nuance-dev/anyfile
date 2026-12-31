@@ -36,6 +36,12 @@ struct Pane {
 struct Desk { panes: Mutex<HashMap<String, Pane>>, made: Mutex<u32> }
 
 impl Desk {
+    /// A name for a new window, written down while the list is still held, so that two starts at once cannot both make the first one.
+    fn name(&self, panes: &mut HashMap<String, Pane>) -> String {
+        let n = { let mut made = self.made.lock().unwrap(); *made += 1; *made }; let label = format!("w{n}");
+        panes.insert(label.clone(), Pane { given: Given::default(), taken: false, full: false, asked: false, waiting: None, shown: false, sized: false, ours: Instant::now() + Duration::from_secs(2), want: (0., 0.), mid: None, size: None });
+        label
+    }
     fn with<T>(&self, label: &str, f: impl FnOnce(&mut Pane) -> T) -> Option<T> { self.panes.lock().unwrap().get_mut(label).map(f) }
     fn ours(&self, label: &str) { self.with(label, |p| p.ours = Instant::now() + Duration::from_millis(700)); }
 }
@@ -148,7 +154,12 @@ fn show(window: &WebviewWindow) {
 fn open(app: &AppHandle, files: Vec<PathBuf>, mut into: Option<String>) {
     let desk = app.state::<Desk>();
     for file in files {
-        let label = into.take().or_else(|| desk.panes.lock().unwrap().iter().find(|(_, p)| !p.taken).map(|(l, _)| l.clone())).or_else(|| make(app).ok());
+        let label = into.take().or_else(|| {
+            let mut panes = desk.panes.lock().unwrap();
+            if let Some(l) = panes.iter().find(|(_, p)| !p.taken).map(|(l, _)| l.clone()) { return Some(l); }
+            let l = desk.name(&mut panes); drop(panes);
+            build(app, l).ok()
+        });
         let Some(label) = label else { continue };
         let Some(tell) = desk.with(&label, |p| { let t = p.given.give(&file)?; p.taken = true; if p.asked { Some(Some(t)) } else { p.waiting = Some(t); Some(None) } }) else { continue };
         let Some(window) = app.get_webview_window(&label) else { continue };
@@ -160,11 +171,11 @@ fn open(app: &AppHandle, files: Vec<PathBuf>, mut into: Option<String>) {
     }
 }
 
-fn make(app: &AppHandle) -> tauri::Result<String> {
+fn make(app: &AppHandle) -> tauri::Result<String> { let desk = app.state::<Desk>(); let label = desk.name(&mut desk.panes.lock().unwrap()); build(app, label) }
+
+/// The window for a name that `Desk::name` has given out.
+fn build(app: &AppHandle, label: String) -> tauri::Result<String> {
     let desk = app.state::<Desk>();
-    let n = { let mut made = desk.made.lock().unwrap(); *made += 1; *made };
-    let label = format!("w{n}");
-    desk.panes.lock().unwrap().insert(label.clone(), Pane { given: Given::default(), taken: false, full: false, asked: false, waiting: None, shown: false, sized: false, ours: Instant::now() + Duration::from_secs(2), want: (0., 0.), mid: None, size: None });
     let b = WebviewWindowBuilder::new(app, &label, WebviewUrl::default()).title("Anyfile").inner_size(860., 620.).min_inner_size(LEAST.0, LEAST.1).center().visible(false)
         .on_navigation(|u| u.scheme() == "tauri" || u.host_str() == Some("tauri.localhost") || (cfg!(debug_assertions) && u.host_str() == Some("localhost")))
         .on_new_window(|_, _| NewWindowResponse::Deny)
@@ -231,7 +242,8 @@ fn main() {
         .setup(|app| {
             let app = app.handle();
             // a Mac may already have sent the file that started the app
-            if app.webview_windows().is_empty() { make(app)?; }
+            let desk = app.state::<Desk>(); let new = { let mut panes = desk.panes.lock().unwrap(); panes.is_empty().then(|| desk.name(&mut panes)) };
+            if let Some(label) = new { build(app, label)?; }
             #[cfg(not(target_os = "macos"))]
             open(app, named(&std::env::args().collect::<Vec<_>>(), &std::env::current_dir().unwrap_or_default()), None);
             Ok(())

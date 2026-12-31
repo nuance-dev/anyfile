@@ -16,8 +16,8 @@ let live: Opened | null = null; const asks = new Map<number, (b: Bytes | null) =
 const post = (m: unknown, t: Transferable[] = []) => (self as unknown as Worker).postMessage(m, t);
 const buffers = (v: unknown, seen = new Set<ArrayBufferLike>(), d = 0): Set<ArrayBufferLike> => { if (d > 6 || !v || typeof v !== 'object') return seen; if (ArrayBuffer.isView(v)) { if (v.buffer instanceof ArrayBuffer && v.byteLength > 65536 && v.byteLength === v.buffer.byteLength) seen.add(v.buffer); return seen; } const o = v as Record<string, unknown>; for (const k in o) buffers(o[k], seen, d + 1); return seen; };
 
-async function open(name: string, bytes: Bytes, first?: string) {
-  const input: Input = { name, bytes, ext: name.toLowerCase().split('.').pop() ?? '', sibling: s => new Promise(r => { asks.set(++n, r); post({ ask: n, name: s }); }) };
+async function open(name: string, bytes: Bytes, first?: string, password?: string) {
+  const input: Input = { name, password, bytes, ext: name.toLowerCase().split('.').pop() ?? '', sibling: s => new Promise(r => { asks.set(++n, r); post({ ask: n, name: s }); }) };
   let found = detect(all, name, bytes.subarray(0, 65536)); if (first) found = found.sort((a, b) => +(b.meta.id === first) - +(a.meta.id === first));
   let why = ''; const kept = bytes.buffer;
   for (const f of found.slice(0, 6)) {
@@ -29,7 +29,7 @@ async function open(name: string, bytes: Bytes, first?: string) {
 }
 
 self.onmessage ??= async ({ data: m }) => {
-  if (m.open) return open(m.name, m.bytes, m.first).catch(e => post({ ok: false, why: String(e) }));
+  if (m.open) return open(m.name, m.bytes, m.first, m.password).catch(e => post({ ok: false, why: String(e) }));
   if (m.answer) { asks.get(m.answer)?.(m.bytes); asks.delete(m.answer); return; }
   if (m.call) { try { const r = await (m.fn === 'read' ? live!.read!(m.arg) : live!.page!(m.arg)); post({ call: m.call, r }); } catch (e) { post({ call: m.call, e: (e as Error).message }); } }
 };

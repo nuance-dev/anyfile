@@ -18,9 +18,9 @@ const n2 = (v: number) => +v.toFixed(2), n4 = (v: number) => +v.toFixed(4);
 export class Pdf {
   readonly count: number; private readonly p: Engine; private readonly doc: number; private readonly form: number; private readonly tmp: number;
   private constructor(p: Engine, doc: number) { this.p = p; this.doc = doc; this.tmp = p.pdfium.wasmExports.malloc(264) + 7 & ~7; this.count = p.FPDF_GetPageCount(doc); this.form = p.PDFiumExt_InitFormFillEnvironment(doc, p.PDFiumExt_OpenFormFillInfo()); if (this.form) p.FPDF_SetFormFieldHighlightAlpha(this.form, 0); }
-  static async open(b: Bytes): Promise<Pdf> {
+  static async open(b: Bytes, password = ''): Promise<Pdf> {
     const p = await start(), at = p.pdfium.wasmExports.malloc(b.length); if (!at) throw new Error('too big'); p.pdfium.HEAPU8.set(b, at);   // the engine reads from here for as long as the file is open
-    const doc = p.FPDF_LoadMemDocument(at, b.length, ''); if (!doc) { const e = p.FPDF_GetLastError(); p.pdfium.wasmExports.free(at); if (e === 4 || e === 5) throw new Locked(); throw new Error(`not readable (${e})`); }
+    const doc = p.FPDF_LoadMemDocument(at, b.length, password); if (!doc) { const e = p.FPDF_GetLastError(); p.pdfium.wasmExports.free(at); if (e === 4 || e === 5) throw new Locked(); throw new Error(`not readable (${e})`); }
     return new Pdf(p, doc);
   }
   private f32(at: number) { return this.p.pdfium.HEAPF32[at >> 2]; } private f64(at: number) { return this.p.pdfium.HEAPF64[at >> 3]; }
