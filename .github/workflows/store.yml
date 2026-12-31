@@ -18,18 +18,18 @@ jobs:
       - run: npm ci --ignore-scripts
       - shell: pwsh
         run: |
-          $ErrorActionPreference = 'Stop'; $PSNativeCommandUseErrorActionPreference = $true
+          $ErrorActionPreference = 'Stop'; 
           $v = (Get-Content package.json -Raw | ConvertFrom-Json).version
           $tag = gh release list --limit 1 --json tagName --jq '.[0].tagName'; "packing $tag"   # the newest one, a draft too
           gh release download $tag --pattern 'Muestro-windows*-portable.exe' --dir app
           $kit = (Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin\10.*\x64\makeappx.exe' | Sort-Object FullName | Select-Object -Last 1).DirectoryName
           New-Item -ItemType Directory out, one, shots | Out-Null
           foreach ($a in @(@('x64', 'windows'), @('arm64', 'windows-arm64'))) {
-            node scripts/store.mjs "app/Muestro-$($a[1])-portable.exe" $a[0] "pack-$($a[0])"
+            node scripts/store.mjs "app/Muestro-$($a[1])-portable.exe" $a[0] "pack-$($a[0])"; if ($LASTEXITCODE) { exit 1 }
             Push-Location "pack-$($a[0])"; & "$kit\makepri.exe" createconfig /cf ..\pri.xml /dq en-US /o | Out-Null; & "$kit\makepri.exe" new /pr . /cf ..\pri.xml /of resources.pri /mn AppxManifest.xml /o | Select-Object -Last 2; Pop-Location
-            & "$kit\makeappx.exe" pack /d "pack-$($a[0])" /p "one\Muestro-$($a[0]).msix" /o | Select-Object -Last 3
+            & "$kit\makeappx.exe" pack /d "pack-$($a[0])" /p "one\Muestro-$($a[0]).msix" /o > pack.log; if ($LASTEXITCODE) { Get-Content pack.log | Select-Object -Last 25; exit 1 }
           }
-          & "$kit\makeappx.exe" bundle /d one /p "out\Muestro-$v.msixbundle" /bv "$v.0" /o | Select-Object -Last 2
+          & "$kit\makeappx.exe" bundle /d one /p "out\Muestro-$v.msixbundle" /bv "$v.0" /o | Select-Object -Last 2; if ($LASTEXITCODE) { exit 1 }
           Get-ChildItem one, out | ForEach-Object { "$($_.Name) $($_.Length)" }
 
           $who = ([xml](Get-Content pack-x64/AppxManifest.xml -Raw)).Package.Identity.Publisher

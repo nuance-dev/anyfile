@@ -95,11 +95,18 @@ fn piece(app: &AppHandle, label: &str, address: &str) -> http::Response<Vec<u8>>
 #[tauri::command(async)]
 fn sibling(window: WebviewWindow, desk: State<Desk>, path: String, name: String) -> Result<Response, ()> {
     let file = desk.with(window.label(), |p| p.given.file(&path).map(|_| p.given.beside(&path, &name))).ok_or(())?.map_err(|_| ())?.map_err(|_| ())?;
+    // it is there, but the App Store's app has not been allowed to look beside the file yet
+    #[cfg(target_os = "macos")]
+    if mac::boxed() && std::fs::File::open(&file).is_err() { if let Some(f) = Path::new(&path).parent() { mac::room(&window, f, &format!("“{}” has parts in this folder. Allow Muestro to open them.", called(Path::new(&path)))); } }
     disk::read(&file).map(Response::new).map_err(|_| ())
 }
 
 #[tauri::command(async)]
-fn step(window: WebviewWindow, desk: State<Desk>, path: String, by: i64) -> Option<String> { desk.with(window.label(), |p| p.given.step(&path, by))? }
+fn step(window: WebviewWindow, desk: State<Desk>, path: String, by: i64) -> Option<String> {
+    #[cfg(target_os = "macos")]
+    if let Some(f) = desk.with(window.label(), |p| p.given.file(&path).ok())?.as_deref().and_then(Path::parent) { mac::room(&window, f, "Allow Muestro to open the other files in this folder."); }
+    desk.with(window.label(), |p| p.given.step(&path, by))?
+}
 
 #[tauri::command(async)]
 fn title(window: WebviewWindow, title: String) { let _ = window.set_title(if title.is_empty() { "Muestro" } else { &title }); }
@@ -330,6 +337,8 @@ fn main() {
         .invoke_handler(tauri::generate_handler![read, weigh, sibling, step, title, shape, pick, first, ready, lights, close, quit, write, keep, dirty, ask, left])
         .setup(|app| {
             let app = app.handle();
+            #[cfg(target_os = "macos")]
+            mac::remember(app);
             // a Mac may already have sent the file that started the app
             let desk = app.state::<Desk>(); let new = { let mut panes = desk.panes.lock().unwrap(); panes.is_empty().then(|| desk.name(&mut panes)) };
             if let Some(label) = new { build(app, label)?; }

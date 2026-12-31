@@ -1,7 +1,9 @@
 //! What only a Mac has: the menu bar, files that arrive while the app runs, and the three buttons in the corner.
 use crate::{new_or_empty, open};
+use objc2::runtime::Bool;
 use objc2_app_kit::{NSAnimatablePropertyContainer, NSWindow, NSWindowButton};
-use std::{sync::atomic::{AtomicBool, Ordering}, thread, time::Duration};
+use objc2_foundation::{NSData, NSString, NSURL, NSURLBookmarkCreationOptions, NSURLBookmarkResolutionOptions};
+use std::{fs, hash::{DefaultHasher, Hash, Hasher}, path::{Path, PathBuf}, sync::{atomic::{AtomicBool, Ordering}, Mutex}, thread, time::Duration};
 use tauri::{AppHandle, Emitter, EventTarget, Manager, RunEvent, Wry, WebviewWindow, menu::{AboutMetadata, Menu, MenuEvent, MenuItem, PredefinedMenuItem as Item, Submenu}};
 use tauri_plugin_dialog::DialogExt;
 
@@ -36,6 +38,36 @@ pub fn on_run(app: &AppHandle, event: RunEvent) {
         RunEvent::ExitRequested { code: None, api, .. } => api.prevent_exit(),
         _ => {}
     }
+}
+
+/* The app from the App Store lives in Apple's sandbox: it may only read what a person picked. What lies beside a file needs a yes for the folder, once. */
+
+pub fn boxed() -> bool { std::env::var_os("APP_SANDBOX_CONTAINER_ID").is_some() }
+fn kept(app: &AppHandle) -> Option<PathBuf> { app.path().app_data_dir().ok().map(|d| d.join("folders")) }
+
+/// Folders that were allowed before stay allowed.
+pub fn remember(app: &AppHandle) {
+    if !boxed() { return; }
+    for e in kept(app).and_then(|d| fs::read_dir(d).ok()).into_iter().flatten().flatten() {
+        let Ok(b) = fs::read(e.path()) else { continue }; let mut stale = Bool::NO;
+        // SAFETY: plain Foundation calls on values that live here. The access is meant to last as long as the app runs, so it is never given back.
+        let there = unsafe { NSURL::URLByResolvingBookmarkData_options_relativeToURL_bookmarkDataIsStale_error(&NSData::with_bytes(&b), NSURLBookmarkResolutionOptions::WithSecurityScope, None, &mut stale) }.is_ok_and(|u| unsafe { u.startAccessingSecurityScopedResource() });
+        if !there || stale.as_bool() { let _ = fs::remove_file(e.path()); }
+    }
+}
+
+/// Asks for the folder of a file, unless it can be read already or the answer was no. One question at a time.
+pub fn room(window: &WebviewWindow, folder: &Path, why: &str) -> bool {
+    static NO: Mutex<Vec<PathBuf>> = Mutex::new(vec![]);
+    if !boxed() { return true; }
+    let mut no = NO.lock().unwrap(); if fs::read_dir(folder).is_ok() { return true; } if no.iter().any(|f| f == folder) { return false; }
+    let picked = window.dialog().file().set_title(why).set_directory(folder).set_parent(window).blocking_pick_folder().and_then(|f| f.into_path().ok());
+    if fs::read_dir(folder).is_err() { no.push(folder.to_owned()); return false; }
+    if let (Some(p), Some(d)) = (picked, kept(window.app_handle())) {
+        let url = NSURL::fileURLWithPath(&NSString::from_str(&p.to_string_lossy())); let mut h = DefaultHasher::new(); p.hash(&mut h);
+        if let Ok(b) = url.bookmarkDataWithOptions_includingResourceValuesForKeys_relativeToURL_error(NSURLBookmarkCreationOptions::WithSecurityScope, None, None) { let _ = fs::create_dir_all(&d); let _ = fs::write(d.join(format!("{:x}", h.finish())), b.to_vec()); }
+    }
+    true
 }
 
 static WATCHING: AtomicBool = AtomicBool::new(false);
