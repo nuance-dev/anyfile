@@ -1,0 +1,82 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0
+xmax = 2
+tiers? <exists>
+size = 4
+item []:
+    item [1]:
+        class = "IntervalTier"
+        name = "Utterance"
+        xmin = 0
+        xmax = 2
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0
+            xmax = 2
+            text = "A blue kite!"
+    item [2]:
+        class = "IntervalTier"
+        name = "Words"
+        xmin = 0
+        xmax = 2
+        intervals: size = 5
+        intervals [1]:
+            xmin = 0
+            xmax = 0.15
+            text = ""
+        intervals [2]:
+            xmin = 0.15
+            xmax = 0.4
+            text = "A"
+        intervals [3]:
+            xmin = 0.4
+            xmax = 0.95
+            text = "blue"
+        intervals [4]:
+            xmin = 0.95
+            xmax = 1.8
+            text = "kite"
+        intervals [5]:
+            xmin = 1.8
+            xmax = 2
+            text = ""
+    item [3]:
+        class = "IntervalTier"
+        name = "IPA"
+        xmin = 0
+        xmax = 2
+        intervals: size = 5
+        intervals [1]:
+            xmin = 0
+            xmax = 0.15
+            text = ""
+        intervals [2]:
+            xmin = 0.15
+            xmax = 0.4
+            text = "ə"
+        intervals [3]:
+            xmin = 0.4
+            xmax = 0.95
+            text = "bluː"
+        intervals [4]:
+            xmin = 0.95
+            xmax = 1.8
+            text = "kaɪt"
+        intervals [5]:
+            xmin = 1.8
+            xmax = 2
+            text = ""
+    item [4]:
+        class = "TextTier"
+        name = "Pitch accents"
+        xmin = 0
+        xmax = 2
+        points: size = 2
+        points [1]:
+            number = 0.73
+            mark = "L+H*"
+        points [2]:
+            number = 1.45
+            mark = "H*"
