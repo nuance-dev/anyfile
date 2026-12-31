@@ -100,13 +100,13 @@ export async function open(from: Source | Promise<Source>, o: { name?: string; f
   if (t !== turn) return r.w.terminate(); task = null;
   if (reply.why) console.info('[muestro]', reply.why);
   if (reply.id === 'unknown' && reply.why && reply.view.kind === 'hex') reply.view.note ??= reply.format === 'Unknown' ? 'This file could not be read' : `${reply.format}, damaged or in a version that cannot be read yet`;
-  const old = now, asked = asking() && (o.way === 'next' || o.way === 'prev'), box = el('div', 'view'), urls: string[] = [], me: Now = now = { src, reply, box, urls, w: r.w, off: false, other: -1, show: async () => {}, draft: null, editing: false }, held = src.unsaved ? () => src.bytes : null; mark(me, held);
+  const old = now, asked = asking() && (o.way === 'next' || o.way === 'prev'), box = el('div', 'view'), urls: string[] = [], me: Now = now = { src, reply, box, urls, w: r.w, off: false, other: -1, show: async () => {}, draft: null, editing: false }, held = src.unsaved ? () => src.bytes : null, kept_ = () => src.unsaved ? held : null; mark(me, held);
   trail = o.trail ?? []; if (o.way) box.dataset.way = o.way; setPill(null); if (!asked) showFacts(false); closeFind(); setName(src.name);
   const enter: Ctx['enter'] = (name, bytes, step) => {
     const inside = (name: string, bytes: Bytes): Source => ({ name, bytes, sibling: async s => get(join(name, s)).catch(() => null), step: step && (async by => { const n = await step(by); return n && inside(n.name, n.bytes); }) });
-    void open(inside(name, bytes), { trail: [...trail, src], way: 'in' }).then(() => { if (aim?.bytes === bytes && !task) title.on(2200); });
+    void leave().then(ok => ok ? open(inside(name, bytes), { trail: [...trail, src], way: 'in' }).then(() => { if (aim?.bytes === bytes && !task) title.on(2200); }) : undefined);
   };
-  const ctx = (): Ctx => ({ name: src.name, ext: src.name.toLowerCase().split('.').pop() ?? '', bytes: src.bytes, id: reply.id, group: reply.group, facts: reply.facts, unlock: password => void open(src, { first: reply.id, password, trail }), dark: dark.matches, edit: reply.can.edit ? new Proxy({}, { get: (_, k) => (...a: unknown[]) => r.call('edit', [k, ...a]) }) as Ctx['edit'] : undefined, draft: f => { if (now === me) mark(me, f ?? held); }, tell, again: () => void refresh(), read: get, page: i => r.call('page', i) as Promise<Page>, film: from => r.call('film', from) as Promise<Reel>, self: type => { const f = src.far?.file; if (!f) return ''; const u = URL.createObjectURL(f.slice(0, f.size, type)); urls.push(u); return u; }, enter, pill: p => { if (now === me) setPill(p); }, url: b => { const u = URL.createObjectURL(new Blob([b.data as BlobPart], { type: b.type })); urls.push(u); return u; }, bitmap, shape: (w, h) => { if (now === me && !trail.length) shell.shape(w, h); } });
+  const ctx = (): Ctx => ({ name: src.name, ext: src.name.toLowerCase().split('.').pop() ?? '', bytes: src.bytes, id: reply.id, group: reply.group, facts: reply.facts, unlock: password => void open(src, { first: reply.id, password, trail }), dark: dark.matches, edit: reply.can.edit ? new Proxy({}, { get: (_, k) => (...a: unknown[]) => r.call('edit', [k, ...a]) }) as Ctx['edit'] : undefined, draft: f => { if (now === me) mark(me, f ?? kept_()); }, tell, again: () => void refresh(), read: get, page: i => r.call('page', i) as Promise<Page>, film: from => r.call('film', from) as Promise<Reel>, self: type => { const f = src.far?.file; if (!f) return ''; const u = URL.createObjectURL(f.slice(0, f.size, type)); urls.push(u); return u; }, enter, pill: p => { if (now === me) setPill(p); }, url: b => { const u = URL.createObjectURL(new Blob([b.data as BlobPart], { type: b.type })); urls.push(u); return u; }, bitmap, shape: (w, h) => { if (now === me && !trail.length) shell.shape(w, h); } });
   const mount = async (v: View) => { const f = views[`./views/${v.kind}.ts`] ?? views['./views/hex.ts'], m = await (await f()).default(box, v, ctx()); if (me.off) m?.dispose?.(); else me.m = m; };
   stage.append(box);
   try { await mount(reply.view); } catch (e) { if (now === me) { console.error(e); box.replaceChildren(); box.dataset.broke = ''; await mount({ kind: 'hex', note: reply.view.kind === 'image' ? undefined : `${reply.format} that could not be shown` }); } }
@@ -120,14 +120,22 @@ export async function open(from: Source | Promise<Source>, o: { name?: string; f
 function mark(n: Now, f: Now['draft']) { const was = !!n.draft; n.draft = f; if (was !== !!f && n === now) { setPill(spec); shell.dirty(!!f); } else if (n === now && !f) shell.dirty(false); }
 /** The same file as it is now, changes and all. */
 async function refresh() { const n = now; if (!n) return null; let src = n.src; if (n.draft && !(src.unsaved && n.draft() === src.bytes)) try { src = { ...src, bytes: await n.draft(), unsaved: true }; } catch (e) { tell((e as Error).message); return null; } await open(src, { first: n.reply.id, trail }); return now; }
-let busy = false;
-async function save(): Promise<boolean> {
-  const n = now; if (busy) return false; await n?.m?.commit?.(); if (!n?.draft) return true; busy = true;
-  try { const make = n.draft, b = await make(), done = await shell.save(n.src, b); if (!done) return false; if (typeof done === 'object') Object.assign(n.src, done); n.src.bytes = b; n.src.unsaved = false; if (n.draft === make || n.draft?.() === b) { n.m?.saved?.(); mark(n, null); } tell('Saved'); return true; }
-  catch (e) { tell(e instanceof Error ? e.message : String(e)); return false; } finally { busy = false; }
+let saving: Promise<boolean> | null = null;
+/** One at a time, and never forgetting what was typed while an earlier one was still writing. */
+async function save(): Promise<boolean> { while (saving) await saving; return saving = store().finally(() => { saving = null; }); }
+async function store(): Promise<boolean> {
+  const n = now; await n?.m?.commit?.(); if (!n?.draft) return true;
+  try { const make = n.draft, b = await make(), done = await shell.save(n.src, b); if (!done) return false; if (typeof done === 'object') Object.assign(n.src, done); n.src.bytes = b; n.src.unsaved = false; n.m?.saved?.(); if (n.draft === make) mark(n, null); tell('Saved'); return true; }
+  catch (e) { tell(e instanceof Error ? e.message : String(e)); return false; }
 }
 /** Before the file on screen goes: may it? */
-async function leave() { await now?.m?.commit?.(); if (!now?.draft) return true; const a = await shell.ask(base(now.src.name)); if (a === 'save') return save(); if (a === 'drop') { now.draft = null; shell.dirty(false); return true; } return false; }
+let asked: Promise<boolean> | null = null;
+const leave = () => asked ??= may().finally(() => { asked = null; });
+async function may(): Promise<boolean> {
+  while (saving) await saving; await now?.m?.commit?.(); if (!now?.draft) return true;
+  const a = await shell.ask(base(now.src.name)); if (a === 'save') return await save() && may();   // typed while it was saving: that is asked about too
+  if (a === 'drop') { now.draft = null; shell.dirty(false); return true; } return false;
+}
 shell.leaving(leave);
 
 const live = new Set<Now>();
@@ -138,12 +146,12 @@ export function back() { closeFind(); showFacts(false); if (task) return stop();
 /** The arrows walk the folder. However fast they are pressed, every press counts and only the last file is opened. */
 let owed = 0, walking = false, last = 0;
 export async function step(by: number) {
-  if (now?.m?.commit && !await leave()) return;
   owed += by; if (walking) return; walking = true; let at = aim, t = turn; const way: Way = by > 0 ? 'next' : 'prev';
   try {
     while (owed && at?.step) {
       const n: number = trail.length ? Math.sign(owed) : owed; owed -= n; const s: Source | null = await at.step(n); if (!s || t !== turn) break; at = s; setName(s.name); title.on();
-      const quick = performance.now() - last < 220; last = performance.now(); if (quick && !owed) await sleep(90); if (t !== turn) break; if (!owed) { void open(s, { trail, way }); t = turn; }
+      const quick = performance.now() - last < 220; last = performance.now(); if (quick && !owed) await sleep(90); if (t !== turn) break;
+      if (!owed) { if (!await leave()) { if (now) setName(now.src.name); break; } if (t !== turn) break; void open(s, { trail, way }); t = turn; }
     }
   } catch { tell('The next file could not be read.'); } finally { walking = false; owed = 0; }
 }

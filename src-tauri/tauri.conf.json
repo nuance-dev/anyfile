@@ -52,7 +52,9 @@
     "updater": {
       "endpoints": ["https://github.com/nuance-dev/muestro/releases/latest/download/latest.json"],
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDU1QUUzMjA5QTcxMUU4REQKUldUZDZCR25DVEt1Vlg4cFB2WklGUWcwcjc3d0NRbklvOHdXZ3BSTHl1TVNpSk13eHRXUHJLUy8K",
-      "windows": { "installMode": "passive" }
+      "windows": {
+        "installMode": "passive"
+      }
     }
   }
 }

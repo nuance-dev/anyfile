@@ -137,8 +137,8 @@ const mount: Mount<'table'> = (host, view, ctx) => {
   function scale(to: number, [x, y] = [0, headH() * z] as [number, number]) { const n = Math.max(.4, Math.min(4, Math.abs(to - 1) < .02 ? 1 : to)); if (n === z) return; const X = s.left + x / z, Yy = s.top + y / z; shut(); z = n; vw = sc.clientWidth / z; vh = sc.clientHeight / z; layout(); go(Yy - y / z, X - x / z); }
 
   /* Changing. A press twice on a cell, or just typing, opens it; the file itself changes only when it is saved. */
-  const ed = ctx.edit; let box_: HTMLTextAreaElement | null = null, open = false, steps = 0, savedAt = 0, chain: Promise<unknown> = Promise.resolve();
-  const step = (n: number) => { steps = n; ctx.draft(steps === savedAt ? null : () => { shutBox(true); return chain.then(() => ed!.save()); }); };
+  const ed = ctx.edit; let box_: HTMLTextAreaElement | null = null, open = false, steps = 0, savedAt = 0, sent = 0, chain: Promise<unknown> = Promise.resolve();
+  const step = (n: number) => { steps = n; ctx.draft(steps === savedAt ? null : () => { shutBox(true); return chain.then(() => { sent = steps; return ed!.save(); }); }); };
   /** One after another: a change waits for the one before it. */
   const queue = <T>(f: () => Promise<T>) => { const p = chain.then(f); chain = p.catch(() => {}); return p; };
   function land_(l: Change[] | null, look = true) {
@@ -221,6 +221,6 @@ const mount: Mount<'table'> = (host, view, ctx) => {
 
   const fit = () => { vw = sc.clientWidth / z; vh = sc.clientHeight / z; layout(); vw = sc.clientWidth / z; vh = sc.clientHeight / z; s.top = Math.min(s.top, maxTop()); s.left = Math.min(s.left, maxLeft()); cancelAnimationFrame(raf); draw(); };
   s = sheet(0); const ro = new ResizeObserver(fit); ro.observe(host); fit(); tell(); ctx.shape(Math.max(360, Math.min(1600, wide())), Math.max(240, Math.min(1000, high() - FOOT + 12)));
-  return { key, find, undo: ed ? undo : undefined, saved() { savedAt = steps; }, commit: () => { shutBox(true); return chain.then(() => {}); }, zoom: by => scale(by === 'fit' || by === 'actual' ? 1 : z * by, [vw * z / 2, vh * z / 2]), dispose() { shutBox(false); document.removeEventListener('paste', onPaste); document.removeEventListener('cut', onCut); dead = true; turn++; ro.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(pull); clearTimeout(settle); clearTimeout(quiet); clearTimeout(slow); document.removeEventListener('keydown', onKey); document.removeEventListener('copy', onCopy); } };
+  return { key, find, undo: ed ? undo : undefined, saved() { savedAt = sent; step(steps); }, commit: () => { shutBox(true); return chain.then(() => {}); }, zoom: by => scale(by === 'fit' || by === 'actual' ? 1 : z * by, [vw * z / 2, vh * z / 2]), dispose() { shutBox(false); document.removeEventListener('paste', onPaste); document.removeEventListener('cut', onCut); dead = true; turn++; ro.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(pull); clearTimeout(settle); clearTimeout(quiet); clearTimeout(slow); document.removeEventListener('keydown', onKey); document.removeEventListener('copy', onCopy); } };
 };
 export default mount;

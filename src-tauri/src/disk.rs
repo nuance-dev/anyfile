@@ -139,22 +139,26 @@ pub fn piece(path: &Path, at: u64, n: u64) -> Result<Vec<u8>, No> {
 /// What a file looked like when it was read, to notice that somebody else has changed it since.
 pub fn mark(path: &Path) -> Option<(u64, SystemTime)> { fs::metadata(path).ok().and_then(|m| Some((m.len(), m.modified().ok()?))) }
 
-/// Puts new contents in an old file. They are written beside it first, so that a full disk or a crash never leaves half a file; then into the file itself, which keeps its tags, rights and place.
+/// Puts new contents in a file. In one that exists they are written beside it first, so that a full disk or a crash never leaves half a file; then into the file itself, which keeps its tags, rights and place.
 pub fn write(path: &Path, data: &[u8]) -> Result<(), (io::Error, Option<PathBuf>)> {
-    let plain = |e: io::Error| (e, None);
-    if fs::metadata(path).is_ok_and(|m| m.permissions().readonly()) { return Err(plain(io::ErrorKind::PermissionDenied.into())); }
+    let plain = |e: io::Error| (e, None); let fill = |mut f: fs::File| { f.write_all(data)?; f.sync_all() };
+    match fs::metadata(path) { Ok(m) if m.permissions().readonly() => return Err(plain(io::ErrorKind::PermissionDenied.into())), Err(e) if e.kind() == io::ErrorKind::NotFound => return fs::write(path, data).map_err(plain), _ => {} }
     let real = fs::canonicalize(path).map_err(plain)?; let name = real.file_name().unwrap_or_default().to_string_lossy().into_owned();
-    let safe = real.with_file_name(format!(".{name}.muestro-{}", std::process::id()));
-    let put = |to: &Path, new: bool| { let mut f = fs::OpenOptions::new().write(true).truncate(!new).create_new(new).open(to)?; f.write_all(data)?; f.sync_all() };
-    let beside = put(&safe, true); if let Err(e) = &beside { if e.kind() != io::ErrorKind::PermissionDenied { let _ = fs::remove_file(&safe); return Err(plain(io::Error::new(e.kind(), e.to_string()))); } }
-    let old = if beside.is_err() { fs::read(&real).ok() } else { None };   // no room beside it: the old contents are kept in memory instead
-    let done = put(&real, false);
-    match (done, old) {
-        (Ok(()), _) => { let _ = fs::remove_file(&safe); Ok(()) }
-        (Err(e), Some(o)) => { let _ = fs::write(&real, o); Err((e, None)) }
+    // a file with that name already there is not ours: it may be what a crash left behind
+    let made = (0..99).map(|n| real.with_file_name(format!(".{name}.muestro-{}-{n}", std::process::id()))).find_map(|p| match fs::OpenOptions::new().write(true).create_new(true).open(&p) { Ok(f) => Some(Ok((p, f))), Err(e) if e.kind() == io::ErrorKind::AlreadyExists => None, Err(e) => Some(Err(e)) });
+    let safe = match made {
+        Some(Ok((p, f))) => { if let Err(e) = fill(f) { let _ = fs::remove_file(&p); return Err(plain(e)); } Some(p) }
+        Some(Err(e)) if e.kind() != io::ErrorKind::PermissionDenied => return Err(plain(e)),
+        _ => None,   // no room beside it: only the old contents in memory
+    };
+    let old = read(&real).ok();
+    if let Err(e) = fs::OpenOptions::new().write(true).truncate(true).open(&real).and_then(fill) {
+        if let Some(o) = old { let _ = fs::write(&real, o); }
         // the new contents are whole in the file beside it: it gets a name that people can see
-        (Err(e), None) => { let seen = (1..99).map(|n| real.with_file_name(format!("Copy {n} of {name}"))).find(|p| !p.exists()).unwrap_or_else(|| safe.clone()); Err((e, Some(if fs::rename(&safe, &seen).is_ok() { seen } else { safe }))) }
+        return Err((e, safe.map(|safe| { let seen = (1..99).map(|n| real.with_file_name(format!("Copy {n} of {name}"))).find(|p| !p.exists()).unwrap_or_else(|| safe.clone()); if fs::rename(&safe, &seen).is_ok() { seen } else { safe } })));
     }
+    if let Some(s) = safe { let _ = fs::remove_file(s); }
+    Ok(())
 }
 
 #[cfg(test)]
@@ -164,8 +168,15 @@ mod tests {
     #[test] fn writes_in_place() {
         let root = place("write"); let f = root.join("in/model.obj"); let before = mark(&f); write(&f, b"new contents").unwrap();
         assert_eq!(fs::read(&f).unwrap(), b"new contents"); assert_ne!(before, mark(&f)); assert!(!fs::read_dir(root.join("in")).unwrap().flatten().any(|e| e.file_name().to_string_lossy().contains("muestro-")));
+        let left = root.join(format!("in/.model.obj.muestro-{}-0", std::process::id())); fs::write(&left, "from a crash").unwrap(); write(&f, b"new contents").unwrap(); assert_eq!(fs::read(&left).unwrap(), b"from a crash"); write(&root.join("in/new.txt"), b"new").unwrap(); assert_eq!(fs::read(root.join("in/new.txt")).unwrap(), b"new");
         let mut p = fs::metadata(&f).unwrap().permissions(); p.set_readonly(true); fs::set_permissions(&f, p).unwrap(); assert!(write(&f, b"x").is_err()); assert_eq!(fs::read(&f).unwrap(), b"new contents");
         #[cfg(unix)] { std::os::unix::fs::symlink(root.join("in/model.mtl"), root.join("in/link")).unwrap(); write(&root.join("in/link"), b"through").unwrap(); assert_eq!(fs::read(root.join("in/model.mtl")).unwrap(), b"through"); assert!(fs::symlink_metadata(root.join("in/link")).unwrap().is_symlink()); }
+    }
+
+    /// Needs a disk of 1 MB: `MUESTRO_SMALL=/that/disk cargo test full_disk`
+    #[test] fn full_disk() {
+        let Some(root) = std::env::var_os("MUESTRO_SMALL").map(PathBuf::from) else { return }; let (f, old, new) = (root.join("a.txt"), vec![b'a'; 300 << 10], vec![b'b'; 600 << 10]); fs::write(&f, &old).unwrap();
+        let (_, copy) = write(&f, &new).unwrap_err(); assert_eq!(fs::read(&f).unwrap(), old); assert_eq!(fs::read(copy.unwrap()).unwrap(), new); assert!(write(&f, &new).unwrap_err().1.is_none()); assert_eq!(fs::read(&f).unwrap(), old); assert_eq!(fs::read_dir(&root).unwrap().count(), 2);
     }
 
     /// A folder of its own for each test: a secret outside, a file inside.

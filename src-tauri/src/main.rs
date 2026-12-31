@@ -35,9 +35,9 @@ struct Pane {
     seen: HashMap<String, (u64, SystemTime)>,
     /// There are changes that nobody has saved.
     dirty: bool,
-    /// The window was asked to close and the page is asking the person; `asked_close` says that the question is on screen.
-    leaving: bool,
-    asked_close: bool,
+    /// The window was asked to close and the page is asking the person, since this moment; `busy` counts the questions on screen and the files being written.
+    leaving: Option<Instant>,
+    busy: u32,
 }
 
 #[derive(Default)]
@@ -49,7 +49,7 @@ impl Desk {
     /// A name for a new window, written down while the list is still held, so that two starts at once cannot both make the first one.
     fn name(&self, panes: &mut HashMap<String, Pane>) -> String {
         let n = { let mut made = self.made.lock().unwrap(); *made += 1; *made }; let label = format!("w{n}");
-        panes.insert(label.clone(), Pane { given: Given::default(), taken: false, full: false, asked: false, waiting: None, shown: false, sized: false, ours: Instant::now() + Duration::from_secs(2), want: (0., 0.), mid: None, size: None, seen: HashMap::new(), dirty: false, leaving: false, asked_close: false });
+        panes.insert(label.clone(), Pane { given: Given::default(), taken: false, full: false, asked: false, waiting: None, shown: false, sized: false, ours: Instant::now() + Duration::from_secs(2), want: (0., 0.), mid: None, size: None, seen: HashMap::new(), dirty: false, leaving: None, busy: 0 });
         label
     }
     /// An empty window or a new name, spoken for while the list is still held: a second file that arrives a moment later must not take the same one.
@@ -158,25 +158,33 @@ fn sent<'a>(request: &'a Request<'_>) -> Result<(String, &'a [u8]), String> {
 fn unwritten(name: &str, e: &std::io::Error) -> String {
     match e.kind() { std::io::ErrorKind::PermissionDenied | std::io::ErrorKind::ReadOnlyFilesystem => format!("“{name}” is read-only."), std::io::ErrorKind::StorageFull => "The disk is full.".into(), _ => format!("“{name}” could not be saved.") }
 }
+fn put(to: &Path, data: &[u8]) -> Result<(), String> {
+    disk::write(to, data).map_err(|(e, copy)| match copy { Some(c) => format!("{} Your version is beside it as “{}”.", unwritten(&called(to), &e), called(&c)), None => unwritten(&called(to), &e) })
+}
 fn called(path: &Path) -> String { path.file_name().unwrap_or_default().to_string_lossy().into_owned() }
+
+/// While this lives, a window with changes does not close by force. The page gets its time to answer afterwards.
+struct Busy(WebviewWindow);
+const PATIENCE: Duration = Duration::from_secs(5);
+impl Busy { fn new(w: &WebviewWindow) -> Self { w.state::<Desk>().with(w.label(), |p| p.busy += 1); Busy(w.clone()) } }
+impl Drop for Busy { fn drop(&mut self) { self.0.state::<Desk>().with(self.0.label(), |p| { p.busy -= 1; if p.leaving.is_some() { p.leaving = Some(Instant::now()); } }); } }
 
 /// Saves an opened file. None: it had changed on the disk in the meantime, and the person kept that.
 #[tauri::command(async)]
 fn write(window: WebviewWindow, desk: State<Desk>, request: Request<'_>) -> Result<Option<String>, String> {
-    let (path, data) = sent(&request)?;
+    let _busy = Busy::new(&window); let (path, data) = sent(&request)?;
     let (file, seen) = desk.with(window.label(), |p| p.given.file(&path).map(|f| (f, p.seen.get(&path).copied()))).unwrap_or(Err(No::Unknown)).map_err(|_| "This could not be saved.")?;
     let name = called(&file); let now = disk::mark(&file);
     if now.is_some() && now != seen && !window.dialog().message(format!("Another app has changed “{name}” since it was opened. Save over it?")).title("Muestro").kind(MessageDialogKind::Warning).buttons(MessageDialogButtons::OkCancelCustom("Save".into(), "Cancel".into())).parent(&window).blocking_show() { return Ok(None); }
-    let done = if now.is_none() { std::fs::write(&file, data).map_err(|e| (e, None)) } else { disk::write(&file, data) };
-    done.map_err(|(e, copy)| match copy { Some(c) => format!("{} Your version is beside it as “{}”.", unwritten(&name, &e), called(&c)), None => unwritten(&name, &e) })?;
+    put(&file, data)?;
     desk.with(window.label(), |p| if let Some(m) = disk::mark(&file) { p.seen.insert(path.clone(), m); }); Ok(Some(path))
 }
 
 /// Saves something that has no place on the disk yet, such as a file out of an archive.
 #[tauri::command(async)]
 fn keep(window: WebviewWindow, desk: State<Desk>, request: Request<'_>) -> Result<Option<String>, String> {
-    let (name, data) = sent(&request)?; let Some(to) = window.dialog().file().set_file_name(called(Path::new(&name))).set_parent(&window).blocking_save_file().and_then(|f| f.into_path().ok()) else { return Ok(None) };
-    std::fs::write(&to, data).map_err(|e| unwritten(&called(&to), &e))?;
+    let _busy = Busy::new(&window); let (name, data) = sent(&request)?; let Some(to) = window.dialog().file().set_file_name(called(Path::new(&name))).set_parent(&window).blocking_save_file().and_then(|f| f.into_path().ok()) else { return Ok(None) };
+    put(&to, data)?;
     Ok(desk.with(window.label(), |p| { let t = p.given.give(&to)?; if let Some(m) = disk::mark(&to) { p.seen.insert(t.clone(), m); } Some(t) }).flatten())
 }
 
@@ -185,18 +193,17 @@ fn dirty(window: WebviewWindow, desk: State<Desk>, on: bool) { desk.with(window.
 
 /// Save, throw away, or stay: before a changed file goes.
 #[tauri::command(async)]
-fn ask(window: WebviewWindow, desk: State<Desk>, name: String) -> &'static str {
-    desk.with(window.label(), |p| p.asked_close = true); let _ = window.set_focus();
+fn ask(window: WebviewWindow, name: String) -> &'static str {
+    let _busy = Busy::new(&window); let _ = window.set_focus();
     let (yes, no, stay) = ("Save", "Don’t Save", "Cancel");
     let got = window.dialog().message("Your changes will be lost if you don’t save them.").title(format!("Save the changes to “{name}”?")).kind(MessageDialogKind::Info).buttons(MessageDialogButtons::YesNoCancelCustom(yes.into(), no.into(), stay.into())).parent(&window).blocking_show_with_result();
-    desk.with(window.label(), |p| p.asked_close = false);
     match got { MessageDialogResult::Yes => "save", MessageDialogResult::No => "drop", MessageDialogResult::Custom(s) if s == yes => "save", MessageDialogResult::Custom(s) if s == no => "drop", _ => "stay" }
 }
 
 /// The answer to "leave": the window may close, or it stays.
 #[tauri::command(async)]
 fn left(window: WebviewWindow, desk: State<Desk>, go: bool) {
-    desk.with(window.label(), |p| { p.leaving = false; if go { p.dirty = false; } });
+    desk.with(window.label(), |p| { p.leaving = None; if go { p.dirty = false; } });
     if go { let _ = window.close(); if desk.quitting.load(Ordering::Acquire) { let app = window.app_handle().clone(); let label = window.label().to_owned(); thread::spawn(move || { for _ in 0..40 { if app.get_webview_window(&label).is_none() { break; } thread::sleep(Duration::from_millis(50)); } leave_all(&app); }); } } else { desk.quitting.store(false, Ordering::Release); }
 }
 /// Quits, after every window with changes has been asked about, one at a time.
@@ -306,8 +313,8 @@ fn on_event(window: &WebviewWindow, event: &WindowEvent) {
         WindowEvent::DragDrop(DragDropEvent::Enter { .. }) => over(true),
         WindowEvent::DragDrop(DragDropEvent::Leave) => over(false),
         WindowEvent::DragDrop(DragDropEvent::Drop { paths, .. }) => { over(false); let (app, paths, label) = (app.clone(), paths.clone(), label.to_owned()); thread::spawn(move || open(&app, paths, Some(label))); }
-        // a second try while no question is on screen closes the window anyway: the page may be stuck
-        WindowEvent::CloseRequested { api, .. } => if desk.with(label, |p| { let stay = p.dirty && (!p.leaving || p.asked_close); p.leaving |= stay; stay }) == Some(true) { api.prevent_close(); let _ = app.emit_to(EventTarget::webview_window(label), "leave", ()); },
+        // the page may be stuck, so another try some seconds later closes the window anyway, unless a question is on screen or a file is being written
+        WindowEvent::CloseRequested { api, .. } => if desk.with(label, |p| { let stay = p.dirty && (p.busy > 0 || p.leaving.is_none_or(|t| t.elapsed() < PATIENCE)); if stay { p.leaving.get_or_insert_with(Instant::now); } stay }) == Some(true) { api.prevent_close(); let _ = app.emit_to(EventTarget::webview_window(label), "leave", ()); },
         WindowEvent::Destroyed => { desk.panes.lock().unwrap().remove(label); }
         _ => {}
     }

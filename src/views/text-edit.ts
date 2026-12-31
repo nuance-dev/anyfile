@@ -26,10 +26,11 @@ export function editor(host: HTMLElement, text: string, code: (t: string) => Uin
     const t = m.tokens as Uint32Array, set = new RangeSetBuilder<Decoration>(), low = view.viewport.from - 2000; for (let i = 0; i < t.length; i += 2) { const a = q.from + t[i], b = i + 2 < t.length ? q.from + t[i + 2] : q.to; if (t[i + 1] && b > a && b > low) set.add(a, Math.min(b, q.to), ink[t[i + 1]] ?? ink[0]); } view.dispatch({ effects: paint.of({ from: q.from, to: q.to, set: set.finish() }) });
   };
 
+  let sent: Text | null = null; const make = () => { sent = view.state.doc; return code(view.state.sliceDoc()); };
   const view = new EditorView({ parent: host, state: EditorState.create({ doc: text, extensions: [
     EditorState.lineSeparator.of(nl), history(), drawSelection(), layer(paint), layer(seek), style, indentUnit.of(indent), EditorState.tabSize.of(4), look.wrap ? EditorView.lineWrapping : [], look.digits ? lineNumbers() : [], EditorView.contentAttributes.of({ spellcheck: 'false', autocorrect: 'off', autocapitalize: 'off', 'aria-label': ctx.name }),
     keymap.of([{ key: 'Tab', run: v => v.state.selection.main.empty ? indent === '\t' ? insertTab(v) : (v.dispatch(v.state.replaceSelection(indent)), true) : indentMore(v), shift: indentLess }, ...historyKeymap, ...defaultKeymap.filter(k => !/^(Mod-i|Ctrl-m|Shift-Alt-m|Alt-Mod-\\|Mod-Alt-\\)$/i.test(k.key ?? '') && k.key !== 'Escape')]),
-    EditorView.updateListener.of(u => { if (u.docChanged) { const d = !u.state.doc.eq(saved); if (d !== dirty) { dirty = d; ctx.draft(d ? () => code(view.state.sliceDoc()) : null); } if (query) scan(); } if (u.docChanged || u.viewportChanged) colour(); }),
+    EditorView.updateListener.of(u => { if (u.docChanged) { const d = !u.state.doc.eq(saved); if (d !== dirty) { dirty = d; ctx.draft(d ? make : null); } if (query) scan(); } if (u.docChanged || u.viewportChanged) colour(); }),
   ] }) }); saved = view.state.doc; worker.postMessage({ open: 1, lang: look.lang, ext: look.ext, head: text.slice(0, 2000) });
   const resize = (n: number) => { size = Math.max(8, Math.min(72, n)); view.dom.style.fontSize = size + 'px'; view.dom.style.setProperty('--lh', Math.round(size * ratio) + 'px'); view.requestMeasure(); }; resize(size);
   view.dispatch({ selection: EditorSelection.single(place(look.from), place(look.to)), effects: EditorView.scrollIntoView(place(look.top), { y: 'start', yMargin: 0 }) }); view.focus();
@@ -40,7 +41,7 @@ export function editor(host: HTMLElement, text: string, code: (t: string) => Uin
   const scan = () => { hits = []; const t = view.state.doc.toString(), re = new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'); for (let m; hits.length < MAX && (m = re.exec(t));) hits.push(m.index); cur = Math.min(cur, hits.length - 1); setTimeout(() => { if (!dead) lit(); }); };
   return {
     find(q, next, back) { if (!q) { query = ''; hits = []; cur = -1; lit(); view.focus(); return 0; } if (q !== query) { query = q; scan(); const at = view.state.selection.main.from; cur = hits.findIndex(h => h >= at); if (cur < 0) cur = 0; } else if (next && hits.length) cur = (cur + (back ? hits.length - 1 : 1)) % hits.length; if (hits.length) view.dispatch({ selection: { anchor: hits[cur], head: hits[cur] + q.length }, effects: EditorView.scrollIntoView(hits[cur], { y: 'center' }) }); lit(); return hits.length; },
-    zoom: by => resize(typeof by === 'number' ? size * (by > 1 ? 1.12 : 1 / 1.12) : look.size), undo: a => void (a ? redo : undo)(view), saved() { saved = view.state.doc; dirty = false; }, key(e) { if (e.key === 'Escape') { ctx.again(); return true; } },
+    zoom: by => resize(typeof by === 'number' ? size * (by > 1 ? 1.12 : 1 / 1.12) : look.size), undo: a => void (a ? redo : undo)(view), saved() { saved = sent ?? saved; dirty = !view.state.doc.eq(saved); ctx.draft(dirty ? () => make() : null); }, key(e) { if (e.key === 'Escape') { ctx.again(); return true; } },
     dispose() { dead = true; clearTimeout(wait); worker.terminate(); view.destroy(); },
   };
 }

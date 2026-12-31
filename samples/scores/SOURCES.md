@@ -12,6 +12,7 @@
 | `morrisons-jig.abc`, `minuet.krn`, `romance.tg`, `study.tab` | made for the test from traditional or old music | CC0 |
 | `amazing-grace.cho`, `swing-low.opensong` | made for the test from songs in the public domain | CC0 |
 | `F02-flute.dorico`, `F08-chords.dorico`, `F10-ensemble.dorico` | test projects of the Dorico file format description, github.com/kamilbaranskicom/dorico-file-format | CC0 |
+| `zwei_gesange.musx`, `for_health_and_strength.musx` | test data of denigma, github.com/openmusx/denigma | MIT |
 | `sakura.ust`, `.ustx`, `.vsq`, `.vsqx`, `.vpr`, `.svp`, `.s5p`, `.ccs` | made for the test from a traditional song | CC0 |
 
 `remote.json` lists files that are fetched for checking and never kept here.

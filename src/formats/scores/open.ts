@@ -18,6 +18,7 @@ const HOW: Record<string, (i: Input, id: string) => Promise<Opened> | Opened> = 
   mscx: async i => (await import('./musescore.ts')).mscx(decodeText(i.bytes)),
   tuxguitar: async i => { const t = await import('./tuxguitar.ts'); return i.bytes[0] === 0x50 ? t.tgx(new Zip(i.bytes)) : t.tgb(i.bytes); },
   dorico: async i => (await import('./dorico.ts')).dorico(new Zip(i.bytes)),
+  finale: async i => (await import('./finale.ts')).finale(new Zip(i.bytes)),
   noteworthy: async i => (await import('./nwc.ts')).nwc(i.bytes), 'noteworthy-text': async i => (await import('./nwc.ts')).nwc(i.bytes),
   humdrum: async i => (await import('./krn.ts')).krn(decodeText(i.bytes)),
   utau: sung, openutau: sung, 'vocaloid-2': sung, 'vocaloid-3': sung, synthv: sung, 'synthv-1': sung, cevio: sung, 'vocaloid-5': async (i, id) => { const v = await import('./vocal.ts'); return v.draw(await v.read(id, i.bytes, new Zip(i.bytes))); },

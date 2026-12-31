@@ -34,7 +34,7 @@ jobs:
             npx tauri build --ci --debug --bundles ${{ matrix.bundle }} --config c.json 2>&1 | tail -4
             B=target/debug/bundle
             case "$AT" in
-              darwin*) if [ $v = 9.9.9 ]; then tar -czf srv/new -C $B/macos Muestro.app; else cp -R $B/macos/Muestro.app app/; fi ;;
+              darwin*) if [ $v = 9.9.9 ]; then COPYFILE_DISABLE=1 tar --no-xattrs --no-mac-metadata -czf srv/new -C $B/macos Muestro.app; else cp -R $B/macos/Muestro.app app/; fi ;;
               windows*) cp $B/nsis/*_${v}_*-setup.exe $([ $v = 9.9.9 ] && echo srv/new || echo app/setup.exe) ;;
               linux*) cp $B/appimage/*_${v}_*.AppImage $([ $v = 9.9.9 ] && echo srv/new || echo app/Muestro.AppImage) ;;
             esac
