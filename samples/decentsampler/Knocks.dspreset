@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DecentSampler>
+  <groups loVel="1" hiVel="127">
+    <group name="Felt &amp; wood" attack="0" release="0.05">
+      <sample path="_felt.wav" rootNote="48" loNote="36" hiNote="53" hiVel="71"/>
+      <sample path="_wood.wav" rootNote="48" loNote="36" hiNote="53" loVel="72"/>
+      <sample path="_felt.wav" rootNote="60" loNote="54" hiNote="71" hiVel="71"/>
+      <sample path="_wood.wav" rootNote="60" loNote="54" hiNote="71" loVel="72"/>
+      <sample path="_felt.wav" rootNote="72" loNote="72" hiNote="83" hiVel="71"/>
+      <sample path="_wood.wav" rootNote="72" loNote="72" hiNote="83" loVel="72"/>
+    </group>
+  </groups>
+</DecentSampler>

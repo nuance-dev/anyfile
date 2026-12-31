@@ -1,0 +1,10 @@
+<DecentSampler minVersion="1.15.0">
+  <groups volume="-12dB">
+    <group name="Bass" loNote="24" hiNote="47">
+      <oscillator waveform="sine"/>
+    </group>
+    <group name="Upper" loNote="48" hiNote="96">
+      <oscillator waveform="triangle"/>
+    </group>
+  </groups>
+</DecentSampler>
