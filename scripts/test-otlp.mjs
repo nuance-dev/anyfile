@@ -2,6 +2,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { detect } from '../src/core/detect.ts';
+import tables from '../src/formats/tables-text/meta.ts';
 import meta from '../src/formats/otlp/meta.ts';
 import open from '../src/formats/otlp/open.ts';
 
@@ -15,6 +17,20 @@ test('recognizes OTLP envelopes independently of the filename', () => {
   assert.deepEqual(detect(catalog), ['otlptraces']);
   assert.deepEqual(detect(logs), ['otlplogs']);
   assert.deepEqual(detect(Buffer.from('{"spans":[],"logRecords":[]}')), []);
+});
+
+test('keeps ordinary JSON Lines on the incremental reader and recognizes OTLP by content', () => {
+  const all = [...meta, ...tables].map(meta => ({ meta, family: 'test' }));
+  const first = (name, bytes) => detect(all, name, bytes.subarray(0, 65536))[0].meta;
+  for (const name of ['chat.jsonl', 'penguins.jsonl']) {
+    const bytes = readFileSync(new URL('../samples/tables-text/' + name, import.meta.url));
+    assert.equal(first(name, bytes).id, 'jsonl');
+    assert.equal(first(name, bytes).far, 'lines');
+  }
+  for (const name of ['export.jsonl', 'export.json', 'export']) {
+    assert.equal(first(name, logs).id, 'otlplogs');
+    assert.equal(first(name, catalog).id, 'otlptraces');
+  }
 });
 
 test('aligns services on a shared clock and sorts concurrent work by start', () => {
