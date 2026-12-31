@@ -1,4 +1,5 @@
 import type { Bytes, Meta } from '../../core/types.ts';
+import { old } from './eagle-kind.ts';
 /** The same bytes are asked for by many types here: read them once. */
 const memo = <A extends number[]>(f: (h: Bytes, ...a: A) => string) => { let last: Bytes | null = null, said: Record<string, string> = {}; return (h: Bytes, ...a: A) => { if (h !== last) { last = h; said = {}; } return said[a.join()] ??= f(h, ...a); }; };
 const text = memo((h: Bytes, n = 400) => { let s = ''; for (let i = 0; i < Math.min(n, h.length); i++) if (h[i]) s += String.fromCharCode(h[i]); return s; });
@@ -17,9 +18,9 @@ export default [
   { id: 'kicad-sch', name: 'KiCad schematic', ext: ['kicad_sch'], group: 'electronics', sniff: starts(/^\s*\(kicad_sch\b/) },
   { id: 'kicad-sym', name: 'KiCad symbol library', ext: ['kicad_sym'], group: 'electronics', sniff: starts(/^\s*\(kicad_symbol_lib\b/) },
   { id: 'kicad-wks', name: 'KiCad drawing sheet', ext: ['kicad_wks'], group: 'electronics', sniff: starts(/^\s*\((?:page_layout|drawing_sheet|kicad_wks)\b/) },
-  { id: 'eagle-board', name: 'Eagle circuit board', ext: ['brd'], group: 'electronics', sniff: eagle('board') },
-  { id: 'eagle-schematic', name: 'Eagle schematic', ext: ['sch'], group: 'electronics', sniff: eagle('schematic') },
-  { id: 'eagle-library', name: 'Eagle parts library', ext: ['lbr'], group: 'electronics', sniff: (h, n) => /\.lbr$/i.test(n) ? text(h).includes('<eagle') : eagle('drawing')(h) && !eagle('(?:board|schematic)')(h) && eagle('library')(h) },
+  { id: 'eagle-board', name: 'Eagle circuit board', ext: ['brd'], group: 'electronics', sniff: h => old(h) === 'board' || eagle('board')(h) },
+  { id: 'eagle-schematic', name: 'Eagle schematic', ext: ['sch'], group: 'electronics', sniff: h => old(h) === 'schematic' || eagle('schematic')(h) },
+  { id: 'eagle-library', name: 'Eagle parts library', ext: ['lbr'], group: 'electronics', sniff: (h, n) => old(h) === 'library' || /\.lbr$/i.test(n) ? text(h).includes('<eagle') : eagle('drawing')(h) && !eagle('(?:board|schematic)')(h) && eagle('library')(h) },
   { id: 'gerber', name: 'Gerber film', ext: ['gbr', 'ger', 'gtl', 'gbl', 'gts', 'gbs', 'gto', 'gbo', 'gtp', 'gbp', 'gko', 'gm1', 'gml', 'g1', 'g2', 'g3', 'g4', 'g2l', 'g3l', 'pho', 'art', 'gdo', 'cmp', 'sol', 'stc', 'sts', 'plc', 'pls', 'crc'], group: 'electronics', sniff: film },
   { id: 'excellon', name: 'Circuit board drill file', ext: ['drl', 'xln', 'xnc', 'exc', 'drd', 'ncd'], group: 'electronics', sniff: drill },
   { id: 'gerber-zip', name: 'Circuit board films', ext: ['zip'], group: 'electronics', sniff: h => { const n = inside(h).filter(p => !p.endsWith('/') && !/__MACOSX|\.DS_Store/.test(p)); return n.length > 0 && n.some(p => FILM.test(p)) && n.every(p => FILM.test(p) || /\.(?:txt|csv|pdf|png|gpi|dri|rep|rpt|apr|extrep|rul|ldp|html|pos|xlsx?|json|g[dg]\d)$|(?:^|\/)[^.]+$/i.test(p)); } },

@@ -10,6 +10,7 @@ Bigger files are in remote.json.
 | rp2040.gbrjob | Made for the test from the published layout of the format, for the four films beside it | CC0 |
 | usb-c-breakout.brd, usb-c-breakout.sch | github.com/adafruit/Adafruit-USB-C-Downstream-Breakout | MIT |
 | breakout-parts.lbr | Made for the test: the parts library inside usb-c-breakout.sch, as a file of its own | MIT |
+| usb-c-before-6.brd | Made for the test: usb-c-breakout.brd written over in the format from before version 6 | MIT |
 | avrcraft.brd, avrcraft.dsn (a folder name taken out) | github.com/cnlohr/avrcraft | MIT or New BSD; the board itself says CC BY 3.0 |
 | avrcraft.ses | Made for the test: the tracks of avrcraft.dsn written over as a session | As above |
 | usb-power.SchDoc, qfn-12.PcbLib, attiny4.SchLib | github.com/issus/AltiumSharp, TestData | MIT |

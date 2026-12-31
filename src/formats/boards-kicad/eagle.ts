@@ -1,10 +1,12 @@
-// Eagle and Fusion boards, schematics and libraries, version 6 to now (the XML ones).
+// Eagle and Fusion boards, schematics and libraries. Version 6 to now is XML; eagle-old.ts turns the older ones into the same tree.
 import type { Input, Opened, View } from '../../core/types.ts';
 import { decodeText, Xml } from '../../core/bytes.ts';
 import { arc, bent, Ink, ngon, oval, place, rad, rect, rings, rrect, type Pt } from './ink.ts';
 import { DARK, gallery, show, type Hole, type Pcb, type Tinted } from './board.ts';
 import { apply, field, turned, type Turn } from './kicad-sch.ts';
 import { Sheet, shelf } from './sheet.ts';
+import { old } from './eagle-kind.ts';
+import { modern } from './eagle-old.ts';
 
 const A = (x: Xml, k: string, or = 0) => { const v = parseFloat(x.attr[k]); return Number.isFinite(v) ? v : or; };
 interface Rot { deg: number; mirror: boolean; spin: boolean }
@@ -120,5 +122,5 @@ function library(x: Xml, version: string): Opened {
   return { view: (a ?? b)!, also: [...a && b ? [{ name: 'Footprints', view: b }] : [], ...parts.length && frames.length ? [{ name: 'Drawing frames', view: { kind: 'boards' as const, background: '#fff', boards: frames } }] : []], facts: { Symbols: syms.length || undefined, Footprints: packs.length || undefined, Devices: l.one('devicesets')?.of('deviceset').length || undefined, 'Eagle version': version } };
 }
 export function eagle({ bytes, name }: Input): Opened {
-  const x = Xml.parse(decodeText(bytes)).find('eagle'); if (!x) throw new Error('This is not an Eagle file.'); const v = x.attr.version ?? '', d = x.one('drawing'); if (d?.one('board')) return board(d, v); if (d?.one('schematic')) return schematic(d, name, v); if (d?.one('library')) return library(d, v); throw new Error('This Eagle file holds no drawing.');
+  const x = (old(bytes) ? modern(bytes) : Xml.parse(decodeText(bytes))).find('eagle'); if (!x) throw new Error('This is not an Eagle file.'); const v = x.attr.version ?? '', d = x.one('drawing'); if (d?.one('board')) return board(d, v); if (d?.one('schematic')) return schematic(d, name, v); if (d?.one('library')) return library(d, v); throw new Error('This Eagle file holds no drawing.');
 }

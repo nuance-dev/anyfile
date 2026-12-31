@@ -39,4 +39,14 @@ export default [
 <ul><li>We tried 53 public test files. 52 opened, as messages, meetings, contacts, tasks or notes. The last one is empty.</li><li>Click an attachment to look at it, then choose “Save a copy” to keep it. That works here in the browser now, and in the apps from the version after 1.4.1.</li><li>Pictures that a message would load from the internet stay out, so the sender can’t see that you opened it.</li><li>You can’t reply from here.</li></ul>
 <h2>A whole mailbox</h2>
 <p>Muestro also opens .pst and .ost files from Outlook, .mbox files and .eml messages.</p>` },
+  { slug: 'eagle', ext: '.brd', name: 'Eagle', from: 'samples/boards-kicad/usb-c-breakout.brd', file: 'USB-C breakout.brd', alt: 'A small USB-C circuit board drawn in Eagle, open in Muestro from both sides',
+    title: 'Open Eagle .brd and .sch files without Eagle', lead: 'Muestro draws Eagle boards from both sides, layer by layer, and Eagle schematics and libraries too. Files from before version 6 also open.',
+    text: `<h2>Why you may be stuck</h2>
+<p>Autodesk <a href="https://www.autodesk.com/eagleannouncement">stopped selling and supporting Eagle</a> on 7 June 2026. Files from before version 6, which came out in 2011, are harder still: they are in a format of their own that <a href="https://dev-docs.kicad.org/en/import-formats/eagle/index.html">KiCad doesn’t read</a>.</p>
+<h2>What works and what doesn’t</h2>
+<ul><li>We tried 60 files from 60 public projects, version 6 to 9. 57 opened, and the other three have nothing drawn in them.</li><li>We tried 17 older ones, version 4.14 to 5.11, among them Arduino’s own Uno, Mega and Diecimila. All opened. That works here in the browser now, and in the apps from the version after 1.4.2.</li><li>Eagle doesn’t keep poured copper in the file, only its outline, so Muestro pours it again. Don’t use the picture to make a board.</li><li>You can look, zoom and turn layers on and off. You can’t edit.</li></ul>
+<h2>If you need to edit it</h2>
+<p>KiCad is free and imports files from version 6 and later: File, Import, then Eagle. Autodesk’s Fusion opens Eagle files as well.</p>
+<h2>Is it really an Eagle file?</h2>
+<p>Other programs use the same endings. A .brd can be from Allegro or an old KiCad, and a .sch is often a KiCad schematic. Muestro looks inside to tell, and opens the KiCad ones too.</p>` },
 ];
