@@ -1,0 +1,15 @@
+\ Planned field centers, ICRS. The central exposure is not assigned.
+\catalog='Mosaic pointing plan'
+|  field|      ra|    dec|exposure|
+|   char|  double| double|    long|
+|       |     deg|    deg|       s|
+|   -999|    -999|   -999|    -999|
+ Tile 01 359.7500 -0.2500       60
+ Tile 02   0.0000 -0.2500       60
+ Tile 03   0.2500 -0.2500       60
+ Tile 04 359.7500  0.0000       60
+ Tile 05   0.0000  0.0000     -999
+ Tile 06   0.2500  0.0000       60
+ Tile 07 359.7500  0.2500       60
+ Tile 08   0.0000  0.2500       60
+ Tile 09   0.2500  0.2500       60
