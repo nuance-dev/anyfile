@@ -1,0 +1,28 @@
+Following a request
+From client to cache
+18 Mar 2019
+
+Systems workshop
+
+* Two paths
+
+A *cache*hit* returns the stored response.
+
+- Look up the key.
+- If it is missing, ask the origin
+  and store the result.
+
+** What to measure
+
+Compare the _time_to_first_byte_ for both paths.
+
+* Example trace
+
+# This is a comment.
+  client  -> cache  GET /items
+  cache   -> origin GET /items
+  origin  -> cache  200 OK
+  cache   -> client 200 OK
+
+.caption The first request for `/items`.
+.link https://example.org/ Example site
