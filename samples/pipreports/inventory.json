@@ -1,0 +1,50 @@
+{
+  "version": "1",
+  "pip_version": "25.1",
+  "installed": [
+    {
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "orchard-atlas",
+        "version": "2.3.0",
+        "summary": "Draw planting plans for an orchard",
+        "requires_python": ">=3.10",
+        "license_expression": "MIT",
+        "provides_extra": ["print"],
+        "requires_dist": ["Grove_Tiles>=1.2", "paper-grid[svg]>=2; extra == 'print'"]
+      },
+      "metadata_location": "orchard_atlas-2.3.0.dist-info",
+      "installer": "pip",
+      "requested": true
+    },
+    {
+      "metadata": {
+        "metadata_version": "2.3",
+        "name": "grove-tiles",
+        "version": "1.4.1",
+        "summary": "Lay out tree symbols on a grid",
+        "license": "BSD-2-Clause"
+      },
+      "metadata_location": "grove_tiles-1.4.1.dist-info",
+      "installer": "pip",
+      "requested": false
+    },
+    {
+      "metadata": {"metadata_version": "1.2", "name": "old-seed-map", "version": "0.9"},
+      "metadata_location": "old_seed_map.egg-info"
+    }
+  ],
+  "environment": {
+    "implementation_name": "cpython",
+    "implementation_version": "3.12.8",
+    "os_name": "posix",
+    "platform_machine": "x86_64",
+    "platform_release": "6.8.0",
+    "platform_system": "Linux",
+    "platform_version": "6.8.0",
+    "python_full_version": "3.12.8",
+    "platform_python_implementation": "CPython",
+    "python_version": "3.12",
+    "sys_platform": "linux"
+  }
+}

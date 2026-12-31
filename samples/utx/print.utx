@@ -1,0 +1,8 @@
+﻿#UTX 1.20
+# Print production
+#term:en	term:fr	term:es	pos:en	x-termUsage:en
+bleed	fond perdu	sangrado	noun	Artwork that extends beyond the trim line
+crop marks	traits de coupe	marcas de corte	noun	Show where to trim the sheet
+gutter	petit fond	margen interior	noun	Space beside the binding
+proof	épreuve	prueba	noun	Check the layout before printing
+halftone	simili	semitono	noun	Dots that reproduce a continuous tone

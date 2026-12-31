@@ -1,0 +1,39 @@
+{
+  "platform": {"name": "linux", "release": "6.1"},
+  "profiles": [{
+    "name": "print-room",
+    "title": "Print room",
+    "version": "1.0.0",
+    "status": "loaded",
+    "controls": [
+      {
+        "id": "queue-01",
+        "title": "Accept print jobs",
+        "impact": 0.7,
+        "desc": "Jobs must be queued while the printer warms up.",
+        "results": [
+          {"status": "passed", "code_desc": "Service spooler should be installed", "run_time": 0.003, "start_time": "2024-01-01T12:00:00Z"},
+          {"status": "failed", "code_desc": "Service spooler should be running", "run_time": 0.012, "start_time": "2024-01-01T12:00:00Z", "message": "expected: running\n     got: stopped"}
+        ]
+      },
+      {
+        "id": "paper-02",
+        "title": "Use A4 by default",
+        "impact": 0.3,
+        "results": [
+          {"status": "passed", "code_desc": "Default paper size should equal A4", "run_time": 0.002, "start_time": "2024-01-01T12:00:00Z"}
+        ]
+      },
+      {
+        "id": "ink-03",
+        "title": "Check colour supply",
+        "impact": 0,
+        "results": [
+          {"status": "skipped", "code_desc": "Colour cartridge should be available", "skip_message": "Monochrome printer", "run_time": 0, "start_time": "2024-01-01T12:00:00Z"}
+        ]
+      }
+    ]
+  }],
+  "statistics": {"duration": 0.035},
+  "version": "5.24.0"
+}

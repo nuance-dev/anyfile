@@ -1,0 +1,2 @@
+- `signature.json` is an original synthetic CatPrint/OSPI JSON imposition plan, released under MIT. The first sheet pairs eight folios with a control strip. The second places two cropped cover panels on a smaller sheet. All PDF names are fictitious.
+- Format reference: [Open Source Publishing, OSPI JSON plan description](https://osp.kitchen/tools/ospi/tree/master/README.md). Measurements are in PostScript points. The plan describes placements, not the artwork of the referenced PDFs.

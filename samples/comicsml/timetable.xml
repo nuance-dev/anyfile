@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<comic version="0.2" xml:lang="en">
+  <title>Low Water</title>
+  <person><surname>Breakwater Press</surname><job>Story</job></person>
+  <last-built>2004-06-09 08:00:00</last-built>
+  <strip id="crossing">
+    <date>2004-06-08</date>
+    <title>The last ferry</title>
+    <panels>
+      <panel>
+        <caption>Dock 4 · 6:10 am</caption>
+        <panel-desc>
+          <action>A single rubber boot floats beside a jetty. A crab waves a ticket.</action>
+          <speech tone="whisper"><character>Pip</character><text>Is this the ferry to <emphasis>East Spit</emphasis><interro/></text></speech>
+        </panel-desc>
+      </panel>
+      <panel>
+        <panel-desc>
+          <action>Two periwinkles peer over the rim.</action>
+          <speech target="Pip"><character>Port</character><character>Starboard</character><text>It is <strong>now</strong><bang/></text></speech>
+          <thought><character>Pip</character><text><silence/></text></thought>
+        </panel-desc>
+      </panel>
+      <panel>
+        <panel-desc>
+          <narration>Six hours later.</narration>
+          <action>The boot rests in the mud beside the same jetty.</action>
+          <speech tone="shout"><character>Pip</character><text>East Spit<interrobang/></text></speech>
+          <speech><character>Port</character><text><soft>Next tide.</soft></text></speech>
+        </panel-desc>
+      </panel>
+    </panels>
+  </strip>
+  <strip id="return">
+    <date>2004-06-09</date>
+    <title>Return ticket</title>
+    <panels>
+      <panel>
+        <panel-desc>
+          <action>A second boot drifts past.</action>
+          <speech><character>Starboard</character><text>Express service.</text></speech>
+        </panel-desc>
+        <panel-desc xml:lang="es">
+          <action>Otra bota pasa flotando.</action>
+          <speech><character>Estribor</character><text>Servicio exprés.</text></speech>
+        </panel-desc>
+      </panel>
+    </panels>
+  </strip>
+</comic>

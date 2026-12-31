@@ -1,0 +1,14 @@
+{
+  "file_spec": 1.2,
+  "frame_classes": ["foldedForm"],
+  "vertices_coords": [[0,0,0],[3,0,4],[6,0,0],[9,0,4],[0,6,0],[3,6,4],[6,6,0],[9,6,4]],
+  "edges_vertices": [[0,1],[1,2],[2,3],[3,7],[7,6],[6,5],[5,4],[4,0],[1,5],[2,6]],
+  "edges_assignment": ["B","B","B","B","B","B","B","B","M","V"],
+  "faces_vertices": [[0,1,5,4],[1,2,6,5],[2,3,7,6]],
+  "file_frames": [{
+    "frame_classes": ["creasePattern"],
+    "frame_parent": 0,
+    "frame_inherit": true,
+    "vertices_coords": [[0,0],[5,0],[10,0],[15,0],[0,6],[5,6],[10,6],[15,6]]
+  }]
+}

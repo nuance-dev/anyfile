@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE messagebundle [
+  <!ELEMENT messagebundle (msg)*>
+  <!ATTLIST messagebundle handler CDATA #IMPLIED>
+  <!ELEMENT msg (#PCDATA|ph|source)*>
+  <!ATTLIST msg id CDATA #REQUIRED desc CDATA #IMPLIED meaning CDATA #IMPLIED>
+  <!ELEMENT source (#PCDATA)>
+  <!ELEMENT ph (#PCDATA|ex)*>
+  <!ATTLIST ph name CDATA #REQUIRED>
+  <!ELEMENT ex (#PCDATA)>
+]>
+<messagebundle handler="angular">
+  <msg id="station.title" desc="Board heading"><source>board.html:2</source>Departures &amp; arrivals</msg>
+  <msg id="station.track" meaning="Railway platform"><source>board.html:7</source>Platform <ph name="TRACK"><ex>6B</ex>{{ track }}</ph></msg>
+  <msg id="station.wait" desc="Time to departure"><source>board.html:9</source>{MINUTES, plural, =0 {Departing now} one {One minute left} other {<ph name="COUNT"><ex>12</ex>{{ minutes }}</ph> minutes left}}</msg>
+  <msg id="station.bikes"><source>board.html:14</source>{BIKES, plural, =0 {No bicycle spaces} one {One bicycle space} other {<ph name="COUNT"><ex>4</ex>{{ bikes }}</ph> bicycle spaces}}</msg>
+</messagebundle>

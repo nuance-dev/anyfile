@@ -1,0 +1,58 @@
+﻿{
+  "annotations": [
+    {
+      "book_id": 12,
+      "end_cfi": "/4/2/1:67",
+      "format": "EPUB",
+      "highlighted_text": "A silent minute is a measurement. An unplugged microphone is a gap.",
+      "notes": "Keep separate codes for silence and missing audio.",
+      "spine_index": 4,
+      "spine_name": "text/ch4.xhtml",
+      "start_cfi": "/4/2/1:0",
+      "style": {
+        "kind": "color",
+        "type": "builtin",
+        "which": "green"
+      },
+      "timestamp": "2025-06-04T11:40:05+00:00",
+      "toc_family_titles": [
+        "Survey design",
+        "Sampling by ear"
+      ],
+      "type": "highlight",
+      "uuid": "example-4"
+    },
+    {
+      "book_id": 12,
+      "format": "EPUB",
+      "pos": "epubcfi(/12/4/2/1:0)",
+      "pos_type": "epubcfi",
+      "timestamp": "2025-06-05T12:15:00+00:00",
+      "title": "Appendix B — Recorder checks",
+      "type": "bookmark"
+    },
+    {
+      "book_id": 27,
+      "end_cfi": "/4/2/1:100",
+      "format": "AZW3",
+      "highlighted_text": "The same train appears twice on the chart, once at the bridge and once on the cliff face as an echo.",
+      "notes": "Compare the two arrival times before counting trains.",
+      "spine_index": 6,
+      "spine_name": "text/ch6.xhtml",
+      "start_cfi": "/4/2/1:0",
+      "style": {
+        "kind": "color",
+        "type": "builtin",
+        "which": "pink"
+      },
+      "timestamp": "2025-06-06T11:40:05+00:00",
+      "toc_family_titles": [
+        "Night crossings"
+      ],
+      "type": "highlight",
+      "uuid": "example-6"
+    }
+  ],
+  "type": "calibre_annotation_collection",
+  "version": 1
+}

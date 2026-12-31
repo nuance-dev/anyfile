@@ -1,0 +1,27 @@
+{
+  "name": "Garden studio",
+  "walls": [
+    {"a":{"x":0,"y":0},"b":{"x":620,"y":0},"thickness":16,"balance":0.5,"openings":[{"type":"window","refid":"w1","t":0.25,"width":180,"z":90,"z_height":120},{"type":"window","refid":"w2","t":0.75,"width":120,"z":90,"z_height":120}]},
+    {"a":{"x":620,"y":0},"b":{"x":620,"y":420},"thickness":16,"openings":[]},
+    {"a":{"x":620,"y":420},"b":{"x":0,"y":420},"thickness":16,"openings":[{"type":"door","refid":"d1","t":0.5,"width":92,"z":0,"z_height":212}]},
+    {"a":{"x":0,"y":420},"b":{"x":0,"y":0},"thickness":16,"openings":[]},
+    {"a":{"x":390,"y":0},"b":{"x":390,"y":420},"thickness":10,"openings":[{"type":"opening","t":0.76,"width":96}]}
+  ],
+  "areas": [
+    {"poly":[{"x":0,"y":0},{"x":390,"y":0},{"x":390,"y":420},{"x":0,"y":420}],"customName":"Lounge","name_y":72,"color":"#f5f0e7"},
+    {"poly":[{"x":390,"y":0},{"x":620,"y":0},{"x":620,"y":420},{"x":390,"y":420}],"customName":"Study","name_y":38,"color":"#edf1f4"}
+  ],
+  "surfaces": [
+    {"poly":[{"x":60,"y":65},{"x":330,"y":65},{"x":330,"y":246},{"x":60,"y":246}],"color":"#e6d7c2","showAreaLabel":false}
+  ],
+  "items": [
+    {"refid":"s1","name":"Sofa","x":171,"y":73,"width":202,"height":86,"rotation":0},
+    {"refid":"t1","name":"Table","x":171,"y":186,"width":106,"height":56,"rotation":0},
+    {"refid":"a1","name":"Chair","x":317,"y":166,"width":72,"height":70,"rotation":55},
+    {"refid":"b1","name":"Shelves","x":120,"y":382,"width":182,"height":34,"rotation":0},
+    {"refid":"t2","name":"Desk","x":505,"y":60,"width":160,"height":75,"rotation":0},
+    {"refid":"a2","name":"Seat","x":505,"y":148,"width":52,"height":52,"rotation":0},
+    {"refid":"b2","name":"Cabinet","x":578,"y":326,"width":130,"height":42,"rotation":90}
+  ],
+  "labels": [], "lines": [], "dimensions": []
+}

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<x:Package xmlns:x="http://www.wfmc.org/2008/XPDL2.1" Id="shipping" Name="Book dispatch">
+  <x:PackageHeader>
+    <x:XPDLVersion>2.1</x:XPDLVersion>
+    <x:Vendor>Muestro</x:Vendor>
+    <x:Created>2024-01-01T00:00:00Z</x:Created>
+  </x:PackageHeader>
+  <x:WorkflowProcesses>
+    <x:WorkflowProcess Id="ship" Name="Dispatch">
+      <x:ProcessHeader/>
+      <x:ActivitySets>
+        <x:ActivitySet Id="pack" Name="Packing">
+          <x:Activities>
+            <x:Activity Id="wrap" Name="Wrap books"><x:Implementation><x:No/></x:Implementation></x:Activity>
+            <x:Activity Id="seal" Name="Seal parcel"><x:Implementation><x:No/></x:Implementation></x:Activity>
+          </x:Activities>
+          <x:Transitions>
+            <x:Transition Id="ready" From="wrap" To="seal" Name="Wrapped"/>
+          </x:Transitions>
+        </x:ActivitySet>
+      </x:ActivitySets>
+      <x:Activities>
+        <x:Activity Id="fork" Name="Prepare"><x:Route GatewayType="Parallel"/></x:Activity>
+        <x:Activity Id="box" Name="Pack order"><x:BlockActivity ActivitySetId="pack"/></x:Activity>
+        <x:Activity Id="label" Name="Print label"><x:Implementation><x:No/></x:Implementation></x:Activity>
+        <x:Activity Id="join" Name="Combine"><x:Route GatewayType="Parallel"/></x:Activity>
+        <x:Activity Id="send" Name="Label &amp; send"><x:Implementation><x:No/></x:Implementation></x:Activity>
+      </x:Activities>
+      <x:Transitions>
+        <x:Transition Id="a" From="fork" To="box"/>
+        <x:Transition Id="b" From="fork" To="label"/>
+        <x:Transition Id="c" From="box" To="join"/>
+        <x:Transition Id="d" From="label" To="join"/>
+        <x:Transition Id="e" From="join" To="send"/>
+      </x:Transitions>
+    </x:WorkflowProcess>
+  </x:WorkflowProcesses>
+</x:Package>

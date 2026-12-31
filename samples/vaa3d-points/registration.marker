@@ -1,0 +1,7 @@
+##x,y,z,radius,shape,name,comment, color_r,color_g,color_b
+14,16,1,3,1,Anchor A,Base plane,45,113,201
+86,16,1,3,1,Anchor B,Base plane,45,113,201
+50,68,1,3,1,Anchor C,Base plane,45,113,201
+31.5,28,21,2,1,Check A,Upper plane,204,64,99
+68.5,28,21,2,1,Check B,Upper plane,204,64,99
+50,54,21,2,1,Check C,Upper plane,204,64,99

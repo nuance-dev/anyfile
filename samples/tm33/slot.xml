@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ATLA_S001_A>
+  <Version>1.1</Version>
+  <Header>
+    <Description>Slot downlight</Description>
+    <Laboratory>Synthetic</Laboratory>
+    <ReportNumber>DEMO-SLOT</ReportNumber>
+    <ReportDate>2024-01-01</ReportDate>
+  </Header>
+  <Equipment>
+    <Gonioradiometer><Type>IES_C</Type></Gonioradiometer>
+  </Equipment>
+  <Emitter>
+    <Quantity>1</Quantity>
+    <Description>LED module</Description>
+    <InputWattage>18</InputWattage>
+    <LuminousData>
+      <LuminousIntensity>
+        <AbsolutePhotometry>true</AbsolutePhotometry>
+        <Symm>Symm_Quad</Symm>
+        <Multiplier>0.5</Multiplier>
+        <NumberMeasured>21</NumberMeasured>
+        <NumberHorz>3</NumberHorz>
+        <NumberVert>7</NumberVert>
+        <IntData h="0" v="0">1640</IntData>
+        <IntData h="0" v="15">1580</IntData>
+        <IntData h="0" v="30">1340</IntData>
+        <IntData h="0" v="45">860</IntData>
+        <IntData h="0" v="60">416</IntData>
+        <IntData h="0" v="75">125</IntData>
+        <IntData h="0" v="90">0</IntData>
+        <IntData h="45" v="0">1640</IntData>
+        <IntData h="45" v="15">1720</IntData>
+        <IntData h="45" v="30">1890</IntData>
+        <IntData h="45" v="45">1530</IntData>
+        <IntData h="45" v="60">900</IntData>
+        <IntData h="45" v="75">250</IntData>
+        <IntData h="45" v="90">0</IntData>
+        <IntData h="90" v="0">1640</IntData>
+        <IntData h="90" v="15">1320</IntData>
+        <IntData h="90" v="30">760</IntData>
+        <IntData h="90" v="45">315</IntData>
+        <IntData h="90" v="60">100</IntData>
+        <IntData h="90" v="75">30</IntData>
+        <IntData h="90" v="90">0</IntData>
+      </LuminousIntensity>
+    </LuminousData>
+  </Emitter>
+</ATLA_S001_A>

@@ -1,0 +1,26 @@
+{
+  "plan": [
+    {
+      "page_width": 720, "page_height": 504,
+      "slots": [
+        { "file": "folio.pdf", "page": 8, "left": 30, "top": 24, "width": 162, "height": 216, "rotation": 2 },
+        { "file": "folio.pdf", "page": 1, "left": 192, "top": 24, "width": 162, "height": 216, "rotation": 2 },
+        { "file": "folio.pdf", "page": 2, "left": 366, "top": 24, "width": 162, "height": 216, "rotation": 2 },
+        { "file": "folio.pdf", "page": 7, "left": 528, "top": 24, "width": 162, "height": 216, "rotation": 2 },
+        { "file": "folio.pdf", "page": 5, "left": 30, "top": 252, "width": 162, "height": 216 },
+        { "file": "folio.pdf", "page": 4, "left": 192, "top": 252, "width": 162, "height": 216 },
+        { "file": "folio.pdf", "page": 3, "left": 366, "top": 252, "width": 162, "height": 216 },
+        { "file": "folio.pdf", "page": 6, "left": 528, "top": 252, "width": 162, "height": 216 },
+        { "file": "control-strip.pdf", "left": 30, "top": 477, "width": 660, "height": 18 }
+      ]
+    },
+    {
+      "page_width": 504, "page_height": 360,
+      "slots": [
+        { "file": "cover.pdf", "page": 4, "left": 27.5, "top": 30, "width": 216, "height": 288, "crop_left": 9, "crop_top": 9, "crop_width": 216, "crop_height": 288 },
+        { "file": "cover.pdf", "page": 1, "left": 260.5, "top": 30, "width": 216, "height": 288, "crop_left": 9, "crop_top": 9, "crop_width": 216, "crop_height": 288 },
+        { "file": "control-strip.pdf", "left": 27.5, "top": 327, "width": 449, "height": 18 }
+      ]
+    }
+  ]
+}

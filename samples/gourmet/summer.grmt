@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE gourmetDoc>
+<gourmetDoc>
+  <recipe id="12">
+    <title>Peach &amp; fennel salad</title>
+    <category>Summer salads</category>
+    <preptime>15 minutes</preptime>
+    <servings>4</servings>
+    <ingredient-list>
+      <inggroup>
+        <groupname>Salad</groupname>
+        <ingredient><amount>3</amount><item>ripe peaches</item><key>peaches</key></ingredient>
+        <ingredient><amount>1/2</amount><unit>bulb</unit><item>fennel</item><key>fennel</key></ingredient>
+        <ingredient><amount>2</amount><unit>cups</unit><item>rocket leaves</item><key>rocket</key></ingredient>
+      </inggroup>
+      <inggroup>
+        <groupname>To finish</groupname>
+        <ingref amount="1" refid="7">Mint &amp; lime dressing</ingref>
+        <ingredient><amount>1–2</amount><unit>tbsp</unit><item>toasted pumpkin seeds</item><key>pumpkin seeds</key></ingredient>
+      </inggroup>
+    </ingredient-list>
+    <instructions>Cut the peaches into wedges. Shave the fennel into ribbons, saving a few fronds.
+Toss the rocket and fennel with half the dressing. Spread the leaves on a platter and tuck the peaches between them.
+Spoon over the remaining dressing. Scatter the seeds and fennel fronds on top.</instructions>
+    <modifications>In early autumn, try firm pears in place of the peaches.</modifications>
+  </recipe>
+  <recipe id="7">
+    <title>Mint &amp; lime dressing</title>
+    <category>Dressings</category>
+    <preptime>5 minutes</preptime>
+    <yields>1 batch</yields>
+    <ingredient-list>
+      <ingredient><amount>1</amount><unit>tbsp</unit><item>lime juice</item><key>lime juice</key></ingredient>
+      <ingredient><amount>2</amount><unit>tbsp</unit><item>olive oil</item><key>olive oil</key></ingredient>
+      <ingredient><amount>6</amount><item>mint leaves</item><key>mint</key></ingredient>
+    </ingredient-list>
+    <instructions>Whisk the lime juice and oil in a small bowl.
+Stack the mint leaves, slice into fine strips and stir into the dressing.</instructions>
+  </recipe>
+</gourmetDoc>

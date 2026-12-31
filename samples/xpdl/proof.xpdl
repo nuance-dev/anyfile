@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://www.wfmc.org/2008/XPDL2.1" Id="press" Name="Print shop">
+  <PackageHeader>
+    <XPDLVersion>2.1</XPDLVersion>
+    <Vendor>Muestro</Vendor>
+    <Created>2024-01-01T00:00:00Z</Created>
+  </PackageHeader>
+  <WorkflowProcesses>
+    <WorkflowProcess Id="p1" Name="Proof approval">
+      <ProcessHeader/>
+      <Activities>
+        <Activity Id="request" Name="Order"><Event><StartEvent Trigger="None"/></Event></Activity>
+        <Activity Id="proof" Name="Print proof"><Implementation><No/></Implementation></Activity>
+        <Activity Id="review" Name="Ink coverage"><Route GatewayType="Exclusive"/></Activity>
+        <Activity Id="edit" Name="Adjust ink">
+          <Implementation><No/></Implementation>
+          <Performers><Performer>Press operator</Performer></Performers>
+        </Activity>
+        <Activity Id="done" Name="Approved"><Event><EndEvent Result="None"/></Event></Activity>
+      </Activities>
+      <Transitions>
+        <Transition Id="t1" From="request" To="proof"/>
+        <Transition Id="t2" From="proof" To="review"/>
+        <Transition Id="t3" From="review" To="done" Name="Pass">
+          <Condition Type="CONDITION"><Expression>coverage &lt; 280</Expression></Condition>
+        </Transition>
+        <Transition Id="t4" From="review" To="edit"><Condition Type="OTHERWISE"/></Transition>
+        <Transition Id="t5" From="edit" To="proof" Name="Reprint"/>
+      </Transitions>
+    </WorkflowProcess>
+  </WorkflowProcesses>
+</Package>

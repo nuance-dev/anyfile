@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GAEB xmlns="http://www.gaeb.de/GAEB_DA_XML/DA83/3.3">
+  <GAEBInfo>
+    <Version>3.3</Version><VersDate>2021-05</VersDate><Date>2025-03-04</Date>
+    <ProgName>Muestro fixture</ProgName>
+  </GAEBInfo>
+  <PrjInfo><NamePrj>Hofgarten</NamePrj><LblPrj>Innenhof &amp; Lesegarten</LblPrj><Cur>EUR</Cur></PrjInfo>
+  <Award>
+    <DP>83</DP>
+    <CnstSite><CnstSiteName>Lesegarten</CnstSiteName></CnstSite>
+    <BoQ ID="garden">
+      <BoQInfo>
+        <Name>LV-07</Name><LblBoQ>Außenanlagen</LblBoQ><OutlCompl>AllTxt</OutlCompl>
+        <BoQBkdn><Type>BoQLevel</Type><Length>2</Length><Num>Yes</Num></BoQBkdn>
+        <BoQBkdn><Type>BoQLevel</Type><Length>2</Length><Num>Yes</Num></BoQBkdn>
+        <BoQBkdn><Type>Item</Type><Length>3</Length><Num>Yes</Num></BoQBkdn>
+      </BoQInfo>
+      <BoQBody>
+        <BoQCtgy ID="court" RNoPart="01">
+          <LblTx><span>Innenhof</span></LblTx>
+          <BoQBody>
+            <BoQCtgy ID="paths" RNoPart="02">
+              <LblTx><span>Wege</span></LblTx>
+              <BoQBody>
+                <Itemlist>
+                  <Item ID="paving" RNoPart="010">
+                    <Qty>42.750</Qty>
+                    <QtySplit><Qty>30.250</Qty><CtlgAssign><CtlgID>Zone</CtlgID><CtlgCode>Nord</CtlgCode></CtlgAssign></QtySplit>
+                    <QtySplit><Qty>12.500</Qty><CtlgAssign><CtlgID>Zone</CtlgID><CtlgCode>Süd</CtlgCode></CtlgAssign></QtySplit>
+                    <QU>m²</QU>
+                    <Description><CompleteText>
+                      <DetailTxt><Text><p><span>Klinker im Läuferverband.</span></p><p><span>Fugen mit Sand füllen.</span></p></Text></DetailTxt>
+                      <OutlineText><OutlTxt><TextOutlTxt><span>Pflaster verlegen</span></TextOutlTxt></OutlTxt></OutlineText>
+                    </CompleteText></Description>
+                  </Item>
+                  <Item ID="edge" RNoPart="020">
+                    <Qty>18.000</Qty><QU>m</QU>
+                    <Description><CompleteText>
+                      <DetailTxt><Text><span>Granit, </span><span>hellgrau</span><br/><span>Breite 100 mm.</span></Text></DetailTxt>
+                      <OutlineText><OutlTxt><TextOutlTxt><span>Randstein setzen</span></TextOutlTxt></OutlTxt></OutlineText>
+                    </CompleteText></Description>
+                  </Item>
+                </Itemlist>
+              </BoQBody>
+            </BoQCtgy>
+            <BoQCtgy ID="beds" RNoPart="03">
+              <LblTx><span>Pflanzung</span></LblTx>
+              <BoQBody>
+                <Itemlist>
+                  <Item ID="tree" RNoPart="010">
+                    <Qty>3</Qty><QU>St</QU>
+                    <Description><CompleteText>
+                      <DetailTxt><Text><span>Feldahorn mit Ballen.</span></Text></DetailTxt>
+                      <OutlineText><OutlTxt><TextOutlTxt><span>Bäume pflanzen</span></TextOutlTxt></OutlTxt></OutlineText>
+                    </CompleteText></Description>
+                  </Item>
+                  <Item ID="mulch" RNoPart="020">
+                    <Provis>WithoutTotal</Provis><QtyTBD>Yes</QtyTBD><QU>m³</QU>
+                    <Description><CompleteText>
+                      <DetailTxt><Text><span>Rindenmulch für die Baumscheiben.</span></Text></DetailTxt>
+                      <OutlineText><OutlTxt><TextOutlTxt><span>Mulch auftragen</span></TextOutlTxt></OutlTxt></OutlineText>
+                    </CompleteText></Description>
+                  </Item>
+                </Itemlist>
+              </BoQBody>
+            </BoQCtgy>
+          </BoQBody>
+        </BoQCtgy>
+      </BoQBody>
+    </BoQ>
+  </Award>
+</GAEB>

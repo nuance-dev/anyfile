@@ -1,0 +1,7 @@
+Partlist exported from beacon.sch at 12:00
+
+Qty Value     Device Package Parts  Description
+1             REG    SOT23-5 U1     Regulator
+1   100n      C-EU   C0603   C1     Bypass capacitor
+2   4k7       R-EU   R0603   R1, R2 Bias resistor
+1   GREEN LED LED    LED0805 D1     Status light

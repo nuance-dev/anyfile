@@ -1,0 +1,55 @@
+version 3
+run small
+attr network Relay
+attr experiment "Buffer capacity"
+attr measurement "4 slots"
+attr replication #0
+itervar slots 4
+config sim-time-limit 12 s
+config **.capacity 4
+par Relay.queue capacity 4
+
+scalar Relay.queue "accepted packets" 16
+attr unit packets
+scalar Relay.queue "dropped packets" 4
+attr unit packets
+statistic Relay.queue "waiting time"
+field count 16
+field mean 1.5
+field min 0
+field max 3
+attr unit ms
+bin -INF 0
+bin 0 2
+bin 1 6
+bin 2 6
+bin 3 2
+bin 4 0
+
+run large
+attr network Relay
+attr experiment "Buffer capacity"
+attr measurement "8 slots"
+attr replication #0
+itervar slots 8
+config sim-time-limit 12 s
+config **.capacity 8
+par Relay.queue capacity 8
+
+scalar Relay.queue "accepted packets" 19
+attr unit packets
+scalar Relay.queue "dropped packets" 1
+attr unit packets
+statistic Relay.queue "waiting time"
+field count 19
+field mean 2
+field min 0
+field max 4
+attr unit ms
+bin -INF 0
+bin 0 2
+bin 1 4
+bin 2 7
+bin 3 4
+bin 4 2
+bin 5 0

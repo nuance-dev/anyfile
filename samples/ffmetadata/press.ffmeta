@@ -1,0 +1,30 @@
+;FFMETADATA1
+title=From block to print
+comment=A short study of relief printing
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=12500
+title=Sketch \#1
+[CHAPTER]
+TIMEBASE=1/24
+START=300
+END=942
+title=Carve the block
+[CHAPTER]
+TIMEBASE=1/90000
+START=3600000
+END=4950000
+title=Paper & ink
+[CHAPTER]
+START=55000000000
+END=75000000000
+title=Pull the print
+[CHAPTER]
+TIMEBASE=1001/30000
+START=2250
+END=2700
+title=Drying rack
+[STREAM]
+language=eng
+title=Studio sounds

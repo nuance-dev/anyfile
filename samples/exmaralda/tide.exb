@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<basic-transcription>
+  <head>
+    <meta-information>
+      <project-name>Harbor</project-name>
+      <transcription-name>La marea</transcription-name>
+      <referenced-file url=""/>
+      <ud-meta-information/><comment/><transcription-convention/>
+    </meta-information>
+    <speakertable>
+      <speaker id="SPK0">
+        <abbreviation>Guía</abbreviation><sex value="u"/>
+        <languages-used><language lang="es"/></languages-used>
+        <l1/><l2/><ud-speaker-information/><comment/>
+      </speaker>
+    </speakertable>
+  </head>
+  <basic-body>
+    <common-timeline>
+      <tli id="T9" time="12.125"/>
+      <tli id="T11"/>
+      <tli id="T10" time="15.75"/>
+    </common-timeline>
+    <tier id="TIE0" speaker="SPK0" category="es" type="t">
+      <event start="T9" end="T11">Con la marea baja, </event>
+      <event start="T11" end="T10">aparece el camino.</event>
+    </tier>
+    <tier id="TIE1" speaker="SPK0" category="en" type="a">
+      <event start="T9" end="T10">At low tide the path appears.</event>
+    </tier>
+  </basic-body>
+</basic-transcription>

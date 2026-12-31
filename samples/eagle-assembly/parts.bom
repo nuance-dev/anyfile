@@ -1,0 +1,8 @@
+Partlist exported from beacon.sch at 12:00
+
+Part Value     Device Package Description      MPN
+C1   100n      C-EU   C0603   Bypass capacitor CAP-100
+D1   GREEN LED LED    LED0805 Status light     LED-8
+R1   4k7       R-EU   R0603   Bias resistor    RES-47
+R2   4k7       R-EU   R0603   Bias resistor    RES-47
+U1             REG    SOT23-5 Regulator        REG-5

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<construction>
+  <elements>
+    <point id="A"><euclidean_coordinates><double>-4</double><double>-2</double></euclidean_coordinates></point>
+    <point id="B"><euclidean_coordinates><double>5</double><double>1</double></euclidean_coordinates></point>
+    <point id="P"><euclidean_coordinates><double>-2</double><double>2</double></euclidean_coordinates></point>
+    <point id="H"><euclidean_coordinates><double>-1</double><double>-1</double></euclidean_coordinates></point>
+    <line id="base"><homogeneous_coordinates><double>1</double><double>-3</double><double>-2</double></homogeneous_coordinates></line>
+    <line id="guide"><homogeneous_coordinates><double>3</double><double>1</double><double>4</double></homogeneous_coordinates></line>
+    <line_segment id="height"><euclidean_coordinates><double>-2</double><double>2</double></euclidean_coordinates><euclidean_coordinates><double>-1</double><double>-1</double></euclidean_coordinates></line_segment>
+  </elements>
+  <constraints>
+    <free_point><point out="true">A</point></free_point>
+    <free_point><point out="true">B</point></free_point>
+    <free_point><point out="true">P</point></free_point>
+    <line_through_two_points><line out="true">base</line><point>A</point><point>B</point></line_through_two_points>
+    <line_perpendicular_to_line_through_point><line out="true">guide</line><line>base</line><point>P</point></line_perpendicular_to_line_through_point>
+    <point_intersection_of_two_lines><point out="true">H</point><line>guide</line><line>base</line></point_intersection_of_two_lines>
+    <line_segment_by_points><line_segment out="true">height</line_segment><point>P</point><point>H</point></line_segment_by_points>
+  </constraints>
+  <display>
+    <style ref="A"><label>A</label></style>
+    <style ref="B"><label>B</label></style>
+    <style ref="P"><label>P</label></style>
+    <style ref="H"><label>H</label><fill>#eb7546</fill><stroke>#b34421</stroke></style>
+    <style ref="guide"><visible>false</visible></style>
+    <style ref="height"><stroke>#d26230</stroke><stroke-width>3</stroke-width></style>
+  </display>
+</construction>

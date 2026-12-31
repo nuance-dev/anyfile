@@ -1,0 +1,59 @@
+// Numbas version: finer_feedback_settings
+{
+  "type": "exam",
+  "name": "Three short problems",
+  "showQuestionGroupNames": true,
+  "navigation": {},
+  "question_groups": [
+    {
+      "name": "Fractions",
+      "pickingStrategy": "all-ordered",
+      "questions": [
+        {
+          "name": "Mixing paint",
+          "statement": "<p>A jar holds $\\frac{3}{4}$ litre of blue paint. You use $\\frac{1}{3}$ of the paint.</p>",
+          "parts": [
+            {
+              "type": "numberentry",
+              "prompt": "<p>How many litres remain?</p>",
+              "marks": 1,
+              "allowFractions": true,
+              "minValue": 0.5,
+              "maxValue": 0.5
+            }
+          ],
+          "advice": "<p>Two thirds of the original amount remain.</p>\\[\\frac{2}{3} \\times \\frac{3}{4} = \\frac{1}{2}\\]"
+        },
+        {
+          "name": "Equal shares",
+          "statement": "<p>Four friends share three flatbreads equally.</p>",
+          "parts": [
+            {
+              "type": "1_n_2",
+              "prompt": "<p>Which fraction of a flatbread does each friend get?</p>",
+              "marks": 1,
+              "choices": ["$\\frac{1}{4}$", "$\\frac{3}{4}$", "$\\frac{4}{3}$"],
+              "matrix": [0, 1, 0]
+            }
+          ],
+          "advice": "<p>Cut each flatbread into four pieces. Each friend gets three quarters, $\\frac{3}{4}$.</p>"
+        }
+      ]
+    },
+    {
+      "name": "Geometry",
+      "pickingStrategy": "all-ordered",
+      "questions": [
+        {
+          "name": "A square garden",
+          "statement": "<p>A square garden has area $49\\,\\mathrm{m}^2$.</p>",
+          "parts": [
+            { "type": "numberentry", "prompt": "Find its side length in metres.", "marks": 1, "minValue": 7, "maxValue": 7 },
+            { "type": "numberentry", "prompt": "Find its perimeter in metres.", "marks": 1, "minValue": 28, "maxValue": 28 }
+          ],
+          "advice": "<p>The positive side length is $\\sqrt{49}=7$ metres. The perimeter is $4\\times 7=28$ metres.</p>"
+        }
+      ]
+    }
+  ]
+}

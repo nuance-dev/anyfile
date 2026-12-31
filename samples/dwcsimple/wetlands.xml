@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dwr:SimpleDarwinRecordSet xmlns:dwr="http://rs.tdwg.org/dwc/xsd/simpledarwincore/"
+    xmlns:dwc="http://rs.tdwg.org/dwc/terms/" xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <dwr:SimpleDarwinRecord>
+    <dc:language>en</dc:language>
+    <dwc:basisOfRecord>HumanObservation</dwc:basisOfRecord>
+    <dwc:occurrenceID>demo-001</dwc:occurrenceID>
+    <dwc:scientificName>Ardea cinerea</dwc:scientificName>
+    <dwc:vernacularName>Grey heron</dwc:vernacularName>
+    <dwc:eventDate>2025-04-07</dwc:eventDate>
+    <dwc:occurrenceStatus>present</dwc:occurrenceStatus>
+    <dwc:individualCount>3</dwc:individualCount>
+    <dwc:locality>Reeds &amp; flats</dwc:locality>
+    <dwc:decimalLatitude>52.35</dwc:decimalLatitude>
+    <dwc:decimalLongitude>5.21</dwc:decimalLongitude>
+    <dwc:geodeticDatum>WGS84</dwc:geodeticDatum>
+    <dwc:coordinateUncertaintyInMeters>250</dwc:coordinateUncertaintyInMeters>
+  </dwr:SimpleDarwinRecord>
+  <dwr:SimpleDarwinRecord>
+    <dwc:basisOfRecord>HumanObservation</dwc:basisOfRecord>
+    <dwc:occurrenceID>demo-002</dwc:occurrenceID>
+    <dwc:scientificName>Ardea cinerea</dwc:scientificName>
+    <dwc:vernacularName>Grey heron</dwc:vernacularName>
+    <dwc:eventDate>2025-04-09</dwc:eventDate>
+    <dwc:occurrenceStatus>absent</dwc:occurrenceStatus>
+    <dwc:individualCount>0</dwc:individualCount>
+    <dwc:locality>East pool</dwc:locality>
+    <dwc:decimalLatitude>52.44</dwc:decimalLatitude>
+    <dwc:decimalLongitude>5.38</dwc:decimalLongitude>
+    <dwc:geodeticDatum>EPSG:4326</dwc:geodeticDatum>
+  </dwr:SimpleDarwinRecord>
+  <dwr:SimpleDarwinRecord>
+    <dwc:basisOfRecord>HumanObservation</dwc:basisOfRecord>
+    <dwc:occurrenceID>demo-003</dwc:occurrenceID>
+    <dwc:scientificName>Fulica atra</dwc:scientificName>
+    <dwc:vernacularName>Eurasian coot</dwc:vernacularName>
+    <dwc:eventDate>2025-04-09</dwc:eventDate>
+    <dwc:occurrenceStatus>present</dwc:occurrenceStatus>
+    <dwc:individualCount>7</dwc:individualCount>
+    <dwc:locality>Lower channel</dwc:locality>
+    <dwc:decimalLatitude>52.26</dwc:decimalLatitude>
+    <dwc:decimalLongitude>5.32</dwc:decimalLongitude>
+    <dwc:geodeticDatum>WGS 84</dwc:geodeticDatum>
+  </dwr:SimpleDarwinRecord>
+  <dwr:SimpleDarwinRecord>
+    <dwc:basisOfRecord>MachineObservation</dwc:basisOfRecord>
+    <dwc:occurrenceID>demo-004</dwc:occurrenceID>
+    <dwc:scientificName>Alcedo atthis</dwc:scientificName>
+    <dwc:vernacularName>Common kingfisher</dwc:vernacularName>
+    <dwc:eventDate>2025-04-12</dwc:eventDate>
+    <dwc:occurrenceStatus>present</dwc:occurrenceStatus>
+    <dwc:locality xsi:nil="true"/>
+    <dwc:informationWithheld>Location withheld</dwc:informationWithheld>
+  </dwr:SimpleDarwinRecord>
+</dwr:SimpleDarwinRecordSet>

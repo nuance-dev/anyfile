@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<w:mudLogs xmlns:w="http://www.witsml.org/schemas/1series" version="1.4.1.1">
+  <w:mudLog uidWell="T" uidWellbore="A" uid="2">
+    <w:nameWell>Terrace</w:nameWell>
+    <w:nameWellbore>Inclined</w:nameWellbore>
+    <w:name>Lower core</w:name>
+    <w:geologyInterval uid="a">
+      <w:typeLithology>core</w:typeLithology>
+      <w:mdTop uom="ft">101</w:mdTop><w:mdBottom uom="ft">104</w:mdBottom>
+      <w:lithology uid="1"><w:type>dolomite</w:type><w:lithPc uom="%">75</w:lithPc></w:lithology>
+      <w:description>Angular fractures</w:description>
+    </w:geologyInterval>
+    <w:geologyInterval uid="b">
+      <w:typeLithology>core</w:typeLithology>
+      <w:mdTop uom="ft">99</w:mdTop><w:mdBottom uom="ft">101</w:mdBottom>
+      <w:lithology uid="1"><w:type>limestone</w:type><w:lithPc uom="%">100</w:lithPc></w:lithology>
+    </w:geologyInterval>
+  </w:mudLog>
+</w:mudLogs>
