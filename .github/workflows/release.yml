@@ -64,6 +64,15 @@ jobs:
         run: |
           set -o pipefail
           npx tauri build --ci --target ${{ matrix.target }} --bundles ${{ matrix.bundles }} --config '{"build":{"beforeBuildCommand":""}}' 2>&1 | sed -E 's/(Developer ID [A-Za-z]+: ).*/\1(hidden)/; s/(Authority|TeamIdentifier)=.*/\1=(hidden)/'
+      # Next to a content type a Mac ignores the endings of the same entry, so no entry may hold many endings and a content type.
+      - name: Every ending reaches the Mac
+        if: runner.os == 'macOS'
+        run: |
+          python3 -c "
+          import glob, plistlib
+          p = plistlib.load(open(glob.glob('$OUT/bundle/macos/*.app/Contents/Info.plist')[0], 'rb'))['CFBundleDocumentTypes']
+          bad = [t['CFBundleTypeName'] for t in p if t.get('LSItemContentTypes') and len(t.get('CFBundleTypeExtensions', [])) > 12]
+          n = sum(len(t.get('CFBundleTypeExtensions', [])) for t in p); print(n, 'endings', bad); assert n > 5000 and not bad"
       - name: Remove the keys
         if: always() && runner.os == 'macOS'
         run: rm -f "$RUNNER_TEMP/key.p8" "$RUNNER_TEMP/cert.p12"; security delete-keychain "$RUNNER_TEMP/sign.keychain-db" 2> /dev/null || true
