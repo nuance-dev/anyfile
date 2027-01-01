@@ -49,7 +49,7 @@ test('retain repeat visits, distinguish Julian noon and midnight, report unknown
 
 test('reject damaged objects, duplicate fields and invalid dates', () => {
   for (const text of [header, header + 'EndObject=SkyObject', sample.slice(0, -2), sample.replace('3.0', '3.00'),
-    header + entry('').replace('CommonName=Delta', ''), header + entry('').replace('2,0,123', '2,0'),
+    header + entry('').replace('2,0,123', '2,0'),
     header + entry('SkyObject=BeginObject'), header + entry('ObjectID=4,1,2'), header + entry('Comment=bad\0'),
     header + entry('DateObserved=1\nDateObserved=2'), header + entry('DateObserved=Infinity'), header + entry('DateObserved=123x')])
     assert.throws(() => read(text), /SkySafari/);

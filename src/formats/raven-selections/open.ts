@@ -1,6 +1,6 @@
 import { esc } from '../../core/bytes.ts';
 import type { Cell, Open, View } from '../../core/types.ts';
-import { header } from './meta.ts';
+import { places } from './meta.ts';
 
 type Box = { id: number; channel: number; start: number; end: number; low: number; high: number; row: number };
 
@@ -11,17 +11,20 @@ function number(s: string) {
   return +s;
 }
 
+// The table keeps every digit. The overview rounds to a millisecond.
+const short = (t: number) => +t.toFixed(3);
+
 const open: Open = (_, { bytes }) => {
   if (bytes.length > 16 * 1024 * 1024) throw new Error('Raven table too large');
   const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
-  if (text.includes('\0') || !text.startsWith(header) || !/[\t\r\n]/.test(text.charAt(header.length)))
-    throw new Error('Expected Raven selection fields');
+  if (text.includes('\0')) throw new Error('Expected Raven selection fields');
 
   const lines = text.split(/\r\n?|\n/, 100003);
   if (!lines.at(-1)) lines.pop();
   if (lines.length < 2 || lines.length > 100001) throw new Error('Invalid Raven row count');
   if (lines.some(line => line.length > 65536)) throw new Error('Raven row too long');
-  const fields = lines[0].split('\t', 129);
+  const fields = lines[0].split('\t', 129), at = places(lines[0]);
+  if (!at) throw new Error('Expected Raven selection fields');
   if (fields.length > 128 || fields.some(s => !s.trim()) || fields.length * lines.length > 1_000_000)
     throw new Error('Invalid Raven table dimensions');
 
@@ -32,11 +35,13 @@ const open: Open = (_, { bytes }) => {
     const cells = lines[i].split('\t', fields.length + 1);
     if (cells.length !== fields.length || !cells[1].trim()) throw new Error('Invalid Raven selection row');
     const id = number(cells[0]), channel = number(cells[2]);
-    const start = number(cells[3]), end = number(cells[4]), low = number(cells[5]), high = number(cells[6]);
+    const [start, end, low, high] = at.slice(3).map(k => number(cells[k]));
     if (!Number.isSafeInteger(id) || id < 1 || !Number.isSafeInteger(channel) || channel < 1 || end < start || high < low)
       throw new Error('Invalid Raven selection bounds');
 
-    rows.push([id, cells[1], channel, start, end, low, high, ...cells.slice(7)]);
+    const row: Cell[] = [...cells];
+    [id, cells[1], channel, start, end, low, high].forEach((v, k) => { row[at[k]] = v; });
+    rows.push(row);
     ids.add(id); channels.add(channel);
     first = Math.min(first, start); last = Math.max(last, end); top = Math.max(top, high);
     // The same selection can be measured in several views. Keep every measurement.
@@ -63,12 +68,12 @@ const open: Open = (_, { bytes }) => {
       const title = `Selection ${b.id} · ${b.start}–${b.end} s · ${b.low}–${b.high} Hz`;
       html += `<a href="#row${b.row}" title="${title}" style="${style}">${b.id}</a>`;
     }
-    html += `</div><div class="axis"><span>${first} s</span><span>${last} s</span></div>`;
+    html += `</div><div class="axis"><span>${short(first)} s</span><span>${short(last)} s</span></div>`;
   }
   html += '<h2>Selection bounds</h2>';
   for (const b of list) {
     const name = label < 0 ? '' : esc(rows[b.row][label]);
-    html += `<div class="entry" id="row${b.row}"><b>${b.id}</b><span>Ch ${b.channel}</span><span>${b.start}–${b.end} s</span><span>${b.low}–${b.high} Hz</span><span dir="auto">${name}</span></div>`;
+    html += `<div class="entry" id="row${b.row}"><b>${b.id}</b><span>Ch ${b.channel}</span><span>${short(b.start)}–${short(b.end)} s</span><span>${b.low}–${b.high} Hz</span><span dir="auto">${name}</span></div>`;
   }
   return { view: { kind: 'doc', html: html + '</div>', css }, facts, also: [{ name: 'Measurements', view: table }] };
 };

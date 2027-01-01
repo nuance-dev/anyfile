@@ -99,14 +99,19 @@ const open: Open = (_, { bytes }) => {
       const title = group ? box('padding:2px 6px;', mnemonic(get('title'))) : '';
       if (group) style += 'border:1px solid #bbb;border-radius:4px;';
       if (!position && !row) style += 'flex-grow:1;';
+      const bar = node.of('widget').find(c => c.attr.class === 'QMenuBar');
+      const menus = bar?.of('widget').filter(c => c.attr.class === 'QMenu').map(m => value(m, 'title')).filter(Boolean) ?? [];
+      if (menus.length) drawn++;
+      const menu = menus.length ? box('display:flex;gap:16px;padding:4px 10px;background:#f7f7f7;border-bottom:1px solid #d5d5d5;white-space:nowrap;', menus.map(m => `<span>${mnemonic(m)}</span>`).join('')) : '';
       let body = managed ? layout(managed, 'flex:1;', node === root ? 11 : 9, 6) : '';
       for (const child of node.of('widget')) {
+        if (child === bar && menu) continue;
         const g = geometry(child);
         if (type === 'QMainWindow' && child.attr.class === 'QWidget') body += widget(child, 'flex:1;');
         else if (g) body += widget(child, `position:absolute;left:${g.x}px;top:${g.y}px;width:${g.w}px;height:${g.h}px;`);
-        else omitted.add('widgets without geometry');
+        else omitted.add(child.attr.class === 'QToolBar' ? 'toolbars' : 'widgets without geometry');
       }
-      return box(style + 'display:flex;flex-direction:column;', title + body);
+      return box(style + 'display:flex;flex-direction:column;', title + menu + body);
     }
 
     const fixed = position.startsWith('position:absolute');
@@ -125,6 +130,17 @@ const open: Open = (_, { bytes }) => {
       case 'QPushButton': case 'QToolButton':
         return control(bevel + 'justify-content:center;min-width:0;padding:4px 10px;' +
           (!position && type === 'QPushButton' ? 'min-width:80px;' : '') + (get('default') === 'true' ? 'border-color:#367ebd;' : ''), mnemonic(text));
+      case 'QTextEdit': case 'QPlainTextEdit': case 'QTextBrowser': {
+        const plain = get('plainText') || (/^\s*<(?:html|!doctype)\b/i.test(text) ? '' : text);
+        if (!plain && (text || get('html'))) omitted.add('rich text');
+        return control(field + 'flex:1;min-height:60px;align-items:flex-start;padding:4px;white-space:pre-wrap;', esc(plain));
+      }
+      case 'QTreeView': case 'QListView': case 'QTableView': case 'QTreeWidget': case 'QListWidget': case 'QTableWidget':
+        if (node.one('item') || node.one('column')) omitted.add('list contents');
+        return control(field + 'flex:1;min-height:60px;', '');
+      case 'QSpinBox': case 'QDoubleSpinBox':
+        return control(field + 'min-height:28px;justify-content:space-between;gap:12px;',
+          esc(get('prefix') + (get('value') || get('minimum') || '0') + get('suffix')) + '<span style="color:#555">▴▾</span>');
       case 'QLineEdit': {
         const mode = get('echoMode');
         const shown = mode.endsWith('NoEcho') ? '' : mode.includes('Password') ? '●'.repeat(Math.min(text.length, 128)) : text;

@@ -79,22 +79,24 @@ function impulse(input: Generator<string, void>, size: number): Opened {
 
 function distortion(input: Generator<string, void>): Opened {
   const labels: string[] = [];
-  let header = 0, separator = /\s+/;
+  let header = 0, separator = /\s+/, unit = '(%)';
   for (let line; (line = input.next().value);) {
     if (++header > 128 || !line.startsWith('*')) throw new Error('Missing REW distortion columns');
-    if (!/^\*\s*Freq\(Hz\)/.test(line)) continue;
+    if (!/^\*\s*Freq ?\(Hz\)/.test(line)) continue;
     if (line.includes(';')) separator = /;/;
     else if (line.includes(',')) separator = /,/;
-    const columns = line.slice(1).trim().split(/[\s,;]+/);
+    const columns = line.slice(1).trim().replace('Freq (Hz)', 'Freq(Hz)').split(/[\s,;]+/);
     if (columns[0] !== 'Freq(Hz)') throw new Error('Invalid REW frequency column');
     if (columns[1] === 'Fundamental' && columns[2] === '(dB)') {
       labels.push('Fundamental');
       columns.splice(1, 2);
     }
-    if (columns[1] !== 'THD' || columns[2] !== '(%)') throw new Error('Expected REW distortion in percent');
+    // Later versions add the noise floor and can write levels relative to the fundamental.
+    unit = columns[2];
+    if (columns[1] !== 'THD' || !/^\((?:%|dBr?|dBc)\)$/.test(unit)) throw new Error('Expected REW distortion');
     labels.push('THD');
     for (let i = 3; i < columns.length; i += 2) {
-      if (!/^H(?:[2-9]|10)$/.test(columns[i]) || labels.includes(columns[i]) || columns[i + 1] !== '(%)')
+      if (!/^(?:Noise|H(?:[2-9]|1\d))$/.test(columns[i]) || labels.includes(columns[i]) || columns[i + 1] !== unit)
         throw new Error('Invalid REW harmonic columns');
       labels.push(columns[i]);
     }
@@ -113,7 +115,7 @@ function distortion(input: Generator<string, void>): Opened {
     frequencies.push(hz);
     // REW can drop the highest harmonics as their frequencies exceed the sweep limit.
     for (let i = 0; i < row.length; i++) {
-      if (values[i].length !== rows.length || Math.abs(row[i]) > 1e9 || (row[i] < 0 && labels[i] !== 'Fundamental'))
+      if (values[i].length !== rows.length || Math.abs(row[i]) > 1e9 || (row[i] < 0 && unit === '(%)' && labels[i] !== 'Fundamental'))
         throw new Error('Invalid REW harmonic value or coverage');
       values[i].push(row[i]);
     }
@@ -122,12 +124,12 @@ function distortion(input: Generator<string, void>): Opened {
   if (rows.length < 2) throw new Error('Incomplete REW distortion sweep');
   const x = Float64Array.from(frequencies);
   const series = values.map((v, i) => ({ name: labels[i], x: x.subarray(0, v.length), y: Float64Array.from(v) }));
-  const headings = ['Hz', ...labels.map(s => s + (s === 'Fundamental' ? ' (dB)' : ' (%)'))];
+  const headings = ['Hz', ...labels.map(s => s + (s === 'Fundamental' ? ' (dB)' : ' ' + unit))];
   const also: NonNullable<Opened['also']> = [];
   if (fundamental) also.push({ name: 'Fundamental', view: { kind: 'chart', x: 'Frequency (Hz)', y: 'Level (dB)', series: [series.shift()!] } });
   also.push({ name: 'Table', view: { kind: 'table', sheets: [{ name: 'Sweep', header: true, rows: [headings, ...rows] }] } });
   return {
-    view: { kind: 'chart', x: 'Frequency (Hz)', y: 'Distortion (%)', series: series.filter(s => s.y.length) },
+    view: { kind: 'chart', x: 'Frequency (Hz)', y: 'Distortion ' + unit, series: series.filter(s => s.y.length) },
     facts: { Frequencies: rows.length, 'Frequency range': x[0] + ' to ' + x.at(-1) + ' Hz' }, also,
   };
 }

@@ -20,7 +20,7 @@ const open: Open = (id, { bytes }) => {
     const fields = line.trim().split(/[ \t]+/, 7);
     const [topic, iteration, doc, value, rawScore, label] = fields;
     if (run) {
-      if (fields.length !== 6 || !/^(Q0|0)$/.test(iteration) || !/^\d+$/.test(value) || !Number.isSafeInteger(+value)
+      if (fields.length !== 6 || !/^(Q0|0)$/i.test(iteration) || !/^\d+$/.test(value) || !Number.isSafeInteger(+value)
         || !score.test(rawScore) || !Number.isFinite(+rawScore)) throw new Error('Invalid TREC result');
       tag ??= label;
       if (label !== tag) throw new Error('Expected one run tag per TREC file');

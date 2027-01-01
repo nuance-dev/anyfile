@@ -54,7 +54,7 @@ const open: Open = (_, { bytes }) => {
   if (from >= to || !Number.isFinite(to - from) || next() !== true) invalid();
   const size = count(512), tiers: Tier[] = [];
   if (!size) invalid();
-  let total = 0, trigraphs = false;
+  let total = 0, trigraphs = false, uneven = 0;
   for (let i = 0; i < size; i++) {
     const kind = string(), name = string(), lo = number(), hi = number();
     const points = kind === 'TextTier';
@@ -66,8 +66,8 @@ const open: Open = (_, { bytes }) => {
     for (let j = 0; j < n; j++) {
       const start = number(), end = points ? undefined : number(), label = string();
       const previous = entries[j - 1];
-      if (end !== undefined && end <= start) invalid();
-      if (previous && (points ? start <= previous.start : start !== previous.end)) invalid();
+      // Aligners and hand edits leave gaps, overlaps and rounded times. Keep what was written.
+      if ((end !== undefined && end <= start) || (previous && (points ? start <= previous.start : start !== previous.end))) uneven++;
       trigraphs ||= label.includes('\\');
       entries.push({ start, end, label });
     }
@@ -76,6 +76,7 @@ const open: Open = (_, { bytes }) => {
   if (!stream.next().done) invalid();
 
   const facts = { Tiers: size, 'Start (s)': from, 'End (s)': to, Annotations: total,
+    ...(uneven ? { 'Gaps, overlaps or reversed times': uneven } : {}),
     ...(trigraphs ? { Note: 'Praat backslash codes are shown as written.' } : {}) };
   const table: View = { kind: 'table', sheets: tiers.map(({ name, points, entries }) => ({
     name, header: true,

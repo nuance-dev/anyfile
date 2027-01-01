@@ -87,7 +87,8 @@ class Profile {
       this.path += `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
       return;
     }
-    check(points.length >= 3 && last.x === x && last.y === y);
+    // Hand-made outlines may leave the last side out. The path is closed below.
+    check(points.length >= 3 && Number.isFinite(last.x + last.y));
     this.path += `M${x} ${y}`;
     for (let i = 1; i < points.length; i++) {
       const p = points[i];
@@ -139,7 +140,7 @@ class Profile {
 const open: Open = (id, { bytes }) => {
   const [header, ...body] = sections(bytes), board = id === 'idf-board';
   const [file, design] = header.rows;
-  check(file?.length === 5 && file[0].toUpperCase() === (board ? 'BOARD_FILE' : 'LIBRARY_FILE') && num(file[1]) === 3);
+  check((file?.length === 5 || file?.length === 4) && file[0].toUpperCase() === (board ? 'BOARD_FILE' : 'LIBRARY_FILE') && num(file[1]) === 3);
   const facts: Record<string, string | number> = { IDF: '3.0' };
   const omitted = new Set<string>();
   const pages: Page[] = [], placements: Cell[][] = [];

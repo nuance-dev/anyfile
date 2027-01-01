@@ -30,7 +30,7 @@ const open: Open = (_, { bytes }) => {
   while (i < rows.length) {
     if (!rows[i]) { i++; continue; }
     if (notes.length >= 8192) throw new Error('Too many TreePad nodes');
-    const type = /^dt=(\w{1,32})$/i.exec(rows[i]);
+    const type = /^dt=(\w{0,32})$/i.exec(rows[i]);
     if (type) i++;
     if (!/^<node>$/i.test(rows[i++]) || i + 1 >= rows.length) throw new Error('Invalid TreePad node');
     const title = rows[i++], level = rows[i++];

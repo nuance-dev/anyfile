@@ -22,7 +22,7 @@ const open: Open = (_, { bytes }) => {
 
   function add(target: Target) {
     const { id, names, catalog, date, notes } = target;
-    const title = names[0] || catalog[0];
+    const title = names[0] || catalog[0] || (id && 'Object ' + id);
     if (!title || !id) throw new Error('Missing SkySafari object identity');
     const type = types.get(id.split(',')[0].trim());
     const observed = date ? calendar(date) : '';
@@ -56,6 +56,8 @@ const open: Open = (_, { bytes }) => {
       current = { id: '', names: [], catalog: [], date: '', notes: [] };
       continue;
     }
+    // The list's own settings, such as its sort order, stand before the first object.
+    if (!current && !cards.length && /^(?!SkyObject|EndObject|SkySafari)\w+=/.test(line)) continue;
     if (!current) throw new Error('Expected a SkySafari object');
     if (line === 'EndObject=SkyObject') {
       add(current);

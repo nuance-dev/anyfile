@@ -74,7 +74,7 @@ function grid(root: Xml): Opened {
   const list = root.one('geolocationGrid')?.one('geolocationGridPointList');
   const points = list?.of('geolocationGridPoint') ?? [];
   if (!root.is('product') || !/^S1[A-D]$/.test(mission) || !/^(GRD|SLC)$/.test(product) ||
-      !points.length || points.length > 8192 || String(points.length) !== list?.attr.count)
+      !points.length || points.length > 8192)
     throw new Error('Expected a complete Sentinel-1 geolocation grid');
 
   const features: Features = [], lines = new Map<number, Map<number, Point>>();
@@ -104,7 +104,7 @@ function grid(root: Xml): Opened {
   }
   return { view: { kind: 'map', features },
     facts: { Mission: mission, Product: product, Swath: field(header, 'swath'), Polarisation: field(header, 'polarisation'),
-      'Grid points': points.length, 'Sampled lines': lines.size },
+      'Grid points': String(points.length) === list?.attr.count ? points.length : `${points.length}, though the file states ${list?.attr.count ?? 'no number'}`, 'Sampled lines': lines.size },
     also: [{ name: 'Grid points', view: { kind: 'table', sheets: [{ name: 'Geolocation', rows, header: true }] } }] };
 }
 

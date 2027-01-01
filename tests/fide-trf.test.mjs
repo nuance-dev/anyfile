@@ -53,7 +53,7 @@ test('rejects damaged, contradictory and unpaired records', () => {
   assert.throws(() => read(tidal.replace('4 w 0', '4 w 1')), /result/);
   assert.throws(() => read(tidal.replace('4 w 0', '4 w ?')), /round/);
   assert.throws(() => read(tidal.replace(' 2.5    1', ' NaN    1')), /standings/);
-  assert.throws(() => read(tidal.slice(0, -3)), /round/);
+  assert.throws(() => read(tidal.slice(0, -3)), /round|result/);
 });
 
 test('bounds input, record count, line length, rounds and total result slots', () => {

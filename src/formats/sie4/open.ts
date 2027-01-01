@@ -24,10 +24,12 @@ function fields(line: string, objects: Map<string, string>) {
       values.push(pairs.join(' · '));
       list = undefined;
     } else if (quoted !== undefined || plain !== undefined) {
-      if (!separated || (!list && values.length === 2 && /^#[BR]?TRANS$/.test(values[0]))) throw new Error('Invalid SIE separator');
+      if (!separated) throw new Error('Invalid SIE separator');
       const value = plain ?? quoted.replaceAll('\\"', '"');
       if (value.includes('\t')) throw new Error('Invalid SIE text');
       if (list && (!value || (list.length % 2 === 0 && !/^\d+$/.test(value)))) throw new Error('Invalid SIE dimension');
+      // Some programs leave the object list out, or write it as an empty text.
+      if (!list && values.length === 2 && /^#[BR]?TRANS$/.test(values[0])) { values.push(''); if (!value) { separated = false; continue; } }
       (list ?? values).push(value);
     } else {
       separated = true;
@@ -49,8 +51,8 @@ function date(value: string) {
 
 // Keep cents exact through summation and through the table's number formatting.
 function cents(value: string) {
-  if (!/^-?(?:\d{1,32}(?:\.\d{0,2})?|\.\d{1,2})$/.test(value)) throw new Error('Invalid SIE amount');
-  const [whole, fraction = ''] = value.split('.');
+  if (!/^-?(?:\d{1,32}(?:[.,]\d{0,2})?|[.,]\d{1,2})$/.test(value)) throw new Error('Invalid SIE amount');
+  const [whole, fraction = ''] = value.split(/[.,]/);
   return BigInt(whole + fraction.padEnd(2, '0'));
 }
 function money(n: bigint) {
@@ -89,9 +91,10 @@ const open: Open = (_, { bytes }) => {
     const line = (utf8 ? utf8.decode(raw) : cp437(raw)).trim();
     if (!line) continue;
     if (voucher && !body) {
-      if (line !== '{') throw new Error('Missing SIE voucher block');
-      body = true;
-      continue;
+      if (line === '{') { body = true; continue; }
+      // A voucher without a block has no postings.
+      add(vouchers, [voucher.id, voucher.day, voucher.text, money(0n), money(0n), money(0n), 0, voucher.registered]);
+      voucher = undefined;
     }
     if (line === '}') {
       if (!voucher || journal.length === voucher.start) throw new Error('Empty or unexpected SIE block');
@@ -109,13 +112,14 @@ const open: Open = (_, { bytes }) => {
       continue;
     }
     // Other export records (e.g. object budgets) have their own list syntax.
-    const label = /^#[A-Z]+(?=[ \t]|$)/.exec(line)?.[0];
+    const label = /^#[A-Z]+(?=[ \t]|$)/i.exec(line)?.[0].toUpperCase();
     if (!label) throw new Error('Invalid SIE record');
     if (!voucher && !supported.has(label)) {
       omitted++;
       continue;
     }
-    const [tag, ...v] = fields(line, objects);
+    const inline = label === '#VER' && /[ \t]\{$/.test(line);
+    const [tag, ...v] = fields(label + line.slice(label.length, inline ? -1 : undefined).trimEnd(), objects);
     if (voucher) {
       if (!/^#[BR]?TRANS$/.test(tag) || !v[0] || v.length < 3 || v.length > 7) throw new Error('Invalid SIE posting');
       const amount = cents(v[2]), day = v[3] ? date(v[3]) : voucher.day;
@@ -141,7 +145,8 @@ const open: Open = (_, { bytes }) => {
       accounts.set(v[0], v[1]);
     } else if (tag === '#OBJEKT') {
       const key = v[0] + ' = ' + v[1];
-      if (!/^\d+$/.test(v[0]) || !v[1] || !v[2] || v[2].length > 256 || objects.has(key)) throw new Error('Invalid SIE object');
+      if (!/^\d+$/.test(v[0]) || !v[1] || !v[2] || v[2].length > 256) throw new Error('Invalid SIE object');
+      // A repeated object is renamed, as accounting programs read it.
       objects.set(key, v[2]);
     } else if (kinds.has(tag)) {
       if (!/^-?\d+$/.test(v[0]) || !v[1]) throw new Error('Invalid SIE balance');
@@ -150,6 +155,7 @@ const open: Open = (_, { bytes }) => {
       if (!format || !type || v.length > 6) throw new Error('Invalid SIE voucher');
       const id = [v[0], v[1] || '(unnumbered ' + vouchers.length + ')'].filter(Boolean).join(' ');
       voucher = { id, day: date(v[2]), text: v[3] ?? '', registered: v[4] ? date(v[4]) : '', start: journal.length, debit: 0n, credit: 0n };
+      body = inline;
     } else throw new Error('Unexpected SIE record');
   }
   if (voucher || journal.length === 1 && balances.length === 1) throw new Error('Incomplete or missing SIE journal');

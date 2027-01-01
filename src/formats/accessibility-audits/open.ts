@@ -58,54 +58,81 @@ function pa11y(data: unknown) {
 function target(v: unknown) {
   return list(v, 64).map(part => Array.isArray(part) ? list(part, 64).map(text).join(' › ') : text(part)).join(' → ');
 }
-function axe(data: Fields) {
-  const engine = object(data.testEngine);
-  if (engine.name !== 'axe-core') throw Error('Expected axe-core results');
-  const violations = list(data.violations, 512), incomplete = list(data.incomplete, 512);
-  const passes = list(data.passes, 512), inactive = list(data.inapplicable, 512);
-  let nodes = 0, checks = 0;
+// One page per record, whatever list or wrapper the records stand in.
+function pages(v: unknown, label = '', out: [string, Fields][] = [], depth = 0) {
+  if (!v || typeof v !== 'object' || depth > 4 || out.length >= 200) return out;
+  if (!Array.isArray(v)) {
+    const d = v as Fields;
+    if (Array.isArray(d.violations) && d.violations.every(r => r && typeof r === 'object' && typeof (r as Fields).id === 'string')) {
+      out.push([label, d]);
+      return out;
+    }
+  }
+  for (const [key, child] of Object.entries(v).slice(0, 2000)) pages(child, Array.isArray(v) ? label : key, out, depth + 1);
+  return out;
+}
+function axe(data: unknown) {
+  const found = pages(data);
+  if (!found.length) throw Error('Expected an audit record');
+  const budget = { nodes: 0, checks: 0 }, totals: Record<string, number> = { Violations: 0, Incomplete: 0, Passed: 0, Inapplicable: 0 };
+  let body = '';
+  for (const [label, d] of found) {
+    const one = page(d, budget), name = typeof d.url === 'string' ? d.url : label;
+    for (const key in totals) totals[key] += one.counts[key];
+    body += found.length > 1 ? `<h1>${text(name || 'Page')}</h1>${one.body || '<p>No violations.</p>'}` : one.body;
+  }
+  const [[, first]] = found, engine = (first.testEngine ?? {}) as Fields;
+  const facts = [found.length > 1 ? found.length + ' pages' : first.url, first.timestamp, engine.version && 'v' + engine.version];
+  return report('axe-core accessibility results', `<small>${facts.filter(s => typeof s === 'string').map(text).join(' · ')}</small>`, totals, body);
+}
+function page(data: Fields, budget: { nodes: number; checks: number }) {
+  // Shortened reports keep only how many rules passed.
+  const rules = (v: unknown) => Array.isArray(v) ? list(v, 512) : [];
+  const many = (v: unknown) => typeof v === 'number' && v >= 0 ? Math.floor(v) : rules(v).length;
+  const violations = rules(data.violations), incomplete = rules(data.incomplete);
+  const passes = rules(data.passes), inactive = rules(data.inapplicable);
   function node(value: unknown) {
     const n = object(value);
-    if (++nodes > 2000) throw Error('Too many affected nodes');
+    if (++budget.nodes > 4000) throw Error('Too many affected nodes');
     let messages = '';
     for (const key of ['any', 'all', 'none']) {
-      for (const item of list(n[key], 128)) {
-        if (++checks > 10000) throw Error('Too many checks');
+      for (const item of list(n[key] ?? [], 128)) {
+        if (++budget.checks > 20000) throw Error('Too many checks');
         const check = object(item);
         if (!n.failureSummary) messages += `<li>${key} · ${text(check.id)} — ${text(check.message)}</li>`;
       }
     }
     const detail = n.failureSummary ? `<p>${text(n.failureSummary)}</p>` : messages ? `<ul>${messages}</ul>` : '';
-    return `<section>${evidence(target(n.target), n.html)}${detail}</section>`;
+    return `<section>${evidence(typeof n.target === 'string' ? text(n.target) : target(n.target ?? []), n.html)}${detail}</section>`;
   }
   function findings(title: string, rules: unknown[]) {
     if (!rules.length) return '';
     return `<h2>${title}</h2>` + rules.map(value => {
-      const rule = object(value), affected = list(rule.nodes, 2000);
-      const labels = [text(rule.id), ...list(rule.tags, 128).map(text)];
+      const rule = object(value), affected = Array.isArray(rule.nodes) ? list(rule.nodes, 2000) : [];
+      const labels = [text(rule.id), ...list(rule.tags ?? [], 128).map(text)];
       if (rule.impact) labels.unshift(text(rule.impact));
       const error = rule.error && object(rule.error).message;
-      return `<article><small>${labels.join(' · ')}</small><h3>${text(rule.help)}</h3>
-        <p>${text(rule.description)}</p>${error ? `<p>${text(error)}</p>` : ''}${affected.map(node).join('')}</article>`;
+      return `<article><small>${labels.join(' · ')}</small><h3>${text(rule.help ?? rule.description ?? '')}</h3>
+        <p>${text(rule.description ?? '')}</p>${error ? `<p>${text(error)}</p>` : ''}${affected.map(node).join('')}</article>`;
     }).join('');
   }
   function summary(title: string, rules: unknown[]) {
     if (!rules.length) return '';
     const items = rules.map(value => {
-      const rule = object(value);
-      return `<li><code>${text(rule.id)}</code> ${text(rule.help)}</li>`;
+      const rule = typeof value === 'string' ? { id: value } as Fields : object(value);
+      return `<li><code>${text(rule.id ?? value)}</code> ${text(rule.help ?? '')}</li>`;
     });
     return `<details><summary>${title}</summary><ul>${items.join('')}</ul></details>`;
   }
-  const subtitle = `<small>${text(data.url)} · ${text(data.timestamp)} · v${text(engine.version)}</small>`;
-  return report('axe-core accessibility results', subtitle, {
-    Violations: violations.length, Incomplete: incomplete.length, Passed: passes.length, Inapplicable: inactive.length,
-  }, findings('Violations', violations) + findings('Needs review', incomplete) + summary('Passed rules', passes) + summary('Inapplicable rules', inactive));
+  return {
+    counts: { Violations: violations.length, Incomplete: many(data.incomplete), Passed: many(data.passes), Inapplicable: many(data.inapplicable) } as Record<string, number>,
+    body: findings('Violations', violations) + findings('Needs review', incomplete) + summary('Passed rules', passes) + summary('Inapplicable rules', inactive),
+  };
 }
 
 const open: Open = (id, { bytes }) => {
   if (bytes.length > 4 * 1024 * 1024) throw Error('Accessibility report exceeds 4 MiB');
   const data: unknown = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
-  return id === 'axe-results' ? axe(object(data)) : pa11y(data);
+  return id === 'axe-results' ? axe(data) : pa11y(data);
 };
 export default open;

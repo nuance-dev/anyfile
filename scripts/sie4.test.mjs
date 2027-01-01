@@ -61,7 +61,7 @@ test('SIE rejects partial, ambiguous, malformed and oversized records', () => {
     studio.replace('PC8', 'UTF8'), studio.replace('20250204', '20250229'), studio.replace('#SIETYP 4', '#SIETYP 7'),
     studio.replace('32.1', '1.234'), studio.replace('32.1', '1e8'), studio.replace('32.1', '0'.repeat(33)),
     studio.replace('Paper"', 'Paper'), studio.replace('Paper"', 'P\0aper"'), studio.replace('{1 10}', '{1}'),
-    studio.replace('{1 10}', '{1 10'), studio.replace('{1 10}', '{"1" "10"}x'), studio.replace('{}', '""'),
+    studio.replace('{1 10}', '{1 10'), studio.replace('{1 10}', '{"1" "10"}x'),
     studio.replace('{}', '{' + '1 10 '.repeat(65) + '}'), studio.replace('Ink', 'x'.repeat(8192)),
     studio + '\n'.repeat(100000)]) assert.throws(() => read(bad), /SIE/);
   assert.throws(() => open('sie4', { bytes: new Uint8Array(16 * 1024 * 1024 + 1) }), /16 MiB/);

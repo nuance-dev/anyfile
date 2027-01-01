@@ -45,13 +45,16 @@ function laps(swim: Swim) {
 
 const open: Open = (_, { bytes }) => {
   if (bytes.length > 162 * 30000) throw new Error('Too many SDIF records.');
-  const lines = new TextDecoder('latin1').decode(bytes).split(/\r?\n/, 30002);
+  const lines = new TextDecoder('latin1').decode(bytes).replaceAll('\0', ' ').split(/\r?\n/, 30002);
+  // Some programs add or drop a blank at the end, or write a zero for one of a record.
+  lines.forEach((l, i) => { if (l && l.length !== 160 && l.length > 40) lines[i] = l.trimEnd().padEnd(160); });
   if (lines.at(-1) === '') lines.pop();
-  if (lines.length > 30000 || !lines[0]?.startsWith('A0') || field(lines[0], 12, 2) !== '02' ||
-      !lines[1]?.startsWith('B1') || !lines.at(-1)?.startsWith('Z0') || field(lines.at(-1)!, 12, 2) !== '02' ||
+  if (lines.length > 30000 || !lines[0]?.startsWith('A0') || !/^\d\d$/.test(field(lines[0], 12, 2)) ||
+      !lines[1]?.startsWith('B1') || !lines.at(-1)?.startsWith('Z0') ||
       lines.some(s => s.length !== 160 || /[\x00-\x1f]/.test(s))) throw new Error('Invalid SDIF results file.');
 
   const meet = field(lines[1], 12, 30), results: Swim[] = [];
+  const entries: Cell[][] = [['Event', 'Swimmer or relay', 'Team', 'Seed time', 'Course']];
   let team = '', athlete = '', id = '', skipped = 0, missing = 0, relays = 0;
   const current = new Map<string, Swim>();
   for (const s of lines) {
@@ -75,7 +78,8 @@ const open: Open = (_, { bytes }) => {
     const event = field(s, relay ? 27 : 73, 4);
     if (!athlete || !stroke || !/^\d{1,4}$/.test(length) || distance < 1) { missing++; continue; }
     // D0 and E0 share the same layout from seed time onwards.
-    const start = relay ? 55 : 98;
+    const start = relay ? 55 : 98, seed = field(s, start - 9, 8);
+    entries.push([[event && '#' + event, distance, stroke].filter(Boolean).join(' '), athlete, team, seed || null, courses.get(s[start - 2]) ?? '']);
     for (const [i, [code, round]] of rounds.entries()) {
       const pos = start + 9 * i, value = field(s, pos, 8);
       if (!value) continue;
@@ -93,7 +97,12 @@ const open: Open = (_, { bytes }) => {
       if (!relay) current.set(code, swim);
     }
   }
-  if (!results.length) throw new Error('No swimming results found.');
+  // Entry files for a coming meet, and meets not yet swum, hold seed times only.
+  if (!results.length) {
+    if (entries.length === 1) throw new Error('No swimming results found.');
+    return { view: { kind: 'table', sheets: [{ name: 'Entries', header: true, rows: entries }] },
+      facts: { Meet: meet, Entries: entries.length - 1, Results: 'None yet', 'Invalid results omitted': missing || undefined } };
+  }
 
   const rows: Cell[][] = [['Event', 'Course', 'Round', 'Swimmer or relay', 'Team', 'Heat', 'Lane', 'Place', 'Time']];
   const splits: Cell[][] = [['Event', 'Course', 'Round', 'Swimmer', 'Team', 'Distance', 'Interval', 'Elapsed']];

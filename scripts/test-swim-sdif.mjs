@@ -51,9 +51,15 @@ test('damaged, ambiguous and unrelated records do not supply lap times', () => {
   const lines = records.slice();
   lines[1] = put(lines[1], 12, '<script>');
   assert.match(read(lines).view.html, /&lt;script&gt;/);
-  lines[0] = put(lines[0], 12, '01');
-  assert.equal(meta[0].sniff(Buffer.from(lines.join('\r\n')), 'entries.sd3'), false);
-  assert.throws(() => read(lines));
+  lines[0] = put(lines[0], 12, '07');
+  assert.equal(meta[0].sniff(Buffer.from(lines.join('\r\n')), 'standards.sd3'), false);
+  // Before the meet is swum the same records hold seed times only.
+  const entries = records.filter(s => !/^G0/.test(s)).map(s => /^D0/.test(s) ? put(put(s, 89, '   30.12Y'), 98, ' '.repeat(45)) : /^E0/.test(s) ? put(s, 55, ' '.repeat(45)) : s);
+  entries[0] = put(entries[0], 12, '01');
+  assert.equal(meta[0].sniff(Buffer.from(entries.join('\r\n')), 'entries.sd3'), true);
+  const list = read(entries);
+  assert.equal(list.facts.Results, 'None yet');
+  assert.deepEqual(list.view.sheets[0].rows[1].slice(3), ['30.12Y'.slice(0, 5), 'SCY']);
   assert.throws(() => read(records.slice(0, -1)));
   assert.throws(() => open('', { bytes: Buffer.alloc(162 * 30000 + 1) }));
 });

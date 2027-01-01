@@ -16,12 +16,12 @@ function observation(fields: string[]) {
   if (Math.abs(meridian) > 180 || Math.abs(e0) > 10000 || Math.abs(n0) > 10002000 || Math.abs(u0) > 100000 ||
       Math.max(Math.abs(e), Math.abs(n), Math.abs(u)) > 10 || Math.min(se, sn, su) < 0 ||
       Math.max(Math.abs(en), Math.abs(eu), Math.abs(nu)) > 1 ||
-      (lat !== undefined && (Math.abs(lat) > 90 || Math.abs(lon) > 180))) return;
+      (lat !== undefined && (Math.abs(lat) > 90 || Math.abs(lon) > 360))) return;
 
   // NGL can reset the integer part. Subtract positions in micrometres before converting to mm.
   const position = [e0 + e, n0 + n, u0 + u].map(v => Math.round(v * 1e6));
   const row: Cell[] = [iso, ...position.map(v => v / 1e6), se, sn, su, ant, en, eu, nu, mjd, year, week, dow];
-  if (lat !== undefined) row.push(lat, lon, height);
+  if (lat !== undefined) row.push(lat, +(((lon + 540) % 360) - 180).toFixed(10), height);
   return { site, iso, mjd, meridian, position, row };
 }
 

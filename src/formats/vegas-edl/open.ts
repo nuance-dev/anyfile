@@ -6,7 +6,7 @@ import { edit, type Lane } from '../subtitles-edit/timeline.ts';
 // A quoted media name may itself contain a semicolon.
 function fields(line: string): string[] {
   const out: string[] = [];
-  const field = /(?:"((?:[^"]|"")*)"|([^";]*))(;|$)/y;
+  const field = /[ \t]*(?:"((?:[^"]|"")*)"[ \t]*|([^";]*))(;|$)/y;
   while (out.length < 64) {
     const m = field.exec(line);
     if (!m) break;
