@@ -19,7 +19,7 @@ export function dta(b: Bytes): Opened {
   const nameLen = v >= 118 ? 129 : v >= 110 ? 33 : 9, fmtLen = v >= 118 ? 57 : v >= 114 ? 49 : v >= 105 ? 12 : 7, labLen = v >= 118 ? 321 : v >= 108 ? 81 : 32; let k = 0, n = 0, title: Bytes, when = '';
   const z = (len: number) => { const x = r.bytes(len), e = x.indexOf(0); return e < 0 ? x : x.subarray(0, e); }, at: number[] = [];
   if (modern) {
-    r.seek(mark('<K>')); k = v >= 119 ? r.u32() : r.u16(); r.seek(mark('<N>')); n = v >= 118 ? r.u64() : r.u32(); r.seek(mark('<label>')); title = r.bytes(v >= 118 ? r.u16() : r.u8()); r.seek(mark('<timestamp>', r.pos)); when = r.str(r.u8());
+    r.seek(mark('<K>')); k = v === 119 || v === 121 ? r.u32() : r.u16(); r.seek(mark('<N>')); n = v >= 118 ? r.u64() : r.u32(); r.seek(mark('<label>')); title = r.bytes(v >= 118 ? r.u16() : r.u8()); r.seek(mark('<timestamp>', r.pos)); when = r.str(r.u8());
     r.seek(mark('<map>', r.pos)); for (let i = 0; i < 14; i++) at.push(r.u64());
   } else { r.seek(4); k = r.u16(); n = v >= 103 ? r.u32() : r.u16(); title = z(v >= 108 ? 81 : 32); if (v >= 105) when = ascii(z(18)); }
   if (!k && !n) throw new Error('This Stata file is empty.'); if (k > b.length || n > b.length) throw new Error('This Stata file is damaged.');
@@ -45,7 +45,7 @@ export function dta(b: Bytes): Opened {
     for (let j = 0; j < read; j++, q += wide) {
       let x: Cell = null;
       if (t.t === 's') { let e = q; while (e < q + t.w && b[e]) e++; x = e > q ? text(b.subarray(q, e)) : null; }
-      else if (t.t === 'L') { const g = v === 117 ? `${d.getUint32(q, le)}/${d.getUint32(q + 4, le)}` : (() => { const s = v >= 119 ? 3 : 2; let a = 0, c = 0; for (let y = 0; y < 8; y++) { const w = le ? b[q + (y < s ? s - 1 - y : 7 + s - y)] : b[q + y]; if (y < s) a = a * 256 + w; else c = c * 256 + w; } return `${a}/${c}`; })(), s = strl.get(g); x = s?.length ? text(s) : null; }
+      else if (t.t === 'L') { const g = v === 117 ? `${d.getUint32(q, le)}/${d.getUint32(q + 4, le)}` : (() => { const s = v === 119 || v === 121 ? 3 : 2; let a = 0, c = 0; for (let y = 0; y < 8; y++) { const w = le ? b[q + (y < s ? s - 1 - y : 7 + s - y)] : b[q + y]; if (y < s) a = a * 256 + w; else c = c * 256 + w; } return `${a}/${c}`; })(), s = strl.get(g); x = s?.length ? text(s) : null; }
       else if (t.t === 'b') { const y = d.getInt8(q); x = now ? y > 100 ? miss(y, 101) : y : y === 127 ? null : y; } else if (t.t === 'i') { const y = d.getInt16(q, le); x = now ? y > 32740 ? miss(y, 32741) : y : y === 32767 ? null : y; } else if (t.t === 'l') { const y = d.getInt32(q, le); x = now ? y > 2147483620 ? miss(y, 2147483621) : y : y === 2147483647 ? null : y; }
       else if (t.t === 'f') { const y = d.getFloat32(q, le); x = y !== y ? null : y >= 2 ** 127 ? now ? miss((d.getUint32(q, le) - 0x7f000000) / 0x800, 0) : null : +y.toPrecision(7); } else { const y = d.getFloat64(q, le); x = y !== y ? null : y >= 2 ** 1023 || y >= 2 ** 333 && y === 2 ** 333 ? now ? miss((d.getUint32(q + (le ? 4 : 0), le) - 0x7fe00000) / 0x100, 0) : null : y; }
       values.push(say && typeof x === 'number' ? say(x) : x);

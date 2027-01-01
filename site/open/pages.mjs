@@ -14,7 +14,6 @@ export default [
     title: 'Open a winmail.dat file and save what is inside', lead: 'Somebody sent you files and all you got is winmail.dat. Open it here: you see the message and every attachment, and you can save each one.',
     text: `<h2>How to get your files out</h2>
 <ol><li>Save winmail.dat from your mail program.</li><li>Open it with the button above.</li><li>Click an attachment, then choose “Save a copy”.</li></ol>
-<p>Saving a copy works here in the browser now, and in the apps from the version after 1.4.1.</p>
 <h2>Why you got it</h2>
 <p>Outlook sometimes packs a message in a format of its own, called Rich Text or TNEF. Gmail, Apple Mail and others then show one strange file instead of the attachments. To stop it, ask the sender to set the message format in Outlook to HTML and send it again.</p>
 <h2>What works and what doesn’t</h2>
@@ -36,7 +35,7 @@ export default [
   { slug: 'msg', ext: '.msg', name: 'Outlook message', from: 'samples/mail-people/Trip plan.msg', file: 'Trip plan.msg', alt: 'An Outlook message with a table, a picture and an attachment, open in Muestro',
     title: 'Open an Outlook .msg file on Mac or Windows', lead: 'Muestro shows a saved Outlook message as it was sent, with its pictures and attachments. You don’t need Outlook or an account.',
     text: `<h2>What works and what doesn’t</h2>
-<ul><li>We tried 53 public test files. 52 opened, as messages, meetings, contacts, tasks or notes. The last one is empty.</li><li>Click an attachment to look at it, then choose “Save a copy” to keep it. That works here in the browser now, and in the apps from the version after 1.4.1.</li><li>Pictures that a message would load from the internet stay out, so the sender can’t see that you opened it.</li><li>You can’t reply from here.</li></ul>
+<ul><li>We tried 53 public test files. 52 opened, as messages, meetings, contacts, tasks or notes. The last one is empty.</li><li>Click an attachment to look at it, then choose “Save a copy” to keep it.</li><li>Pictures that a message would load from the internet stay out, so the sender can’t see that you opened it.</li><li>You can’t reply from here.</li></ul>
 <h2>A whole mailbox</h2>
 <p>Muestro also opens .pst and .ost files from Outlook, .mbox files and .eml messages.</p>` },
   { slug: 'eagle', ext: '.brd', name: 'Eagle', from: 'samples/boards-kicad/usb-c-breakout.brd', file: 'USB-C breakout.brd', alt: 'A small USB-C circuit board drawn in Eagle, open in Muestro from both sides',
@@ -71,4 +70,22 @@ export default [
 <ul><li>Both kinds open: the older .vsd and the .vsdx that Visio has saved since 2013. We tried 43 public test files, and all of them opened.</li><li>Every page of the drawing is there, with its shapes, text, lines and pictures. If you don’t have a font the file uses, a similar one takes its place.</li><li>You can look, zoom and copy the text. You can’t edit, and macros never run.</li></ul>
 <h2>If you need to edit it</h2>
 <p>LibreOffice Draw is free and opens both kinds for editing. Complex drawings can shift. If your work or school has Microsoft 365, <a href="https://support.microsoft.com/en-US/Outlook/visio-file-support">Visio for the web</a> may be part of it.</p>` },
+  { slug: 'mbox', ext: '.mbox', name: 'Mailbox', from: 'samples/mail-people/hut.mbox', file: 'Hut.mbox', alt: 'A mailbox with five messages, open in Muestro with sender, date and first line of each',
+    title: 'Open an .mbox file without a mail program', lead: 'Muestro lists every message in the file and opens the one you click, with its attachments. No import, no account, and your mail stays on your computer.',
+    text: `<h2>Where the file comes from</h2>
+<p>An .mbox file is a whole mailbox in one file. Gmail gives you one when you <a href="https://support.google.com/accounts/answer/3024190">download your data</a> with Google Takeout, and Thunderbird and Apple Mail use the format too. If Takeout gave you a .zip or .tgz, open that here and click the .mbox inside.</p>
+<h2>What works and what doesn’t</h2>
+<ul><li>We tried four public mailing list archives with 901 messages. Muestro found every one.</li><li>Big files open without being loaded whole. A test file of 1.1 GB with 19,740 messages took about three seconds on our computer.</li><li>Click an attachment to look at it, then choose “Save a copy” to keep it.</li><li>Pictures that a message would load from the internet stay out, so the sender can’t see that you opened it.</li><li>You can’t reply, or move messages to another mail program from here.</li></ul>
+<h2>If you want the mail back in a mail program</h2>
+<p>Apple Mail imports .mbox files: File, Import Mailboxes. Thunderbird is free and can import them as well.</p>
+<h2>Mail from Outlook</h2>
+<p>Outlook saves .pst, .ost and .msg files instead. Muestro opens those too.</p>` },
+  { slug: 'statistics', ext: '.sav', name: 'SPSS, Stata and SAS', from: 'samples/statistics/penguins.sav', file: 'Penguins.sav', alt: 'An SPSS file with measurements of 344 penguins, open in Muestro as a table',
+    title: 'Open SPSS .sav, Stata .dta and SAS .sas7bdat files for free', lead: 'Muestro shows the data as a table, with a list of the variables and what their codes mean. You need no licence, and the data never leaves your computer.',
+    text: `<h2>What works and what doesn’t</h2>
+<ul><li>SPSS .sav, .zsav and .por, Stata .dta and SAS .sas7bdat and .xpt open. We tried 78 public test files from the R and Python tools for these formats, and all of them opened.</li><li>We compared 75 of them, 387,000 cells, with <a href="https://github.com/Roche/pyreadstat">another free reader</a>. The values are the same. Where a code has a label, Muestro shows the label.</li><li>Values that SPSS was told to treat as missing are shown as they stand in the file.</li><li>Press “Variables” for the names, labels and types, and “Codes” to see the numbers behind the labels.</li><li>You can look and copy. You can’t change the data or run a test on it.</li></ul>
+<h2>Private data</h2>
+<p>Study data often may not be uploaded anywhere. This page reads the file on your own computer, and the app also works without a connection. <a href="https://github.com/nuance-dev/muestro/blob/main/SECURITY.md">How to check that</a>.</p>
+<h2>If you need to work with it</h2>
+<p>GNU PSPP is free and opens SPSS files. R with the haven package reads all three kinds, and so does Python with pyreadstat.</p>` },
 ];

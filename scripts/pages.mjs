@@ -36,8 +36,9 @@ ${p.text}
 <p>The app opens these files with a double click and works offline: <a href="${GET}Muestro-windows.exe">Windows</a>, <a href="${GET}Muestro-mac.dmg">Mac</a>, <a href="${GET}Muestro-linux.AppImage">Linux</a>.</p>
 <p>Windows warns about the download, because the Windows version isn’t signed yet. <a href="${CODE}/blob/main/SECURITY.md">How to check it</a>. Muestro is free and open source.</p></div>` }));
 }
-writeFileSync(to + 'index.html', page({ at: 'open/', up: '../', title: 'Files that are hard to open', about: 'How to open Publisher, winmail.dat, Pages, Microsoft Project, Outlook, Eagle, Finale, Access and Visio files, free and without an upload.', picture: 'share.jpg', alt: 'Fifteen kinds of file open in Muestro', foot: '', body: `<h1>Files that are hard to open</h1>
+writeFileSync(to + 'index.html', page({ at: 'open/', up: '../', title: 'Files that are hard to open', about: 'How to open Publisher, winmail.dat, Pages, Microsoft Project, Outlook, Eagle, Finale, Access, Visio, mailbox and statistics files, free and without an upload.', picture: 'share.jpg', alt: 'Fifteen kinds of file open in Muestro', foot: '', body: `<h1>Files that are hard to open</h1>
 <p class="lead">Free ways to open them, without an account or an upload. Each page says what works and what doesn’t.</p>
 <ul class="all">${pages.map(p => `<li><a href="${p.slug}/">${p.title}<small>${p.name}</small></a></li>`).join('')}</ul>` }));
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'desk/', 'open/', ...pages.map(p => `open/${p.slug}/`)].map(u => `<url><loc>${HOME + u}</loc></url>`).join('')}</urlset>\n`);
+writeFileSync('dist/ec84a18a0396de5e240ba27140dd0b72.txt', 'ec84a18a0396de5e240ba27140dd0b72');   // proves to Bing and the others of indexnow.org that a list of changed pages comes from here. It is meant to be public
 console.log(`${pages.length} pages`);
