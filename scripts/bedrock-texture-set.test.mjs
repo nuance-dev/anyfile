@@ -78,7 +78,8 @@ test('missing layers are disclosed and never guessed', async () => {
   const o = await run({ color:'absent', [mer]:[20,45,80] });
   assert.match(o.facts.Preview,/absent/);
   assert.ok(!o.view.images.Material && !o.view.images.Color && o.view.images.Emissive);
-  await assert.rejects(run({ color:'absent' }), /Missing/);
+  const alone = await run({ color:'absent', [mer]:'gone' });
+  assert.deepEqual(alone.view.sheets[0].rows.slice(1), [['Color', 'absent'], ['Metalness, emissive, roughness', 'gone']]);
 });
 
 test('bad schema, lengths, paths and invalid texture headers fail closed', async () => {

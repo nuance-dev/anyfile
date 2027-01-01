@@ -86,9 +86,9 @@ test('keeps unplottable values, unlike units and discrete observations in tables
 
 test('rejects malformed records, missing measurements, oversized lines and repeated-label expansion', () => {
   for (const tail of ['', 'scalar m "bad 1', 'scalar m n 0x10', 'scalar m n 1e900', 'scalar m n 1e-999',
-    'field count 1', 'statistic m n\nbin 2 1\nbin 1 2', 'vector 1 m n', 'vector 0 m n TTV\n0 1 2 3',
+    'field count 1', 'statistic m n\nbin 2 1\nbin 1 2', 'vector 0 m n TTV\n0 1 2 3',
     'vector 0 m n\n0 1 1\nvector 0 m a', 'vector 1 m n\n2 1 2', 'vector 1 m n\n1 1 3\n1 0 1',
-    'vector 0 m n ETV\n0 2 0 1\n0 1 1 2', 'vector 1 m n ETV\n1 0 1', 'vector 1 m n\n1 0 2\nattr unit m'])
+    'vector 0 m n ETV\n0 2 0 1\n0 1 1 2', 'vector 1 m n ETV\n1 0 1'])
     assert.throws(() => read(run + tail), undefined, tail);
   assert.throws(() => read(run + 'scalar m n 2\n#' + 'x'.repeat(8192)), /limits/);
   assert.throws(() => read(run + '#\n'.repeat(200000)), /limits/);

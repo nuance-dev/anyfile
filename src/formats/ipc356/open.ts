@@ -24,16 +24,15 @@ function pad(s: string): Pad {
     check(f.length === 5 && f[0] === axis && /^ *\d+$/.test(f.slice(1)));
     return Number(f.slice(1));
   };
-  const w = size(57, 'X'), h = size(62, 'Y'), rotation = s.slice(67, 71), mask = s.slice(72, 74);
+  const w = size(57, 'X'), h = size(62, 'Y'), rotation = s.slice(67, 71), mask = /^ ?(S[0-3])\s*$/.exec(s.slice(71))?.[1] ?? '';   // KiCad leaves out the blank, and some versions write a stray number
   const drill = Number(hole.slice(1, 5)), plating = hole[5];
   check((w || drill) && (!h || w) && (!hole.trim() || drill));
   check((op !== '327' || !drill) && (op !== '367' || (drill && plating === 'U')));
   check(!rotation.trim() || (/^R *\d+$/.test(rotation) && rotation.length === 4 && Number(rotation.slice(1)) <= 360));
-  check(!mask.trim() || /^S[0-3]$/.test(mask));
-  return { x: coord(41, 'X'), y: coord(49, 'Y'), w, h, angle: Number(rotation.slice(1)), drill,
+    return { x: coord(41, 'X'), y: coord(49, 'Y'), w, h, angle: Number(rotation.slice(1)), drill,
     net: s.slice(3, 17).trim(), ref: s.slice(20, 26).trim(), pin: s.slice(27, 31).trim(),
     side: Number(a.slice(1)), plating: plating === 'P' ? 'Plated' : plating === 'U' ? 'Unplated' : '',
-    kind: op === '327' ? 'Surface' : op === '367' ? 'Tooling' : 'Through', mask: mask.trim() };
+    kind: op === '327' ? 'Surface' : op === '367' ? 'Tooling' : 'Through', mask };
 }
 
 // 389 BOARD_EDGE starts with a display aperture. Omitted axes retain their
@@ -71,7 +70,7 @@ function parse(bytes: Bytes) {
   const pads: Pad[] = [], outline: string[] = [], names = new Map<string, string>();
   let unit = 0, primary = true, edge = false, end = false, skipped = 0, records = 0;
   for (const [s] of new TextDecoder().decode(bytes).matchAll(/[^\r\n]+/g)) {
-    check(++records <= 100000 && s.length <= 80 && /^[ -~]+$/.test(s));
+    check(++records <= 100000 && s.length <= 120 && /^[ -~]+$/.test(s));
     if (s.startsWith('C') || !s.trim()) continue;
     check(!end);
     if (/^999 *$/.test(s)) { end = true; continue; }

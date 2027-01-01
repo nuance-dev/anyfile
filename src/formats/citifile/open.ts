@@ -42,21 +42,27 @@ const open: Open = (_, { bytes }) => {
     if (!/^CITIFILE\s+A\.01\.0[01]$/i.test(header)) throw new Error('Expected a CITIfile A.01.00 or A.01.01 package.');
     let count = 0, label = '', line = next();
     const data: { name: string; format: string }[] = [];
+    function trace(line: string) {
+      const m = /^DATA\s+([A-Z]\w{0,15}(?:\[\d{1,4}(?:,\s*\d{1,4})?\])?)\s+(RI|MAGANGLE|DBANGLE)$/i.exec(line);
+      if (!m) return false;
+      if (magnitude.length + data.length >= 64) throw new Error('Too many CITIfile traces.');
+      pairs += count;
+      if (pairs > limit) throw new Error('Oversized CITIfile sweep.');
+      data.push({ name: m[1].replace(/\s/g, '').toUpperCase(), format: m[2].toUpperCase() });
+      return true;
+    }
     while (line && !/^(?:VAR_LIST_BEGIN|SEG_LIST_BEGIN|BEGIN)$/i.test(line)) {
       const variable = /^VAR\s+FREQ\s+MAG\s+(\d+)$/i.exec(line);
-      const trace = /^DATA\s+(S(?:\[\d{1,4},\s*\d{1,4}\]|\d{2})?)\s+(RI|MAGANGLE|DBANGLE)$/i.exec(line);
       if (variable && !count) {
         count = Number(variable[1]);
         if (count < 1 || count > limit) throw new Error('Invalid CITIfile point count.');
-      } else if (trace) {
-        if (magnitude.length + data.length >= 64) throw new Error('Too many CITIfile traces.');
-        data.push({ name: trace[1].replace(/\s/g, '').toUpperCase(), format: trace[2].toUpperCase() });
+      } else if (trace(line)) {
+        // kept in order
       } else if (/^NAME\s+[\w.-]{1,64}$/i.test(line)) label = line.split(/\s+/)[1];
       else if (!/^CONSTANT\s/i.test(line)) throw new Error('Only CITIfile S-parameter frequency sweeps are supported.');
       line = next();
     }
-    pairs += count * data.length;
-    if (!line || !count || !data.length || pairs > limit) throw new Error('Incomplete or oversized CITIfile sweep.');
+    if (!line || !count) throw new Error('Incomplete CITIfile sweep.');
     const x = new Float64Array(count);
     const byPoint = line.toUpperCase() === 'BEGIN';
     if (table.sheets.length && indexed !== byPoint) throw new Error('Cannot combine indexed and frequency sweeps.');
@@ -76,6 +82,10 @@ const open: Open = (_, { bytes }) => {
       for (let i = 0; i < count; i++) x[i] = i === count - 1 ? b : a + (b - a) * i / (count - 1);
       expect('SEG_LIST_END');
     }
+
+    // Some programs name each trace right before its numbers, after the frequencies.
+    const apart = !data.length;
+    if (apart && !trace(next())) throw new Error('No CITIfile traces.');
 
     const axis = indexed ? 'Point' : 'Frequency (Hz)';
     const columns: string[] = [axis], rows: Cell[][] = Array.from(x, f => [f]);
@@ -110,8 +120,10 @@ const open: Open = (_, { bytes }) => {
       const title = sweep === 1 ? name : sweep + ' · ' + name;
       magnitude.push({ name: title, x, y: db });
       phase.push({ name: title, x, y: angle });
+      if (j < data.length - 1) continue;
+      header = next();
+      if (apart) trace(header);
     }
-    header = next();
   } while (header);
 
   // Even at maximum zoom, a tick must be distinguishable from the next one.

@@ -21,6 +21,7 @@ function coordinate(node: Xml, tag: string) {
   return n;
 }
 
+const kinds: Record<string, string> = { fa: 'Finite automaton', pda: 'Pushdown automaton', turing: 'Turing machine', mealy: 'Mealy machine', moore: 'Moore machine' };
 const arrow = { stroke: '#263549', width: 1.6, head: 'arrow' } as const;
 
 function transition(ink: Ink, a: State, b: State, labels: string[]) {
@@ -34,7 +35,7 @@ function transition(ink: Ink, a: State, b: State, labels: string[]) {
   } else {
     // Offsetting in the direction normal to travel separates opposing arrows.
     const dx = b.x - x, dy = b.y - y, distance = Math.hypot(dx, dy);
-    if (distance <= 40) throw new Error('Overlapping JFLAP states');
+    if (distance <= 40) return;   // one state on top of the other: nothing to draw between them
     const bend = b.edges.has(a) ? Math.min(38, distance / 3) : 0;
     const control: Pt = [x + dx / 2 + dy / distance * bend, y + dy / 2 - dx / distance * bend];
     path = [edgeOf(a.box, control, 'circle'), control, control, edgeOf(b.box, control, 'circle')];
@@ -52,22 +53,25 @@ function transition(ink: Ink, a: State, b: State, labels: string[]) {
 
 const open: Open = (_, { bytes }) => {
   if (bytes.length > 2 * 1024 * 1024) throw new Error('JFLAP file too large');
-  const root = Xml.parse(decodeText(bytes)).one('structure');
-  const type = root && field(root, 'type').trim();
-  if (!root || (type !== 'fa' && type !== 'pda')) throw new Error('Expected a finite or pushdown automaton');
+  const doc = Xml.parse(decodeText(bytes)), root = doc.one('structure') ?? doc.one('automaton');
+  const type = root && (field(root, 'type').trim() || 'fa');
+  if (!root || !type || !(type in kinds)) throw new Error('Expected a JFLAP machine');
   // Older JFLAP files put states and transitions directly under structure.
   const machine = root.one('automaton') ?? root;
-  const nodes = machine.of('state'), edges = machine.of('transition');
+  const nodes = [...machine.of('state'), ...machine.of('block')], edges = machine.of('transition');
   if (!nodes.length || nodes.length > 1000 || edges.length > 5000) throw new Error('Invalid or oversized automaton');
 
+  // Files written by hand often leave the positions out: put those states on a ring.
+  const placed = nodes.every(n => n.one('x') && n.one('y')), ring = Math.max(110, nodes.length * 26);
   const states = new Map<string, State>();
-  for (const node of nodes) {
+  for (const [i, node] of nodes.entries()) {
     const { id, name } = node.attr;
     if (!id || states.has(id) || id.length > 128 || name?.length > 128) throw new Error('Invalid state identifier');
-    const x = coordinate(node, 'x'), y = coordinate(node, 'y');
+    const turn = 2 * Math.PI * i / nodes.length - Math.PI / 2;
+    const x = placed ? coordinate(node, 'x') : ring * Math.cos(turn), y = placed ? coordinate(node, 'y') : ring * Math.sin(turn);
     states.set(id, {
       x, y, box: { x: x - 20, y: y - 20, w: 40, h: 40 }, name: name || 'q' + id,
-      label: field(node, 'label'), initial: !!node.one('initial'), final: !!node.one('final'), edges: new Map(),
+      label: [field(node, 'label'), type === 'moore' ? 'out: ' + (field(node, 'output') || 'λ') : ''].filter(Boolean).join('\n'), initial: !!node.one('initial'), final: !!node.one('final'), edges: new Map(),
     });
   }
   for (const edge of edges) {
@@ -75,7 +79,13 @@ const open: Open = (_, { bytes }) => {
     if (!from || !to) throw new Error('Unknown state in JFLAP transition');
     const symbol = (tag: string) => field(edge, tag).replaceAll(' ', '␣') || 'λ';
     const labels = from.edges.get(to) ?? [];
-    labels.push(type === 'fa' ? symbol('read') : symbol('read') + ', ' + symbol('pop') + ' ; ' + symbol('push'));
+    if (type === 'pda') labels.push(symbol('read') + ', ' + symbol('pop') + ' ; ' + symbol('push'));
+    else if (type === 'mealy') labels.push(symbol('read') + ' ; ' + symbol('transout'));
+    else if (type === 'turing') {
+      // One read, write and move for each tape. An empty one is a blank square.
+      const reads = edge.of('read'), cell = (tag: string, n: number, none: string) => edge.of(tag)[n]?.text.replaceAll(' ', '␣') || none;
+      labels.push(Array.from({ length: Math.min(reads.length || 1, 5) }, (_, n) => `${cell('read', n, '□')} ; ${cell('write', n, '□')} , ${cell('move', n, 'S')}`).join(' | '));
+    } else labels.push(symbol('read'));
     from.edges.set(to, labels);
   }
 
@@ -91,7 +101,7 @@ const open: Open = (_, { bytes }) => {
   return {
     view: { kind: 'boards', boards: [ink.page()] },
     facts: {
-      Machine: type === 'fa' ? 'Finite automaton' : 'Pushdown automaton',
+      Machine: kinds[type],
       States: states.size, Transitions: edges.length,
       Omitted: machine.one('note') || root.one('note') ? 'Notes' : undefined,
     },

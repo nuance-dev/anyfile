@@ -8,8 +8,9 @@ export default [{
     const s = new TextDecoder(encoding).decode(h.subarray(0, 8192));
     if (!s.includes('dtbook')) return false;
     const first = s.replace(/<!--[\s\S]*?-->|<\?[\s\S]*?\?>|<!DOCTYPE\s+dtbook\s+[^<>\[]*(?:\[[\s\S]*?\]\s*)?>/g, '').trimStart();
-    const root = /^<(?:([\w.-]+):)?dtbook\s([^<>]*)>/.exec(first);
+    const root = /^<(?:([\w.-]+):)?dtbook\b([^<>]*)>/.exec(first);
     if (!root) return false;
+    if (/<!DOCTYPE\s+dtbook\s/.test(s) && !/\sxmlns/.test(root[2])) return true;
     const ns = /(?:^|\s)xmlns(?::([\w.-]+))?\s*=\s*["']http:\/\/www\.daisy\.org\/z3986\/2005\/dtbook\/["']/.exec(root[2]);
     return !!ns && ns[1] === root[1];
   },

@@ -1,19 +1,21 @@
 import type { Cell, Mesh, Open } from '../../core/types.ts';
 
-interface Shape { mesh_id: number; coordinates: number[]; indices: number[] }
+interface Shape { mesh_id: number; coordinates: number[]; indices: number[]; colors?: number[] }
 interface Placement {
   mesh_id: number; type: string; guid: string; info: Record<string, string>;
   vector: { x: number; y: number; z: number };
-  rotation: { qx: number; qy: number; qz: number; qw: number };
+  rotation?: { qx: number; qy: number; qz: number; qw: number };
   color?: { r: number; g: number; b: number; a: number }; face_colors?: number[];
 }
 interface Model { schema_version: string; meshes: Shape[]; elements: Placement[]; info: Record<string, string> }
 
 const coordinate = (x: number) => Number.isFinite(x) && Math.abs(x) <= 1e9;
-const byte = (n: number) => Number.isInteger(n) && n >= 0 && n <= 255;
+// Exporters write 1.38 and 255.0 where the format asks for a whole number.
+const byte = (n: number) => Math.min(255, Math.max(0, Math.round(n)));
 
 function rotation(q: Placement['rotation']) {
-  if (!q || ![q.qx, q.qy, q.qz, q.qw].every(Number.isFinite)) throw new Error('Invalid dotbim rotation.');
+  q ??= { qx: 0, qy: 0, qz: 0, qw: 1 };
+  if ( ![q.qx, q.qy, q.qz, q.qw].every(Number.isFinite)) throw new Error('Invalid dotbim rotation.');
   const length = Math.hypot(q.qx, q.qy, q.qz, q.qw);
   if (!length || !Number.isFinite(length)) throw new Error('Invalid dotbim rotation.');
   const x = q.qx / length, y = q.qy / length, z = q.qz / length, w = q.qw / length;
@@ -54,10 +56,10 @@ const open: Open = (_, { bytes }) => {
     const faces = shape.indices.length / 3;
     triangles += faces;
     if (triangles > 1000000) throw new Error('Too many triangles in this dotbim model.');
-    const c = e.color, perFace = e.face_colors != null;
-    const rgba = perFace ? e.face_colors : c && [c.r, c.g, c.b, c.a];
-    if (!Array.isArray(rgba) || rgba.length !== (perFace ? faces * 4 : 4) || !rgba.every(byte))
-      throw new Error('Invalid dotbim colours.');
+    // Colours belong to the faces, or to the element, or (from some tools) to the mesh. Without any, a plain grey.
+    const c = e.color, own = [e.face_colors, shape.colors].find(x => Array.isArray(x) && x.length === faces * 4), perFace = !!own;
+    const rgba = (own ?? (c ? [c.r, c.g, c.b, c.a ?? 255] : [190, 196, 204, 255])).map(byte);
+    if (!rgba.every(Number.isFinite)) throw new Error('Invalid dotbim colours.');
     if (perFace) for (let i = 3; i < rgba.length; i += 4) counts[rgba[i]]++;
     else counts[rgba[3]] += faces;
     return { shape, v, r: rotation(e.rotation), rgba, perFace };

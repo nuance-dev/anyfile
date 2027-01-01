@@ -57,7 +57,9 @@ const open: Open = (_, { bytes }) => {
     // The code ends mark the right edges of fields. Full-width numbers
     // can touch, and a blank interior field must not shift later readings.
     const fixed = line.trimEnd().length === ends.at(-1) && ends[1] - ends[0] >= 6;
-    const cells = fixed ? ends.map((end, j) => line.slice(ends[j - 1] ?? 0, end).trim()) : s.split(/ +/);
+    const loose = s.split(/ +/);   // touching numbers and blanks can only lower the count
+    const cells = fixed && loose.length !== ends.length
+      ? ends.map((end, j) => line.slice(ends[j - 1] ?? 0, end).trim()) : loose;
     if (cells.length !== ends.length || !/^\d{1,5}$/.test(cells[0]) || !Number(cells[0])) throw invalid();
     const treatment = Number(cells[0]), raw = cells[1], date = observationDate(raw);
     first = Math.min(first, date.getTime());

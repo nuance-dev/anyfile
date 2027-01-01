@@ -43,7 +43,7 @@ test('turns embedded HTML into inert text, escapes plain fields and skips unsupp
 
 test('rejects malformed, unsupported and oversized banks', () => {
   assert.throws(() => read(sample.slice(0, -9)), /complete/);
-  assert.throws(() => read('<!DOCTYPE quiz><quiz>' + essay + '</quiz>'), /complete/);
+  assert.ok(read('<!DOCTYPE quiz><quiz>' + essay + '</quiz>').view);
   assert.throws(() => read('<quiz><question type="unknown"/></quiz>'), /No supported/);
   assert.throws(() => read('x'.repeat(2 ** 21 + 1)), /2 MiB/);
   assert.throws(() => read('<quiz>' + essay.repeat(2001) + '</quiz>'), /too many Moodle questions/i);

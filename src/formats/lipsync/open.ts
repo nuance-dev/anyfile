@@ -22,12 +22,12 @@ function check(ok: unknown): asserts ok {
 }
 
 function integer(s: string, max: number) {
-  check(/^\d{1,9}$/.test(s) && Number(s) <= max);
+  check(/^-?\d{1,9}$/.test(s) && Number(s) <= max);
   return Number(s);
 }
 
 function key(line: string, max: number): Key {
-  const match = /^(\d+)\s+(.+)$/.exec(line);
+  const match = /^(-?\d+)\s+(.+)$/.exec(line);
   check(match);
   return { frame: integer(match[1], max), label: match[2] };
 }
@@ -50,7 +50,10 @@ function rows(keys: Key[], first: number, last: number, word?: string, end?: num
 
 function switches(lines: string[]): Opened {
   check(lines.length > 1 && lines.length <= 8193);
-  const keys = lines.slice(1).map(line => key(line, 100_000_000));
+  // Moho puts keys in order of time itself, and the later of two on one frame counts.
+  const at = new Map(lines.slice(1).filter(Boolean).map(line => key(line, 100_000_000)).map(k => [k.frame, k]));
+  const keys = [...at.values()].sort((a, b) => a.frame - b.frame);
+  check(keys.length);
   const first = keys[0].frame, last = keys[keys.length - 1].frame;
   check(last >= first);
   const html = `<h2>Switch timing</h2><small>${keys.length} keys · Last switch at frame ${last}</small>

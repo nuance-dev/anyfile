@@ -7,7 +7,7 @@ export default [{
     const s = new TextDecoder(encoding).decode(head.subarray(0, 8192));
     const root = /^\s*(?:(?:<\?[^?]*\?>|<!--(?:[^-]|-[^-])*-->)\s*)*(<([\w.-]+:)?GAEB\s[^<>]*>)/.exec(s);
     if (!root) return false;
-    const ns = /\sxmlns(?::([\w.-]+))?\s*=\s*["']http:\/\/www\.gaeb\.de\/GAEB_DA_XML\/DA83\/3\.[234]["']/.exec(root[1]);
+    const ns = /\sxmlns(?::([\w.-]+))?\s*=\s*["']http:\/\/www\.gaeb\.de\/GAEB_DA_XML\/(?:DA83\/3\.\d|20\d{4})["']/.exec(root[1]);
     return !!ns && (ns[1] ?? '') === (root[2]?.slice(0, -1) ?? '');
   },
 }] satisfies Meta[];

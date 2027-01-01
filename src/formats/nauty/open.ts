@@ -176,12 +176,13 @@ const open: Open = (id, { bytes }) => {
   const header = `>>${id}<<`, directed = id === 'digraph6';
   const graphs: Graph[] = [];
   const rows: (number | string)[][] = [['Graph', directed ? 'From' : 'Vertex A', directed ? 'To' : 'Vertex B', 'Multiplicity']];
-  let total = 0;
+  let total = 0, more = 0;
   for (const [line] of text.slice(text.startsWith(header) ? header.length : 0).matchAll(/[^\r\n]+/g)) {
-    if (graphs.length >= 1024) throw new Error('More than 1024 graphs.');
+    if (line.startsWith('#')) continue;
+    // Lists of every graph of a size run to millions: draw the first ones and count the rest.
+    if (graphs.length >= 1024 || total > maxEdges) { more++; continue; }
     const g = decode(line, id, graphs.at(-1));
     total += g.count;
-    if (total > maxEdges) throw new Error('Too many edges.');
     graphs.push(g);
     for (const [key, amount] of g.edges) rows.push([graphs.length, Math.floor(key / g.n), key % g.n, amount]);
   }
@@ -189,7 +190,7 @@ const open: Open = (id, { bytes }) => {
   return {
     view: { kind: 'pages', count: graphs.length, size: [w, h] },
     page: i => page(graphs[i], i, directed),
-    facts: { Graphs: graphs.length, [directed ? 'Arcs' : 'Edges']: total },
+    facts: { Graphs: graphs.length + more, Shown: more ? 'The first ' + graphs.length.toLocaleString('en') : undefined, [directed ? 'Arcs' : 'Edges']: total },
     also: [{ name: 'Edges', view: { kind: 'table', sheets: [{ name: 'Edges', header: true, rows }] } }],
   };
 };

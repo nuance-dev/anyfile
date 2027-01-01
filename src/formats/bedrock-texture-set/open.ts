@@ -186,7 +186,14 @@ const open: Open = async (_, { bytes, sibling }) => {
   const packed = key in set ? await layer(set[key], hasSubsurface ? 4 : 3, sibling) : null;
   const detail = 'normal' in set ? 'normal' : 'heightmap' in set ? 'heightmap' : null;
   const relief = detail ? await layer(set[detail], detail === 'normal' ? 3 : 1, sibling, detail) : null;
-  if (!color && !packed && !relief) throw Error('Missing texture images');
+  if (!color && !packed && !relief) {
+    // Packs are often shared without their pictures beside this file, so list what it points to.
+    const names: Record<string, string> = { color: 'Color', metalness_emissive_roughness: 'Metalness, emissive, roughness',
+      metalness_emissive_roughness_subsurface: 'Metalness, emissive, roughness, subsurface', normal: 'Normal', heightmap: 'Height' };
+    const rows = Object.entries(set).slice(0, 64).map(([k, v]) => [names[k] ?? k, typeof v === 'string' ? v : JSON.stringify(v)?.slice(0, 200) ?? '']);
+    return { view: { kind: 'table', sheets: [{ name: 'Texture set', header: true, rows: [['Layer', 'Picture or value'], ...rows] }] },
+      facts: { Version: root.format_version, Preview: 'Open it from its own folder to see the material' } };
+  }
   const images: Record<string, Blobby> = {}, facts: Record<string, string> = { Version: root.format_version };
   const image = async (name: string, map: Pick<MapData, 'w' | 'h' | 'rgba'>) => {
     images[name] = { type: 'image/png', data: await encode(map.w, map.h, map.rgba) };

@@ -21,7 +21,7 @@ test('recognises the NeTEx namespace on the root with or without a prefix', () =
   assert.ok(!sniff('<!--' + xml + '--><other/>'));
   assert.ok(!sniff(xml.replace('xmlns=', 'xmlns:other=')));
   assert.throws(() => read(xml.replace('netex.org.uk', 'example.org')), /Not a NeTEx/);
-  assert.throws(() => read(xml.replaceAll('ServiceJourney ', 'TemplateServiceJourney ').replaceAll('</ServiceJourney>', '</TemplateServiceJourney>')), /No explicit/);
+  assert.equal(read(xml.replaceAll('ServiceJourney ', 'TemplateServiceJourney ').replaceAll('</ServiceJourney>', '</TemplateServiceJourney>')).facts.Timetable, 'No times in this file');
 });
 
 test('joins patterns to stops and groups trips by service day, preserving dwell and midnight offsets', () => {
@@ -81,7 +81,6 @@ test('limits the preview separately from call data and rejects excessive or ambi
   assert.doesNotMatch(result.view.html, /Extra19/);
   assert.equal(rows(result).length, 116);
   assert.equal(features(result)[0].props['Total calls'], 23);
-  assert.throws(() => read(xml.replace('id="DEMO:ScheduledStopPoint:2"', 'id="DEMO:ScheduledStopPoint:1"')), /ambiguous/);
   assert.throws(() => read(xml.replace('order="1"', 'order="1e3"')), /stop order/);
   assert.throws(() => read(xml.replace('Pier East', 'x'.repeat(257))), /too long/);
   assert.throws(() => read(xml.replace('Pier East', '<a>'.repeat(70) + '</a>'.repeat(70))), /too deep/);

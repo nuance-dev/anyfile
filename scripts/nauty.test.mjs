@@ -71,7 +71,7 @@ test('rejects truncated or mismatched data, invalid padding, bad deltas and host
   }
   for (const body of [';', ':', ':B~', ':~?C@', ':D_JC~\n;', ':C\n;??']) assert.throws(() => read('sparse6', body));
   for (const body of ['@_', '&@', '&@a', '&?~']) assert.throws(() => read('digraph6', body));
-  assert.throws(() => read('graph6', '?\n'.repeat(1025)), /1024/);
+  assert.deepEqual(read('graph6', '?\n'.repeat(1030)).facts, { Graphs: 1030, Shown: 'The first 1,024', Edges: 0 });
   assert.throws(() => read('sparse6', ':A' + '?'.repeat(22000)), /edges/);
   assert.throws(() => read('graph6', Buffer.alloc((4 << 20) + 1)), /4 MiB/);
 });

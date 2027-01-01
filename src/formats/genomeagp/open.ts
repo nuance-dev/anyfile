@@ -1,7 +1,7 @@
 import type { Open, View } from '../../core/types.ts';
 import { esc } from '../../core/bytes.ts';
 
-// NCBI AGP 2.x. Both object and component coordinates are 1-based, inclusive.
+// NCBI AGP 1.1 and 2.x. The older gap lines name no evidence. Both object and component coordinates are 1-based, inclusive.
 type Part = {
   start: number; end: number; number: number; type: string;
   label: string; range: string; orientation: string; linkage: string; evidence: string;
@@ -13,6 +13,7 @@ const evidence = new Set(['paired-ends', 'align_genus', 'align_xgenus', 'align_t
   'clone_contig', 'map', 'pcr', 'proximity_ligation', 'strobe', 'unspecified']);
 
 function validLinkage(gap: string, linked: string, proof: string) {
+  if (!proof) return /^(yes|no)$/.test(linked) && /^(scaffold|fragment|clone|contig|centromere|short_arm|heterochromatin|telomere|repeat|split_finished)$/.test(gap);
   if (linked === 'no') return /^(contig|centromere|short_arm|heterochromatin|telomere|repeat)$/.test(gap) && proof === 'na';
   return linked === 'yes' && /^(scaffold|repeat|contamination)$/.test(gap) && proof.split(';').every(e => evidence.has(e));
 }
@@ -20,7 +21,7 @@ function validLinkage(gap: string, linked: string, proof: string) {
 function parse(fields: string[], previous?: Part): Part {
   const [, a, b, n, type, x, y, z, last] = fields;
   const start = +a, end = +b, number = +n, length = end - start + 1;
-  if (![a, b, n].every(positive) || length < 1 || start !== (previous?.end ?? 0) + 1 || number !== (previous?.number ?? 0) + 1)
+  if (![a, b].every(positive) || !/^\d{1,15}$/.test(n) || length < 1 || start !== (previous?.end ?? 0) + 1 || number <= (previous?.number ?? -1))
     throw new Error('Invalid AGP coordinates or part order');
 
   if (type === 'N' || type === 'U') {
@@ -56,7 +57,7 @@ function layout(name: string, parts: Part[]) {
     const color = p.type === 'U' ? 'unknown' : p.type === 'N' ? 'gap' :
       p.orientation === '+' ? 'forward' : p.orientation === '-' ? 'reverse' : 'other';
     const label = p.linkage ? `${p.label} gap` : esc(p.label);
-    const detail = p.linkage ? (p.linkage === 'yes' ? esc(p.evidence) : 'Unlinked') :
+    const detail = p.linkage ? (p.linkage === 'yes' ? esc(p.evidence) || 'Linked' : 'Unlinked') :
       `${p.range} (${p.orientation})`;
     bars += `<span class="${color}" style="width:${width}%" title="${label}">${width >= 8 && !p.linkage ? p.number : ''}</span>`;
     rows += `<tr><td><i class="key ${color}"></i>${p.number}</td><td>${span(p.start, p.end)}</td>
@@ -75,7 +76,8 @@ const open: Open = (_, { bytes }) => {
     if (line.startsWith('#')) continue;
     if (line.length > 4096 || ++count > 100000) throw new Error('AGP layout is too large');
     const fields = line.split('\t');
-    if (fields.length !== 9 || fields.some(s => !s || /[\s\x00-\x1f]/.test(s))) throw new Error('Invalid AGP fields');
+    if (fields.length === 8) fields.push('');
+    if (fields.length !== 9 || fields.some((s, i) => !s && i < 8 || /[\s\x00-\x1f]/.test(s))) throw new Error('Invalid AGP fields');
     const name = fields[0];
     if (name !== current && objects.has(name)) throw new Error('Noncontiguous AGP object');
     current = name;

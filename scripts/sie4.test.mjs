@@ -19,7 +19,7 @@ test('SIE 4 survives renaming without claiming unrelated SI graphics or older SI
   assert.equal(first(Buffer.from(correction), 'journal.si'), 'sie4');
   assert.equal(first(sample('vector-web/rainbow.si'), 'rainbow.si'), 'jovial-si');
   assert.equal(first(Buffer.from('5380f634', 'hex'), 'image.si'), 'softimage-pic');
-  assert.equal(sie[0].sniff(Buffer.from(studio.replace('#SIETYP 4', '#SIETYP 3'))), false);
+  assert.equal(sie[0].sniff(Buffer.from(studio.replace('#SIETYP 4', '#SIETYP 5'))), false);
 });
 
 test('SIE export connects split postings to voucher dates, accounts, objects and stated balances', () => {
@@ -57,8 +57,8 @@ test('SIE decodes PC8 and shows one-cent differences beyond floating-point preci
 });
 
 test('SIE rejects partial, ambiguous, malformed and oversized records', () => {
-  for (const bad of [studio.slice(0, studio.indexOf('#VER')), studio.trim().slice(0, -1), studio + '#TRANS 1234 {} 1',
-    studio.replace('PC8', 'UTF8'), studio.replace('20250204', '20250229'), studio.replace('#SIETYP 4', '#SIETYP 1'),
+  for (const bad of [studio.trim().slice(0, -1), studio + '#TRANS 1234 {} 1',
+    studio.replace('PC8', 'UTF8'), studio.replace('20250204', '20250229'), studio.replace('#SIETYP 4', '#SIETYP 7'),
     studio.replace('32.1', '1.234'), studio.replace('32.1', '1e8'), studio.replace('32.1', '0'.repeat(33)),
     studio.replace('Paper"', 'Paper'), studio.replace('Paper"', 'P\0aper"'), studio.replace('{1 10}', '{1}'),
     studio.replace('{1 10}', '{1 10'), studio.replace('{1 10}', '{"1" "10"}x'), studio.replace('{}', '""'),

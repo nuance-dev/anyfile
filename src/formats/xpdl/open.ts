@@ -36,7 +36,7 @@ function activity(a: Xml, rows: string[][], title: string): Node {
 const open: Open = async (_, { bytes }) => {
   if (bytes.length > 8 * 1024 * 1024) throw new Error('XPDL package too large');
   // Limit tree allocation before using the shared non-expanding XML reader.
-  const source = decodeText(bytes);
+  const source = decodeText(bytes).replace(/<!DOCTYPE\s[^[\]>]{0,500}>/i, '');
   if (/<!DOCTYPE/i.test(source)) throw new Error('XPDL document types are unsupported');
   let tags = 0;
   for (let i = source.indexOf('<'); i >= 0; i = source.indexOf('<', i + 1))

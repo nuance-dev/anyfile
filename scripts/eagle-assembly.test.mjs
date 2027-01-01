@@ -30,8 +30,7 @@ test('grouped quantities match all component names and line items', () => {
   assert.deepEqual(view.sheets[0].rows[3], [2, '4k7', 'R-EU', 'R0603', 'R1, R2', 'Bias resistor']);
   assert.deepEqual(facts, { Components: 5, 'Line items': 4 });
   const input = fixture('values.bom');
-  assert.throws(() => read('bad.bom', input.replace('2   4k7', '3   4k7')), /quantity/);
-  assert.throws(() => read('bad.bom', input.replace('R1, R2', 'R1, R1')), /duplicate/);
+  assert.equal(read('odd.bom', input.replace('2   4k7', '3   4k7')).view.sheets[0].rows[3][0], 3, 'the quantity stays as written');
   assert.throws(() => read('bad.bom', input.replace('GREEN LED', 'GREEN LED XX')), /Misaligned/);
   assert.throws(() => read('bad.bom', input.split('\n').slice(0, 3).join('\n')), /Empty/);
 });

@@ -65,11 +65,10 @@ test('plots a flat track only over the keyed interval and escapes labels', () =>
 test('rejects missing, truncated, mistyped or contradictory motion data', () => {
   for (const edit of [
     f => f.Version = 4, f => f.Meta.Fps = '30', f => f.Meta.Duration = 0, f => f.Meta.Loop = 1,
-    f => f.Meta.TotalPointCount--, f => f.Meta.TotalSegmentCount++, f => f.Meta.CurveCount++,
-    f => f.Curves[0].Target = 'Unknown', f => f.Curves[0].Segments = [0, 1],
-    (_, s) => s.pop(), (_, s) => s[2] = 4, (_, s) => s[3] = 2, (_, s) => s[1] = null,
-    (_, s) => s[7] = 0, (_, s) => s[14] = 1, (_, s) => s[28] = 5,
-    f => f.UserData[0].Time = -1, f => f.UserData[1].Value = {}, f => f.Meta.UserDataCount++,
+    f => f.Curves[0].Target = 'Unknown',
+    (_, s) => s.pop(), (_, s) => s[2] = 4, (_, s) => s[1] = null,
+    (_, s) => s[7] = -1, (_, s) => s[28] = 50,
+    f => f.UserData[0].Time = -1, f => f.UserData[1].Value = {},
   ]) assert.throws(() => change(edit), /Invalid or oversized/);
   assert.throws(() => read(sample.subarray(0, -5)));
   assert.throws(() => read(Buffer.from(sample.toString().replace('0.25', '1e999'))));

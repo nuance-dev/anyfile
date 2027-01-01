@@ -20,7 +20,8 @@ function json(b: Bytes) {
   const s = new TextDecoder('utf-8', { fatal: true }).decode(b);
   // Only one object with one flat numeric array. Reject nested structures before parsing.
   if (s.indexOf('{') !== s.lastIndexOf('{') || s.indexOf('[') !== s.lastIndexOf('[')) throw new Error('Invalid waveform JSON');
-  const { version, bits, channels, sample_rate, samples_per_pixel, length, data } = JSON.parse(s);
+  // Files from before 2019 carry no version and always one channel.
+  const { version = 1, bits = 8, channels, sample_rate, samples_per_pixel, length, data } = JSON.parse(s);
   if (!Array.isArray(data)) throw new Error('Missing waveform data');
   return {
     version, bits, channels: version === 1 && channels === undefined ? 1 : channels,

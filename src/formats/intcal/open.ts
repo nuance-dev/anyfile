@@ -8,7 +8,7 @@ const open: Open = (_, { bytes }) => {
   let title = '', columns = false, direction = 0;
   for (const [line] of text.matchAll(/[^\r\n]+/g)) {
     if (line.length > 4096) throw new Error('Calibration line too long');
-    const s = line.trim();
+    let s = line.trim();
     if (!s) continue;
     if (s.startsWith('#')) {
       if (header.test(s)) {
@@ -17,10 +17,11 @@ const open: Open = (_, { bytes }) => {
       } else if (!title && s.startsWith('##')) title = s.slice(2).trim().slice(0, 160);
       continue;
     }
+    s = s.split('#', 1)[0].trim();   // a remark after the numbers
     if (!columns) throw new Error('Expected the five-column CAL BP header');
     if (rows.length >= 65536) throw new Error('Too many calibration points');
     const fields = s.split(',', 6).map(f => f.trim());
-    if (fields.length !== 5 || !fields.every(f => /^[+-]?\d{1,7}(?:\.\d{1,6})?$/.test(f))) throw new Error('Invalid calibration point');
+    if (fields.length !== 5 || !fields.every(f => /^[+-]?(?:\d{1,7}(?:\.\d{0,6})?|\.\d{1,6})$/.test(f))) throw new Error('Invalid calibration point');
     const row = fields.map(Number);
     if (row[2] < 0 || row[4] < 0) throw new Error('Negative calibration uncertainty');
     // Calendar years must progress in one direction. The measured ages can reverse or plateau.

@@ -28,7 +28,10 @@ test('recognises the DA83 namespace without a filename and checks the phase and 
     assert.throws(() => read(other));
   }
   assert.throws(() => read(sample.replace('>83<', '>84<')), /X83/);
-  assert.throws(() => read(sample.replace('>3.3<', '>3.4<')), /X83/);
+  // Before 3.2 every kind of GAEB file shared one address with a date in it.
+  const older = sample.replace('DA83/3.3', '200407').replace('>3.3<', '>3.1<');
+  assert.ok(sniff(older));
+  assert.equal(read(older).facts['GAEB DA XML'], '3.1');
   assert.throws(() => read(sample.replace('<Qty>', '<Qty xmlns="other">')), /namespace/);
 });
 

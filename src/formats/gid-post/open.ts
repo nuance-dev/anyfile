@@ -22,10 +22,13 @@ function id(s: string) {
 }
 
 // Linear elements have the same corner order as the scientific mesh viewer.
+// Curved elements list their corners first and the points between them after, which the flat drawing leaves out.
 const types = new Map([
-  ['point1', VERTEX], ['line2', LINE], ['triangle3', TRI], ['quadrilateral4', QUAD],
+  ['point1', VERTEX], ['line2', LINE], ['linear2', LINE], ['triangle3', TRI], ['quadrilateral4', QUAD],
   ['tetrahedra4', TET], ['hexahedra8', HEX], ['prism6', WEDGE], ['pyramid5', PYR],
 ]);
+
+const corner = new Map(Object.entries({ point: 1, line: 2, linear: 2, triangle: 3, quadrilateral: 4, tetrahedra: 4, hexahedra: 8, prism: 6, pyramid: 5 }));
 
 function mesh(src: string[], start = 0) {
   const grid = new Grid(), nodes = new Map<number, number>(), xyz: number[] = [], materials: number[] = [];
@@ -33,15 +36,16 @@ function mesh(src: string[], start = 0) {
   while (i < src.length && /^mesh\s/i.test(src[i])) {
     const header = /^mesh\s+(?:"[^"]*"\s+)?dimension\s+([23])\s+elemtype\s+([a-z]+)\s+nnode\s+(\d+)$/i.exec(src[i++]);
     if (!header) throw new Error('Invalid GiD mesh header.');
-    const dim = +header[1], n = +header[3], type = types.get(header[2].toLowerCase() + n);
-    if (!type) throw new Error('Only linear GiD elements are supported.');
+    const dim = +header[1], n = +header[3], name = header[2].toLowerCase();
+    const flat = corner.get(name) ?? n, type = types.get(name + flat);
+    if (!type || n < flat) throw new Error('This GiD element is not supported.');
     if (/^unit\s/i.test(src[i])) i++;
     // Later blocks can use the coordinates of the first mesh.
     if (/^coordinates$/i.test(src[i])) {
       i++;
       while (i < src.length && !/^end\s+coordinates$/i.test(src[i])) {
         const row = src[i++].split(/\s+/), key = id(row[0]);
-        if (row.length !== dim + 1 || nodes.has(key) || nodes.size >= 100000) throw new Error('Invalid or excessive GiD coordinates.');
+        if (row.length < dim + 1 || row.length > 4 || nodes.has(key) || nodes.size >= 100000) throw new Error('Invalid or excessive GiD coordinates.');
         nodes.set(key, nodes.size);
         xyz.push(number(row[1]), number(row[2]), dim === 3 ? number(row[3]) : 0);
       }
@@ -52,7 +56,7 @@ function mesh(src: string[], start = 0) {
       const row = src[i++].split(/\s+/);
       if (grid.cells >= 50000 || (row.length !== n + 1 && row.length !== n + 2)) throw new Error('Invalid or excessive GiD elements.');
       id(row[0]);
-      const corners = row.slice(1, n + 1).map(s => {
+      const corners = row.slice(1, flat + 1).map(s => {
         const index = nodes.get(id(s));
         if (index === undefined) throw new Error('GiD element references an unknown node.');
         return index;
@@ -63,7 +67,8 @@ function mesh(src: string[], start = 0) {
     if (i === src.length) throw new Error('Missing End Elements.');
     i++;
   }
-  if (!grid.cells || (!start && i !== src.length)) throw new Error('Expected a GiD mesh.');
+  // Students' solvers add their own sections (supports, loads) after the mesh.
+  if (!grid.cells) throw new Error('Expected a GiD mesh.');
   grid.pts = Float64Array.from(xyz);
   if (materials.every(Number.isInteger)) grid.cd.push({ name: 'Materials', n: 1, a: materials, cat: true });
   return { grid, nodes, next: i };

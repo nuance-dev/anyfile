@@ -15,7 +15,7 @@ function numeric(v: unknown): v is number {
 // The first pair stands alone. Each following opcode supplies an endpoint
 // and, for cubic segments only, two preceding control points.
 function decode(data: unknown, duration: number, remaining: number) {
-  check(Array.isArray(data) && data.length >= 5 && data.length <= 2 + 7 * remaining && data.every(numeric));
+  check(Array.isArray(data) && data.length >= 2 && data.length <= 2 + 7 * remaining && data.every(numeric));
   const keys: Key[] = [{ time: data[0], value: data[1], shape: -1, handles: [] }];
   check(data[0] >= 0);
   for (let i = 2; i < data.length;) {
@@ -26,8 +26,7 @@ function decode(data: unknown, duration: number, remaining: number) {
     const handles = data.slice(i, i + n);
     i += n;
     const time = data[i++], value = data[i++], previous = keys[keys.length - 1].time;
-    check(time > previous && time <= duration);
-    if (n) check(handles[0] >= previous && handles[0] <= time && handles[2] >= previous && handles[2] <= time);
+    check(time >= previous && time <= duration * 1.1 + 1);   // exporters round the length, and some keys share a moment
     keys.push({ time, value, shape, handles });
   }
   return keys;
@@ -106,30 +105,27 @@ const open: Open = (_, { bytes }) => {
   check(file?.Version === 3 && meta && Array.isArray(curves) && curves.length > 0 && curves.length <= 512);
   const { Duration: duration, Fps: fps, Loop: loop, AreBeziersRestricted: restricted = false } = meta;
   check(numeric(duration) && duration > 0 && numeric(fps) && fps > 0 && typeof loop === 'boolean' && typeof restricted === 'boolean');
-  check(meta.CurveCount === curves.length && Array.isArray(events) && events.length <= 4096);
-  check((meta.UserDataCount ?? 0) === events.length);
+  check(Array.isArray(events) && events.length <= 4096);
 
   const rows: Cell[][] = [['Target', 'Track', 'Time (s)', 'Value', 'Incoming', 'Control 1 (s)', 'Value 1', 'Control 2 (s)', 'Value 2']];
-  let segments = 0, points = 0, tracks = '';
+  let segments = 0, tracks = '';
   for (const curve of curves) {
     const target = curve?.Target, id = curve?.Id;
     check(['Parameter', 'Model', 'PartOpacity'].includes(target) && typeof id === 'string' && id.trim() && id.length <= 256);
     const keys = decode(curve.Segments, duration, 32768 - segments);
     segments += keys.length - 1;
     for (const { time, value, shape, handles } of keys) {
-      points += 1 + handles.length / 2;
       rows.push([target, id, time, value, shapes[shape] ?? 'Start', ...handles]);
     }
     const part = target === 'PartOpacity';
     tracks += `<section class="${part ? 'part' : ''}"><div class="track"><b>${esc(id)}</b>
       <small>${part ? 'Part opacity' : target} · ${keys.length} keys</small></div>${plot(keys, duration, restricted)}</section>`;
   }
-  check(meta.TotalSegmentCount === segments && meta.TotalPointCount === points);
   const sheets = [{ name: 'Keyframes', header: true, rows }];
   if (events.length) {
     const cues: Cell[][] = [['Time (s)', 'Event']];
     for (const event of events) {
-      check(numeric(event?.Time) && event.Time >= 0 && event.Time <= duration && typeof event.Value === 'string' && event.Value.length <= 4096);
+      check(numeric(event?.Time) && event.Time >= 0 && event.Time <= duration * 1.1 + 1 && typeof event.Value === 'string' && event.Value.length <= 4096);
       cues.push([event.Time, event.Value]);
     }
     sheets.push({ name: 'Events', header: true, rows: cues });

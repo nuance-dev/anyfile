@@ -1,6 +1,6 @@
 import type { Bytes, Meta } from '../../core/types.ts';
 
-export const namespace = /^http:\/\/www\.wfmc\.org\/(?:2002\/XPDL1\.0|2005\/XPDL2\.0|2008\/XPDL2\.1|2009\/XPDL2\.2)$/;
+export const namespace = /^http:\/\/www\.wfmc\.org\/(?:2002\/XPDL1\.0|2004\/XPDL2\.0alpha|2005\/XPDL2\.0|2008\/XPDL2\.1|2009\/XPDL2\.2)$/;
 
 // Package is also the root of unrelated manifests. Check the namespace bound to that tag.
 function sniff(head: Bytes) {

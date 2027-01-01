@@ -72,11 +72,10 @@ function index(nodes: Xml[]) {
 }
 
 const open: Open = (_, { bytes }) => {
-  if (bytes.length > (12 << 20)) throw new Error('GDML file too large');
+  if (bytes.length > (32 << 20)) throw new Error('GDML file too large');
   const text = decodeText(bytes);
-  if (/<!DOCTYPE|<!ENTITY/i.test(text)) throw new Error('GDML declarations are not supported');
   let tokens = 0;
-  for (const c of text) if ((c === '<' || c === '=') && ++tokens > 400000) throw new Error('Too much GDML markup');
+  for (const c of text) if ((c === '<' || c === '=') && ++tokens > 4000000) throw new Error('Too much GDML markup');
   const roots = Xml.parse(text).nodes, root = roots[0];
   if (roots.length !== 1 || !root.is('gdml')) throw new Error('Expected GDML');
   const pending = [root];
@@ -113,8 +112,22 @@ const open: Open = (_, { bytes }) => {
   const cache = new Map<string, Shape | null>(), materials = new Map<string, number>(), meshes: Mesh[] = [];
   const active = new Set<string>();
   let instances = 0, triangles = 0, assemblies = 0;
+  // A whole detector repeats its smallest parts millions of times. Draw it down to the level that still fits.
+  const counted = new Map<string, number>();
+  function count(ref: string, depth: number): number {
+    const key = depth + ' ' + ref, known = counted.get(key);
+    if (known !== undefined) return known;
+    let n = 1;
+    if (depth) for (const child of parts.get(ref)?.children ?? []) n = Math.min(1e9, n + count(child.ref, depth - 1));
+    counted.set(key, n);
+    return n;
+  }
+  let deepest = 1;
+  while (deepest < 62 && count(world, deepest + 1) <= 12000) deepest++;
+  const whole = count(world, 62) === count(world, deepest);
+  if (!whole) issues.add(`parts more than ${deepest} levels deep`);
   function countPlacement() {
-    if (++instances > 12000 || active.size >= 64) throw new Error('GDML placement limit exceeded');
+    if (++instances > 200000 || active.size >= 64) throw new Error('GDML placement limit exceeded');
   }
   function visit(ref: string, matrix: Mat, name: string): Record<string, Json> {
     countPlacement();
@@ -142,7 +155,7 @@ const open: Open = (_, { bytes }) => {
       }
     }
     active.add(ref);
-    for (const [i, child] of children.entries()) {
+    if (active.size <= deepest) for (const [i, child] of children.entries()) {
       const label = child.name || child.ref || 'Placement', key = (i + 1) + ' · ' + label;
       if (!child.matrix || !parts.has(child.ref)) {
         issues.add('external, unresolved or unsupported placements');

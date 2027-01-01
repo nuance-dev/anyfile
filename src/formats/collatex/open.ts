@@ -3,7 +3,7 @@ import type { Open } from '../../core/types.ts';
 
 // CollateX TEI parallel segmentation. Text outside an app is common to every
 // witness. A witness can be named for the first time well after its first omission.
-const CX = 'http://interedition.eu/collatex/ns/1.0', TEI = 'http://www.tei-c.org/ns/1.0';
+const CX = 'http://interedition.eu/collatex/ns/1.0', tei = 'http://www.tei-c.org/ns/1.0';   // often left out
 function namespace(node: Xml, parent?: Xml, root?: Xml) {
   const key = node.tag.includes(':') ? 'xmlns:' + node.tag.split(':')[0] : 'xmlns';
   return node.attr[key] ?? parent?.attr[key] ?? root?.attr[key];
@@ -21,17 +21,18 @@ const open: Open = (_, { bytes }) => {
   const doc = Xml.parse(source), roots = doc.nodes, root = roots[0];
   if (roots.length !== 1 || !root.is('apparatus') || namespace(root) !== CX ||
       doc.kids.some(k => typeof k === 'string' && k.trim()) ||
-      !source.trimEnd().endsWith('</' + root.tag + '>')) throw invalid;
+      !source.includes('</' + root.tag + '>')) throw invalid;
 
   const witnesses = new Set<string>(), parts: (string | Map<string, string>)[] = [];
   let variants = 0, assignments = 0;
   for (const app of root.kids) {
     if (typeof app === 'string') { parts.push(esc(app)); continue; }
-    if (!app.is('app') || namespace(app, root) !== TEI) throw invalid;
+    if (!app.is('app') || (namespace(app, root) ?? tei) !== tei) throw invalid;
     const readings = new Map<string, string>();
-    for (const rdg of app.kids) {
+    // A group only says which readings count as the same.
+    for (const rdg of app.kids.flatMap(k => typeof k !== 'string' && k.is('rdgGrp') ? k.kids : [k])) {
       if (typeof rdg === 'string') { if (rdg.trim()) throw invalid; continue; }
-      if (!rdg.is('rdg') || namespace(rdg, app, root) !== TEI || rdg.nodes.length || !rdg.attr.wit) throw invalid;
+      if (!rdg.is('rdg') || (namespace(rdg, app, root) ?? tei) !== tei || rdg.nodes.length || !rdg.attr.wit) throw invalid;
       if (rdg.attr.wit.length > 8192) throw limit;
       const text = esc(rdg.text);
       for (const token of rdg.attr.wit.trim().split(/\s+/)) {

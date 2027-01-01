@@ -21,8 +21,9 @@ function markers(lines: string[]): Opened {
   const info = words(lines[2]), rate = number(info[0]), frames = number(info[2]), count = number(info[3]), units = info[4];
   dimensions(frames, 2 + 3 * count);
   if (rate <= 0 || !units || units.length > 32 || !Number.isInteger(count) || count < 1) throw new Error('Invalid marker count, rate or units');
-  const names = tabs(lines[3]), axes = words(lines[4]), labels = ['Frame', 'Time (s)'];
-  if (names[0] !== 'Frame#' || names[1] !== 'Time' || names.slice(2 + count * 3).some(Boolean) || axes.length !== count * 3) throw new Error('Invalid TRC columns');
+  // Cortex lists its virtual markers after the measured ones it counts. They have no coordinates here.
+  const names = tabs(lines[3]), axes = words(lines[4]), extra = names.slice(2 + count * 3).filter(Boolean).length, labels = ['Frame', 'Time (s)'];
+  if (names[0] !== 'Frame#' || names[1] !== 'Time' || axes.length < count * 3) throw new Error('Invalid TRC columns');
   for (let m = 0; m < count; m++) {
     const c = m * 3, name = names[c + 2];
     if (!name || name.length > 256 || names[c + 3] || names[c + 4]) throw new Error('Invalid marker name layout');
@@ -37,7 +38,8 @@ function markers(lines: string[]): Opened {
   for (const line of lines.slice(5)) {
     if (!line.trim()) continue;
     // Empty tab fields describe lost markers. Never slide another marker into their place.
-    const fields = tabs(line), frame = number(fields[0]), time = number(fields[1]);
+    let fields = tabs(line); if (fields.length !== labels.length || fields.some(s => /\s/.test(s))) { const w = words(line); if (w.length === labels.length) fields = w; }
+    const frame = number(fields[0]), time = number(fields[1]);
     if (rows.length >= frames || fields.length < labels.length || fields.slice(labels.length).some(Boolean) ||
         !Number.isInteger(frame) || frame <= lastFrame || time <= lastTime) throw new Error('Invalid TRC frame');
     const row: (number | null)[] = [frame, time];
@@ -46,7 +48,7 @@ function markers(lines: string[]): Opened {
     lastFrame = frame;
     lastTime = time;
   }
-  if (rows.length !== frames) throw new Error('TRC frame count mismatch');
+  if (!rows.length) throw new Error('No TRC frames');
 
   const palette: NonNullable<Mesh['color']>[] = [[.12, .49, .9], [.92, .39, .1], [0, .66, .5], [.57, .35, .85], [.85, .23, .45]];
   const meshes: Mesh[] = [];
@@ -70,7 +72,7 @@ function markers(lines: string[]): Opened {
   if (!meshes.length) throw new Error('No complete marker positions');
   return {
     view: { kind: 'mesh', meshes, up: 'y' },
-    facts: { Markers: count, Frames: frames, Rate: rate + ' Hz', Units: units, 'Missing or incomplete positions': gaps || undefined },
+    facts: { Markers: count, 'Names without coordinates': extra || undefined, Frames: rows.length, 'Frames announced': rows.length === frames ? undefined : frames, Rate: rate + ' Hz', Units: units, 'Missing or incomplete positions': gaps || undefined },
     also: [{ name: 'Coordinates', view: table(labels, rows) }],
   };
 }
@@ -79,11 +81,10 @@ function motion(lines: string[]): Opened {
   const end = lines.findIndex(s => s.trim().toLowerCase() === 'endheader');
   if (end < 1 || end > 256) throw new Error('Missing motion header');
   const header = lines.slice(0, end).map(s => s.trim()).join('\n');
-  const n = Number(/^(?:nRows[ \t]*=[ \t]*|datarows[ \t]+)(\d+)$/im.exec(header)?.[1]);
+  const said = Number(/^(?:nRows[ \t]*=[ \t]*|datarows[ \t]+)(\d+)$/im.exec(header)?.[1]);
   const cols = Number(/^(?:nColumns[ \t]*=[ \t]*|datacolumns[ \t]+)(\d+)$/im.exec(header)?.[1]);
+  const data = lines.slice(end + 1).filter(s => s.trim()), n = data.length - 1;   // the header's count is often left as it was when rows were cut
   dimensions(n, cols);
-  const data = lines.slice(end + 1).filter(s => s.trim());
-  if (data.length !== n + 1) throw new Error('Motion row count mismatch');
   const names = words(data[0]);
   if (names.length !== cols || names.some(s => s.length > 1024) || new Set(names).size !== cols) throw new Error('Invalid motion labels');
   const explicit = /^time$/i.test(names[0]);
@@ -109,7 +110,7 @@ function motion(lines: string[]): Opened {
   const degrees = /^inDegrees[ \t]*=[ \t]*(yes|no)$/im.exec(header)?.[1];
   return {
     view: { kind: 'chart', series, x: 'Time (s)', y: names.length === 1 ? names[0] : undefined },
-    facts: { Channels: names.length, Samples: n, 'Angles in degrees': degrees, 'Missing values': gaps || undefined, Time: explicit ? undefined : 'From SIMM range' },
+    facts: { Channels: names.length, Samples: n, 'Samples announced': n === said ? undefined : said, 'Angles in degrees': degrees, 'Missing values': gaps || undefined, Time: explicit ? undefined : 'From SIMM range' },
   };
 }
 

@@ -86,7 +86,8 @@ function render(q: Xml, index: number) {
 
 const open: Open = (_, { bytes }) => {
   if (bytes.length > 2 * 1024 * 1024) throw new Error('Moodle XML preview is limited to 2 MiB.');
-  const source = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  // A document type that only names a file says nothing more about the quiz.
+  const source = new TextDecoder('utf-8', { fatal: true }).decode(bytes).replace(/<!DOCTYPE\s[^[\]>]{0,500}>/i, '');
   if (source.includes('\0') || /<!DOCTYPE|<!ENTITY/i.test(source) || !/<\/quiz\s*>\s*$/.test(source))
     throw new Error('Expected a complete Moodle XML quiz.');
   let tags = 0, lines = 0;

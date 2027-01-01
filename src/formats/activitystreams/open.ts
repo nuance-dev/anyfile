@@ -23,7 +23,9 @@ function collection(bytes: Bytes): unknown[] {
     if (c === ',') count++;
     if (depth > 64 || count > 250000) throw new Error('Outbox is too complex');
   }
-  const root: unknown = JSON.parse(s);
+  let root: unknown = JSON.parse(s);
+  // Pleroma and others put the first page inside the collection.
+  if (item(root) && !root.orderedItems && item(root.first)) root = { ...root.first, '@context': root['@context'] };
   if (!item(root) || !list(root['@context']).includes(context) ||
       (root.type !== 'OrderedCollection' && root.type !== 'OrderedCollectionPage') ||
       !Array.isArray(root.orderedItems)) throw new Error('Not an Activity Streams outbox');

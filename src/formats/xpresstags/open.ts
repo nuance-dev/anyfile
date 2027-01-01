@@ -32,11 +32,14 @@ function span(s: Style, text: string) {
 }
 
 const open: Open = (_, { bytes }) => {
-  const h = header(bytes);
+  // Older stories start with a style name and no version. Old Macs and Windows agree on plain letters.
+  const bare = /^@[\w .$-]{1,64}[:=]/.test(new TextDecoder().decode(bytes.subarray(0, 80)));
+  const h = header(bytes) ?? (bare ? { length: 0, version: undefined, code: 9, wide: undefined } : undefined);
   if (!h || bytes.length > 4 * 1024 * 1024) throw Error('Invalid or oversized XPress Tags story');
   const encoding = h.wide ?? encodings[h.code];
   if (!encoding) throw Error('Unsupported XPress Tags encoding');
-  const source = new TextDecoder(encoding, { fatal: true }).decode(bytes).slice(h.length)
+  const read = () => { try { return new TextDecoder(encoding, { fatal: true }).decode(bytes); } catch (e) { if (h.version) throw e; return new TextDecoder('windows-1252').decode(bytes); } };
+  const source = read().slice(h.length)
     .replace(/^\r?\n|^\r/, '').replaceAll('<\\#13>', '\n');
   if (source.includes('\0')) throw Error('Invalid story text');
 

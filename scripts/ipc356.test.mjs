@@ -77,7 +77,7 @@ test('rejects damaged records, unknown units and excess input, features or acces
   const wrap = data => 'P  UNITS SI\n' + data + '\n999';
   for (const s of [wrap(''), inch.replace('999', ''), inch.replace('CUST 0', 'CUST 2'),
     wrap('P  UNITS CUST 1\n' + pad), wrap(pad.slice(0, 54)), wrap(pad.replace('R000', 'R361')),
-    wrap(pad.replace('A01X', 'A01Z')), wrap(pad.replace('X1900', 'X-100')), wrap('C'.repeat(81) + '\n' + pad),
+    wrap(pad.replace('A01X', 'A01Z')), wrap(pad.replace('X1900', 'X-100')), wrap('C'.repeat(121) + '\n' + pad),
     wrap(pad + '\u0000'), wrap((pad + '\n').repeat(40001)), ' '.repeat(8 * 1024 * 1024 + 1),
     wrap(Array.from({ length: 9 }, (_, i) => pad.replace('A01', 'A0' + (i + 1))).join('\n'))])
     assert.throws(() => read(s), /IPC-D-356/);

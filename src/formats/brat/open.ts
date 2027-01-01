@@ -22,12 +22,12 @@ function parse(bytes: Bytes) {
     const text = rest.join('\t');
     if (id[0] === 'T') {
       const split = body.indexOf(' '), label = body.slice(0, split);
-      if (split <= 0 || !text) throw invalid();
+      if (split <= 0) throw invalid();
       const spans: Span[] = [];
       for (const pair of body.slice(split + 1).split(';')) {
         if (!/^\d+ \d+$/.test(pair)) throw invalid();
         const [a, b] = pair.split(' ').map(Number);
-        if (a < (spans.at(-1)?.[1] ?? 0) || a >= b || !Number.isSafeInteger(b)) throw invalid();
+        if (a > b || !Number.isSafeInteger(b)) throw invalid();
         spans.push([a, b]);
       }
       const mention = { id, label, spans, text };
@@ -35,9 +35,9 @@ function parse(bytes: Bytes) {
       ids.set(id, mention);
       parts += spans.length;
     } else {
-      const [label, ...fields] = body.split(' ');
+      const [label, ...fields] = body.trim().split(/ +/);
       const link: Link = { id, label, args: [] };
-      if (!label || fields.includes('') || (rest.length && !'#N'.includes(id[0]))) throw invalid();
+      if (!label || fields.includes('') || (text.trim() && !'#N'.includes(id[0]))) throw invalid();
       switch (id[0]) {
         case 'E':
         case 'R': {
@@ -61,9 +61,9 @@ function parse(bytes: Bytes) {
           break;
         case 'A':
         case 'M':
-          if (fields.length < 1 || fields.length > 2) throw invalid();
+          if (!fields.length) throw invalid();
           link.args.push(['', fields[0]]);
-          link.value = fields[1] ?? 'true';
+          link.value = fields.slice(1).join(' ') || 'true';
           break;
         case 'N':
           if (label !== 'Reference' || fields.length !== 2 || !/^[^:]+:.+$/.test(fields[1]) || !text) throw invalid();
@@ -71,7 +71,6 @@ function parse(bytes: Bytes) {
           link.value = fields[1] + ' · ' + text;
           break;
         case '#':
-          if (fields.length > 1 || !text) throw invalid();
           if (fields.length) link.args.push(['', fields[0]]);
           link.value = text;
       }

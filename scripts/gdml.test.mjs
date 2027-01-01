@@ -102,14 +102,16 @@ test('reports omitted placements and preserves the tree when geometry is unavail
 });
 
 test('rejects declarations, duplicate definitions, cycles and exponential expansion', () => {
-  assert.throws(() => read('<!DOCTYPE gdml>' + sample), /declarations/);
+  assert.deepEqual(read('<!DOCTYPE gdml [<!ENTITY materials SYSTEM "m.xml">]>' + sample).facts, read(sample).facts);
   assert.throws(() => read(sample.replace('name="Support"', 'name="Sensor"')), /Ambiguous/);
   assert.throws(() => read(sample.replace('ref="Sensor"', 'ref="World"')), /hierarchy/);
   const graph = Array.from({ length: 16 }, (_, i) => '<assembly name="A' + i + '">' +
     ('<physvol><volumeref ref="A' + (i + 1) + '"/></physvol>').repeat(2) + '</assembly>').join('');
-  assert.throws(() => read(sample.replace('<structure>', '<structure>' + graph).replace('ref="Station"', 'ref="A0"')), /placement limit/);
-  assert.throws(() => read('<gdml>' + '<a/>'.repeat(400001) + '</gdml>'), /markup/);
-  assert.throws(() => read(' '.repeat((12 << 20) + 1)), /too large/);
+  const deep = read(sample.replace('<structure>', '<structure>' + graph).replace('ref="Station"', 'ref="A0"'));
+  assert.match(deep.facts.Omitted, /levels deep/);
+  assert.ok(deep.facts['Assembly instances'] <= 12000);
+  assert.throws(() => read('<gdml>' + '<a/>'.repeat(4000001) + '</gdml>'), /markup/);
+  assert.throws(() => read(' '.repeat((32 << 20) + 1)), /too large/);
   assert.throws(() => read(sample.replace('name="Station"', 'name="' + 'A'.repeat(513) + '"')), /field too long/);
   const many = '<physvol><volumeref ref="Support"/></physvol>'.repeat(2000);
   assert.throws(() => read(sample.replace('<assembly name="Station">', '<assembly name="Station">' + many)), /triangles/);

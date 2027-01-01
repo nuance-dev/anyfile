@@ -43,7 +43,7 @@ function xml(s: string, add: (r: Result) => void) {
 function csv(s: string, add: (r: Result) => void) {
   const sep = s.match(/[,;\t]/)?.[0];
   if (!sep) throw Error('Missing JMeter header');
-  let i = 0;
+  let i = 0, results = 0;
   function record() {
     const fields: string[] = [];
     while (true) {
@@ -69,11 +69,15 @@ function csv(s: string, add: (r: Result) => void) {
     while (s[i] === '\r' || s[i] === '\n') i++;
     return fields;
   }
-  const header = record().map(k => k.toLowerCase());
+  // Logs without titles: JMeter's own order, as far as the outcome. The columns after it depend on the version.
+  const bare = /^\d{13}$/.test(s.slice(0, s.indexOf(sep)));
+  const header = bare ? ['timestamp', 'elapsed', 'label', 'responsecode', 'responsemessage', 'threadname', 'datatype', 'success'] : record().map(k => k.toLowerCase());
   if (!['elapsed', 'label', 'success'].every(k => header.includes(k))) throw Error('Missing JMeter columns');
   while (i < s.length) {
     const fields = record(), get = (k: string) => fields[header.indexOf(k)] ?? '';
-    if (fields.length !== header.length || !['true', 'false'].includes(get('success'))) throw Error('Invalid JMeter record');
+    if (i >= s.length && fields.length < header.length && results++) break;   // the last line of a test still running
+    results++;
+    if ((bare ? fields.length < 8 : fields.length !== header.length) || !['true', 'false'].includes(get('success'))) throw Error('Invalid JMeter record');
     add({ parent: null, label: get('label'), passed: get('success') === 'true', elapsed: number(get('elapsed')),
       code: get('responsecode'), message: get('responsemessage'), failure: get('failuremessage'), thread: get('threadname'),
       stamp: get('timestamp'), latency: number(get('latency')), bytes: number(get('bytes')),

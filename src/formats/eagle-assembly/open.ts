@@ -1,8 +1,9 @@
 import type { Bytes, Cell, Open, Opened } from '../../core/types.ts';
+import { decodeText } from '../../core/bytes.ts';
 
 function* records(bytes: Bytes) {
   if (bytes.length > 8 * 1024 * 1024) throw new Error('EAGLE assembly file too large');
-  const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  const text = decodeText(bytes);
   let start = 0, count = 0;
   while (start < text.length) {
     const end = text.indexOf('\n', start);
@@ -22,21 +23,18 @@ function addPart(seen: Set<string>, part: string) {
   seen.add(part);
 }
 
-// bom.ulp pads every field to its widest entry. Derive offsets from the
+// bom.ulp and "export partlist" pad every field to its widest entry. Derive offsets from the
 // headings so an empty Value or a space inside a description stays in place.
 function bill(lines: Generator<string, void>): Opened {
-  let header = lines.next().value ?? '';
-  if (header.startsWith('Partlist exported from ')) {
-    header = lines.next().value ?? '';
-    if (header.trim() === 'Board and schematic are consistent') header = lines.next().value ?? '';
+  let header = '', variant = '';
+  for (let i = 0; i < 12 && !/^(?:Qty|Part) +\S/.test(header); i++) {
+    header = lines.next().value ?? ''; variant ||= /^Assembly variant: *(\S.*)$/.exec(header)?.[1].trim() ?? '';
   }
   const grouped = header.startsWith('Qty ');
-  const fields = grouped ? /^Qty +Value +Device +Package +Parts(?: +|$)/ :
-    /^Part +Value +Device +Package +Description(?: +|$)/;
-  if (!fields.test(header) || header.includes('\t')) throw new Error('Unknown EAGLE parts layout');
-  const columns = [...header.matchAll(/\S+/g)];
-  const names = columns.map(m => m[0]);
-  if (names.length > 32 || new Set(names).size !== names.length) throw new Error('Invalid EAGLE columns');
+  // The headings depend on the version, the variant and the attributes: only the first and the list of parts are certain.
+  const columns = [...header.matchAll(/Position \(\w+\)|\S+/g)], names = columns.map(m => m[0]), list = names.indexOf('Parts');
+  if (header.includes('\t') || !/^(?:Qty|Part) +\S/.test(header) || names.length < 3 || (grouped && list < 0)) throw new Error('Unknown EAGLE parts layout');
+  if (names.length > 32) throw new Error('Too many EAGLE columns');
   const rows: Cell[][] = [names], parts = new Set<string>();
   for (const line of lines) {
     if (line.includes('\t') || rows.length * names.length > 500000) throw new Error('Invalid EAGLE table');
@@ -44,18 +42,17 @@ function bill(lines: Generator<string, void>): Opened {
       if (index && index <= line.length && line[index - 1] !== ' ') throw new Error('Misaligned EAGLE field');
       return line.slice(index, columns[i + 1]?.index).trim();
     });
-    if (!values[2]) throw new Error('Missing EAGLE device');
-    const refs = grouped ? values[4].split(',').map(r => r.trim()) : [values[0]];
-    if (grouped && (!/^\d+$/.test(values[0]) || Number(values[0]) !== refs.length))
-      throw new Error('EAGLE quantity does not match parts');
-    for (const ref of refs) addPart(parts, ref);
+    const refs = grouped ? values[list].split(',').map(r => r.trim()).filter(Boolean) : [values[0]];
+    if (!refs.length || !refs[0]) continue;   // the rest of a description that holds a line break
+    if (parts.size > 100000) throw new Error('Excessive EAGLE parts');
+    for (const ref of refs) parts.add(ref);
     const row: Cell[] = values.map(v => v || null);
-    if (grouped) row[0] = refs.length;
+    if (grouped && /^\d{1,6}$/.test(values[0])) row[0] = +values[0];
     rows.push(row);
   }
   if (!parts.size) throw new Error('Empty EAGLE parts list');
   return { view: { kind: 'table', sheets: [{ name: grouped ? 'By value' : 'Parts', rows, header: true }] },
-    facts: { Components: parts.size, 'Line items': rows.length - 1 } };
+    facts: { Components: parts.size, 'Line items': rows.length - 1, ...(variant && { Variant: variant }) } };
 }
 
 // mount.ulp stores populated parts from either side in mils. mountsmd.ulp
@@ -63,10 +60,19 @@ function bill(lines: Generator<string, void>): Opened {
 function placements(lines: Generator<string, void>, ext: string): Opened {
   const rows: Cell[][] = [], seen = new Set<string>();
   const groups = new Map<string, { value: string; pkg: string; refs: string[] }>();
-  let smd = false;
+  const bare: Cell[][] = [];
+  let smd = false, title = '';
   for (const line of lines) {
     if (!rows.length) smd = !line.includes(';');
     if (line.length > 1024 || (!smd && ext === 'mnb')) throw new Error('Invalid EAGLE mount record');
+    // A common variant of the script writes "C1, 18.8, 10.3, 0" below a title.
+    const plain = /^([^\s,;]+) *, *([+-]?\d+(?:\.\d+)?) *, *([+-]?\d+(?:\.\d+)?) *, *(\d+(?:\.\d+)?)$/.exec(line.trim());
+    if (plain) {
+      bare.push([plain[1], +plain[2], +plain[3], +plain[4]]);
+      continue;
+    }
+    if (bare.length) throw new Error('Incomplete EAGLE mount record');
+    if (!rows.length && !title && !/[;,]/.test(line) && !/\s[+-]?\d+(\.\d+)?\s+[+-]?\d+(\.\d+)?\s/.test(line)) { title = line.trim(); continue; }
     let part, value, x, y, angle, pkg = '';
     if (smd) {
       const m = /^(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s(.*)$/.exec(line.trim());
@@ -93,6 +99,8 @@ function placements(lines: Generator<string, void>, ext: string): Opened {
     if (group) group.refs.push(part);
     else groups.set(key, { value, pkg, refs: [part] });
   }
+  if (bare.length && !rows.length) return { view: { kind: 'table', sheets: [{ name: 'Placements', header: true,
+    rows: [['Part', 'X', 'Y', 'Rotation (°)'], ...bare] }] }, facts: { Title: title || undefined, Components: bare.length } };
   if (!rows.length) throw new Error('Empty EAGLE placement list');
   const unit = smd ? 'mm' : 'mil', side = smd ? (ext === 'mnb' ? 'Bottom' : 'Top') : undefined;
   const header = ['Part', 'Value', 'X (' + unit + ')', 'Y (' + unit + ')', 'Rotation (°)'];

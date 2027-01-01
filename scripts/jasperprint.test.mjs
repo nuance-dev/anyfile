@@ -79,6 +79,6 @@ test('refuses empty, truncated, oversized, recursive or entity-bearing documents
   assert.throws(() => read(page(('<frame>' + rect).repeat(18) + '</frame>'.repeat(18))), /nested/);
   assert.throws(() => read(page('<image/>'.repeat(12001))), /Too many/);
   assert.throws(() => read(page('</page><page>'.repeat(256))), /pages/);
-  assert.throws(() => read('<!DOCTYPE jasperPrint>' + sample), /DTD/);
+  assert.throws(() => read('<!DOCTYPE jasperPrint [<!ENTITY a "b">]>' + sample), /entities/);
   assert.throws(() => read(Buffer.alloc(8388609)), /too large/);
 });

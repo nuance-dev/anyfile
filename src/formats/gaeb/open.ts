@@ -52,9 +52,10 @@ function parse(source: string) {
     for (const node of x.nodes) check(node);
   }
   check(root);
-  const version = root.one('GAEBInfo')?.one('Version')?.text.trim();
-  if (!version || !/^3\.[234]$/.test(version) || namespace !== 'http://www.gaeb.de/GAEB_DA_XML/DA83/' + version)
-    throw new Error('Expected GAEB DA XML X83');
+  // Before 3.2 the address held a date, the same for every kind of GAEB file.
+  const address = /^http:\/\/www\.gaeb\.de\/GAEB_DA_XML\/(?:DA83\/(3\.\d)|20\d{4})$/.exec(namespace ?? '');
+  if (!address) throw new Error('Expected GAEB DA XML X83');
+  const version = root.one('GAEBInfo')?.one('Version')?.text.trim() || address[1] || '3.1';
   return { root, version };
 }
 
@@ -75,8 +76,8 @@ function prose(node?: Xml): string {
 
 function description(item: Xml) {
   const d = item.one('Description'), full = d?.one('CompleteText');
-  const outline = prose((full ?? d)?.one('OutlineText')?.one('OutlTxt'));
-  const detail = prose(full?.one('DetailTxt'));
+  const outline = prose((full ?? d)?.one('OutlineText')?.one('OutlTxt') ?? d?.one('OutlineText'));
+  const detail = prose(full?.one('DetailTxt') ?? (full?.one('OutlineText') ? undefined : full));
   return [outline || detail, outline && detail !== outline ? detail : ''];
 }
 
@@ -100,8 +101,8 @@ function quantity(x: Xml) {
 const open: Open = (_, { bytes }) => {
   if (bytes.length > 8 * 1024 * 1024) throw new Error('GAEB file too large');
   const { root, version } = parse(decodeText(bytes));
-  const award = root.one('Award'), boq = award?.one('BoQ'), body = boq?.one('BoQBody');
-  if (!award || value(award, 'DP') !== '83' || !boq || !body) throw new Error('Expected an X83 bill of quantities');
+  const award = root.one('Award'), boq = award?.one('BoQ') ?? root, body = boq.one('BoQBody');
+  if ((award && value(award, 'DP') !== '83') || !body) throw new Error('Expected an X83 bill of quantities');
 
   const items = [['Position', 'Work', 'Quantity', 'Unit', 'Section', 'Specification', 'Provisional', 'Item ID']];
   const splits = [['Position', 'Split', 'Quantity', 'Unit', 'Share (%)', 'Catalogue assignments']];

@@ -52,8 +52,8 @@ test('reject broken headers, unsafe sizes, invalid calibration and inconsistent 
     assert.throws(() => read(sample.replace(key, replacement)));
   }
   assert.throws(() => read(sample.slice(0, sample.indexOf('Memo.'))));
-  assert.throws(() => read(sample.trimEnd().slice(0, -3)), /Incomplete/);
-  assert.throws(() => read(sample + '1'), /excess/);
+  assert.ok(read(sample.trimEnd().replace(/\s+\S+$/, '')).facts.Missing > 0, 'a cut recording shows what is there');
+  assert.ok(read(sample + '1').view);
   assert.throws(() => read(' '.repeat(4096) + sample), /header/);
   assert.throws(() => read(' '.repeat(12 * 1024 * 1024) + sample), /MiB/);
 });

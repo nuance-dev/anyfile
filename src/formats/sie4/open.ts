@@ -49,7 +49,7 @@ function date(value: string) {
 
 // Keep cents exact through summation and through the table's number formatting.
 function cents(value: string) {
-  if (!/^-?\d{1,32}(?:\.\d{1,2})?$/.test(value)) throw new Error('Invalid SIE amount');
+  if (!/^-?(?:\d{1,32}(?:\.\d{0,2})?|\.\d{1,2})$/.test(value)) throw new Error('Invalid SIE amount');
   const [whole, fraction = ''] = value.split('.');
   return BigInt(whole + fraction.padEnd(2, '0'));
 }
@@ -69,7 +69,7 @@ const open: Open = (_, { bytes }) => {
   const balances: Cell[][] = [['Year offset', 'Account', 'Account name', 'Balance', 'Amount', 'Quantity']];
   const kinds = new Map([['#IB', 'Opening'], ['#UB', 'Closing'], ['#RES', 'Result']]);
   let voucher: { id: string; day: string; text: string; registered: string; start: number; debit: bigint; credit: bigint } | undefined;
-  let flag = false, body = false, format = false, type = false, currency = '', records = 0, size = 0;
+  let flag = false, body = false, format = false, type = '', currency = '', records = 0, size = 0;
   let removed = 0, supplements = 0, unbalanced = 0, omitted = 0;
   function add(sheet: Cell[][], row: Cell[]) {
     for (const cell of row) if (typeof cell === 'string') size += cell.length;
@@ -77,6 +77,8 @@ const open: Open = (_, { bytes }) => {
     sheet.push(row);
   }
 
+  // The format asks for the old PC character set. Newer programs write UTF-8 and still say PC8.
+  let utf8: TextDecoder | undefined; if (bytes.some(c => c > 127)) try { new TextDecoder('utf-8', { fatal: true }).decode(bytes); utf8 = new TextDecoder(); } catch { /* the old set */ }
   for (let start = 0; start < bytes.length;) {
     let end = bytes.indexOf(10, start);
     if (end < 0) end = bytes.length;
@@ -84,7 +86,7 @@ const open: Open = (_, { bytes }) => {
     const raw = bytes.subarray(start, end > start && bytes[end - 1] === 13 ? end - 1 : end);
     start = end + 1;
     if (raw.some(c => c === 127 || (c < 32 && c !== 9))) throw new Error('Invalid SIE control character');
-    const line = cp437(raw).trim();
+    const line = (utf8 ? utf8.decode(raw) : cp437(raw)).trim();
     if (!line) continue;
     if (voucher && !body) {
       if (line !== '{') throw new Error('Missing SIE voucher block');
@@ -129,8 +131,8 @@ const open: Open = (_, { bytes }) => {
       if (format || v.length !== 1 || v[0] !== 'PC8') throw new Error('Expected SIE PC8 encoding');
       format = true;
     } else if (tag === '#SIETYP') {
-      if (type || v.length !== 1 || v[0] !== '4') throw new Error('Expected SIE type 4');
-      type = true;
+      if (type || v.length !== 1 || !/^[1-4]$/.test(v[0])) throw new Error('Expected SIE type 1 to 4');
+      type = v[0];
     } else if (tag === '#VALUTA') {
       if (currency || v.length !== 1 || !/^[A-Z]{3}$/.test(v[0] ?? '')) throw new Error('Invalid SIE currency');
       currency = v[0];
@@ -150,7 +152,7 @@ const open: Open = (_, { bytes }) => {
       voucher = { id, day: date(v[2]), text: v[3] ?? '', registered: v[4] ? date(v[4]) : '', start: journal.length, debit: 0n, credit: 0n };
     } else throw new Error('Unexpected SIE record');
   }
-  if (voucher || journal.length === 1) throw new Error('Incomplete or missing SIE journal');
+  if (voucher || journal.length === 1 && balances.length === 1) throw new Error('Incomplete or missing SIE journal');
   function sheet(name: string, rows: Cell[][]) {
     const header = rows[0];
     for (let col = header.length - 1; col >= 0; col--) {
@@ -159,10 +161,11 @@ const open: Open = (_, { bytes }) => {
     }
     return { name, rows, header: true };
   }
-  const sheets = [sheet('Postings', journal), sheet('Vouchers', vouchers)];
+  // Types 1 to 3 carry the balances only.
+  const sheets = journal.length > 1 ? [sheet('Postings', journal), sheet('Vouchers', vouchers)] : [];
   if (balances.length > 1) sheets.push(sheet('Balances', balances));
   return { view: { kind: 'table', sheets }, facts: {
-    Currency: currency || 'SEK', Vouchers: vouchers.length - 1, Postings: journal.length - 1,
+    Type: type && type !== '4' ? `SIE ${type}, balances only` : undefined, Currency: currency || 'SEK', Vouchers: vouchers.length - 1 || undefined, Postings: journal.length - 1 || undefined,
     'Unbalanced vouchers': unbalanced || undefined, 'Removed postings excluded': removed || undefined,
     'Supplement markers excluded': supplements || undefined, 'Other records omitted': omitted || undefined,
   } };

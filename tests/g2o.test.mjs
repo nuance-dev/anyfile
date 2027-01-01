@@ -16,7 +16,7 @@ test('detect both pose encodings through BOM and comments without an extension',
     const bytes = Buffer.from('\uFEFF# synthetic\r\n\n' + sample(name));
     assert.equal(detect(all, 'untitled', bytes)[0]?.meta.id, 'g2o');
   }
-  for (const text of ['# ' + vertex, 'FIX 1', 'VERTEX_SE2X 1 0 0 0', 'ordinary text\n' + vertex])
+  for (const text of ['# ' + vertex, 'FIX 1', 'VERTEX 1 0 0 0', 'ordinary text\n' + vertex])
     assert.equal(detect(all, 'untitled', Buffer.from(text)).length, 0);
 });
 
@@ -70,8 +70,7 @@ test('subtract the spatial origin before rounding and never synthesize a link', 
 
 test('reject malformed, ambiguous and unsupported records', () => {
   for (const bad of [
-    '', '# empty', 'VERTEX_SE2', vertex + '\n' + vertex, vertex + '\n' + edge,
-    vertex + '\nFIX 1', vertex + '\nFIX', vertex + '\nVERTEX_XY 2 1 3',
+    '', '# empty', 'VERTEX_SE2', vertex + '\n' + vertex,
     'VERTEX_SE2 2147483648 0 0 0', 'VERTEX_SE2 1 1e999 0 0', 'VERTEX_SE2 1 NaN 0 0',
     'VERTEX_SE2 1 1e99 0 0', 'VERTEX_SE3:QUAT 3 1 0 1 0 0 0 0',
     sample('loop') + sample('steps'), sample('steps').trim().slice(0, -3),

@@ -12,7 +12,7 @@ function number(value: string | undefined, min: number, max: number, fallback?: 
 const open: Open = (_, { bytes }) => {
   if (bytes.length > 8 << 20) throw new Error('JasperPrint document too large');
   const source = decodeText(bytes);
-  if (/<!DOCTYPE|<!ENTITY/.test(source)) throw new Error('JasperPrint DTDs are unsupported');
+  if (/<!ENTITY/.test(source)) throw new Error('JasperPrint entities are unsupported');
   let tags = 0, attributes = 0;
   for (const c of source) {
     if ((c === '<' && ++tags > 100000) || (c === '=' && ++attributes > 250000))

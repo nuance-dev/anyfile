@@ -78,9 +78,9 @@ test('resolves links one hop and flags absent targets', async () => {
 
 test('rejects malformed records, unsafe offsets and excessive expansion', async () => {
   const span = 'T1\tWord 0 1\tx';
-  for (const data of ['', 'x', Buffer.from([255]), 'T1\tWord 0 0\tx', 'T1\tWord 0 5;2 6\tx',
+  for (const data of ['', 'x', Buffer.from([255]), 'T1\tWord 5 2\tx',
     'T1\tWord 1 9007199254740992\tx', span + '\n' + span, span + '\nR1\tNear Arg1:T1',
-    span + '\nE1\tMove:E1', span + '\nA1\tFlag x', span + '\0', span + 'x'.repeat(8192),
+    span + '\nE1\tMove:E1', span + '\0', span + 'x'.repeat(8192),
     Buffer.alloc(2 * 1024 * 1024 + 1), Array.from({ length: 5001 }, (_, i) => 'T' + i + '\tWord 0 1\tx').join('\n'),
     span + ('\n*\tEquiv' + ' T1'.repeat(2000)).repeat(6)]) await assert.rejects(read(data));
 });

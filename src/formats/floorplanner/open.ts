@@ -160,8 +160,12 @@ const open: Open = (_, { bytes }) => {
       const rotation = number(label.rotation) ? label.rotation : 0;
       const font = size(label.fontSize) ? Math.min(label.fontSize, 200) : 14;
       const anchor = label.align === 'left' ? 'start' : label.align === 'right' ? 'end' : 'middle';
-      include({ x: label.x, y: label.y });
-      labels.push(`<text transform="translate(${label.x} ${label.y}) rotate(${rotation})" font-size="${font}" text-anchor="${anchor}">${esc(name(label.text))}</text>`);
+      // The sheet has to hold the words too: a title is often wider than a narrow floor.
+      const said = (label.text as string).split(/\r?\n/, 12).map(name), wide = Math.max(...said.map(s => s.length)) * font * .56, high = said.length * font * 1.2;
+      const from = anchor === 'start' ? 0 : anchor === 'end' ? -wide : -wide / 2, r = rotation * Math.PI / 180;
+      for (const [dx, dy] of [[from, -high / 2], [from + wide, -high / 2], [from, high / 2], [from + wide, high / 2]]) include({ x: label.x + dx * Math.cos(r) - dy * Math.sin(r), y: label.y + dx * Math.sin(r) + dy * Math.cos(r) });
+      const spans = said.map((s, i) => `<tspan x="0" y="${round((i - (said.length - 1) / 2) * font * 1.2)}">${esc(s)}</tspan>`).join('');
+      labels.push(`<text transform="translate(${label.x} ${label.y}) rotate(${rotation})" font-size="${font}" text-anchor="${anchor}"${label.bold === true ? '' : ' font-weight="400"'}>${spans}</text>`);
     }
     const pad = Math.max(20, (right - left) * .05, (bottom - top) * .05);
     const width = right - left + 2 * pad, height = bottom - top + 2 * pad;

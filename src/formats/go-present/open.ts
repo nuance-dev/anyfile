@@ -73,7 +73,8 @@ const open: Open = async (_, { bytes }) => {
   const lines = source.split(/\r?\n/);
   if (lines.length > 30000 || lines.some(s => s.length > 4096)) throw new Error('Present deck too large');
   const first = lines.find(s => s.trim() && !s.startsWith('//') && !s.startsWith(': '));
-  const markdown = first?.startsWith('# '), prefix = markdown ? '## ' : '* ', comment = markdown ? '//' : '#';
+  // Old decks could begin with "#" remarks. Only the newer kind has "## " slides.
+  const markdown = !!first?.startsWith('# ') && (lines.some(s => s.startsWith('## ')) || !lines.some(s => s.startsWith('* '))), prefix = markdown ? '## ' : '* ', comment = markdown ? '//' : '#';
   const sections = lines.findIndex(s => s.startsWith(prefix));
   if (sections < 1 || sections > 256) throw new Error('Missing Present sections');
   const front = lines.slice(0, sections).filter(s => !s.startsWith(comment) && !s.startsWith(': ')).join('\n').trim().split(/\n[ \t]*\n+/);

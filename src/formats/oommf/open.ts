@@ -27,10 +27,10 @@ const open: Open = (_, { bytes }) => {
     return s.split('##', 1)[0].trim();
   }
   const signature = line().toLowerCase(), v2 = signature === '# oommf ovf 2.0';
-  if (!v2 && signature !== '# oommf: rectangular mesh v1.0') throw new Error('Expected a rectangular OVF field.');
+  if (!v2 && !/^# oommf: rectangular mesh v(0\.99|1\.0)$/.test(signature)) throw new Error('Expected a rectangular OVF field.');
   function record() {
     let s;
-    do { s = line(); } while (!s || s === '#');
+    do { s = line(); } while (!s || s === '#' || s[0] === '#' && !s.includes(':'));   // a line with no field is a remark
     const i = s.indexOf(':');
     if (s[0] !== '#' || i < 2 || s.length > 65536) throw new Error('Invalid OVF record.');
     return [s.slice(1, i).replace(/\s/g, '').toLowerCase(), s.slice(i + 1).trim()];
@@ -52,7 +52,8 @@ const open: Open = (_, { bytes }) => {
     header.set(key, value);
   }
   const get = (key: string) => header.get(key) ?? '';
-  if (get('meshtype').toLowerCase() !== 'rectangular') throw new Error('Only rectangular OVF grids are supported.');
+  // Version 1 says it in the first line, and files often leave it out here.
+  if ((get('meshtype') || (v2 ? '' : 'rectangular')).toLowerCase() !== 'rectangular') throw new Error('Only rectangular OVF grids are supported.');
   const axes = ['x', 'y', 'z'];
   const [nx, ny, nz] = axes.map(a => number(get(a + 'nodes')));
   const [dx, dy, dz] = axes.map(a => number(get(a + 'stepsize')));

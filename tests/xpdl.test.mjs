@@ -64,7 +64,7 @@ test('treat names and expressions as inert text and preserve full values in Deta
 test('reject unrelated, truncated, ambiguous and oversized inputs before layout', async () => {
   await assert.rejects(read(proof.replace(ns, 'urn:other')), /Not an XPDL/);
   await assert.rejects(read(proof.split('</Package>')[0]), /Truncated/);
-  await assert.rejects(read('<!DOCTYPE Package>' + proof), /document types/);
+  await assert.rejects(read('<!DOCTYPE Package [<!ENTITY a "b">]>' + proof), /document types/);
   await assert.rejects(read(proof.replace('Id="edit"', 'Id="proof"')), /duplicate/);
   await assert.rejects(read(proof.replace('<Activities>', '<Activities>' + '<Activity/>'.repeat(201))), /too large/);
   await assert.rejects(read(proof.replace('<Transitions>', '<Transitions>' + '<Transition/>'.repeat(321))), /too large/);

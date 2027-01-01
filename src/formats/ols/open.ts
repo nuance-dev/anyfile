@@ -43,8 +43,9 @@ const open: Open = (_, { bytes }) => {
     throw new Error('The capture parameters are out of range.');
   // Channels is a count, not necessarily the highest enabled bit plus one.
   const mask = integer('enabledchannels', 2 ** count - 1);
+  // The client may count fewer channels than the mask enables: every enabled bit is drawn.
   const bits = Array.from({ length: 32 }, (_, i) => i).filter(i => (mask >>> i) & 1);
-  if (mask < -0x80000000 || mask > 0xffffffff || !bits.length || bits.length > count)
+  if (mask < -0x80000000 || mask > 0xffffffff || !bits.length)
     throw new Error('Invalid channel mask.');
   // AbsoluteLength is the maximum sample number, including that final sample.
   const names = bits.map(bit => 'D' + bit), span = end - first + 1;

@@ -134,7 +134,13 @@ const open: Open = (_, { bytes }) => {
     curve.y.push(value);
     plot.length = Math.max(plot.length, curve.x.length);
   }
-  if (!done || !plots.size) throw Error('Incomplete or empty EnergyPlus results');
+  if (!plots.size) {
+    // A run that stopped early, or a file kept for its list: say which readings it was meant to hold.
+    const planned = [...codes].flatMap(([id, c]) => typeof c === 'string' ? [] : [[c.name, c.unit, c.frequency, id]]);
+    if (!planned.length) throw Error('Empty EnergyPlus results');
+    return { view: { kind: 'table', sheets: [{ name: 'Reports', header: true, rows: [['Report', 'Unit', 'Frequency', 'Code'], ...planned] }] },
+      facts: { Reports: planned.length, Readings: 'None in this file' } };
+  }
 
   // Prefer the longest run over short design days. Keep every reading in the table.
   const charts = [...plots.values()].sort((a, b) => b.length - a.length).slice(0, 8).map(p => {
@@ -157,6 +163,6 @@ const open: Open = (_, { bytes }) => {
   const table: View = { kind: 'table', sheets };
   const extra = curveCount - charts.reduce((n, c) => n + c.view.series.length, 0);
   return { view: charts[0].view, also: [{ name: 'Table', view: table }, ...charts.slice(1)],
-    facts: { Runs: run, Readings: rows.length - 1, Series: curveCount, 'Table only': extra ? extra + ' series' : undefined } };
+    facts: { Runs: run, Readings: rows.length - 1, Simulation: done ? undefined : 'Stopped before the end', Series: curveCount, 'Table only': extra ? extra + ' series' : undefined } };
 };
 export default open;

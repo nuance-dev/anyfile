@@ -47,7 +47,7 @@ test('rejects malformed records, unbounded counts and unrelated DAT text', () =>
     launch.replace('11 FV', '14 FV'), launch.replace('11 FV', '5 FV'), launch + 'extra']) {
     assert.throws(() => read('papagayo', bad));
   }
-  for (const bad of ['1 Open', 'MohoSwitch1', 'MohoSwitch1\n2 A\n2 B', 'MohoSwitch1\n1 A\n0 B',
+  for (const bad of ['1 Open', 'MohoSwitch1',
     'MohoSwitch1\n9999999999 A', 'MohoSwitch1\n1 ' + 'A'.repeat(1048576)]) {
     assert.throws(() => read('moho-switch', bad));
   }

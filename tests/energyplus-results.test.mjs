@@ -81,8 +81,10 @@ test('reject malformed values, report IDs, time context, truncation and invalid 
     eso.replace('18,21\n','18,1e999\n'), eso.replace('18,21\n','18,\n'), eso.replace('18,21\n','19,21\n'),
     eso.replace('71,2,STUDIO','18,2,STUDIO'), eso.replace('7,12,0,1,','2,31,0,1,'), eso.replace('60.00','61.00'),
     eso.replace('18,21\n',run + '18,21\n'), eso.replace('18,21\n','18,21\n18,23\n'), eso.replace('!Hourly','!Monthly'),
-    eso.replace('27.6,15,60','27.6,15'), eso.split('\nEnd of Data\n')[0], file('7,1,Gas [J] !Hourly', first)
+    eso.replace('27.6,15,60','27.6,15')
   ]) assert.throws(() => read(text));
+  assert.equal(read(eso.split('\nEnd of Data\n')[0]).facts.Simulation, 'Stopped before the end');
+  assert.equal(read(file('7,1,Gas [J] !Hourly', first)).facts.Reports, 1);
 });
 
 test('bound input bytes, individual records, dictionary size and expanded output', () => {

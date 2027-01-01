@@ -30,7 +30,7 @@ function diagramLimit(names: Set<string>, edges: Edge[]): string | undefined {
 const open: Open = async (_, { bytes }) => {
   if (bytes.length > 8 * 1024 * 1024) throw new Error('Helium pedigree exceeds 8 MiB');
   const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
-  if (!pedigree.test(text) || /[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(text)) throw new Error('Not a Helium pedigree');
+  if (!pedigree.test(text.slice(0, 4096)) || /[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(text)) throw new Error('Not a Helium pedigree');
   const lines = text.split(/\r\n?|\n/, maxRecords + 4);
   if (lines.at(-1) === '') lines.pop();
   if (lines.length > maxRecords + 2) throw new Error('Too many Helium pedigree records');
@@ -38,7 +38,8 @@ const open: Open = async (_, { bytes }) => {
   const titles = lines[1].split('\t').map(s => s.trim());
   const [name, ...rest] = titles.map(s => s.toLowerCase().replaceAll(' ', ''));
   const columns = rest.join('\t');
-  const pair = columns === 'femaleparent\tmaleparent' || columns === 'female\tmale';
+  const pair = columns === 'femaleparent\tmaleparent' || columns === 'female\tmale' || columns === 'parent1\tparent2';
+  const unsexed = columns === 'parent1\tparent2';
   const germinate = columns === 'parent\tparenttype';
   if (!['line', 'linename', 'name'].includes(name) || (!pair && !germinate && columns !== 'parent')) {
     throw new Error('Unknown Helium columns');
@@ -62,11 +63,10 @@ const open: Open = async (_, { bytes }) => {
     rows.push(cells);
     names.add(child);
     if (pair) {
-      parent(child, first, 'Female');
-      parent(child, second, 'Male');
+      parent(child, first, unsexed ? '' : 'Female');
+      parent(child, second, unsexed ? '' : 'Male');
     } else if (germinate) {
-      if (second !== 'F' && second !== 'M') throw new Error(`Unknown parent type on line ${i + 1}`);
-      parent(child, first, second === 'F' ? 'Female' : 'Male');
+      parent(child, first, second === 'F' ? 'Female' : second === 'M' ? 'Male' : '');   // "OTHER" when nobody knows
     } else parent(child, first, '');
   }
   if (!links) throw new Error('No Helium parent links');

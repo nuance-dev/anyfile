@@ -11,6 +11,9 @@ const tags = new Map(Object.entries({
   bridgehead: 'h6', speaker: 'strong', stage: 'em',
 }));
 
+// The DTD fills in the version and this namespace when a file leaves them out.
+const space = 'http://www.daisy.org/z3986/2005/dtbook/';
+
 const open: Open = (_, { bytes }) => {
   if (bytes.length > 8 * 1024 * 1024) throw new Error('This DTBook is too large to display.');
   const s = decodeText(bytes);
@@ -21,8 +24,8 @@ const open: Open = (_, { bytes }) => {
   }
   const roots = Xml.parse(s).nodes, root = roots[0], book = root?.one('book');
   const prefix = root?.tag.match(/^([\w.-]+):dtbook$/)?.[1];
-  if (roots.length !== 1 || !root.is('dtbook') || !book || !/^2005-[123]$/.test(root.attr.version) ||
-      root.attr[prefix ? 'xmlns:' + prefix : 'xmlns'] !== 'http://www.daisy.org/z3986/2005/dtbook/' ||
+  if (roots.length !== 1 || !root.is('dtbook') || !book || !/^2005-[123]$/.test(root.attr.version ?? '2005-3') ||
+      (root.attr[prefix ? 'xmlns:' + prefix : 'xmlns'] ?? space) !== space ||
       !s.includes('</' + root.tag + '>')) throw new Error('This is not a complete DAISY 3 text document.');
 
   let pages = 0, images = 0, audio = false, readable = false;

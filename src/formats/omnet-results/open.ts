@@ -1,6 +1,6 @@
 import type { Cell, Open, View } from '../../core/types.ts';
 
-// OMNeT++ text results v2/v3. The index (.vci) and SQLite database are different formats.
+// OMNeT++ text results v2/v3, and older ones that name no version. The index (.vci) and SQLite database are different formats.
 function tokens(line: string) {
   // Configuration values are verbatim expressions and may include spaces and quotes.
   const config = /^(config|param)[ \t]+(\S+)[ \t]+(.*)$/.exec(line);
@@ -94,6 +94,7 @@ const open: Open = (_, { bytes }) => {
     const line = raw.trim();
     if (!line || line.startsWith('#')) continue;
     const words = tokens(line), [key, a, b, c, d] = words, n = words.length;
+    if (!version && key === 'run') version = '1';
     if (!version) {
       if (key !== 'version' || n !== 2 || !/^[23]$/.test(a)) throw new Error('Unsupported result version');
       version = a;
@@ -103,8 +104,7 @@ const open: Open = (_, { bytes }) => {
       run = a; runs.add(run); byId.clear(); inHeader = true;
     } else if (!run) throw new Error('Missing run');
     else if (key === 'attr' && n === 3 && a) {
-      if (!current && !inHeader) throw new Error('Misplaced attribute');
-      if (!current) add(metadata, [run, 'Run attribute', a, b]);
+      if (!current) add(metadata, [run, inHeader ? 'Run attribute' : 'Parameter attribute', a, b]);
       else {
         if (a === 'unit') current.unit = b;
         if (a === 'interpolationmode') current.mode = b;
@@ -124,7 +124,7 @@ const open: Open = (_, { bytes }) => {
       if (!module || !name) throw new Error('Missing result name');
       const result = { kind: key, run, module, name, unit: '', mode: '' };
       current = result;
-      if (key === 'scalar' && n === 4) add(scalars, [module, name, numeric(c), '', run]);
+      if (key === 'scalar' && n === 4) add(scalars, [module, name, version === '1' && !/^[+-]?[\d.]/.test(c) ? c : numeric(c), '', run]);
       else if (key === 'statistic' && n === 3) { firstField = fields.length; firstBin = bins.length; }
       else if (key === 'vector' && (n === 4 || n === 5)) {
         const columns = d ?? 'TV';

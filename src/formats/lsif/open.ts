@@ -32,6 +32,7 @@ function field(value: unknown) {
   if (typeof value !== 'string' || !value.length) return invalid();
   return value.length <= 4096 ? value : large();
 }
+const words = (value: unknown) => typeof value === 'string' ? value.slice(0, 4096) : '';
 function position(p: { line: number; character: number }) {
   if (!p || !Number.isSafeInteger(p.line) || !Number.isSafeInteger(p.character) || p.line < 0 || p.character < 0 || p.line > 0x7fffffff || p.character > 0x7fffffff) invalid();
   return `${p.line + 1}:${p.character + 1}`;
@@ -49,7 +50,7 @@ const open: Open = (_, { bytes }) => {
     const line = source.slice(at, end).trim();
     at = end + 1;
     if (!line) continue;
-    const record = JSON.parse(line), key = id(record?.id), label = field(record.label);
+    const record = JSON.parse(line), label = field(record?.label), key = id(record.id ?? 'line ' + at);   // some headers have no number
     if (ids.has(key)) invalid();
     ids.add(key);
 
@@ -57,47 +58,46 @@ const open: Open = (_, { bytes }) => {
       const v: Vertex = { label };
       vertices.set(key, v);
       if (label === 'metaData') {
-        if (version || record.positionEncoding !== 'utf-16') invalid();
-        version = field(record.version);
+        if (record.positionEncoding && !/^utf-?16$/i.test(record.positionEncoding)) invalid();
+        version ||= field(record.version);
       } else if (label === 'document') {
         v.uri = field(record.uri);
         documents++;
       } else if (label === 'moniker') {
-        v.identifier = field(record.identifier);
+        v.identifier = typeof record.identifier === 'string' ? record.identifier.slice(0, 4096) : '';
       } else if (label === 'resultRange') {
         resultRanges++;
       } else if (label === 'range') {
         if (ranges.length >= 50_000) large();
         const { start, end, tag } = record;
-        v.range = { start: position(start), end: position(end), text: tag ? field(tag.text) : '',
-          role: tag ? field(tag.type) : '', kind: Number.isInteger(tag?.kind) ? kinds[tag.kind - 1] ?? '' : '' };
+        v.range = { start: position(start), end: position(end), text: words(tag?.text), role: words(tag?.type), kind: Number.isInteger(tag?.kind) ? kinds[tag.kind - 1] ?? '' : '' };
         if (start.line > end.line || (start.line === end.line && start.character > end.character)) invalid();
         ranges.push(v);
       }
       continue;
     }
     if (record.type !== 'edge') invalid();
+    if (record.outV === undefined) continue;   // a note of the program that wrote it
     const from = vertex(record.outV);
     if (label === 'next') {
-      const to = vertex(record.inV);
+      const to = vertex(record.inV ?? record.inVs?.[0]);
       if (from.next || to.label !== 'resultSet') invalid();
       from.next = to;
     } else if (label === 'moniker') {
-      from.moniker = vertex(record.inV).identifier ?? invalid();
+      from.moniker = vertex(record.inV ?? record.inVs?.[0]).identifier ?? invalid();
     } else if (label === 'textDocument/definition') {
-      const to = vertex(record.inV);
+      const to = vertex(record.inV ?? record.inVs?.[0]);
       if (to.label !== 'definitionResult') invalid();
       from.definition = to;
     } else if (label === 'contains' || label === 'item') {
-      if (!Array.isArray(record.inVs)) invalid();
-      links += record.inVs.length;
+      const inVs: unknown[] = Array.isArray(record.inVs) ? record.inVs : [record.inV];   // one or many
+      links += inVs.length;
       if (links > 300_000) large();
-      for (const target of record.inVs) {
+      for (const target of inVs) {
         const span = vertex(target).range;
         if (!span) continue; // Also used for project membership and nested results.
         if (label === 'contains') {
-          if (!from.uri || span.document) invalid();
-          span.document = from.uri;
+          if (from.uri) span.document ??= from.uri;
         } else if (from.label === 'definitionResult') {
           (from.targets ??= []).push(span);
           span.role ||= 'definition';
@@ -109,7 +109,13 @@ const open: Open = (_, { bytes }) => {
       }
     }
   }
-  if (!version || !ranges.length) invalid();
+  if (!version) invalid();
+  if (!ranges.length) {
+    const files = [...vertices.values()].filter(v => v.uri);
+    if (!files.length) invalid();
+    return { view: { kind: 'table', sheets: [{ name: 'Documents', header: true, rows: [['Document'], ...files.map(v => [v.uri!])] }] },
+      facts: { 'LSIF version': version, Documents: files.length, Occurrences: 'None in this file' } };
+  }
 
   const rows = [['Symbol', 'Role', 'Kind', 'Document', 'Start', 'End', 'Defined at', 'Moniker']];
   let characters = 0, omitted = 0, destinations = 0;

@@ -63,7 +63,7 @@ const open: Open = async (_, { bytes }) => {
 
   const manifest = parse(await read('imsmanifest.xml')).one('manifest');
   const ns = manifest?.attr[manifest.tag === 'manifest' ? 'xmlns' : 'xmlns:' + manifest.tag.split(':')[0]] ?? '';
-  if (!manifest || !/^https?:\/\/www\.imsglobal\.org\/xsd\/imsccv1p[0-3]\/imscp_v1p1$/.test(ns))
+  if (!manifest || !/^https?:\/\/www\.imsglobal\.org\/xsd\/(?:imsccv1p[0-3]|imscc_v1p[0-3]|imscp_v1p[12])(?:\/imscp_v1p1)?$/.test(ns))
     throw Error('Not an IMS Common Cartridge');
 
   const metadata = manifest.one('metadata');

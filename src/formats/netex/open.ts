@@ -28,8 +28,7 @@ function index<T>(nodes: Xml[], read: (node: Xml) => T) {
   const entries = new Map<string, T>();
   for (const node of nodes) {
     const id = label(node.attr.id);
-    if (!id || entries.has(id)) throw new Error('Missing or ambiguous NeTEx ID');
-    entries.set(id, read(node));
+    if (id && !entries.has(id)) entries.set(id, read(node));   // later versions of the same thing come after
   }
   return entries;
 }
@@ -38,6 +37,26 @@ function location(stop: Xml) {
   const p = stop.one('Location'), x = value(p, 'Longitude'), y = value(p, 'Latitude');
   const decimal = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
   if (decimal.test(x) && decimal.test(y) && Math.abs(+x) <= 180 && Math.abs(+y) <= 90) return [+x, +y];
+}
+
+// Countries publish stops, lines and fares as NeTEx files of their own, without a timetable. List those.
+function inventory(root: Xml) {
+  const sheets: { name: string; rows: Cell[][]; header: true }[] = [], features: Extract<View, { kind: 'map' }>['features'] = [];
+  const kinds: [string, string][] = [['Line', 'Lines'], ['Route', 'Routes'], ['StopPlace', 'Stop places'], ['Quay', 'Platforms'], ['ScheduledStopPoint', 'Stops'],
+    ['Operator', 'Operators'], ['Authority', 'Authorities'], ['DayType', 'Day types'], ['ServiceJourney', 'Journeys'], ['TariffZone', 'Fare zones'], ['FareProduct', 'Fare products']];
+  for (const [tag, name] of kinds) {
+    const rows: Cell[][] = [['Name', 'Code', 'Kind', 'ID', 'Longitude', 'Latitude']];
+    for (const node of root.all(tag).slice(0, 50000)) {
+      const at = location(node) ?? location(node.one('Centroid') ?? node), title = value(node, 'Name');
+      rows.push([title, value(node, 'PublicCode') || value(node, 'PrivateCode'), value(node, 'TransportMode') || value(node, 'StopPlaceType'), label(node.attr.id), at?.[0] ?? null, at?.[1] ?? null]);
+      if (at && features.length < 20000) features.push({ type: 'point', coords: [[at]], name: title, props: { ID: label(node.attr.id) } });
+    }
+    if (rows.length > 1) sheets.push({ name, rows, header: true });
+  }
+  if (!sheets.length) throw new Error('No NeTEx lines, stops or journeys');
+  const table: View = { kind: 'table', sheets }, map: View = { kind: 'map', features };
+  return { view: features.length ? map : table, also: features.length ? [{ name: 'Lists', view: table }] : undefined,
+    facts: { ...Object.fromEntries(sheets.map(s => [s.name, s.rows.length - 1])), Timetable: 'No times in this file' } };
 }
 
 type Call = { point: string; stop: string; name: string; order: number; arr: string; dep: string; note: string };
@@ -105,7 +124,7 @@ const open: Open = (_, { bytes }) => {
     groups.get(key)!.trips.push({ name, calls });
     journeys++;
   }
-  if (!journeys) throw new Error('No explicit NeTEx passing times');
+  if (!journeys) return inventory(root);
 
   const features: Extract<View, { kind: 'map' }>['features'] = [];
   const mapped = new Set<string>(), drawn = new Set<string>();
