@@ -12,7 +12,36 @@ function number(s: string) {
 const fmt = (n: number) => String(+n.toPrecision(5));
 const label = (s: string) => esc(s.length > 48 ? s.slice(0, 47) + '…' : s);
 
-const open: Open = (_, { bytes }) => {
+// An irregular mesh lists every point with its place. Those that turn out to sit on a grid draw like one.
+function regular(bytes: Uint8Array): Uint8Array<ArrayBuffer> {
+  if (bytes.length > 32 * 1024 * 1024) throw new Error('OVF file too large.');
+  const rows: number[][] = [], head: string[] = [];
+  for (const [raw] of new TextDecoder().decode(bytes).matchAll(/[^\r\n]+/g)) {
+    const s = raw.split('##', 1)[0].trim();
+    if (/^#\s*(title|meshunit|valueunit)\s*:/i.test(s)) head.push(s);
+    if (!s || s[0] === '#') continue;
+    const row = s.split(/\s+/).map(number);
+    if (row.length !== 6 || rows.length >= 400_000) throw new Error('Invalid OVF points.');
+    rows.push(row);
+  }
+  const at = [0, 1, 2].map(a => [...new Set(rows.map(r => r[a]))].sort((p, q) => p - q));
+  const step = at.map(v => v.length > 1 ? (v[v.length - 1] - v[0]) / (v.length - 1) : 1);
+  const even = at.every((v, a) => v.every((x, i) => Math.abs(x - v[0] - i * step[a]) <= Math.abs(step[a]) * 1e-3));
+  if (!rows.length || !even || at[0].length * at[1].length * at[2].length !== rows.length) throw new Error('These OVF points are not on a grid.');
+  const values: string[] = Array(rows.length);
+  for (const r of rows) {
+    const [i, j, k] = [0, 1, 2].map(a => Math.round((r[a] - at[a][0]) / step[a]));
+    values[(k * at[1].length + j) * at[0].length + i] = r.slice(3).join(' ');
+  }
+  for (const v of ['valuemultiplier', 'valueunit', 'meshunit']) if (!head.some(h => h.toLowerCase().includes(v))) head.push(`# ${v}: ${v === 'valuemultiplier' ? 1 : '-'}`);
+  const grid = ['x', 'y', 'z'].flatMap((a, i) => [`# ${a}nodes: ${at[i].length}`, `# ${a}base: ${at[i][0]}`, `# ${a}stepsize: ${step[i]}`]);
+  return new TextEncoder().encode(['# OOMMF: rectangular mesh v1.0', '# Segment count: 1', '# Begin: Segment', '# Begin: Header', ...head, ...grid,
+    '# End: Header', '# Begin: Data Text', ...values, '# End: Data Text', '# End: Segment', ''].join('\n'));
+}
+
+const open: Open = (id, input) => {
+  const { bytes } = input;
+  if (/^# oommf: irregular mesh v\d/i.test(new TextDecoder().decode(bytes.subarray(0, 64)))) return open(id, { ...input, bytes: regular(bytes) });
   if (bytes.length > 128 * 1024 * 1024) throw new Error('OVF file too large.');
   let pos = 0, lines = 0;
   const decoder = new TextDecoder();
@@ -39,7 +68,8 @@ const open: Open = (_, { bytes }) => {
     const [k, v] = record();
     if (k !== key || v.toLowerCase().replace(/\s+/g, ' ') !== value) throw new Error(`Expected OVF ${key} ${value}.`);
   }
-  expect('segmentcount', '1');
+  const [first, segments] = record();
+  if (first !== 'segmentcount' || !/^0*[1-9]\d*$/.test(segments)) throw new Error('Expected OVF segment count.');
   expect('begin', 'segment');
   expect('begin', 'header');
   const header = new Map<string, string>();
@@ -109,6 +139,13 @@ const open: Open = (_, { bytes }) => {
     throw new Error('The field components need common units.');
   const unit = units[0] === '{}' ? '' : units[0], mesh = get('meshunit');
   const title = get('title') || 'OOMMF field';
+  // A single row of points is a line, and reads better as one.
+  const line1 = [nx, ny, nz].findIndex(n => n > 1);
+  if (line1 >= 0 && [nx, ny, nz].filter(n => n > 1).length === 1) {
+    const n = [nx, ny, nz][line1], x = Float64Array.from({ length: n }, (_, i) => [x0, y0, z0][line1] + i * [dx, dy, dz][line1]);
+    const series = Array.from({ length: dim }, (_, c) => ({ name: vector ? components[c].replace(/^[123]$/, k => axes[+k - 1]) : get('valuelabels') || 'Value', x, y: Float64Array.from(x, (_, i) => values[i * dim + c]) }));
+    return { view: { kind: 'chart', series, x: [axes[line1], mesh && mesh !== '-' ? `(${mesh})` : ''].filter(Boolean).join(' '), y: unit === '-' ? '' : unit }, facts: { Title: title, Points: n } };
+  }
   // Draw in physical coordinates, looking down the z axis. Share the scale
   // across slices so equal values stay the same colour as the page changes.
   const aspect = Math.abs((nx * dx) / (ny * dy));

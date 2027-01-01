@@ -93,7 +93,7 @@ test('reports omitted placements and preserves the tree when geometry is unavail
   const external = read(sample.replace('<volumeref ref="Sensor"/>', '<file name="missing.gdml"/>'));
   assert.equal(external.view.meshes.length, 6);
   assert.match(external.facts.Omitted, /external/);
-  for (const s of ['<box name="s" x="1+2" y="3" z="4"/>', '<tube name="s" rmax="5" rmin="9" deltaphi="3" z="1"/>', '<union name="s"/>']) {
+  for (const s of ['<box name="s" x="1+width" y="3" z="4"/>', '<tube name="s" rmax="5" rmin="9" deltaphi="3" z="1"/>', '<union name="s"/>']) {
     const result = read(single(s));
     assert.equal(result.view.kind, 'tree');
     assert.equal(result.view.root.Solid, 's');
@@ -108,11 +108,26 @@ test('rejects declarations, duplicate definitions, cycles and exponential expans
   const graph = Array.from({ length: 16 }, (_, i) => '<assembly name="A' + i + '">' +
     ('<physvol><volumeref ref="A' + (i + 1) + '"/></physvol>').repeat(2) + '</assembly>').join('');
   const deep = read(sample.replace('<structure>', '<structure>' + graph).replace('ref="Station"', 'ref="A0"'));
-  assert.match(deep.facts.Omitted, /levels deep/);
+  assert.match(deep.facts.Omitted, /the inside of/);
   assert.ok(deep.facts['Assembly instances'] <= 12000);
   assert.throws(() => read('<gdml>' + '<a/>'.repeat(4000001) + '</gdml>'), /markup/);
   assert.throws(() => read(' '.repeat((32 << 20) + 1)), /too large/);
   assert.throws(() => read(sample.replace('name="Station"', 'name="' + 'A'.repeat(513) + '"')), /field too long/);
   const many = '<physvol><volumeref ref="Support"/></physvol>'.repeat(2000);
-  assert.throws(() => read(sample.replace('<assembly name="Station">', '<assembly name="Station">' + many)), /triangles/);
+  assert.ok(read(sample.replace('<assembly name="Station">', '<assembly name="Station">' + many)).facts['Parts drawn'] > 4000);
+});
+
+test('draws the solids of real detectors, with sizes worked out from named constants', () => {
+  const box = s => { const m = read(single(s)).view.meshes[0].positions, at = k => m.filter((_, i) => i % 3 === k); return [0, 1, 2].map(k => +(Math.max(...at(k)) - Math.min(...at(k))).toFixed(3)); };
+  assert.deepEqual(box('<box name="s" x="2*(1+3)" y="sqrt(9)" z="2^3 - cm/mm/2"/>'), [8, 3, 3]);
+  assert.deepEqual(box('<polycone name="s" deltaphi="360" aunit="deg"><zplane z="-5" rmin="1" rmax="4"/><zplane z="0" rmax="4"/><zplane z="0" rmax="8"/><zplane z="7" rmax="8"/></polycone>'), [16, 16, 12]);
+  assert.deepEqual(box('<polyhedra name="s" deltaphi="360" aunit="deg" numsides="4"><zplane z="0" rmax="5"/><zplane z="2" rmax="5"/></polyhedra>'), [14.142, 14.142, 2]);
+  assert.deepEqual(box('<trd name="s" x1="2" x2="6" y1="4" y2="1" z="10"/>'), [6, 4, 10]);
+  assert.deepEqual(box('<trap name="s" z="4" theta="45" phi="0" aunit="deg" y1="2" x1="2" x2="2" alpha1="0" y2="2" x3="2" x4="2" alpha2="0"/>'), [6, 2, 4]);
+  assert.deepEqual(box('<torus name="s" rmax="1" rtor="5" deltaphi="360" aunit="deg"/>'), [12, 12, 2]);
+  assert.deepEqual(box('<sphere name="s" rmin="2" rmax="3" deltaphi="360" deltatheta="180" aunit="deg"/>'), [6, 6, 6]);
+  assert.deepEqual(box('<eltube name="s" dx="3" dy="2" dz="1"/>'), [6, 4, 2]);
+  assert.deepEqual(box('<ellipsoid name="s" ax="3" by="2" cz="1"/>'), [6, 4, 2]);
+  assert.deepEqual(box('<xtru name="s"><twoDimVertex x="0" y="0"/><twoDimVertex x="0" y="4"/><twoDimVertex x="3" y="0"/><section zOrder="1" zPosition="-1"/><section zOrder="2" zPosition="5" scalingFactor="2"/></xtru>'), [6, 8, 6]);
+  assert.deepEqual(box('<union name="s"><first ref="a"/><second ref="a"/><position x="10"/></union><box name="a" x="2" y="2" z="2"/>'), [12, 2, 2]);
 });

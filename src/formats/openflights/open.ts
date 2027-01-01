@@ -54,7 +54,8 @@ const open: Open = (_, { bytes }) => {
   for (let i = 1; i < rows.length; i++) {
     const [date, from, to, number, airline, distance, elapsed, seat, position, cabin, reason, plane, reg, trip, note, src, dst] = rows[i].map(s => s.trim());
     const when = departure(date), a = airport(from, src), b = airport(to, dst);
-    if (!when || !a || !b || rows[i].length > rows[0].length) {
+    // The list of routes at an airport has "- -" where a flight log has a day.
+    if ((!when && !/^(- -)?$/.test(date)) || !a || !b || rows[i].length > rows[0].length) {
       if (trip) incomplete.add(trip);
       skipped++;
       continue;
@@ -65,7 +66,7 @@ const open: Open = (_, { bytes }) => {
     if ((distance && miles === null) || (elapsed && minutes === null)) invalid++;
     const lines: [string, string][] = [];
     function add(label: string, value: string) { if (value) lines.push([label, value]); }
-    add('Departure', when);
+    add('Departure', when ?? '');
     add('Flight', join(number, airline));
     add('Journey', join(minutes === null ? '' : duration(minutes), miles === null ? '' : miles + ' mi'));
     add('Trip', trip);
@@ -82,7 +83,7 @@ const open: Open = (_, { bytes }) => {
     t.minutes = t.minutes === null || minutes === null ? null : t.minutes + minutes;
     trips.set(trip, t);
   }
-  if (!cards.length) throw new Error('No flights with a departure date and both airports.');
+  if (!cards.length) throw new Error('No flights with both airports.');
   const sheets: Extract<View, { kind: 'table' }>['sheets'] = [];
   if (trips.size) {
     const summary: Cell[][] = [['Trip', 'Flights shown', 'Miles', 'Flight time']];

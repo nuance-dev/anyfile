@@ -16,6 +16,7 @@ function tokens(line: string) {
 
 function numeric(s: string) {
   if (/^[+-]?(?:inf|nan)$/i.test(s)) return s;
+  if (/^[+-]?1\.#(?:IND|QNAN|INF)\d*$/i.test(s)) return /inf/i.test(s) ? s.replace(/1\.#.*/, 'inf') : 'nan';   // as Windows writes them
   if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(s) || !Number.isFinite(+s) ||
       +s === 0 && /[1-9]/.test(s.split(/[eE]/)[0]))
     throw new Error('Invalid result value');
@@ -99,9 +100,10 @@ const open: Open = (_, { bytes }) => {
       if (key !== 'version' || n !== 2 || !/^[23]$/.test(a)) throw new Error('Unsupported result version');
       version = a;
     } else if (key === 'run') {
-      if (n !== 2 || !a || runs.has(a)) throw new Error('Invalid run');
+      const name = a || '(unnamed)';   // ns-3 leaves the name out when nobody gave one
+      if (n > 2 || runs.has(name)) throw new Error('Invalid run');
       finish();
-      run = a; runs.add(run); byId.clear(); inHeader = true;
+      run = name; runs.add(run); byId.clear(); inHeader = true;
     } else if (!run) throw new Error('Missing run');
     else if (key === 'attr' && n === 3 && a) {
       if (!current) add(metadata, [run, inHeader ? 'Run attribute' : 'Parameter attribute', a, b]);
