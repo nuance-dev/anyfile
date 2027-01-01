@@ -49,4 +49,26 @@ export default [
 <p>KiCad is free and imports files from version 6 and later: File, Import, then Eagle. Autodesk’s Fusion opens Eagle files as well.</p>
 <h2>Is it really an Eagle file?</h2>
 <p>Other programs use the same endings. A .brd can be from Allegro or an old KiCad, and a .sch is often a KiCad schematic. Muestro looks inside to tell, and opens the KiCad ones too.</p>` },
+  { slug: 'finale', ext: '.musx', name: 'Finale', from: 'samples/scores/zwei_gesange.musx', file: 'Zwei Gesänge.musx', alt: 'A Brahms song for alto, viola and piano, written in Finale and open in Muestro',
+    title: 'Open a Finale .musx file without Finale', lead: 'Muestro shows the score on its pages and plays it. It is free and works on Windows, Mac and Linux, or right here in the browser.',
+    text: `<h2>Why you may be stuck</h2>
+<p>MakeMusic <a href="https://www.finalemusic.com/blog/end-of-finale-new-journey-dorico-letter-from-president/">ended Finale in August 2024</a> and no longer sells it. If you already have a licence, it says you can still activate Finale on a new computer.</p>
+<h2>What works and what doesn’t</h2>
+<ul><li>Files that end in .musx open, which is what Finale 2014 and later save. All 70 public test files we tried opened. Most are short and test one thing each, so a big score can hold something we haven’t seen.</li><li>Notes, lyrics, slurs, tuplets and dynamics are drawn again from the file. Spacing and line breaks can differ from Finale, so check before you print parts.</li><li>Older files that end in .mus don’t open.</li><li>You can look and listen. You can’t edit.</li></ul>
+<h2>If you need to edit it</h2>
+<p>Other notation programs, such as Dorico and MuseScore, read MusicXML. Somebody who still has Finale can export your score in that format, and can save an old .mus as .musx too. If you have Finale yourself, export everything now, while it still runs.</p>` },
+  { slug: 'access', ext: '.mdb', name: 'Microsoft Access', from: 'samples/databases/access-97.mdb', file: 'Access 97.mdb', alt: 'A table from an Access 97 database open in Muestro, with the other tables along the bottom',
+    title: 'Open an Access .mdb or .accdb file without Access', lead: 'Muestro shows the tables in an Access database on Windows, Mac or Linux, or right here in the browser. Files from Access 97 open too.',
+    text: `<h2>Why a very old file won’t open</h2>
+<p>Since Access 2013, Access <a href="https://support.microsoft.com/en-us/access/convert-a-database-to-the-accdb-file-format">can’t convert an Access 97 database directly</a>. Microsoft’s way is to open it in an older Access first and save it in a newer format. To read what is in it, you don’t need that.</p>
+<h2>What works and what doesn’t</h2>
+<ul><li>We tried 72 public test files, most of them from Access 97 to 2007. 65 opened, six are empty templates with nothing to show, and one is locked.</li><li>You see the tables and their rows. Forms, reports, queries and macros stay out.</li><li>A database with a password doesn’t open.</li><li>You can’t change the data.</li></ul>
+<h2>If you need to edit it</h2>
+<p>LibreOffice Base is free and can connect to Access files on Windows. For one table, it is often easier to ask the owner for an Excel or CSV export.</p>` },
+  { slug: 'visio', ext: '.vsd', name: 'Microsoft Visio', from: 'samples/vector-legacy/use-cases.vsdx', file: 'Use cases.vsdx', alt: 'A Visio diagram of people and what they can do on a website, open in Muestro',
+    title: 'Open a Visio .vsd or .vsdx file without Visio', lead: 'Muestro shows Visio drawings page by page on Windows, Mac or Linux, or right here in the browser. You need no Microsoft account.',
+    text: `<h2>What works and what doesn’t</h2>
+<ul><li>Both kinds open: the older .vsd and the .vsdx that Visio has saved since 2013. We tried 43 public test files, and all of them opened.</li><li>Every page of the drawing is there, with its shapes, text, lines and pictures. If you don’t have a font the file uses, a similar one takes its place.</li><li>You can look, zoom and copy the text. You can’t edit, and macros never run.</li></ul>
+<h2>If you need to edit it</h2>
+<p>LibreOffice Draw is free and opens both kinds for editing. Complex drawings can shift. If your work or school has Microsoft 365, <a href="https://support.microsoft.com/en-US/Outlook/visio-file-support">Visio for the web</a> may be part of it.</p>` },
 ];
