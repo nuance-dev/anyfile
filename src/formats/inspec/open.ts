@@ -71,13 +71,15 @@ const open: Open = (_, { bytes }) => {
     const results = list(c.results, 10000 - checks);
     checks += results.length;
     const evidence = results.map(item => {
-      const result = record(item), status = result.status;
+      const result = record(item), said = result.status;
+      // A check that could not run counts as failed, and says so.
+      const status = said === 'error' ? 'failed' : said;
       if (status !== 'passed' && status !== 'failed' && status !== 'skipped') throw Error('Unknown InSpec check status');
       totals[status]++;
       tally[status]++;
       const time = result.run_time == null ? '' : ` <small>· ${number(result.run_time)} s</small>`;
       const message = [result.message, result.skip_message].filter(s => s != null && s !== '').map(text).join('\n');
-      return `<section><b class="${status}">${status}</b> ${text(result.code_desc)}${time}${message ? `<pre>${message}</pre>` : ''}</section>`;
+      return `<section><b class="${status}">${said}</b> ${text(result.code_desc)}${time}${message ? `<pre>${message}</pre>` : ''}</section>`;
     }).join('');
     const description = c.desc ? `<p>${text(c.desc)}</p>` : '';
     return `<details${tally.failed || tally.skipped ? ' open' : ''}><summary><code>${id}</code> ${title}

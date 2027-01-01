@@ -17,9 +17,14 @@ const rich = new Map(Object.entries({
 }));
 const enriched = new Map(Object.entries({
   ...common, nofill: 'display:block;white-space:pre;overflow-x:auto', flushboth: 'display:block;text-align:justify',
+  indent: 'display:block;margin-left:4ch', indentright: 'display:block;margin-right:4ch', // Emacs
 }));
 
 function parameterStyle(name: string, param: string) {
+  if (name === 'x-color' || name === 'x-bg-color') { // Emacs
+    const kind = name === 'x-color' ? 'color:' : 'background:';
+    return /^(?:[a-z]{3,20}|#(?:[a-f0-9]{3}|[a-f0-9]{6}))$/.test(param) ? kind + param : undefined;
+  }
   if (name === 'color') {
     if (/^(red|blue|green|yellow|cyan|magenta|black|white)$/.test(param)) return 'color:' + param;
     if (/^[a-f0-9]{4}(,[a-f0-9]{4}){2}$/.test(param))
@@ -39,7 +44,7 @@ const open: Open = (id, { bytes }) => {
   if (!isEnriched) text = text.replace(/(<nl>|<\/paragraph>)\n/gi, '$1');
   if (text.includes('\0')) throw new Error('Not MIME text');
   const out: string[] = [], stack: { name: string; styled: boolean }[] = [];
-  let hidden = 0, nofill = 0, commands = 0, omitted = false;
+  let hidden = 0, nofill = 0, commands = 0, omitted = false, stray = 0;
   const hide = isEnriched ? 'param' : 'comment';
   const tokens = isEnriched ? /[^<]+|<<|<(\/?)([a-z0-9-]{1,60})>|</gi : /[^<]+|<(\/?)([a-z0-9-]{1,40})>|</gi;
   for (const match of text.matchAll(tokens)) {
@@ -57,11 +62,15 @@ const open: Open = (id, { bytes }) => {
     }
     const name = command.toLowerCase();
     if (closing) {
-      const frame = stack.pop();
-      if (frame?.name !== name) throw new Error('Unbalanced MIME text');
-      if (name === hide) hidden--;
-      if (isEnriched && name === 'nofill') nofill--;
-      if (frame.styled) out.push('</span>');
+      // Editors leave stray or crossed ends behind. Close what stands open, ignore an end without a start.
+      if (!stack.some(f => f.name === name)) { stray++; continue; }
+      for (let frame; (frame = stack.pop());) {
+        if (frame.name === hide) hidden--;
+        if (isEnriched && frame.name === 'nofill') nofill--;
+        if (frame.styled) out.push('</span>');
+        if (frame.name === name) break;
+        stray++;
+      }
       continue;
     }
     if (!isEnriched && (name === 'lt' || name === 'nl' || name === 'np')) {
@@ -73,7 +82,7 @@ const open: Open = (id, { bytes }) => {
     if (isEnriched && name === 'nofill') nofill++;
     let style = styles.get(name);
     if (!hidden) {
-      if (isEnriched && (name === 'color' || name === 'paraindent')) {
+      if (isEnriched && /^(?:x-color|x-bg-color|color|paraindent)$/.test(name)) {
         const at = match.index + token.length;
         const param = /^<param>([^<]*)<\/param>/i.exec(text.slice(at, at + 128));
         if (param) style = parameterStyle(name, param[1].trim().toLowerCase());
@@ -83,10 +92,11 @@ const open: Open = (id, { bytes }) => {
     }
     stack.push({ name, styled: !hidden && !!style });
   }
-  if (stack.length) throw new Error('Incomplete MIME text');
+  if (!commands || stray > commands / 2) throw new Error('Unbalanced MIME text');
+  for (const frame of stack) if (frame.styled) out.push('</span>');
   return {
     view: { kind: 'doc', html: '<div style="white-space:pre-wrap">' + out.join('') + '</div>' },
-    facts: omitted ? { Omitted: 'Unsupported formatting commands' } : undefined,
+    facts: omitted || stray ? { Omitted: omitted ? 'Unsupported formatting commands' : undefined, 'Commands out of order': stray || undefined } : undefined,
   };
 };
 export default open;

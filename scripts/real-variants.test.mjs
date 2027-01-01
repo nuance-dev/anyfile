@@ -81,3 +81,10 @@ test('a window of menus only', async () => {
     <widget class="QMenuBar" name="bar"><widget class="QMenu" name="f"><property name="title"><string>&amp;File</string></property></widget></widget></widget></ui>`);
   assert.match(r.view.boards[0].html, /<span>File<\/span>/);
 });
+
+test('enriched text with Emacs colours and a stray end', async () => {
+  const r = await load('mime-text', 'mime-enriched', 'Content-Type: text/enriched\n\n<x-color><param>white</param><bold>Title</bold></x-color></indent>\n\n<bold><italic>both</bold></italic> <x-color><param>red;x:y</param>plain</x-color>');
+  assert.match(r.view.html, /<span style="color:white"><span style="font-weight:bold">Title<\/span><\/span>/);
+  assert.equal(r.view.html.split('<span').length, r.view.html.split('</span>').length);
+  assert.ok(!r.view.html.includes('x:y'));
+});
