@@ -44,7 +44,7 @@ export default [
     text: `<h2>Why you may be stuck</h2>
 <p>Autodesk <a href="https://www.autodesk.com/eagleannouncement">stopped selling and supporting Eagle</a> on 7 June 2026. Files from before version 6, which came out in 2011, are harder still: they are in a format of their own that <a href="https://dev-docs.kicad.org/en/import-formats/eagle/index.html">KiCad doesn’t read</a>.</p>
 <h2>What works and what doesn’t</h2>
-<ul><li>We tried 60 files from 60 public projects, version 6 to 9. 57 opened, and the other three have nothing drawn in them.</li><li>We tried 17 older ones, version 4.14 to 5.11, among them Arduino’s own Uno, Mega and Diecimila. All opened. That works here in the browser now, and in the apps from the version after 1.4.2.</li><li>Eagle doesn’t keep poured copper in the file, only its outline, so Muestro pours it again. Don’t use the picture to make a board.</li><li>You can look, zoom and turn layers on and off. You can’t edit.</li></ul>
+<ul><li>We tried 60 files from 60 public projects, version 6 to 9. 57 opened, and the other three have nothing drawn in them.</li><li>We tried 17 older ones, version 4.14 to 5.11, among them Arduino’s own Uno, Mega and Diecimila. All opened. That works here in the browser and in the apps.</li><li>Eagle doesn’t keep poured copper in the file, only its outline, so Muestro pours it again. Don’t use the picture to make a board.</li><li>You can look, zoom and turn layers on and off. You can’t edit.</li></ul>
 <h2>If you need to edit it</h2>
 <p>KiCad is free and imports files from version 6 and later: File, Import, then Eagle. Autodesk’s Fusion opens Eagle files as well.</p>
 <h2>Is it really an Eagle file?</h2>

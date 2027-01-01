@@ -1,6 +1,6 @@
 [package]
 name = "muestro"
-version = "1.4.2"
+version = "1.5.0"
 description = "Opens any file."
 license = "MIT"
 edition = "2024"

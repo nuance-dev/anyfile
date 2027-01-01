@@ -94,7 +94,7 @@ export class Sheet {
   private paint: (dt: number) => boolean | void; private was = 0;
   constructor(host: HTMLElement, paint: (dt: number) => boolean | void) {
     this.paint = paint; const s = getComputedStyle(host), v = (n: string) => s.getPropertyValue(n).trim(); this.font = s.fontFamily; this.ink = v('--ink'); this.soft = v('--soft'); this.faint = v('--faint'); this.line = v('--line'); this.bg = v('--bg'); this.accent = v('--accent');
-    this.c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block'; host.append(this.c); this.ro = new ResizeObserver(() => { cancelAnimationFrame(this.raf); this.raf = 0; this.go(); }); this.ro.observe(host);
+    this.c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block'; host.append(this.c); this.ro = new ResizeObserver(() => { cancelAnimationFrame(this.raf); this.raf = 0; this.go(); }); this.ro.observe(this.c);
   }
   draw = () => { if (!this.raf) this.raf = requestAnimationFrame(this.go); };
   private go = () => {

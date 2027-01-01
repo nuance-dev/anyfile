@@ -22,7 +22,7 @@ You have a file and nothing opens it. Muestro does.
 
 Double-click it and it is there: a Photoshop picture with its layers, a SolidWorks part you can turn, a DWG drawing, a camera's RAW file, an Excel sheet, a Publisher brochure, a font, a map, a musical score, a medical scan.
 
-It knows 4,284 kinds of file. There are no menus to learn. You see the file, and a button appears only when there is something to press.
+It knows 4,515 kinds of file. There are no menus to learn. You see the file, and a button appears only when there is something to press.
 
 - Files stay on your computer. No account, no tracking, no ads.
 - Works without internet.
@@ -35,7 +35,7 @@ Some types show less than the program that made them. Revit files, for example, 
 Muestro is not a medical device. It is not made by, or connected to, the companies whose files it opens.
 
 ## Product features (one per line)
-Opens 4,284 kinds of file
+Opens 4,515 kinds of file
 Photoshop, Procreate, Figma and camera RAW
 SolidWorks, DWG, STEP, IFC and other CAD
 Edits spreadsheets, CSV, text and code
