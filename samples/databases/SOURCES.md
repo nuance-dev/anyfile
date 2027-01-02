@@ -23,3 +23,4 @@ The larger ones, and those whose licence is not clear, are in remote.json.
 | lights.mdx | made for the test, page by page after the layout of real dBASE IV indexes | CC0 |
 
 - lighthouses.ibd (MySQL 8.0), keepers.frm with keepers.MYD (MariaDB 10.11): tables made for the test with the real servers, CC0.
+- lighthouse-orders.nsf (Lotus Notes 3): made for the test, after the layout of real databases, CC0.

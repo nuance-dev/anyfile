@@ -75,7 +75,7 @@ function options(b: Bytes): Opened {
 const open: Open = async (id, { bytes, name }) => {
   if (id === 'joboptions') return options(bytes); if (id === 'ps-gz') bytes = await inflate(bytes, 'gzip', 4e8);
   if (bytes[0] === 0xc5 && bytes[1] === 0xd0) { const v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), at = v.getUint32(4, true), n = v.getUint32(8, true); if (at >= bytes.length) throw new Error('cut short'); bytes = bytes.subarray(at, Math.min(bytes.length, at + n)); }
-  const lead = ascii(bytes, 0, Math.min(bytes.length, 65536)).search(/%!|^%%\w+:?[^\r\n]*[\r\n]/); if (lead < 0 || ascii(bytes, 0, 5) === '%PDF-') throw new Error('not PostScript'); bytes = bytes.subarray(lead); if (/FontType1|PS-AdobeFont/.test(ascii(bytes, 0, 60))) throw new Error('a font');
+  const top = ascii(bytes, 0, Math.min(bytes.length, 65536)); let lead = top.search(/%!|^%%\w+:?[^\r\n]*[\r\n]/); if (lead < 0 && /^\s*%/.test(top) && /\bdef\b/.test(top) && /\b(moveto|showpage|erasepage|initgraphics)\b/.test(top)) lead = 0; /* a driver that leaves out the first line */ if (lead < 0 || ascii(bytes, 0, 5) === '%PDF-') throw new Error('not PostScript'); bytes = bytes.subarray(lead); if (/FontType1|PS-AdobeFont/.test(ascii(bytes, 0, 60))) throw new Error('a font');
   const a = about(bytes); if (id === 'eps' || id === 'epsi' || id === 'ai-ps' || id === 'mps' || (id === 'ps-gz' && /\.eps/i.test(name))) a.eps = true;
   let job = new Job(bytes, a); const n = a.pages, many = !a.eps && !a.down && n > 1; job.go(a.eps ? 1 : 3000, many ? 1500 : 12000); if (!job.over && !many && !a.eps) job.early = true;
   if (a.eps && a.box && !job.pages.length) { const w = new Job(bytes, a, true); w.go(1, 10000); if (w.pages.length) job = w; }

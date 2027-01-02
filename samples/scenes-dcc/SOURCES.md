@@ -16,6 +16,7 @@
 | WithColor.raw | Open Asset Import Library, `test/models/RAW` | BSD 3-clause |
 | blender_282_suzanne_7400_binary.fbx, maya_cube_7500_ascii.fbx | ufbx, `data` | MIT or public domain |
 | nurbs.fbx | three.js, `examples/models/fbx` | MIT |
+| rig.anim.mb | Autodesk maya-usd, `test/testSamples/switchVariants` | Apache 2.0 |
 | UsdExportUVSetsTest.ma, UsdExportColorSetsTest.ma | Autodesk maya-usd, `test/lib/usd/translators` | Apache 2.0 |
 | scatter.bgeo, test.geo | Walt Disney Animation Studios partio, `src/data` | BSD 3-clause |
 | placed.lws | made for the test: places the two LightWave objects above | CC0 |

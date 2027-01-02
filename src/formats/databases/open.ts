@@ -14,6 +14,7 @@ const RUN: Record<string, Run> = {
   leveldb: i => level('leveldb', i), 'leveldb-log': i => level('leveldb-log', i), 'leveldb-folder': i => level('leveldb-folder', i),
   lmdb: async i => (await import('./stores.ts')).lmdb(i), bolt: async i => (await import('./stores.ts')).bolt(i), cdb: async i => (await import('./stores.ts')).cdb(i), gdbm: async i => (await import('./stores.ts')).gdbm(i), berkeley: async i => (await import('./stores.ts')).berkeley(i),
   frm: i => sql('frm', i), ibd: i => sql('ibd', i), myd: i => sql('myd', i),
+  'notes-nsf': async i => (await import('./notes.ts')).notes(i),
   realm: async i => (await import('./realm.ts')).realm(i),
   mdf: async i => (await import('./mssql.ts')).mssql(i),
 };

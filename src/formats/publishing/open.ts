@@ -8,6 +8,7 @@ const open: Open = async (id, input) => {
   if (id.startsWith('af')) return (await import('./affinity.ts')).open(input);
   if (id === 'indd') return (await import('./indd.ts')).open(input);
   if (id === 'pagemaker') return (await import('./pmd.ts')).open(input);
+  if (id === 'interleaf') return (await import('./interleaf.ts')).open(input);
   throw new Error('unknown');
 };
 export default open;

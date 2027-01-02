@@ -96,3 +96,11 @@ test('a Publisher file cut short says so or shows what is left', async () => {
     for (let n = 40; n < bytes.length; n += 331) await open('pub', { name, bytes: bytes.slice(0, n) }).catch(e => assert.ok(!(e instanceof RangeError && /call stack|array length/i.test(e.message)) && !(e instanceof TypeError), `${n}: ${e.stack}`));
   }
 });
+
+test('Interleaf, Lotus Notes and a 64-bit Maya scene open', async () => {
+  const tide = await load('publishing', 'interleaf', 'tide-tables.ildoc'), html = JSON.stringify(tide.view);
+  for (const w of ['Reading the tide tables', 'checked every spring', 'Neap tide', 'img:']) assert.ok(html.includes(w), w);
+  const log = await load('databases', 'notes-nsf', 'lighthouse-orders.nsf'), all = JSON.stringify([log.view, log.also]);
+  assert.equal(log.facts.Documents, 5); for (const w of ['Keeping the lamp', 'le phare répond', 'Ring the bell by hand', 'Supply boats']) assert.ok(all.includes(w), w);
+  const rig = await load('scenes-dcc', 'maya-binary', 'rig.anim.mb'); assert.equal(rig.view.kind, 'mesh');
+});

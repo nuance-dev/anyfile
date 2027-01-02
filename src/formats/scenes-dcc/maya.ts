@@ -58,6 +58,7 @@ function put(at: Node, short: string, name: string, v: number[]) {
 
 /* The binary kind */
 const KIND: Record<string, string> = { XFRM: 'transform', JOIN: 'joint', DMSH: 'mesh', NSRF: 'nurbsSurface', NCRV: 'nurbsCurve', SHAD: 'shadingEngine', RTFT: 'file', PCTA: 'animCurveTA', PCTU: 'animCurveTU', PCTL: 'animCurveTL', PSPH: 'polySphere', PCUB: 'polyCube', PMES: 'polyPlane', PCYL: 'polyCylinder', PCON: 'polyCone', PTOR: 'polyTorus', NSPH: 'makeNurbSphere', NPLN: 'makeNurbPlane', GPID: 'groupId', GRPP: 'groupParts', DSPL: 'displayLayer', RLAM: 'lambert', RPHO: 'phong', RBLN: 'blinn', RPHE: 'phongE' };
+const NAMES: Record<string, string> = { DCAM: 'camera', RLLK: 'lightLinker', DPLM: 'displayLayerManager', RNLM: 'renderLayerManager', RNDL: 'renderLayer', SCRP: 'script', OBST: 'objectSet', FSCL: 'skinCluster', FPOS: 'dagPose', FMPT: 'tweak' };
 function binary(b: Bytes): Scene {
   const out: Scene = { nodes: [], wires: [], files: [], deg: 1 }, r = new Reader(b, false); let budget = 5e6;
   const strings = (d: Bytes) => ascii(d, 0, d.length).split('\0');
@@ -78,11 +79,11 @@ function binary(b: Bytes): Scene {
     while (at + 8 <= end && budget-- > 0) {
       const tag = ascii(b, at, 4), size = wide ? r.seek(at + 8).u32() * 2 ** 32 + r.u32() : r.seek(at + 4).u32(), q = at + (wide ? 16 : 8), stop = Math.min(q + size, end); if (!/^[\x20-\x7e]{4}$/.test(tag)) return;
       if (/^(FOR|LIS|CAT|PRO)[48]$/.test(tag) || /^(FORM|LIST|CAT )$/.test(tag)) { const kind = ascii(b, q, 4); if (deep < 20) { const k = deep && !['HEAD', 'CONN', 'CONS', 'FREF', 'FRDI', 'SLCT'].includes(kind) ? node(KIND[kind] ?? kind, '') : undefined; if (k) out.nodes.push(k); walk(q + 4, stop, tag[3] === '8', kind === 'SLCT' ? undefined : k, deep + 1); if (k && !k.name) out.nodes.splice(out.nodes.indexOf(k, -1), out.nodes[out.nodes.length - 1] === k ? 1 : 0); } }
-      else { const d = b.subarray(q, stop); if (tag === 'CREA' && n) { const l = strings(d.subarray(1)); n.name = l[0]; n.up = l[1] || undefined; } else if (tag === 'CWFL') { const l = strings(d.subarray(1)); if (l[1]) out.wires.push([l[0], l[1]]); } else if (tag === 'VERS') out.made = strings(d)[0]; else if (tag === 'FREF') { const l = strings(d); if (/\.m[ab]$/i.test(l[0])) out.files.push({ path: l[0], space: l[1] ?? '' }); } else if (n) try { value(n, tag, d); } catch { /* one broken value */ } }
-      at = q + size + (wide ? -size & 7 : -size & 3); if (size > b.length) return;
+      else { const d = b.subarray(q, stop); if (tag === 'CREA' && n) { const l = strings(d.subarray(1)); n.name = l[0]; n.up = d[0] & 0x80 ? undefined : l[1] || undefined; } else if (tag === 'CWFL') { const l = strings(d.subarray(1)); if (l[1]) out.wires.push([l[0], l[1]]); } else if (tag === 'VERS') out.made = strings(d)[0]; else if (tag === 'FREF') { const l = strings(d); if (/\.m[ab]$/i.test(l[0])) out.files.push({ path: l[0], space: l[1] ?? '' }); } else if (n) try { value(n, tag, d); } catch { /* one broken value */ } }
+      const bare = q + size; at = /^(FOR|LIS|CAT|PRO)/.test(tag) && /^[A-Z]{3}[48A-Z ]$/.test(ascii(b, bare, 4)) ? bare : bare + (wide ? -size & 7 : -size & 3); if (size > b.length) return;
     }
   };
-  walk(0, b.length, false, undefined, 0); return out;
+  walk(0, b.length, b[3] === 0x38, undefined, 0); return out;
 }
 const read = (b: Bytes) => /^FO(R[48]|RM)/.test(ascii(b, 0, 4)) ? binary(b) : text(decodeText(b));
 
@@ -160,7 +161,11 @@ export async function maya(input: Input): Promise<Opened> {
     if (!mats.length) mats.push({ color: [.5, .5, .5], rough: .8 }); g = { ...g, mat }; for (const p of [up(n), ...n.also.map(x => find(x))]) if (!p) todo.push({ n, mats, g, m: ID }); else if (p === up(n) || !hidden(p)) todo.push({ n, mats, g, m: at(p) }); used++; if (todo.length > 20000) break;
   }
   if (!todo.length) for (const n of sc.nodes) if (n.type === 'nurbsCurve' && n.cc && !hidden(n) && !io(n)) try { const c = curved(n); if (c && c.p.length > 1) { const p = up(n); wires.push(lines(c.p.slice(0, -1).flatMap((q, i) => [...q, ...c.p[i + 1]]), p ? at(p) : undefined)); } } catch { /* next */ }
+  if (!todo.length && !wires.length) for (const n of sc.nodes) { const p = n.type === 'joint' ? up(n) : undefined; if (p?.type === 'joint') { const a = at(n), b = at(p); wires.push(lines([a[12], a[13], a[14], b[12], b[13], b[14]])); } }
+  const made = sc.made ? `Maya ${sc.made.replace(/^Maya /i, '')}` : undefined;
+  /* Nothing to draw: the scene is still a list of things, such as cameras, lights and what other programs put in it */
+  if (!todo.length && !wires.length && !sc.files.length && sc.nodes.length) return { view: { kind: 'table', sheets: [{ name: 'Objects', header: true, rows: [['Name', 'Kind', 'Inside'], ...sc.nodes.slice(0, 1e5).map(n => [n.name, NAMES[n.type] ?? n.type, n.up?.split('|').pop() ?? ''])] }] }, facts: { Made: made, Objects: sc.nodes.length, Shapes: 'none that can be drawn here' } };
   missing += await pictures([...looks.values()], input); const meshes = [...todo.flatMap(t => build(t.g, t.mats, t.m, t.n.name)), ...wires];
   done(meshes, sc.files.length ? 'This scene only points to other Maya files, and they are not next to it.' : 'This Maya scene has no shapes that can be drawn here.');
-  return { view: { kind: 'mesh', meshes, up: 'y' }, facts: { Made: sc.made ? `Maya ${sc.made.replace(/^Maya /i, '')}` : undefined, Objects: used, Triangles: count(meshes), 'Drawn simpler': edited ? 'later edits of some shapes are not worked out' : undefined, 'Not next to the file': missing || undefined } };
+  return { view: { kind: 'mesh', meshes, up: 'y' }, facts: { Made: made, Objects: used, Triangles: count(meshes), 'Drawn simpler': edited ? 'later edits of some shapes are not worked out' : undefined, 'Not next to the file': missing || undefined } };
 }

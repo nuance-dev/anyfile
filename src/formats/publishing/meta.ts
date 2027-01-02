@@ -18,4 +18,5 @@ export default [
   { id: 'pub', name: 'Publisher document', ext: ['pub'], group: 'design', sniff: h => holds(h, 'Quill') || holds(h, 'EscherStm') || publisher(h) },
   { id: 'pagemaker', name: 'PageMaker document', ext: ['pmd', 'p65', 'pm6', 'pm5', 'pm4', 'pmt', 't65', 'pt6', 'pt5', 'pt4'], group: 'design', sniff: h => h[6] === 0xff && h[7] === 0x99 && h[11] === 2 || h[6] === 0x99 && h[7] === 0xff && h[10] === 2 || holds(h, 'PageMaker') },
   { id: 'sla', name: 'Scribus document', ext: ['sla', 'sla.gz', 'scd'], group: 'design', sniff: h => has(h, '<SCRIBUS', 300) },
+  { id: 'interleaf', name: 'Interleaf document', ext: ['ildoc', 'iasc'], group: 'document', sniff: h => /^\s*<!OPS, *Version/.test(String.fromCharCode(...h.subarray(0, 64))) },
 ] satisfies Meta[];

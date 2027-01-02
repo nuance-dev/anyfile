@@ -38,4 +38,5 @@ export default [
   { id: 'myd', name: 'MySQL MyISAM table', ext: ['myd'], group: 'table' },
   { id: 'realm', name: 'Realm database', ext: ['realm'], group: 'data', magic: [{ at: 16, is: "'T-DB" }] },
   { id: 'mdf', name: 'SQL Server database', ext: ['mdf'], group: 'data', sniff: b => b[0] === 1 && b[1] === 15 && b.length > 8192 && !u32(b, 32) && u16(b, 36) === 1 },
+  { id: 'notes-nsf', name: 'Lotus Notes database', ext: ['nsf', 'ntf', 'ns2', 'ns3', 'ns4'], group: 'data', sniff: b => b[0] === 0x1a && !b[1] && u32(b, 2) >= 256 && u32(b, 2) <= 4096 && u16(b, 6) >= 14 && u16(b, 6) <= 60 },
 ] satisfies Meta[];
