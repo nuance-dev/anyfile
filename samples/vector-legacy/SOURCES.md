@@ -22,3 +22,4 @@ Made for the test:
 `remote.json` lists files from the period, most of them kept by telparia.com. Their licences are not stated, so they are only linked: `node scripts/fetch.mjs vector-legacy` gets them for a check against the real thing.
 
 Names, folders and addresses of the people who saved these files were blanked in these copies.
+- tides.ch3, fog-days.cht, keepers-house.cht: Harvard Graphics 3 and 2 charts, made for the test after the layout of real ones.

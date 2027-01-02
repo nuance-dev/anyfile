@@ -55,6 +55,16 @@ test('a Lotus chart is drawn with its words', async () => {
   for (const w of ['Fog at Cabo Polonio, 2026', 'Visitors', 'Dec']) assert.ok(page.includes(w), w);
 });
 
+test('Harvard Graphics charts are drawn with their words and numbers', async () => {
+  const slide = JSON.stringify((await load('vector-legacy', 'harvard-3', 'tides.ch3')).view.pages), plan = JSON.stringify((await load('vector-legacy', 'harvard-2', 'keepers-house.cht')).view.pages);
+  for (const w of ['Tides at Cabo Polonio', 'Fri', 'Height of the evening tide']) assert.ok(slide.includes(w), w);
+  for (const w of ['Kitchen', 'Radio room', 'Spare lamps']) assert.ok(plan.includes(w), w);
+  const r = await load('vector-legacy', 'harvard-2', 'fog-days.cht'), [fog, visitors] = r.view.series;
+  assert.deepEqual([fog.name, fog.x[1], fog.y[1], fog.x.length], ['Days of fog', 2007, 58, 21]);
+  assert.equal(visitors.x.length, 20); // one year was left blank
+  assert.deepEqual(r.also[0].view.sheets[0].rows[15], [2020, 63, null]);
+});
+
 test('a Publisher file cut short says so or shows what is left', async () => {
   const { default: open } = await import('../src/formats/publishing/open.ts');
   for (const name of ['lighthouse-weekend-1.pub', 'tides-97.pub']) {

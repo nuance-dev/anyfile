@@ -9,6 +9,8 @@ const read: Record<string, (b: Bytes, i: Input) => Promise<Page[] | Opened>> = {
   wpg: async b => [await (await import('./wpg.ts')).wpg(b)],
   dr2d: async b => [await (await import('./small.ts')).dr2d(b)],
   'acorn-draw': async b => [await (await import('./small.ts')).acorn(b)],
+  'harvard-2': async b => (await import('./harvard2.ts')).harvard2(b),
+  'harvard-3': async b => (await import('./harvard3.ts')).harvard3(b),
   'lotus-pic': async b => [await (await import('./lotuspic.ts')).lotuspic(b)],
   gem: async b => [await (await import('./small.ts')).gem(b)],
   vsdx: async (b, i) => (await import('./visio.ts')).vsdx(b, /^vss/.test(i.ext)), vdx: async (b, i) => (await import('./visio.ts')).vdx(b, i.ext === 'vsx'),
