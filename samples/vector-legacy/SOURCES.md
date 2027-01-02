@@ -23,3 +23,4 @@ Made for the test:
 
 Names, folders and addresses of the people who saved these files were blanked in these copies.
 - tides.ch3, fog-days.cht, keepers-house.cht: Harvard Graphics 3 and 2 charts, made for the test after the layout of real ones.
+- evening-light.met: an OS/2 metafile, made for the test with every kind of drawing order that is read.

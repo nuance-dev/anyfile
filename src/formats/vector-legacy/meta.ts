@@ -12,6 +12,7 @@ export default [
   { id: 'emf', name: 'Enhanced Metafile', ext: ['emf'], group: 'vector', magic: [{ at: 40, is: "' EMF" }] },
   { id: 'wmz', name: 'Compressed Windows Metafile', ext: ['wmz'], group: 'vector', sniff: (h, n) => gzip(h) && /\.wmz$/i.test(n) },
   { id: 'emz', name: 'Compressed Enhanced Metafile', ext: ['emz'], group: 'vector', sniff: (h, n) => gzip(h) && /\.emz$/i.test(n) },
+  { id: 'met', name: 'OS/2 metafile', ext: ['met'], group: 'vector', sniff: h => h[2] === 0xd3 && h[3] === 0xa8 && h[4] === 0xa8 && !h[0] && h[1] >= 16 && h[(h[1] + 2)] === 0xd3 },
   { id: 'cgm', name: 'Computer Graphics Metafile', ext: ['cgm'], group: 'vector', sniff: cgm },
   { id: 'svm', name: 'StarView Metafile', ext: ['svm'], group: 'vector', magic: [{ is: "'VCLMTF" }] },
   { id: 'hpgl', name: 'HP-GL plot', ext: ['hpgl', 'hpg', 'plt', 'hgl', 'hp2', 'hpgl2', 'plo'], group: 'vector', sniff: plot },

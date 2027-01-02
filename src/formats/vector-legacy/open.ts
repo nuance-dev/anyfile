@@ -1,6 +1,7 @@
 import { inflate } from '../../core/bytes.ts';
 import type { Bytes, Input, Open, Opened, Page } from '../../core/types.ts';
 const read: Record<string, (b: Bytes, i: Input) => Promise<Page[] | Opened>> = {
+  met: async b => [await (await import('./met.ts')).met(b)],
   cgm: async b => (await import('./cgm.ts')).cgm(b),
   hpgl: async b => (await import('./hpgl.ts')).hpgl(b), xfig: async (b, i) => [await (await import('./fig.ts')).fig(b, i.sibling)],
   skencil: async (b, i) => [await (await import('./sk.ts')).sk(b, i.sibling)],
