@@ -16,4 +16,5 @@ export default [
   { id: 'xdts', name: 'Digital time sheet', ext: ['xdts', 'tdts'], group: 'video', magic: [{ is: "'exchangeDigitalTimeSheet" }, { is: "'toeiDigitalTimeSheet" }] },
   { id: 'flipnote', name: 'Flipnote', ext: ['ppm'], group: 'video', magic: [{ is: "'PARA" }] },
   { id: 'an8', name: 'Anim8or model', ext: ['an8'], group: '3d', sniff: b => /^(\/\*[^*]*\*\/|\s)*header\s*\{\s*version\s*\{/.test(text(b, 1024)) },
+  { id: 'captivate', name: 'Captivate project', ext: ['cptx'], group: 'document', sniff: b => zip(b) && /^(info\.cpi|objects\/objects\.cpo|text\.cptd)/.test(text(b.subarray(30), 24)) },
 ] satisfies Meta[];

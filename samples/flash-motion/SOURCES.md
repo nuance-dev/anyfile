@@ -26,6 +26,7 @@ Written byte by byte from the published descriptions of each format, not saved b
 
 ## Made for the test from logo-anim.swf (MIT or Apache-2.0)
 
+- read-a-lighthouse.cptx: three slides in the shape of a Captivate 2019 project, written by a script after real ones
 - logo-screen.gfx: the same movie with the header of a Scaleform screen
 - shapes.swc: the same movie as the library of a component
 

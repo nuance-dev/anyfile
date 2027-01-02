@@ -11,6 +11,7 @@ async function go(id: string, input: Input): Promise<Opened> {
     case 'flipnote': return (await import('./flipnote.ts')).flipnote(bytes);
     case 'pencil2d': return (await import('./pencil2d.ts')).pencil(input);
     case 'an8': return (await import('./an8.ts')).an8(bytes);
+    case 'captivate': return (await import('./captivate.ts')).captivate(bytes);
     case 'swc': return (await import('./packs.ts')).swc(bytes);
     case 'xap': return (await import('./packs.ts')).xap(bytes);
     case 'fla': case 'xfl': return (await import('./xfl.ts')).xfl(input, id);
