@@ -6,33 +6,35 @@ import { streams } from './ole.ts';
 import { blip, preset, route } from './shapes.ts';
 import { compose, whole, type Cell, type Frame, type Look, type Para } from './type.ts';
 
-const EMU = 12700, WIDTH: Record<number, number> = { 0x78: 0, 5: 0, 8: 0, 0xa: 0, 7: 2, 0x10: 2, 0x12: 2, 0x18: 2, 0x1a: 2, 0x20: 4, 0x22: 4, 0x58: 4, 0x68: 4, 0x70: 4, 0xb8: 4, 0x28: 8, 0x38: 16, 0x48: 24 };
+export const EMU = 12700, WIDTH: Record<number, number> = { 0x78: 0, 5: 0, 8: 0, 0xa: 0, 7: 2, 0x10: 2, 0x12: 2, 0x18: 2, 0x1a: 2, 0x20: 4, 0x22: 4, 0x58: 4, 0x68: 4, 0x70: 4, 0xb8: 4, 0x28: 8, 0x38: 16, 0x48: 24 };
 interface Block { id: number; t: number; n: number; a: number; e: number }
 /** Records of id, type and value; larger types carry their own length and hold more records. */
 function* blocks(u: Bytes, a: number, e: number): Generator<Block> {
   const v = new DataView(u.buffer, u.byteOffset, u.byteLength); e = Math.min(e, u.length); let p = a;
   while (p + 2 <= e) { const id = u[p], t = u[p + 1]; p += 2; if (t >= 0x80 && t !== 0xb8) { if (p + 4 > e) return; const l = v.getUint32(p, true); if (l < 4) return; yield { id, t, n: 0, a: p + 4, e: Math.min(e, p + l) }; p += l; } else { const w = WIDTH[t]; if (w === undefined || p + w > e) return; yield { id, t, n: w === 2 ? v.getUint16(p, true) : w === 4 ? v.getUint32(p, true) : 0, a: p, e: p }; p += w; } }
 }
-const u32 = (u: Bytes, p: number) => p + 4 <= u.length ? (u[p] | u[p + 1] << 8 | u[p + 2] << 16 | u[p + 3] << 24) >>> 0 : 0;
-const u16 = (u: Bytes, p: number) => p + 2 <= u.length ? u[p] | u[p + 1] << 8 : 0;
+export const u32 = (u: Bytes, p: number) => p + 4 <= u.length ? (u[p] | u[p + 1] << 8 | u[p + 2] << 16 | u[p + 3] << 24) >>> 0 : 0;
+export const u16 = (u: Bytes, p: number) => p + 2 <= u.length ? u[p] | u[p + 1] << 8 : 0;
 const own = (u: Bytes, at: number) => [...blocks(u, at + 4, at + u32(u, at))];
 const wchars = (u: Bytes, a: number, e: number) => new TextDecoder('utf-16le').decode(u.subarray(a, e)).replace(/\0+$/, '');
 
-interface Char { bold?: boolean; italic?: boolean; under?: boolean; size?: number; color?: number; font?: number; sup?: number; small?: boolean; caps?: boolean; outline?: boolean; sx?: number }
-interface Style { align?: number; char?: number; line?: number; before?: number; after?: number; first?: number; left?: number; right?: number; tabs?: number[]; drop?: number; letters?: number; bullet?: string; num?: boolean; restart?: number }
-interface Story { paras: { style: Style; runs: { t: string; s: Char }[]; at: number; end: number }[]; at: number; cells?: number[]; page?: boolean }
-interface Shape { seq: number; push?: number[]; text?: number; order: number; valign: number; table?: { cols: number[]; rows: number[]; cells: number } }
-type Box = [number, number, number, number];
-interface Sp { type: number; flags: number; seq: number; box: Box; f: Map<number, number>; x: Map<number, Bytes>; kids?: Sp[]; }
+export interface Char { bold?: boolean; italic?: boolean; under?: boolean; size?: number; color?: number; font?: number; sup?: number; small?: boolean; caps?: boolean; outline?: boolean; sx?: number }
+export interface Style { align?: number; char?: number; line?: number; before?: number; after?: number; first?: number; left?: number; right?: number; tabs?: number[]; drop?: number; letters?: number; bullet?: string; num?: boolean; restart?: number }
+export interface Story { paras: { style: Style; runs: { t: string; s: Char }[]; at: number; end: number }[]; at: number; cells?: number[]; page?: boolean }
+export interface Shape { seq: number; push?: number[]; text?: number; order: number; valign: number; table?: { cols: number[]; rows: number[]; cells: number } }
+export type Box = [number, number, number, number];
+export interface Sp { type: number; flags: number; seq: number; box: Box; f: Map<number, number>; x: Map<number, Bytes>; kids?: Sp[]; }
 
 export async function open(input: Input): Promise<Opened> {
+  if (input.bytes[0] === 0xe7) { const none = new Uint8Array(), doc = new (await import('./pub-old.ts')).Old(input.bytes, none, none, none), pages = await doc.pages(); return { view: { kind: 'pages', pages }, facts: { Pages: pages.length, 'Shapes left out': doc.lost || undefined } }; }
   const s = streams(input.bytes), C = s.get('Contents'), Q = s.get('Quill/QuillSub/CONTENTS'), E = s.get('Escher/EscherStm'); if (!C || C.length < 32) throw new Error('not a Publisher file');
-  if (u16(C, 0) !== 0xace8 || !Q || !E) throw new Error('made by a version of Publisher that is too old to read');
-  const doc = new Doc(C, Q, E, s.get('Escher/EscherDelayStm') ?? new Uint8Array()), pages = await doc.pages();
+  if (u16(C, 0) !== 0xace8) throw new Error('not a Publisher file'); const old = !Q || !E || u16(C, 2) < 0x2c, none = new Uint8Array();
+  const doc = old ? new (await import('./pub-old.ts')).Old(C, Q ?? none, none, none) : new Doc(C, Q, E, s.get('Escher/EscherDelayStm') ?? none), pages = await doc.pages();
   return { view: { kind: 'pages', pages }, facts: { Pages: pages.length, 'Shapes left out': doc.lost || undefined } };
 }
 
-class Doc {
+export type Plan = Map<number, { bg?: number; master?: number; isMaster: boolean; n: number }>;
+export class Doc {
   C: Bytes; E: Bytes; D: Bytes; lost = 0; w = 612; h = 792;
   chunks = new Map<number, { type: number; at: number; parent: number }>(); palette: string[] = []; shapes = new Map<number, Shape>(); order: number[] = [];
   inks: number[] = []; fonts: string[] = []; looks: Char[] = []; styles: Style[] = []; stories = new Map<number, Story>(); sps: Sp[] = []; blips: { at: number; nth: number }[] = []; delay: number[] = []; pics = new Map<number, Promise<Pic | null>>(); uid = 0;
@@ -140,16 +142,22 @@ class Doc {
 
   async pic(n: number): Promise<Pic | null> { const b = this.blips[n - 1]; if (!b || b.nth < 0) return null; if (!this.pics.has(n)) this.pics.set(n, blip(this.D, this.delay.includes(b.at) ? b.at : this.delay[b.nth] ?? -1)); return this.pics.get(n)!; }
 
-  async pages(): Promise<Page[]> {
-    const C = this.C, home = new Map<number, number>(), info = new Map<number, { bg?: number; master?: number; isMaster: boolean; n: number }>();
+  /** What lies on each page, and which pages come from it. */
+  plan() {
+    const C = this.C, home = new Map<number, number>(), info: Plan = new Map();
     for (const [seq, c] of this.chunks) if (c.type === 0x43) { const o = { isMaster: false, n: 0 } as { bg?: number; master?: number; isMaster: boolean; n: number }; for (const b of own(C, c.at)) { if (b.id === 0xa) o.bg = b.n; else if (b.id === 2 && b.a !== b.e) for (const k of blocks(C, b.a, b.e)) { if (k.t === 0x70) { home.set(k.n, seq); o.n++; } } else if (b.id === 0xe && b.t === 0xc0) o.isMaster = wchars(C, b.a, b.e) !== ''; else if (b.id === 0xd) o.master = b.n; } info.set(seq, o); }
     const where = (s: number) => { for (let k = 0; k < 50; k++) { if (home.has(s)) return home.get(s)!; const c = this.chunks.get(s); if (!c?.parent) return -1; if (this.chunks.get(c.parent)?.type === 0x43) return c.parent; s = c.parent; } return -1; };
+    const list = (this.order.length ? this.order.filter(p => info.has(p)) : [...info.keys()]).filter(p => !info.get(p)!.isMaster && !(p > 0x10a && p < 0x120 && !info.get(p)!.n)); return { where, info, list };
+  }
+
+  async pages(): Promise<Page[]> {
+    const { where, info, list } = this.plan();
     // Frames that share a story are filled in turn.
     const chains = new Map<number, { sp: Sp; sh: Shape }[]>(), all: Sp[] = [], walk = (l: Sp[]) => { for (const p of l) { all.push(p); if (p.kids) walk(p.kids); } }; walk(this.sps);
     for (const sp of all) { const sh = this.shapes.get(sp.seq); if (sh?.text !== undefined && !sh.table && this.stories.has(sh.text)) { const l = chains.get(sh.text) ?? []; l.push({ sp, sh }); chains.set(sh.text, l); } }
     const set = new Map<Sp, string>(); for (const [id, l] of chains) { l.sort((a, b) => a.sh.order - b.sh.order); const r = whole(this.words(this.stories.get(id)!), l.map(({ sp, sh }) => { const f = this.frame(sp, sh), b = this.block(sp, (sh.push ?? []).map(q => all.findIndex(z => z.seq === q)).filter(q => q > all.indexOf(sp)).map(q => all[q])); if (b) f.blocked = b; return f; }), .75); l.forEach(({ sp }, i) => set.set(sp, r.svg[i])); }
     const by = new Map<number, Sp[]>(); for (const sp of this.sps) { const p = where(sp.seq); by.has(p) ? by.get(p)!.push(sp) : by.set(p, [sp]); }
-    const list = (this.order.length ? this.order.filter(p => info.has(p)) : [...info.keys()]).filter(p => !info.get(p)!.isMaster && !(p > 0x10a && p < 0x120 && !info.get(p)!.n)), out: Page[] = [];
+    const out: Page[] = [];
     for (const p of list) {
       const me = info.get(p)!, m = me.master !== undefined && info.get(me.master)?.isMaster ? me.master : undefined; let svg = '';
       for (const q of m === undefined ? [p] : [m, p]) { const bg = info.get(q)?.bg; if (bg !== undefined) { const sp = all.find(s => s.seq === bg); if (sp) { sp.box = [-this.w / 2 * EMU, -this.h / 2 * EMU, this.w / 2 * EMU, this.h / 2 * EMU]; svg += await this.draw(sp, set, true); } } for (const sp of by.get(q) ?? []) if (sp.seq !== bg) svg += await this.draw(sp, set); }

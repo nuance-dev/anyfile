@@ -12,6 +12,7 @@ export default [
   { id: 'mdb', name: 'Access database', ext: ['mdb', 'mde', 'mda', 'mdt'], group: 'data', magic: [{ at: 4, is: "'Standard Jet DB" }] },
   { id: 'accdb', name: 'Access database', ext: ['accdb', 'accde', 'accdt', 'accda'], group: 'data', magic: [{ at: 4, is: "'Standard ACE DB" }] },
   { id: 'dbf', name: 'dBASE table', ext: ['dbf'], group: 'table', sniff: b => [2, 3, 4, 0x43, 0x63, 0x7b, 0x83, 0x8b, 0x8c, 0xcb].includes(b[0]) && table(b) },
+  { id: 'dbase-index', name: 'dBASE index', ext: ['mdx', 'ndx'], group: 'table', sniff: b => b[0] === 2 && b[24] < 2 && b[25] === 0x30 && b[26] === 0x20 && u16(b, 20) > 0 && u16(b, 22) === u16(b, 20) * 512 || b.length >= 512 && u16(b, 12) > 0 && u16(b, 12) <= 100 && u16(b, 18) === (u16(b, 12) + 3 & ~3) + 8 && u16(b, 14) > 0 && u16(b, 14) <= 508 / u16(b, 18) && !u16(b, 2) && !u16(b, 6) && u16(b, 0) > 0 && u16(b, 0) < u16(b, 4) && letter(b[24]) },
   { id: 'foxpro', name: 'FoxPro table', ext: ['dbc', 'dbf'], group: 'table', sniff: b => fox.includes(b[0]) && table(b) },
   { id: 'dbt', name: 'dBASE memos', ext: ['dbt'], group: 'data' },
   { id: 'fpt', name: 'FoxPro memos', ext: ['fpt'], group: 'data' },
@@ -21,6 +22,7 @@ export default [
   { id: 'pg-dump', name: 'PostgreSQL backup', ext: ['dump', 'pgdump', 'backup'], group: 'data', magic: [{ is: "'PGDMP" }] },
   { id: 'redis-rdb', name: 'Redis snapshot', ext: ['rdb'], group: 'data', magic: [{ is: "'REDIS00" }] },
   { id: 'redis-aof', name: 'Redis command log', ext: ['aof'], group: 'data', sniff: b => /^(#TS:\d+\r\n)?\*\d+\r\n\$\d+\r\n[A-Za-z]/.test(latin(b, 80)) },
+  { id: 'fp3', name: 'FileMaker database, versions 2 to 6', ext: ['fp3', 'fp5', 'fm'], group: 'data', magic: [{ at: 525, is: "'HBAM2" }] },
   { id: 'fmp12', name: 'FileMaker database', ext: ['fmp12', 'fp7'], group: 'data', magic: [{ is: '00 01 00 00 00 02 00 01 00 05 00 02 00 02 C0 48 42 41 4D' }] },
   { id: 'leveldb', name: 'LevelDB table', ext: ['ldb', 'sst'], group: 'data', sniff: b => b.length > 48 && u32(b, b.length - 8) === 0x8b80fb57 && u32(b, b.length - 4) === 0xdb477524 },
   // Never by name alone: most .log files are plain text.

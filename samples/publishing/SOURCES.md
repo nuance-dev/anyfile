@@ -14,6 +14,7 @@
 | business-card.sla, linked-frames.sla | Scribus | github.com/berteh/ScribusGenerator | MIT |
 | brochure.pub | Publisher | github.com/apache/poi, test data | Apache-2.0 |
 | mac-3.qxd, mac-4.qxd | QuarkXPress 3 and 4 | libqxp, test data | MPL-2.0 |
+| lighthouse-weekend-1.pub, tides-97.pub | Publisher 1 and 97 | made for the test, after the layout of real files | same as this repository |
 | night-market.p65 | PageMaker | made for the test, after the layout of real files | same as this repository |
 
 Bigger ones are in `remote.json` with their licences: InDesign, Affinity Publisher, Affinity 3 and more.

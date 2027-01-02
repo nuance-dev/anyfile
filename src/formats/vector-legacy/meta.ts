@@ -28,5 +28,6 @@ export default [
   { id: 'mvg', name: 'Magick vector graphic', ext: ['mvg'], group: 'vector', sniff: h => /^\s*(?:#[^\n]*\n\s*)*(push (graphic-context|defs)|viewbox -?\d)/.test(text(h, 1000)) },
   { id: 'dr2d', name: 'Amiga structured drawing', ext: ['dr2d'], group: 'vector', magic: [{ at: 8, is: "'DR2D" }] },
   { id: 'acorn-draw', name: 'Acorn Draw file', ext: ['draw', 'aff'], group: 'vector', magic: [{ is: '44 72 61 77 C9 00 00 00' }] },
+  { id: 'lotus-pic', name: 'Lotus 1-2-3 chart', ext: ['pic'], group: 'vector', magic: [{ is: '01 00 00 00 01 00 08 00 44 00 00 00 00' }] },
   { id: 'gem', name: 'GEM drawing', ext: ['gem'], group: 'vector', sniff: h => { if (h[0] !== 0xff || h[1] !== 0xff) return false; const le = h[3] === 0, n = le ? h[2] : h[2] ? 0 : h[3], v = le ? h[4] | h[5] << 8 : h[4] << 8 | h[5], r = le ? h[6] | h[7] << 8 : h[6] << 8 | h[7]; return n >= 15 && n <= 200 && v > 0 && v < 1000 && (r === 0 || r === 2); } },
 ] satisfies Meta[];

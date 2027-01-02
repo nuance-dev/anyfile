@@ -4,9 +4,9 @@ import { tidy, type Format, type Grid } from './grid.ts';
 
 // Character sets of DOS. The browser knows none of them.
 const CP437 = 'ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜ¢£¥₧ƒáíóúñÑªº¿⌐¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ';
-const CP850 = 'ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®¬½¼¡«»░▒▓│┤ÁÂÀ©╣║╗╝¢¥┐└┴┬├─┼ãÃ╚╔╩╦╠═╬¤ðÐÊËÈıÍÎÏ┘┌█▄¦Ì▀ÓßÔÒõÕµþÞÚÛÙýÝ¯´\u00ad±‗¾¶§÷¸°¨·¹³²■ ';
+export const CP850 = 'ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®¬½¼¡«»░▒▓│┤ÁÂÀ©╣║╗╝¢¥┐└┴┬├─┼ãÃ╚╔╩╦╠═╬¤ðÐÊËÈıÍÎÏ┘┌█▄¦Ì▀ÓßÔÒõÕµþÞÚÛÙýÝ¯´\u00ad±‗¾¶§÷¸°¨·¹³²■ ';
 const w1252 = new TextDecoder('windows-1252');
-const table = (b: Bytes, t: string) => { let s = ''; for (const c of b) s += c < 128 ? String.fromCharCode(c) : t[c - 128]; return s; };
+export const table = (b: Bytes, t: string) => { let s = ''; for (const c of b) s += c < 128 ? String.fromCharCode(c) : t[c - 128]; return s; };
 const GROUP: Record<number, string> = { 2: 'windows-1253', 3: 'windows-1255', 4: 'windows-1256', 5: 'windows-1251', 6: 'windows-1250', 8: 'windows-1254', 11: 'windows-874', 16: 'shift_jis', 17: 'euc-kr', 18: 'big5', 19: 'gbk' };
 /** Lotus text since release 3: a small number says which character set the next letter comes from. */
 function lmbcs(b: Bytes) {
@@ -19,7 +19,7 @@ function lmbcs(b: Bytes) {
 
 const D = (n: number) => n ? '.' + '0'.repeat(n) : '', DATES: Record<number, string> = { 2: 'dd-mmm-yy', 3: 'dd-mmm', 4: 'mmm-yy', 7: 'hh:mm:ss AM/PM', 8: 'hh:mm AM/PM', 9: 'mm/dd/yy', 10: 'mm/dd', 11: 'hh:mm:ss', 12: 'hh:mm' };
 /** The format byte that Lotus, Quattro and Symphony share. null means the sheet's own default, '' hides the cell. */
-function code(f: number): string | null {
+export function code(f: number): string | null {
   const k = f >> 4 & 7, n = f & 15;
   switch (k) { case 0: return '0' + D(n); case 1: return '0' + D(n) + 'E+00'; case 2: return `"$"#,##0${D(n)};("$"#,##0${D(n)})`; case 3: return '0' + D(n) + '%'; case 4: return `#,##0${D(n)};(#,##0${D(n)})`; case 7: return n === 15 ? null : n === 6 ? '' : DATES[n] ?? 'General'; }
   return 'General';
@@ -31,7 +31,7 @@ function windows(f: number): string | null {
 }
 /** Works lists its formats apart. The low bits say what kind, the high ones how many decimals or which way to write a day. */
 const DAY = ['m/d/yyyy', 'mmmm d, yyyy', 'm/yyyy', 'mmmm yyyy', 'm/d', 'd mmmm', 'm/d/yyyy', 'mmmm'], TIME = [, 'BOOL', 'h:mm AM/PM', 'h:mm:ss AM/PM', 'h:mm', 'h:mm:ss'];
-function wrote(f: number): string { const k = f & 7, n = f >> 5; return k === 0 ? '0' + D(n) : k === 1 ? '0' + D(n) + 'E+00' : k === 2 ? `"$"#,##0${D(n)};-"$"#,##0${D(n)}` : k === 3 ? '0' + D(n) + '%' : k === 4 ? '#,##0' + D(n) : k === 5 ? TIME[n] ?? 'General' : k === 6 ? DAY[n] : 'General'; }
+export function wrote(f: number): string { const k = f & 7, n = f >> 5; return k === 0 ? '0' + D(n) : k === 1 ? '0' + D(n) + 'E+00' : k === 2 ? `"$"#,##0${D(n)};-"$"#,##0${D(n)}` : k === 3 ? '0' + D(n) + '%' : k === 4 ? '#,##0' + D(n) : k === 5 ? TIME[n] ?? 'General' : k === 6 ? DAY[n] : 'General'; }
 const float80 = (r: Reader) => { const lo = r.u32(), hi = r.u32(), e = r.u16(); if (e === 0xffff) return hi === 0xc0000000 ? 'ERR' : hi === 0xd0000000 ? 'NA' : 0; const x = (e & 0x7fff) - 16446; return +((e & 0x8000 ? -1 : 1) * (hi * 2 ** (x + 32) + lo * 2 ** x)).toPrecision(15); };
 const SMALL = [5000, 500, 1 / 20, 1 / 200, 1 / 2000, 1 / 20000, 1 / 16, 1 / 64], short = (v: number) => v & 1 ? +((v >> 4) * SMALL[v >> 1 & 7]).toPrecision(12) : v >> 1;
 

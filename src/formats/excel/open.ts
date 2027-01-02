@@ -7,6 +7,7 @@ import { biff2 } from './biff2.ts';
 import { sc, visicalc } from './early.ts';
 import { corner, SPAN, square, tidy, type Format, type Grid } from './grid.ts';
 import { lotus } from './lotus.ts';
+import { worksdb } from './worksdb.ts';
 import { page } from './page.ts';
 import { qpw } from './qpw.ts';
 import { xlsb } from './xlsb.ts';
@@ -36,6 +37,7 @@ const open: Open = async (id, { bytes }) => {
   const [X, F] = await Promise.all([import('@e965/xlsx'), import('numfmt')]), format: Format = (z, v) => { try { return F.format(z, v); } catch { return String(v); } };
   const done = (list: Grid[], facts: Opened['facts'] = {}, also?: Opened['also']): Opened => { const sheets = list.map(g => square(g)), cells = sheets.reduce((a, s) => a + s.rows.length, 0); return { view: { kind: 'table', sheets }, facts: { Sheets: sheets.length > 1 ? sheets.length : undefined, Rows: cells || undefined, ...facts }, also: also?.length ? also : undefined }; };
   if (id === 'visicalc') return done([visicalc(bytes)]); if (id === 'sc') return done([sc(bytes, format)]);
+  if (id === 'works-db') { let b: Bytes = bytes; if (bytes[0] === 0xd0) try { b = new Uint8Array(X.CFB.find(X.CFB.read(uncoil(bytes), { type: 'array' }), 'MN0')!.content as Uint8Array); } catch { throw new Error(DAMAGED); } const d = worksdb(b, format); return done([d.sheet], d.facts); }
   if (OWN.test(id)) { const l = lotus(bytes, format); if (l.locked) throw new Error(LOCKED); if (!l.sheets.length) throw new Error('This spreadsheet is empty.'); return done(l.sheets, l.plain ? { Note: 'Dates and amounts may show as plain numbers' } : {}); }
   if (id === 'quattro-wb3' || id === 'quattro-qpw') {
     let b: Bytes; try { b = new Uint8Array(X.CFB.find(X.CFB.read(uncoil(bytes), { type: 'array' }), id === 'quattro-wb3' ? 'PerfectOffice_MAIN' : 'NativeContent_MAIN')!.content as Uint8Array); } catch { throw new Error(DAMAGED); }

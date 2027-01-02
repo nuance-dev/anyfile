@@ -16,6 +16,7 @@ Made for the test:
 - evening.wmf, evening.emf, balloons.wmz, balloons.emz: own drawings, saved by LibreOffice.
 - harbour.draw, harbour.dr2d, harbour.fh9, harbour.gem, harbour.wpg, harbour.xar: one own scene, written straight from the layout of each format. LibreOffice shows the fh9 and wpg the same way.
 - quiet-valley.sk: own drawing, written from the commands of the format. The reader was first checked on the examples that ship with Skencil (LGPL, not kept here).
+- fog.pic: a Lotus 1-2-3 chart, made for the test after the layout of real ones.
 - dusk.svm, six-pens.plt, lighthouse.mvg, balloons.fxg, tea.obj: own drawings, written the same way.
 
 `remote.json` lists files from the period, most of them kept by telparia.com. Their licences are not stated, so they are only linked: `node scripts/fetch.mjs vector-legacy` gets them for a check against the real thing.

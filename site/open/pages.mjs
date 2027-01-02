@@ -5,8 +5,8 @@ export default [
     text: `<h2>Why your file stopped opening</h2>
 <p>Microsoft ended Publisher in October 2026. With Microsoft 365 you can <a href="https://support.microsoft.com/en-us/publisher/microsoft-publisher-will-no-longer-be-supported-after-october-2026">no longer open or edit .pub files in it</a>. The files themselves are fine, they only need another program.</p>
 <h2>What works and what doesn’t</h2>
-<ul><li>Files from Publisher 2002 and later open. We tried 21 public test files: 19 opened, and the two that didn’t were from Publisher 98 and 2000.</li><li>You can look, zoom and copy the text. You can’t edit the file.</li><li>If you don’t have a font the file uses, a similar one takes its place, so lines can break differently.</li></ul>
-<h2>If you need to edit it, or it’s older</h2>
+<ul><li>Files open from every version since the first one, from 1991. We had only one or two real files each from versions 1 to 2000, so a file that old may look a little different from the original.</li><li>You can look, zoom and copy the text. You can’t edit the file.</li><li>If you don’t have a font the file uses, a similar one takes its place, so lines can break differently.</li></ul>
+<h2>If you need to edit it, or it looks wrong</h2>
 <p>Try LibreOffice Draw, which is free and opens .pub files for editing. Complex layouts can shift. If somebody near you still has a bought copy of Publisher, ask them to save the file as PDF too.</p>
 <h2>Is it really a Publisher file?</h2>
 <p>Some .pub files are keys for logging in to servers. They are a single line of text that starts with <code>ssh-</code>. Muestro tells the two apart.</p>` },

@@ -62,6 +62,9 @@ function spreadsheet(b: Bytes) {
   return false;
 }
 const OLE = [{ is: 'D0 CF 11 E0 A1 B1 1A E1' }], has = (b: Bytes, ...n: string[]) => { const l = inside(b); return n.some(x => l.includes(x)); }, works = (b: Bytes) => inside(b).some(x => /^W(or)?ksSSWorkBook$/i.test(x));
+/** Works 4 keeps databases, sheets and letters in the same kind of box. Only the number of the kind, or the first record, tells them apart. */
+const DATABASE = [0xc3, 0xdb, 0xcd, 0x28, 0xe2, 0x0a, 0xce, 0x11, 0xa2, 0x9a, 0, 0xaa, 0, 0x4a, 0x1a, 0x72], FIRST = [0xff, 0x54, 2, 0, 0, 0, 5, 0x54];
+const worksdb = (b: Bytes) => { const at = (n: number[], from: number, step: number) => { for (let i = from; i + n.length <= b.length; i += step) if (n.every((v, k) => b[i + k] === v)) return true; return false; }; return at(DATABASE, 512 + 80, 128) || at(FIRST, 512, 64); };
 export default [
   { id: 'xlsx', name: 'Excel workbook', ext: ['xlsx'], group: 'table', sniff: (b, n) => book(b, n) === 'xlsx' },
   { id: 'xlsm', name: 'Excel workbook with macros', ext: ['xlsm', 'xlam'], group: 'table', sniff: (b, n) => book(b, n) === 'xlsm' },
@@ -86,6 +89,7 @@ export default [
   { id: 'quattro-qpw', name: 'Quattro Pro notebook', ext: ['qpw'], group: 'table', magic: OLE, sniff: b => has(b, 'NativeContent_MAIN') },
   { id: 'works-wks', name: 'Microsoft Works spreadsheet', ext: ['wks'], group: 'table', magic: [{ is: 'FF 00 02 00 04 04' }, { is: 'FF 00 02 00 05 04' }] },
   { id: 'works-xlr', name: 'Microsoft Works 6-9 spreadsheet', ext: ['xlr'], group: 'table', magic: OLE, sniff: works },
+  { id: 'works-db', name: 'Microsoft Works database', ext: ['wdb'], group: 'table', magic: [{ is: '20 54 02 00 00 00 05 54' }, { is: 'FF 54 02 00 00 00 05 54' }], sniff: b => b[0] === 0xd0 ? has(b, 'MN0') && worksdb(b) : b[1] === 0x54 && b[2] === 2 && b[3] === 0 && (b[0] === 0x20 || b[0] === 0xff) },
   { id: 'sylk', name: 'SYLK spreadsheet', ext: ['slk', 'sylk'], group: 'table', magic: [{ is: "'ID;P" }] },
   { id: 'dif', name: 'Data Interchange Format table', ext: ['dif'], group: 'table', sniff: b => /^TABLE\r?\n0,1\r?\n/.test(text(b, 40)) },
   { id: 'socialcalc', name: 'SocialCalc spreadsheet', ext: ['eth', 'socialcalc', 'sc'], group: 'table', magic: [{ is: "'socialcalc:version:" }] },
