@@ -17,4 +17,5 @@ export default [
   { id: 'rtf', name: 'Rich Text document', ext: ['rtf'], group: 'document', magic: [{ is: "'{\\rtf" }] },
   { id: 'wps', name: 'Works document', ext: ['wps', 'wpt'], group: 'document', sniff: (h, n) => ole(h) && (has(h, 'CHNKWKS') || /\.wp[st]$/i.test(n) && has(h, 'CHNKINK')) },
   { id: 'wps-early', name: 'Early Works document', ext: ['wps'], group: 'document', sniff: h => ole(h) ? has(h, 'MN0', true) && !has(h, 'CHNKWKS') : h[1] === 0xfe && (h[0] === 1 || h[0] === 4 || h[0] === 6) && h[0x24] === 0 && h[0x25] === 0 && h[0x23] === 1 && (h[0x1a] === 0xff && h[0x1d] === 0xff || h[0x1a] === 0 && h[0x1b] === 1 && !h[0x1c]) },
+  { id: 'framework', name: 'Framework document', ext: ['fw2', 'fw3', 'fw4'], group: 'document', sniff: h => h[0] > 0 && h[0] < 8 && !h[1] && h[6] === 0xed && h[7] === 0xfb && !h[8] && !h[9] && !h[10] && !h[11] },
 ] satisfies Meta[];

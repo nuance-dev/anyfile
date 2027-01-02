@@ -104,3 +104,9 @@ test('Interleaf, Lotus Notes and a 64-bit Maya scene open', async () => {
   assert.equal(log.facts.Documents, 5); for (const w of ['Keeping the lamp', 'le phare répond', 'Ring the bell by hand', 'Supply boats']) assert.ok(all.includes(w), w);
   const rig = await load('scenes-dcc', 'maya-binary', 'rig.anim.mb'); assert.equal(rig.view.kind, 'mesh');
 });
+
+test('Framework frames open as headings, text, tables and programs', async () => {
+  const r = await load('word-legacy', 'framework', 'ferry-season.fw3'), all = JSON.stringify(r);
+  for (const w of ['Ferry season', '<b>never later</b>', 'gate and counts', 'Señales cortas', '@sum(North:South)']) assert.ok(all.includes(w), w);
+  assert.deepEqual(r.also.find(v => v.name === 'Tables').view.sheets[0].rows[3], ['March', 450, 423.5]);
+});

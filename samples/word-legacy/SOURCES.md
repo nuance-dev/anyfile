@@ -22,6 +22,10 @@ Free to use (CC0). No program of the time was at hand to open them; all five ope
 - lemon-cake.wps: Works 3 for Windows. The bullets are not shown there.
 - garden-year.wps: Works 5 and later. The table is shown as loose text at the end there.
 
+Made for the test after the layout of real files, with no other program at hand to open it:
+
+- ferry-season.fw3: Framework III.
+
 ## From other projects
 
 - word5-dos.doc: Word 5 for DOS, from the test files of LibreOffice (Word_5.0_DOS.doc). The document dedicates itself to the public domain in its own text.
