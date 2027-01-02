@@ -29,7 +29,7 @@ export default [
   { slug: 'mpp', ext: '.mpp', name: 'Microsoft Project', from: 'samples/planning-life/home move.mpp', file: 'Home move.mpp', alt: 'A Microsoft Project plan for a house move, open in Muestro as a chart of tasks and dates',
     title: 'Open an .mpp file without Microsoft Project', lead: 'Muestro shows the plan as a chart: tasks, dates, dependencies and who does what. It is free, and the file stays on your computer.',
     text: `<h2>What works and what doesn’t</h2>
-<ul><li>Plans from Project 2000 up to 2019 open in our tests. We tried 22 public test files: of the 16 that hold tasks, all but one from before Project 2000 opened.</li><li>You see the tasks as a chart, and as a table with the button at the bottom.</li><li>A plan with no tasks in it, only people or calendars, doesn’t open.</li><li>You can’t change the plan. It shows the tasks, not the costs or resource sheets.</li></ul>
+<ul><li>Plans from Project 98 up to 2019 open in our tests. We tried 617 public test files: all opened except the three locked with a password.</li><li>You see the tasks as a chart, and as a table with the button at the bottom.</li><li>Plans from before Project 98 don’t open.</li><li>You can’t change the plan. It shows the tasks, not the costs or resource sheets.</li></ul>
 <h2>If you need to edit it</h2>
 <p>ProjectLibre is free and opens .mpp files for editing. Or ask the sender for a PDF or an Excel export if you only need the dates.</p>` },
   { slug: 'msg', ext: '.msg', name: 'Outlook message', from: 'samples/mail-people/Trip plan.msg', file: 'Trip plan.msg', alt: 'An Outlook message with a table, a picture and an attachment, open in Muestro',

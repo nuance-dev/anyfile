@@ -30,3 +30,5 @@ Everything here was written by a script for this repository, from the published 
 remote.json lists real files whose licence does not let them live here, or was not checked closely enough. The readers are checked against these too.
 
 Names, folders and addresses of the people who saved these files were blanked in these copies.
+
+- foghorn.pts: a Pro Tools 6 session made for the test after the layout of real ones, CC0.

@@ -33,7 +33,7 @@ export default [
   { id: 'cdb', name: 'Constant database', ext: ['cdb'], group: 'data', sniff: b => { if (b.length < 2048) return false; let next = 0, n = 0; for (let i = 0; i < 256; i++) { const p = u32(b, i * 8), c = u32(b, i * 8 + 4); if (p < 2048 || c > 1e8 || next && p !== next) return false; next = p + c * 8; n += c; } return n > 0; } },
   { id: 'gdbm', name: 'GDBM database', ext: ['gdbm', 'db'], group: 'data', magic: ['CD', 'CE', 'CF', 'D0', 'D1'].flatMap(x => [{ is: `${x} 9A 57 13` }, { is: `13 57 9A ${x}` }]) },
   { id: 'berkeley', name: 'Berkeley DB', ext: ['bdb', 'db'], group: 'data', magic: ['62 31 05 00', '00 05 31 62', '61 15 06 00', '00 06 15 61', '53 22 04 00', '00 04 22 53'].map(is => ({ at: 12, is })) },
-  { id: 'frm', name: 'MySQL table layout', ext: ['frm'], group: 'data', magic: [{ is: 'FE 01' }] },
+  { id: 'frm', name: 'MySQL table layout', ext: ['frm'], group: 'data', magic: [{ is: 'FE 01' }, { is: "'TYPE=VIEW" }] },
   { id: 'ibd', name: 'MySQL InnoDB table', ext: ['ibd'], group: 'table', sniff: b => b.length > 16384 && !be(b, 4) && b[24] === 0 && b[25] === 8 && be(b, 34) === be(b, 38) },
   { id: 'myd', name: 'MySQL MyISAM table', ext: ['myd'], group: 'table' },
   { id: 'realm', name: 'Realm database', ext: ['realm'], group: 'data', magic: [{ at: 16, is: "'T-DB" }] },

@@ -63,3 +63,5 @@
 The files made for the test were written with Python's standard library (sqlite3, zipfile, plistlib, gzip) and Pillow, not by the programs that own the formats: kitchen garden.mmap, two weeks in Portugal.itmz, how a talk is built.mindnode, coffee.xmind, rowing boat.pod, move house.tdl, cash report.bai2, releve.cfonb, the three bakery books, the Paprika, Mela and BeerJSON recipes, both Anki decks, birds.cards and norwegian.kvtml among them. Shops, banks and amounts in them are invented.
 
 Queen Victoria.ged and Queen Victoria.gdz hold well known public dates of people long dead. My Clippings.txt quotes books that are in the public domain.
+
+- paint the tower 98.mpp: a Project 98 plan made for the test after the layout of real ones, CC0.

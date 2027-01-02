@@ -33,6 +33,7 @@ export default [
   { id: 'driver-inf', name: 'Windows driver', ext: ['inf'], group: g, sniff: (h, n) => /\.inf$|^[^.]*$/i.test(n) && /^\s*\[version\]/im.test(text(h, 65536)) && /^\s*signature\s*=/im.test(text(h, 65536)) },
   { id: 'msinfo', name: 'Windows system report', ext: ['nfo', 'xml'], group: g, sniff: has(/<MsInfo[\s>]/, 2000) },
   { id: 'thumbs-db', name: 'Folder thumbnails', ext: ['db'], names: ['Thumbs.db', 'ehthumbs.db', 'ehthumbs_vista.db'], group: g, sniff: (h, n) => ole(h) && /thumbs[^\\/]*\.db$/i.test(n) },
+  { id: 'paint-shop-browser', name: 'Paint Shop Pro thumbnails', ext: ['jbf'], group: g, magic: [{ is: "'JASC BROWS FILE" }] },
   { id: 'thumbcache', name: 'Windows thumbnails', ext: ['db'], group: g, magic: [{ is: "'CMMM" }] },
   { id: 'journal', name: 'Linux journal', ext: ['journal'], group: g, magic: [{ is: "'LPKSHHRH" }] },
   { id: 'utmp', name: 'Linux sign-in record', ext: ['utmp', 'wtmp', 'btmp', 'utmpx', 'wtmpx'], names: ['utmp', 'wtmp', 'btmp'], group: g, sniff: (h, n) => /(^|[\\/.])[uwb]tmp([.-]\d+)?$/i.test(n) && h.length >= 384 && h[0] < 10 && !h[1] && !h[2] && !h[3] },

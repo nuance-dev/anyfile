@@ -21,3 +21,5 @@ The larger ones, and those whose licence is not clear, are in remote.json.
 | holidays.lrcat | Made here with SQLite, from the tables of a Lightroom catalog as described by github.com/hfiguiere/lrcat-extractor. No Lightroom catalog with an open licence was found | MIT |
 | lighthouses.fp5 | made for the test, block by block after the layout of real FileMaker 3 and 5 files | CC0 |
 | lights.mdx | made for the test, page by page after the layout of real dBASE IV indexes | CC0 |
+
+- lighthouses.ibd (MySQL 8.0), keepers.frm with keepers.MYD (MariaDB 10.11): tables made for the test with the real servers, CC0.

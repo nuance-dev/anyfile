@@ -20,7 +20,7 @@ class Table {
   text(uid: number, key: number) { const o = this.vars.get(`${uid}/${key}`); if (o === undefined || o + 4 > this.data.length) return ''; const r = new Reader(this.data, true, o), n = r.u32(); return n > r.left ? '' : wide.decode(r.bytes(n)).split('\0')[0]; }
 }
 export function mpp(b: Bytes): Opened {
-  const files = streams(b), root = [...files.keys()].map(k => /^(\s*1(9|12|14))\/TBkndTask\//.exec(k)).find(m => m); if (!root) { if ([...files.keys()].some(k => /TBkndTask|^\s*1\/|Props8/.test(k))) throw new Error('This plan was saved by a version of Project from before 2000.'); throw new Error('not a Project file'); }
+  const files = streams(b), root = [...files.keys()].map(k => /^(\s*1(9|12|14))\/TBkndTask\//.exec(k)).find(m => m); if (!root) { if (files.has('   1/TBkndTask/FixFix   0')) return mpp8(files); if ([...files.keys()].some(k => /TBkndTask|^\s*1\/|Props8/.test(k))) throw new Error('This plan was saved by a version of Project from before 1998.'); throw new Error('not a Project file'); }
   const dir = root[1], v = +root[2], pr = props(files.get(`${dir}/Props`) ?? new Uint8Array()), t = places(pr.get(0x20014) ?? pr.get(0x3000014), TASK), h = places(pr.get(0x20015) ?? pr.get(0x3000015), HOLDER);
   if (!t.at.has(86) || !t.at.has(35)) throw new Error('This plan is locked with a password.');
   const tasks = new Table(files, `${dir}/TBkndTask`, v, 47), people = new Table(files, `${dir}/TBkndRsc`, v, 37), jobs = new Table(files, `${dir}/TBkndAssn`, v, 34), ties = files.get(`${dir}/TBkndCons/FixedData`), nameKey = v > 9 ? 14 : t.key.get(14) ?? 11, whoKey = v > 9 ? 1 : h.key.get(1) ?? 1, full = Math.max(t.at.get(86)!, t.at.get(23) ?? 0, t.at.get(35)!, t.at.get(36) ?? 0, t.at.get(29) ?? 0, t.at.get(160) ?? 0) + 4;
@@ -34,5 +34,25 @@ export function mpp(b: Bytes): Opened {
     by.set(uid, { uid, id, up: n(160, 0), t: { id: String(uid), name, level: 0, start, end, days: len >= 0 ? len / 4800 : undefined, done: Math.min(100, s(32)), milestone: len === 0, who: who.get(uid)?.join(', '), after: after.get(uid) } });
   }
   const list = [...by.values()].sort((a, b) => a.id - b.id), parents = new Set(list.map(r => r.up)); for (const r of list) { let p = by.get(r.up), d = 0; while (p && d < 60 && p !== r) { d++; p = by.get(p.up); } r.t.level = d; if (parents.has(r.uid)) { r.t.group = true; r.t.milestone = false; r.t.days = undefined; } }
-  if (!list.length) throw new Error('There are no tasks in this plan.'); return gantt({ name: title, tasks: list.map(r => r.t), facts: { People: names.size || undefined } });
+  if (!list.length) return empty(title, names); return gantt({ name: title, tasks: list.map(r => r.t), facts: { People: names.size || undefined } });
+}
+/** A plan with people and no tasks, or with nothing yet. */
+function empty(title: string, names: Map<number, string>): Opened {
+  const l = [...names.values()].filter(Boolean); return l.length ? { view: { kind: 'table', sheets: [{ name: title || 'People', header: true, rows: [['People'], ...l.map(n => [n])] }] }, facts: { Tasks: 'None' } } : { view: { kind: 'text', text: 'This plan has no tasks and no people.' }, facts: { Title: title || undefined, Tasks: 'None' } };
+}
+/** Project 98: rows of a fixed size, and texts cut in pieces of 32 bytes that point to the next one. */
+function mpp8(files: Map<string, Uint8Array>): Opened {
+  const pick = (k: string, loose = false) => files.get(`   1/TBknd${k}/${loose ? 'FixDeferFix' : 'FixFix'}   0`) ?? new Uint8Array();
+  const rows = (b: Bytes, ...sizes: number[]) => { const z = sizes.find(s => b.length % s === 0) ?? sizes[0]; return Array.from({ length: Math.floor(b.length / z) }, (_, i) => new Reader(b.subarray(i * z, i * z + z))); };
+  const text = (b: Bytes, r: Reader, at: number) => { const r2 = new Reader(b); let o = -1 - r.seek(at).i32(), left = 0, room = 28; const out: Bytes[] = []; if (o <= 0 || o + 8 > b.length) return ''; let next = r2.seek(o).i32(); left = r2.u32(); o += 8; if (left > b.length) return ''; for (let i = 0; left > 0 && i < 65536; i++) { const n = Math.min(left, room, b.length - o); if (n <= 0) break; out.push(b.subarray(o, o + n)); left -= n; if (next <= 0 || next + 4 > b.length) break; o = next + 4; next = r2.seek(next).i32(); room = 32; } const all = new Uint8Array(out.reduce((s, x) => s + x.length, 0)); let p = 0; for (const x of out) { all.set(x, p); p += x.length; } return wide.decode(all.subarray(0, all.length & ~1)).split('\0')[0]; };
+  const words = pick('Task', true), people = pick('Rsc', true), names = new Map<number, string>(), who = new Map<number, string[]>(), after = new Map<number, Task['after']>();
+  for (const r of rows(pick('Rsc'), 196)) { const id = r.i32(); if (id > 0 && !r.seek(164).u16()) names.set(id, text(people, r, 156)); }
+  for (const r of rows(pick('Assn'), 204, 238)) { const k = r.seek(16).i32(), n = names.get(r.i32()); if (n) { const l = who.get(k) ?? []; if (!l.includes(n)) l.push(n); who.set(k, l); } }
+  for (const r of rows(pick('Cons'), 36)) { const from = r.seek(12).i32(), to = r.i32(), kind = KINDS[r.u16()] ?? 'FS'; if (r.seek(28).i32() || from === to || from < 1) continue; const l = after.get(to) ?? []; l.push({ id: String(from), kind }); after.set(to, l); }
+  const list: { id: number; t: Task }[] = []; for (const r of rows(pick('Task'), 316, 366)) {
+    const uid = r.i32(), id = r.i32(), gone = r.seek(272).u16(); if (uid < 1 || r.b[8] & 1 || !(gone & 0xc0) && gone & 3 && gone !== 0x31 && gone !== 0x203d) continue; const name = text(words, r, 264), len = r.seek(68).i32(), level = r.seek(48).u16();
+    list.push({ id, t: { id: String(uid), name, level: Math.max(0, Math.min(60, level) - 1), start: time(r, 96), end: time(r, 20), days: len >= 0 ? len / 4800 : undefined, done: Math.min(100, r.seek(130).u16()), milestone: len === 0, who: who.get(uid)?.join(', '), after: after.get(uid) } });
+  }
+  list.sort((a, b) => a.id - b.id); list.forEach((x, i) => { if ((list[i + 1]?.t.level ?? 0) > x.t.level) { x.t.group = true; x.t.milestone = false; x.t.days = undefined; } });
+  if (!list.length) return empty('', names); return gantt({ name: '', tasks: list.map(r => r.t), facts: { People: names.size || undefined } });
 }

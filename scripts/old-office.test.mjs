@@ -65,6 +65,30 @@ test('Harvard Graphics charts are drawn with their words and numbers', async () 
   assert.deepEqual(r.also[0].view.sheets[0].rows[15], [2020, 63, null]);
 });
 
+test('a MySQL 8 table opens by itself, with the values the server was given', async () => {
+  const r = await load('databases', 'ibd', 'lighthouses.ibd'), [head, ...rows] = r.view.sheets[0].rows, at = k => head.indexOf(k);
+  assert.equal(rows.length, 5);
+  assert.deepEqual(['name', 'lit', 'height', 'kind', 'signals', 'checked', 'opened', 'extra'].map(k => rows[0][at(k)]), ['Cabo Polonio', 1881, 26, 'round', 'light, radio', '2026-11-03 09:15:20.125', '1881-05-01', '{"steps":132}']);
+  assert.equal(rows[2][at('notes')], 'Wind and fog. '.repeat(900)); // kept in pages of its own
+  assert.equal(rows[3][at('photo_time')], '-01:30:00');
+});
+
+test('a MyISAM table is read with the layout beside it', async () => {
+  const { default: open } = await import('../src/formats/databases/open.ts'), get = n => new Uint8Array(readFileSync(new URL(`../samples/databases/${n}`, import.meta.url)));
+  const r = await open('myd', { name: 'keepers.MYD', bytes: get('keepers.MYD'), sibling: async n => n === 'keepers.frm' ? get(n) : null });
+  assert.deepEqual(r.view.sheets[0].rows.slice(1), [[1, 'Ana', '2019-03-01', 1250.5, 'Night watch', '2026-10-01 22:00:00'], [2, 'Bruno', '2021-07-15', 1180, null, null], [3, 'Inés', '2024-01-10', -3.25, 'Learning the horn', '2026-12-24 06:30:15']]);
+});
+
+test('Project 98 and old Pro Tools open', async () => {
+  const plan = await load('planning-life', 'ms-project', 'paint the tower 98.mpp'), text = JSON.stringify(plan);
+  for (const w of ['Scrape the old paint', 'Inés', '28 Dec 2026']) assert.ok(text.includes(w), w);
+  const song = await load('studio', 'protools', 'foghorn.pts'); assert.equal(song.facts.Tracks, 4); assert.equal(song.facts.Length, '0:24');
+});
+
+test('Paint Shop Pro thumbnails, old and new', async () => {
+  for (const n of ['pspbrwse.jbf', 'pspbrwse-8.jbf']) { const r = await load('system-traces', 'paint-shop-browser', n); assert.equal(r.facts.Pictures, 6); assert.match(r.view.boards[0].name, /^dawn/); }
+});
+
 test('a Publisher file cut short says so or shows what is left', async () => {
   const { default: open } = await import('../src/formats/publishing/open.ts');
   for (const name of ['lighthouse-weekend-1.pub', 'tides-97.pub']) {

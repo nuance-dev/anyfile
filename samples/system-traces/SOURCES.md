@@ -36,3 +36,5 @@ All made by us, CC0.
 Written byte by byte from each format's published description, by us, CC0.
 
 home-network.pcapng, home-network.snoop, home-network.cap, home-network.erf, headphones.btsnoop, system.evt, 031426-9031-01.dmp, NTUSER.DAT, Registry.pol, reader.admx, reader.adml, reader.adm, Photo editor.lnk, 5d696d521de238c3.automaticDestinations-ms, $IQ7F2KD.jpg, Defragment.job, Backup photos.xml, Report.wer, webcam.inf, study-pc.nfo, thumbcache_96.db, wtmp, auth.log, firewall.syslog, dmesg.txt, audit.log, Installer.DS_Store (with the ds_store library), Photo Lab-2026-02-11.ips, Old Reader.crash, Photo Lab.sample.txt, web-server.folded, page-load.trace.json, photo-export.speedscope.json, home-scan.xml, office.nessus, shop-requests.xml, shop.hprof
+
+pspbrwse.jbf, pspbrwse-8.jbf: Paint Shop Pro thumbnails of six drawn lighthouses, made for the test, CC0.
